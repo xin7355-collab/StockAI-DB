@@ -18,6 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { badOf } from './lib_retailbad.mjs';
+import { H2_IN, H2_OUT } from './mops_size_probe.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIG = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 let SRC = ORIG;
@@ -210,6 +211,24 @@ const T = await page.evaluate(() => {
       R.mopsFav = ids(run({ bars: new Map([['2454', kFlat]]), fav: ['2454'], mops: M([['2454', '聯發科', d5, '15:00:00', '公告庫藏股買回期滿', 'sii', 'buyback_end']]) }));
       R.mopsNoCtx = ids(run(H));
       R.mopsEtf = ids(run({ held: new Map([['0050', { cost: 0 }]]), bars: new Map([['0050', kFlat]]), mops: M([['0050', '元大台灣50', d5, '15:00:00', '公告減資彌補虧損', 'sii', 'cap_red_loss']]) })); }
+    // 🏛️ V82.7.7 mops_big:庫存 / 正在看的這一檔,最近 5 個交易日公告「訂單」或公司自己的「現金增資 / 私募」(大小類是採礦端算好的 kind)
+    { const H = { held: new Map([['2330', { cost: 0 }]]), bars: new Map([['2330', kFlat]]) };
+      const isoD = r => String(r.date).replace(/\//g, '-').slice(0, 10), d5 = isoD(tw[tw.length - 5]), d6 = isoD(tw[tw.length - 6]);
+      const M = rows => ({ cols: ['s', 'n', 'd', 't', 'sub', 'mk', 'cat', 'kind'], avoid: {}, rows });
+      const one = (d, sub, kind, s = '2330') => M([[s, '台積電', d, '15:00:00', sub, 'sii', 'other', kind]]);
+      R.bigOrd = ids(run({ ...H, mops: one(d5, '公告本公司取得美國客戶設備訂單', '訂單') }));
+      R.bigOrdWhy = run({ ...H, mops: one(d5, '公告本公司取得美國客戶設備訂單', '訂單') }).filter(h => h.id === 'mops_big').map(h => h.why); R.bigD5 = app._dW(d5);
+      R.bigCash = ids(run({ ...H, mops: one(d5, '公告本公司董事會決議辦理現金增資發行新股', '增資') }));
+      R.bigPriv = ids(run({ ...H, mops: one(d5, '公告本公司董事會決議辦理私募普通股', '增資') }));
+      R.bigOld = ids(run({ ...H, mops: one(d6, '公告本公司取得美國客戶設備訂單', '訂單') }));
+      R.bigDiv = ids(run({ ...H, mops: one(d5, '公告本公司盈餘轉增資發行新股', '增資') }));
+      R.bigSub = ids(run({ ...H, mops: one(d5, '代子公司公告董事會決議辦理現金增資', '增資') }));
+      R.bigInv = ids(run({ ...H, mops: one(d5, '公告本公司擬參與元隆電子股份有限公司私募普通股事宜', '增資') }));
+      R.bigOther = ids(run({ ...H, mops: one(d5, '公告本公司取得機器設備', '取得') }));
+      R.bigFav = ids(run({ bars: new Map([['2454', kFlat]]), fav: ['2454'], mops: one(d5, '公告本公司取得訂單', '訂單', '2454') }));
+      R.bigNoCtx = ids(run(H));
+      R.bigEtf = ids(run({ held: new Map([['0050', { cost: 0 }]]), bars: new Map([['0050', kFlat]]), mops: one(d5, '公告取得訂單', '訂單', '0050') }));
+      R.h2In = app._MOPS_H2_IN.source; R.h2Out = app._MOPS_H2_OUT.source; }
     // 📉 V82.3.1 rev_decline:庫存 / 正在看的這一檔,月營收「近 3 個月比去年同期少、而且比上個月算的那段更差」(fund_yoy_gm 的 mrh 16 個月)
     { const H = { held: new Map([['2330', { cost: 0 }]]), bars: new Map([['2330', kFlat]]) };
       const mk16 = (end, tail) => { const out = []; let [y, m] = end.split('-').map(Number); const n = 12 + tail.length; for (let k = n - 1; k >= 0; k--) { let mm = m - k, yy = y; while (mm < 1) { mm += 12; yy--; } out.push([`${yy}-${String(mm).padStart(2, '0')}`, k < tail.length ? tail[tail.length - 1 - k] : 100]); } return out; };
@@ -372,6 +391,13 @@ ok('③f3 📢 mops_avoid:庫存最近 5 個交易日公告減資彌補虧損 �
     has(T.mops, 'mops_avoid') && /減資彌補虧損/.test(String(T.mopsWhy[0] || '')) && String(T.mopsWhy[0] || '').includes(T.mopsD5) && !has(T.mopsOld, 'mops_avoid') && !has(T.mopsOther, 'mops_avoid')
     && !has(T.mopsFav, 'mops_avoid') && !has(T.mopsNoCtx, 'mops_avoid') && !has(T.mopsEtf, 'mops_avoid'),
     JSON.stringify([T.mops, T.mopsWhy, T.mopsOld, T.mopsOther, T.mopsFav, T.mopsNoCtx, T.mopsEtf]));
+ok('③f3b 🏛️ mops_big:庫存最近 5 個交易日公告訂單 / 現金增資 / 私募 → 亮(寫日期 + 主旨);第 6 個交易日以前 / 盈餘轉增資 / 代子公司 / 投資別家的私募 / 別的類別 / 只在自選 / ctx 沒給 / ETF → 不亮',
+    has(T.bigOrd, 'mops_big') && has(T.bigCash, 'mops_big') && has(T.bigPriv, 'mops_big') && String(T.bigOrdWhy[0] || '').includes(T.bigD5) && /設備訂單/.test(String(T.bigOrdWhy[0] || ''))
+    && !has(T.bigOld, 'mops_big') && !has(T.bigDiv, 'mops_big') && !has(T.bigSub, 'mops_big') && !has(T.bigInv, 'mops_big') && !has(T.bigOther, 'mops_big')
+    && !has(T.bigFav, 'mops_big') && !has(T.bigNoCtx, 'mops_big') && !has(T.bigEtf, 'mops_big'),
+    JSON.stringify([T.bigOrd, T.bigOrdWhy, T.bigCash, T.bigPriv, T.bigOld, T.bigDiv, T.bigSub, T.bigInv, T.bigOther, T.bigFav, T.bigNoCtx, T.bigEtf]));
+ok('③f3c 🏛️ mops_big 的「公司自己的現金增資」跟回測 mops_size_probe 的 H2_IN / H2_OUT 同一組字(EXP-20261128-02 就是這樣挑的;⛔ 只改一邊)',
+    T.h2In === H2_IN.source && T.h2Out === H2_OUT.source, JSON.stringify([T.h2In, T.h2Out]));
 ok('③f4 📉 rev_decline:庫存月營收近 3 個月比去年同期少而且越來越少 → 亮(寫月份 + 近 3 個月年增);營收在成長 / 資料過期 / 只有 12 個月 / 只在自選 / ctx 沒給 / ETF → 不亮',
     has(T.revDec, 'rev_decline') && /9 月營收:近 3 個月比去年同期 -15\.0%/.test(String(T.revDecWhy[0] || '')) && !has(T.revDecUp, 'rev_decline') && !has(T.revDecOld, 'rev_decline')
     && !has(T.revDecShort, 'rev_decline') && !has(T.revDecFav, 'rev_decline') && !has(T.revDecNoCtx, 'rev_decline') && !has(T.revDecEtf, 'rev_decline'),
