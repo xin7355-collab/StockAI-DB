@@ -751,7 +751,7 @@ def selftest():
        R9['2515'][4] == 4.96 and R9['4588'][4] == 1.64 and d9.get('amt_v') == _LA.AMT_V and d9['done'].get('2012-03-15|sii') == ['增資', '訂單'] and 'push=1' in log9,
        (d9.get('amt_v'), d9['done'], log9[-120:]))
     rc10, d10, c10, log10 = run_d(out=hd_)
-    ok('⑭ 第二次:amt_v 已經是 2 → ⛔ 再重算、0 次請求(⛔ 每一棒都重抓)', not c10 and '修正 0 列' in log10, (c10, log10[-160:]))
+    ok('⑭ 第二次:amt_v 已經是現在的版本 → ⛔ 再重算、0 次請求(⛔ 每一棒都重抓)', not c10 and '修正 0 列' in log10, (c10, log10[-160:]))
     hn_ = tmpd / 'hn'
     hn_.mkdir()
     good = {'m': '2012-03', 'done': {'2012-03-15|sii': ['增資', '訂單'], '2012-03-14|otc': ['增資', '訂單']},
@@ -775,6 +775,13 @@ def selftest():
     hc13, hdd13 = heal_rows(d13, {'rows': DROWS})
     ok('⑭ 決定性對照:版本 2 的月檔(新規則從完整內文抓的)同一列「金額:」開頭 → ⛔ 重抓、值不變、升到現在的版本',
        hc13 == 0 and hdd13 == 0 and d13['rows'][0][4] == 1.0 and d13['done'] == gen['done'] and d13['amt_v'] >= 3, (hc13, hdd13, d13))
+    # 🩹 AMT_V 4:v3 自己引入的千分位退步(友達 2409「17,975百萬元」→ 存成「17,97,500萬元」9.75 億)
+    d14 = {'amt_v': 3, 'rows': [['2515', '2012-03-15', '15:43:17', '增資', 9.75, 'TWD', '金額：新台幣17,97,500萬元', '2']],
+           'done': {k: list(v) for k, v in gen['done'].items()}}
+    hc14, hdd14 = heal_rows(d14, {'rows': DROWS})
+    ok('⑭ 🩹 v3 月檔的壞原句「17,97,500萬元」(存成 9.75 億)→ 重算變沒有 → 清掉金額、拿掉「增資」重抓完整內文(⛔ 留著錯的值)、升到 v4',
+       hc14 == 1 and hdd14 == 1 and d14['rows'][0][4] is None and d14['done'].get('2012-03-15|sii') == ['訂單'] and d14['amt_v'] == _LA.AMT_V >= 4,
+       (hc14, hdd14, d14))
     print(f"\n{'✅ selftest 全過' if not bad else '❌ 失敗:' + ', '.join(bad)}")
     return 0 if not bad else 1
 

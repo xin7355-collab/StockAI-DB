@@ -33,6 +33,9 @@
     增資類內文裡,標籤到數字之間有「面額」的(「按面額新台幣10元計算,共計…」)也 ⛔。
  ⑬ 11/29(AMT_V 3):單寫「盧比」→ INR;「1仟5百萬 / 5仟萬 / 3百萬」先換成萬元數;增資類內文的籠統標籤落在「發行總金額及股數」那一欄裡
     (到下一個「N.」欄位為止)也 ⛔(「資本公積金額…」「總 金額新台幣…」);換行留下的「總 金額」空白併掉。
+ ⑭ 11/29 晚(AMT_V 4):⑬ 的單位合併只吃 \d+、左邊沒有邊界 →「新台幣17,975百萬元」只換到「975百萬」變成「17,97,500萬元」(友達 2409 179.75 億 → 9.75 億,
+    v3 自己引入的退步)→ 合併的數字也認千分位、左邊不可以緊接數字 / 逗號 / 小數點;金額的數字同一條左邊界 —— 原文分組打錯的
+    (「49,8540,000元」「美金4500,000元」「36.290,362.60元」)⛔ 從中間抓尾巴當金額 → None(⛔ 猜)。
  reparse_ev(ev):存下來的金額原句照現在的規則重算(mops_detail 已存的列、mops_daily 沿用上一份的那幾列);「股數段・價格段」直接走 ⑦。
 輸出:{'amt': 元(float), 'cur': 'TWD'…, 'label': 標籤, 'ev': 金額那句原文(≤120 字,給人核對), 'cur_note': …} 或 None
 
@@ -43,9 +46,9 @@ import re
 import subprocess
 import sys
 
-_INJ = os.environ.get('_MA_INJ', '')   # selftest 注入用:title / unit / cash / perunit + V82.7.6 pricetotal / pricecur / facefield / nofx / yiwan / perwin / nocap(INJECT=1 會各跑一次,全部要紅)
+_INJ = os.environ.get('_MA_INJ', '')   # selftest 注入用:title / unit / cash / perunit + V82.7.6 pricetotal / pricecur / facefield / nofx / yiwan / perwin / nocap / cjkunit + ⑭ cjkcomma / noguard(INJECT=1 會各跑一次,全部要紅)
 
-AMT_V = 3                    # 🩹 規則版本(V82.7.6 修 ⑦~⑫ = 2;11/29 補 ⑬ 盧比 / 仟百萬 / 面額欄整欄 = 3);mops_detail 月檔 / _status.json 記這個,舊版本的月檔讀進來先重算
+AMT_V = 4                    # 🩹 規則版本(V82.7.6 修 ⑦~⑫ = 2;11/29 補 ⑬ 盧比 / 仟百萬 / 面額欄整欄 = 3;⑭ 千分位 + 左邊界 = 4);mops_detail 月檔 / _status.json 記這個,舊版本的月檔讀進來先重算
 WIN = 90                     # 標籤後面往後看幾個字
 EV_MAX = 120
 MIN_AMT = 1e4                # ⑥ 不到 1 萬元 → 不是這則公告的金額(多半是每股價格 / 面額)
@@ -85,12 +88,14 @@ if os.environ.get('_MA_INJ', '') != 'nofx':
 _UNIT = {'億元': 1e8, '仟萬元': 1e7, '千萬元': 1e7, '百萬元': 1e6, '萬元': 1e4, '仟元': 1e3, '千元': 1e3, '元': 1.0}
 _CUR_RE = '|'.join(re.escape(k) for k in sorted(_CUR, key=len, reverse=True))
 _UNIT_RE = '|'.join(re.escape(k) for k in sorted(_UNIT, key=len, reverse=True))
+# ⑭ 數字左邊不可以緊接數字 / 逗號 / 小數點:原文分組打錯(「49,8540,000元」)⛔ 從中間抓尾巴(「540,000元」)
+_GUARD = '' if os.environ.get('_MA_INJ', '') == 'noguard' else r'(?<![\d,.])'
 MONEY = re.compile(
     rf'(?P<cur>{_CUR_RE})?\s*\$?\s*[:：]?\s*約?\s*'
-    rf'(?P<num>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*'
+    rf'{_GUARD}(?P<num>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*'
     rf'(?P<unit>{_UNIT_RE})(?:\s*[(（]?\s*(?P<cur2>{_CUR_RE}))?')
 _MONEY_NOUNIT = re.compile(   # 注入用:金額單位變成可有可無(⛔ 正式)
-    rf'(?P<cur>{_CUR_RE})?\s*\$?\s*[:：]?\s*約?\s*(?P<num>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?P<unit>{_UNIT_RE})?(?:\s*[(（]?\s*(?P<cur2>{_CUR_RE}))?')
+    rf'(?P<cur>{_CUR_RE})?\s*\$?\s*[:：]?\s*約?\s*{_GUARD}(?P<num>\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?P<unit>{_UNIT_RE})?(?:\s*[(（]?\s*(?P<cur2>{_CUR_RE}))?')
 _CUR_FIND = re.compile(_CUR_RE)
 # ①b 現金增資:發行股數 × 每股發行價格(⛔ 拿面額總額當募到的錢)
 _SHARES = re.compile(r'發行(?:普通股|新股|股數)?[^\d]{0,6}?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?P<u>仟股|千股|萬股|股)')
@@ -98,11 +103,13 @@ _SHARES = re.compile(r'發行(?:普通股|新股|股數)?[^\d]{0,6}?(?P<num>\d{1
 _PRICE = re.compile(r'發行價格(?P<pre>[^\d]{0,32}?)(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*元')
 _PX_TBD = re.compile(r'而定|未定|另訂|另定')        # ⑦ 價格還沒訂
 _PX_SET = re.compile(r'暫定|暫訂|訂為|定為')        # ⑦ 「…而定,暫定為新台幣30元」→ 有暫定價
-_YI_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*億\s*(\d{1,3}(?:,\d{3})+|\d{1,4})\s*萬')
+# ⑭ 合併單位的那個數字:千分位也認、左邊不可以緊接數字 / 逗號 / 小數點(v3 只吃 \d+ →「17,975百萬」只換到「975百萬」)
+_NUM_U = r'(\d+(?:\.\d+)?)' if os.environ.get('_MA_INJ', '') == 'cjkcomma' else r'(?<![\d,.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)'
+_YI_WAN = re.compile(_NUM_U + r'\s*億\s*(\d{1,3}(?:,\d{3})+|\d{1,4})\s*萬')
 # ⑬ 「1仟5百萬」「5仟萬」「3百萬」先換成萬元數,再接「X億Y萬」(2230「人民幣1仟5百萬元」舊版抓成 5 百萬、幣別也掉了)
-_QB_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*[仟千]\s*(\d+(?:\.\d+)?)\s*百\s*萬')
-_Q_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*[仟千]\s*萬')
-_B_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*百\s*萬')
+_QB_WAN = re.compile(_NUM_U + r'\s*[仟千]\s*(\d+(?:\.\d+)?)\s*百\s*萬')
+_Q_WAN = re.compile(_NUM_U + r'\s*[仟千]\s*萬')
+_B_WAN = re.compile(_NUM_U + r'\s*百\s*萬')
 _FACE_TITLE = re.compile(r'金額及股數')             # ⑬ 增資「發行總金額及股數」那一欄(到下一個「N.」欄位為止)
 _NEXT_FIELD = re.compile(r'\s\d{1,2}\s*[.．](?!\d)')
 _SH_UNIT = {'仟股': 1e3, '千股': 1e3, '萬股': 1e4, '股': 1.0}
@@ -112,12 +119,16 @@ _GENERIC_EV = re.compile(r'^金額(?!及股數)')       # ⑫ 籠統標籤「金
 
 
 def _yiwan(m):
-    v = float(m.group(1)) * 1e4 + float(m.group(2).replace(',', ''))
+    v = float(m.group(1).replace(',', '')) * 1e4 + float(m.group(2).replace(',', ''))
     return (f'{v:,.4f}'.rstrip('0').rstrip('.')) + '萬'
 
 
 def _wan(v):
     return (f'{v:,.4f}'.rstrip('0').rstrip('.')) + '萬'
+
+
+def _f(x):
+    return float(str(x).replace(',', ''))
 
 
 def _clean(t):
@@ -127,9 +138,9 @@ def _clean(t):
     t = re.sub(r'(?<=\d),\s+(?=\d{3}(?!\d))', ',', t)       # ⑨「5, 005萬元」→「5,005萬元」
     t = re.sub(r'總\s+金額', '總金額', re.sub(r'發行\s+總', '發行總', re.sub(r'金額\s+及股數', '金額及股數', t)))   # ⑬ 換行留下的空白
     if _INJ != 'cjkunit':                                      # ⑬「1仟5百萬」→「1,500萬」、「5仟萬」→「5,000萬」、「3百萬」→「300萬」
-        t = _QB_WAN.sub(lambda m: _wan(float(m.group(1)) * 1000 + float(m.group(2)) * 100), t)
-        t = _Q_WAN.sub(lambda m: _wan(float(m.group(1)) * 1000), t)
-        t = _B_WAN.sub(lambda m: _wan(float(m.group(1)) * 100), t)
+        t = _QB_WAN.sub(lambda m: _wan(_f(m.group(1)) * 1000 + _f(m.group(2)) * 100), t)
+        t = _Q_WAN.sub(lambda m: _wan(_f(m.group(1)) * 1000), t)
+        t = _B_WAN.sub(lambda m: _wan(_f(m.group(1)) * 100), t)
     return _YI_WAN.sub(_yiwan, t)                              # ⑨「7億8500萬元」→「78,500萬元」
 
 
@@ -427,15 +438,31 @@ def selftest():
     ok('⑰ 決定性對照:那一欄結束之後(下一個「6.」欄位)的「募集總金額」照收;增資類以外的內文不受影響',
        (parse_amount('現金增資 5.發行總金額及股數: 面額新台幣100,000仟元 6.募集總金額:新台幣5億元') or {}).get('amt') == 5e8
        and (parse_amount('取得設備 金額及股數:不適用 交易總金額:新台幣3億元') or {}).get('amt') == 3e8)
+    # ⑱ 🩹 AMT_V 4(11/29 第六棒回查:v3 自己引入的退步 + 原文分組打錯;真原句一字沒改)
+    ok('⑱ 友達 2409「金額：新台幣17,975百萬元」= 179.75 億(v3 只換到「975百萬」→ 9.75 億)',
+       rp('金額：新台幣17,975百萬元') == (17975000000, 'TWD'), rp('金額：新台幣17,975百萬元'))
+    ok('⑱ v3 存下來的壞原句「金額：新台幣17,97,500萬元」→ None(值變了 → heal 會重抓內文;⛔ 留著 9.75 億)',
+       rp('金額：新台幣17,97,500萬元') is None, rp('金額：新台幣17,97,500萬元'))
+    ok('⑱ 原文分組打錯 → None(⛔ 從中間抓尾巴):1536「新台幣49,8540,000元」、4137「美金4500,000元」、2885「美金 36.290,362.60元」',
+       rp('契約總金額、預計參與投入之金額及契約起迄日期） 、限制條款及其他重要約定事項: 召明營造工程股份有限公司:新台幣49,8540,000元') is None
+       and rp('交易總金額:美金4500,000元') is None and rp('交易總金額：美金 36.290,362.60元') is None,
+       [rp('交易總金額:美金4500,000元'), rp('交易總金額：美金 36.290,362.60元')])
+    ok('⑱ 決定性對照:「1,000百萬元」= 10 億、「2,500仟萬元」= 250 億、「1,234億5,000萬元」= 1,234.5 億、「247百萬元」= 2.47 億',
+       rp('交易金額新台幣1,000百萬元') == (1000000000, 'TWD') and rp('交易總金額:新台幣2,500仟萬元') == (25000000000, 'TWD')
+       and rp('交易總金額:新台幣1,234億5,000萬元') == (123450000000, 'TWD') and rp('交易金額新台幣247百萬元') == (247000000, 'TWD'),
+       [rp('交易金額新台幣1,000百萬元'), rp('交易總金額:新台幣2,500仟萬元'), rp('交易總金額:新台幣1,234億5,000萬元')])
+    ok('⑱ 決定性對照:分組正常的照舊(「NTD 4,807,346,759元」「約新台幣1.64億元」「USD 5, 005萬元」);v4 的原句再重算一樣(冪等)',
+       rp('交易總金額：NTD 4,807,346,759元') == (4807346759, 'TWD') and rp('契約總金額:約新台幣1.64億元') == (164000000, 'TWD')
+       and rp('交易總金額: USD 5, 005萬元') == (50050000, 'USD') and rp(reparse_ev('金額：新台幣17,975百萬元')['ev']) == (17975000000, 'TWD'))
     print('❌ %d 條沒過' % len(fails) if fails else '✅ MOPS_AMOUNT_SELFTEST_PASS')
     if not _INJ and os.environ.get('INJECT'):
         all_red = True
-        for k in ('title', 'unit', 'cash', 'perunit', 'pricetotal', 'pricecur', 'facefield', 'nofx', 'yiwan', 'perwin', 'nocap', 'cjkunit'):
+        for k in ('title', 'unit', 'cash', 'perunit', 'pricetotal', 'pricecur', 'facefield', 'nofx', 'yiwan', 'perwin', 'nocap', 'cjkunit', 'cjkcomma', 'noguard'):
             rc = subprocess.run([sys.executable, __file__, '--selftest'], env={**os.environ, 'INJECT': '', '_MA_INJ': k},
                                 capture_output=True, text=True).returncode
             print(f"  {'✅' if rc else '❌'} 注入 {k} → {'紅' if rc else '⛔ 沒有紅(測試沒有鑑別力)'}")
             all_red = all_red and rc != 0
-        print('✅ 🧪 十二種注入全部叫得出來' if all_red else '❌ 有注入沒被抓到')
+        print('✅ 🧪 十四種注入全部叫得出來' if all_red else '❌ 有注入沒被抓到')
         if not all_red:
             fails.append('注入')
     return 1 if fails else 0
