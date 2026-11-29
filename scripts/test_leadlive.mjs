@@ -129,6 +129,12 @@ const R = await page.evaluate(async () => {
       o.lastReb = host.querySelector('[data-leaderlastreb]')?.dataset.leaderlastreb || '';
       o.clkReb = app._leadClk(tw, D.data_date).reb; o.clkPh = ck ? ck.dataset.leaderphase : ''; }
     // ③a 分片:14 檔、3 把金鑰
+    // 🐛 2026-11-29 四驗證同時開很多瀏覽器時,App 自己 init 那一輪決策台(await _leaderDeckHtml 之後才 _syncDeckStream)會晚到 →
+    //   在 ③a 中間多開一條訂 1003 / 1005 的連線、REST 變 2 檔同時問(單獨跑 46 條全過)→ ③a 量測期間 _syncDeckStream 先換成空的
+    //   (③a 自己直接叫 _startDeckStream,量的是分片本身)、先關掉 App 已經開的串流,量完換回來(③b 要用)
+    const _syncKeep = app._syncDeckStream;
+    app._syncDeckStream = () => {};
+    app._stopDeckStream();
     app._getFugleKeys = () => ['K1', 'K2', 'K3'];
     app._deckTabOn = () => true;
     let inflight = 0, maxIn = 0; const calls = [];
@@ -144,6 +150,7 @@ const R = await page.evaluate(async () => {
     o.maxIn = maxIn; o.calls = calls.length;
     app._stopDeckStream();
     o.shardClosed = window.__ws.every(w => w.closed);
+    app._syncDeckStream = _syncKeep;
 
     // ③b 跳價 → 只改那幾格
     app._leadCtx = null; app._deckQ = {};
