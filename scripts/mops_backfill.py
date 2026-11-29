@@ -398,11 +398,12 @@ def heal_rows(doc, deep):
     ⛔ 碰 ev 是 '' / None 的(抓過沒金額 / 沒抓到;新規則只會拿掉金額、不會多抓到)。回 (改了幾列, 拿掉幾個「日子|市場」)"""
     import lib_mops_amount as LA  # noqa: E402
     mk_of = {(str(r[0]), r[2], r[3]): r[5] for r in (deep or {}).get('rows') or [] if isinstance(r, list) and len(r) >= 6}
+    old_v = doc.get('amt_v') or 1        # ⚠️ 「金額:」開頭要重抓(needs_body)只對最舊那版(< 2)—— 版本 2 以後的原句本來就是新規則從完整內文抓的,⛔ 每升一版都重抓那幾百列
     changed, drop = 0, {}
     for r in doc.get('rows') or []:
         if not isinstance(r, list) or len(r) < 8 or not r[6]:
             continue
-        if LA.needs_body(r[6], r[3]):
+        if old_v < 2 and LA.needs_body(r[6], r[3]):
             new, ev = [None, None], ''
         else:
             a = LA.reparse_ev(r[6])
@@ -745,8 +746,9 @@ def selftest():
     ok('⑭ 🩹 舊月檔先重算:乘錯那列 + 越南盾那列 → 那一天(3/15 上市)拿掉 done → 照完整內文重抓兩則;3/14 上櫃 ⛔ 動(0 次請求)',
        sorted(x[1] for x in c9 if x[0] == 'det') == ['2515', '4588'] and not any(x[0] == 'list' and x[4] == '14' for x in c9)
        and '修正 2 列' in log9 and '重抓 1 個' in log9, (c9, log9[-300:]))
-    ok('⑭ 重抓後是完整內文的值(2515 4.96 億、4588 1.64 億)、檔頭 amt_v 2、done 補回、push 1(只有修正也推)',
-       R9['2515'][4] == 4.96 and R9['4588'][4] == 1.64 and d9.get('amt_v') == 2 and d9['done'].get('2012-03-15|sii') == ['增資', '訂單'] and 'push=1' in log9,
+    import lib_mops_amount as _LA  # noqa: E402
+    ok('⑭ 重抓後是完整內文的值(2515 4.96 億、4588 1.64 億)、檔頭 amt_v = 現在的規則版本、done 補回、push 1(只有修正也推)',
+       R9['2515'][4] == 4.96 and R9['4588'][4] == 1.64 and d9.get('amt_v') == _LA.AMT_V and d9['done'].get('2012-03-15|sii') == ['增資', '訂單'] and 'push=1' in log9,
        (d9.get('amt_v'), d9['done'], log9[-120:]))
     rc10, d10, c10, log10 = run_d(out=hd_)
     ok('⑭ 第二次:amt_v 已經是 2 → ⛔ 再重算、0 次請求(⛔ 每一棒都重抓)', not c10 and '修正 0 列' in log10, (c10, log10[-160:]))
@@ -758,7 +760,7 @@ def selftest():
     (hn_ / '2012-03.json.gz').write_bytes(gzip.compress(json.dumps(good, ensure_ascii=False).encode('utf-8')))
     rc11, d11, c11, log11 = run_d(out=hn_)
     ok('⑭ ⭐ 決定性對照:舊月檔但全部正常 → 0 列改、done 不動、0 次請求、只寫 amt_v、push 0',
-       not c11 and d11['done'] == good['done'] and d11.get('amt_v') == 2 and [r[4] for r in d11['rows']] == [15.46, 1.64] and 'push=0' in log11,
+       not c11 and d11['done'] == good['done'] and d11.get('amt_v') == _LA.AMT_V and [r[4] for r in d11['rows']] == [15.46, 1.64] and 'push=0' in log11,
        (c11, d11['done'], log11[-160:]))
     hh_ = tmpd / 'hh'
     hh_.mkdir()
@@ -769,6 +771,10 @@ def selftest():
     hc12, hdd12 = heal_rows(d12, {'rows': DROWS})
     ok('⑭ 增資「金額:」開頭(看不到前面是不是「發行總」)→ 先清掉金額、只拿掉「增資」那一類重抓(訂單照舊)',
        hc12 == 1 and hdd12 == 1 and d12['rows'][0][4] is None and d12['done'].get('2012-03-15|sii') == ['訂單'], (hc12, hdd12, d12))
+    d13 = {'amt_v': 2, 'rows': [list(x) for x in gen['rows']], 'done': {k: list(v) for k, v in gen['done'].items()}}
+    hc13, hdd13 = heal_rows(d13, {'rows': DROWS})
+    ok('⑭ 決定性對照:版本 2 的月檔(新規則從完整內文抓的)同一列「金額:」開頭 → ⛔ 重抓、值不變、升到現在的版本',
+       hc13 == 0 and hdd13 == 0 and d13['rows'][0][4] == 1.0 and d13['done'] == gen['done'] and d13['amt_v'] >= 3, (hc13, hdd13, d13))
     print(f"\n{'✅ selftest 全過' if not bad else '❌ 失敗:' + ', '.join(bad)}")
     return 0 if not bad else 1
 

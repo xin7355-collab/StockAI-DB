@@ -31,6 +31,8 @@
  ⑪ 新台幣 > 1 兆元 → 當成解析錯(MAX_TWD;外幣不限,越南盾的數字本來就大)。
  ⑫ 籠統標籤「總金額 / 金額」⛔ 取「發行總金額」裡的、後面接「及股數」的(增資那一欄是面額總額;檔頭 ①c 本來就寫 ⛔,舊版只擋了一半);
     增資類內文裡,標籤到數字之間有「面額」的(「按面額新台幣10元計算,共計…」)也 ⛔。
+ ⑬ 11/29(AMT_V 3):單寫「盧比」→ INR;「1仟5百萬 / 5仟萬 / 3百萬」先換成萬元數;增資類內文的籠統標籤落在「發行總金額及股數」那一欄裡
+    (到下一個「N.」欄位為止)也 ⛔(「資本公積金額…」「總 金額新台幣…」);換行留下的「總 金額」空白併掉。
  reparse_ev(ev):存下來的金額原句照現在的規則重算(mops_detail 已存的列、mops_daily 沿用上一份的那幾列);「股數段・價格段」直接走 ⑦。
 輸出:{'amt': 元(float), 'cur': 'TWD'…, 'label': 標籤, 'ev': 金額那句原文(≤120 字,給人核對), 'cur_note': …} 或 None
 
@@ -43,7 +45,7 @@ import sys
 
 _INJ = os.environ.get('_MA_INJ', '')   # selftest 注入用:title / unit / cash / perunit + V82.7.6 pricetotal / pricecur / facefield / nofx / yiwan / perwin / nocap(INJECT=1 會各跑一次,全部要紅)
 
-AMT_V = 2                    # 🩹 規則版本(V82.7.6 修 ⑦~⑫ 之後 = 2);mops_detail 月檔 / _status.json 記這個,舊版本的月檔讀進來先重算
+AMT_V = 3                    # 🩹 規則版本(V82.7.6 修 ⑦~⑫ = 2;11/29 補 ⑬ 盧比 / 仟百萬 / 面額欄整欄 = 3);mops_detail 月檔 / _status.json 記這個,舊版本的月檔讀進來先重算
 WIN = 90                     # 標籤後面往後看幾個字
 EV_MAX = 120
 MIN_AMT = 1e4                # ⑥ 不到 1 萬元 → 不是這則公告的金額(多半是每股價格 / 面額)
@@ -76,7 +78,8 @@ _CUR_MORE = {'越南盾': 'VND', 'VND': 'VND', '港幣': 'HKD', '港元': 'HKD',
              '馬來西亞令吉': 'MYR', '馬來西亞幣': 'MYR', '令吉': 'MYR', '馬幣': 'MYR', 'MYR': 'MYR',
              '菲律賓披索': 'PHP', '菲律賓比索': 'PHP', 'PHP': 'PHP', '韓元': 'KRW', '韓圜': 'KRW', 'KRW': 'KRW',
              '澳幣': 'AUD', '澳元': 'AUD', 'AUD': 'AUD', '英鎊': 'GBP', 'GBP': 'GBP', '印度盧比': 'INR', 'INR': 'INR',
-             '瑞士法郎': 'CHF', 'CHF': 'CHF', '加拿大幣': 'CAD', '加幣': 'CAD', 'CAD': 'CAD'}
+             '瑞士法郎': 'CHF', 'CHF': 'CHF', '加拿大幣': 'CAD', '加幣': 'CAD', 'CAD': 'CAD',
+             '盧比': 'INR'}   # ⑬ 單寫「盧比」(3552「投資金額不大於盧比400,000仟元」)
 if os.environ.get('_MA_INJ', '') != 'nofx':
     _CUR.update(_CUR_MORE)
 _UNIT = {'億元': 1e8, '仟萬元': 1e7, '千萬元': 1e7, '百萬元': 1e6, '萬元': 1e4, '仟元': 1e3, '千元': 1e3, '元': 1.0}
@@ -96,6 +99,12 @@ _PRICE = re.compile(r'發行價格(?P<pre>[^\d]{0,32}?)(?P<num>\d{1,3}(?:,\d{3})
 _PX_TBD = re.compile(r'而定|未定|另訂|另定')        # ⑦ 價格還沒訂
 _PX_SET = re.compile(r'暫定|暫訂|訂為|定為')        # ⑦ 「…而定,暫定為新台幣30元」→ 有暫定價
 _YI_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*億\s*(\d{1,3}(?:,\d{3})+|\d{1,4})\s*萬')
+# ⑬ 「1仟5百萬」「5仟萬」「3百萬」先換成萬元數,再接「X億Y萬」(2230「人民幣1仟5百萬元」舊版抓成 5 百萬、幣別也掉了)
+_QB_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*[仟千]\s*(\d+(?:\.\d+)?)\s*百\s*萬')
+_Q_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*[仟千]\s*萬')
+_B_WAN = re.compile(r'(\d+(?:\.\d+)?)\s*百\s*萬')
+_FACE_TITLE = re.compile(r'金額及股數')             # ⑬ 增資「發行總金額及股數」那一欄(到下一個「N.」欄位為止)
+_NEXT_FIELD = re.compile(r'\s\d{1,2}\s*[.．](?!\d)')
 _SH_UNIT = {'仟股': 1e3, '千股': 1e3, '萬股': 1e4, '股': 1.0}
 _NA = re.compile(r'^[\s:：]*(?:不適用|無|N/?A)(?:[\s。;；,，]|$)')
 _FACE_TXT = re.compile(r'增資|發行新股')            # ⑫ 增資類內文
@@ -107,12 +116,30 @@ def _yiwan(m):
     return (f'{v:,.4f}'.rstrip('0').rstrip('.')) + '萬'
 
 
+def _wan(v):
+    return (f'{v:,.4f}'.rstrip('0').rstrip('.')) + '萬'
+
+
 def _clean(t):
     t = re.sub(r'\s+', ' ', str(t or '')).strip()
     if _INJ == 'yiwan':
         return t
     t = re.sub(r'(?<=\d),\s+(?=\d{3}(?!\d))', ',', t)       # ⑨「5, 005萬元」→「5,005萬元」
+    t = re.sub(r'總\s+金額', '總金額', re.sub(r'發行\s+總', '發行總', re.sub(r'金額\s+及股數', '金額及股數', t)))   # ⑬ 換行留下的空白
+    if _INJ != 'cjkunit':                                      # ⑬「1仟5百萬」→「1,500萬」、「5仟萬」→「5,000萬」、「3百萬」→「300萬」
+        t = _QB_WAN.sub(lambda m: _wan(float(m.group(1)) * 1000 + float(m.group(2)) * 100), t)
+        t = _Q_WAN.sub(lambda m: _wan(float(m.group(1)) * 1000), t)
+        t = _B_WAN.sub(lambda m: _wan(float(m.group(1)) * 100), t)
     return _YI_WAN.sub(_yiwan, t)                              # ⑨「7億8500萬元」→「78,500萬元」
+
+
+def _face_spans(t):
+    """⑬ 增資類內文:「發行總金額及股數」那一欄的範圍(到下一個「N.」欄位);籠統標籤落在裡面 = 面額總額 ⛔"""
+    out = []
+    for m in _FACE_TITLE.finditer(t):
+        nx = _NEXT_FIELD.search(t, m.end())
+        out.append((m.start(), nx.start() if nx else len(t)))
+    return out
 
 
 def parse_amount(say):
@@ -131,13 +158,15 @@ def parse_amount(say):
     if _INJ == 'facefield':                              # 注入:面額欄照收(⛔ 正式)
         return _by_labels(t, LABELS[-2:], skip_prev=('發行',))
     # ⑫ 「發行總金額」「…金額及股數」是增資的面額欄 ⛔;增資類內文標籤到數字之間有「面額」⛔
-    return _by_labels(t, LABELS[-2:], skip_prev=('發行', '發行總'), skip_next=('及股數',), face=bool(_FACE_TXT.search(t)))
+    # ⑬ 增資類內文:籠統標籤落在「發行總金額及股數」那一欄裡(「資本公積金額…」「總 金額新台幣…」)也 ⛔
+    face = bool(_FACE_TXT.search(t))
+    return _by_labels(t, LABELS[-2:], skip_prev=('發行', '發行總'), skip_next=('及股數',), face=face, spans=_face_spans(t) if face else ())
 
 
-def _by_labels(t, labels, skip_prev=(), skip_next=(), face=False):
+def _by_labels(t, labels, skip_prev=(), skip_next=(), face=False, spans=()):
     for lab in labels:
         pos = [m.start() for m in re.finditer(re.escape(lab), t) if not any(t[max(0, m.start() - len(p)):m.start()] == p for p in skip_prev)
-               and not any(t[m.end():m.end() + len(q)] == q for q in skip_next)]
+               and not any(t[m.end():m.end() + len(q)] == q for q in skip_next) and not any(a <= m.start() < b for a, b in spans)]
         # 題目那一處 = 標籤前一個字是「及」(「每單位價格及交易總金額」)→ 放到最後才看
         order = pos if _INJ == 'title' else [p for p in pos if t[p - 1:p] != '及'] + [p for p in pos if t[p - 1:p] == '及']
         for i in order:
@@ -384,15 +413,29 @@ def selftest():
        and not needs_body('總金額:新台幣143,000,000元', '增資') and not needs_body('金額及股數(如屬盈餘或公積轉增資): 新台幣383,000,000元', '增資'))
     ok('⑯ reparse_ev 冪等:重算兩次一樣(⛔ 每一棒都改)',
        all(rp(reparse_ev(e)['ev']) == rp(e) for e in ('交易總金額為越南盾473,772,812,805元', '發行股數:普通股44,600,000股・發行價格計算，新台幣550,364,000元', '金額:港幣2億5,000萬元')))
+    # ⑰ 🩹 AMT_V 3(11/29 第三棒回查抽出來的真原句,一字沒改)
+    ok('⑰ 3552 單寫「盧比400,000仟元」→ INR 4 億(⛔ 新台幣)',
+       rp('交易總金額: 投資金額不大於盧比400,000仟元') == (400000000, 'INR'), rp('交易總金額: 投資金額不大於盧比400,000仟元'))
+    ok('⑰ 2230「人民幣1仟5百萬元」→ CNY 1,500 萬(⛔ 新台幣 5 百萬)',
+       rp('交易總金額: 北海杜宇松豪現金增資子公司中酒(北京)酒業人民幣1仟5百萬元') == (15000000, 'CNY'), rp('交易總金額: 北海杜宇松豪現金增資子公司中酒(北京)酒業人民幣1仟5百萬元'))
+    ok('⑰ 決定性對照:「新台幣5百萬元」照舊 500 萬;「2億5仟萬元」→ 2.5 億;「3仟元」太小 → None',
+       rp('交易總金額:新台幣5百萬元') == (5000000, 'TWD') and rp('交易總金額:新台幣2億5仟萬元') == (250000000, 'TWD') and rp('交易總金額:新台幣3仟元') is None,
+       [rp('交易總金額:新台幣5百萬元'), rp('交易總金額:新台幣2億5仟萬元')])
+    ok('⑰ 7714「金額及股數(…):總 金額新台幣21000000元」(那一欄裡的籠統標籤)→ None;「資本公積金額新台幣33,619,350元」同一欄 → None',
+       rp('金額及股數(如屬盈餘或公積轉增資，發行股數則不含配發給員工部分):總 金額新台幣21000000元') is None
+       and rp('金額及股數(如屬盈餘或公積轉增資，發行股數則不含配發給員工部分): 資本公積金額新台幣33,619,350元') is None)
+    ok('⑰ 決定性對照:那一欄結束之後(下一個「6.」欄位)的「募集總金額」照收;增資類以外的內文不受影響',
+       (parse_amount('現金增資 5.發行總金額及股數: 面額新台幣100,000仟元 6.募集總金額:新台幣5億元') or {}).get('amt') == 5e8
+       and (parse_amount('取得設備 金額及股數:不適用 交易總金額:新台幣3億元') or {}).get('amt') == 3e8)
     print('❌ %d 條沒過' % len(fails) if fails else '✅ MOPS_AMOUNT_SELFTEST_PASS')
     if not _INJ and os.environ.get('INJECT'):
         all_red = True
-        for k in ('title', 'unit', 'cash', 'perunit', 'pricetotal', 'pricecur', 'facefield', 'nofx', 'yiwan', 'perwin', 'nocap'):
+        for k in ('title', 'unit', 'cash', 'perunit', 'pricetotal', 'pricecur', 'facefield', 'nofx', 'yiwan', 'perwin', 'nocap', 'cjkunit'):
             rc = subprocess.run([sys.executable, __file__, '--selftest'], env={**os.environ, 'INJECT': '', '_MA_INJ': k},
                                 capture_output=True, text=True).returncode
             print(f"  {'✅' if rc else '❌'} 注入 {k} → {'紅' if rc else '⛔ 沒有紅(測試沒有鑑別力)'}")
             all_red = all_red and rc != 0
-        print('✅ 🧪 十一種注入全部叫得出來' if all_red else '❌ 有注入沒被抓到')
+        print('✅ 🧪 十二種注入全部叫得出來' if all_red else '❌ 有注入沒被抓到')
         if not all_red:
             fails.append('注入')
     return 1 if fails else 0
