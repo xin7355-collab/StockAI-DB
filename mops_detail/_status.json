@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T03:36+08:00",
+ "updated": "2026-11-30T05:16+08:00",
  "kinds": [
   "訂單",
   "增資"
@@ -211,19 +211,19 @@
  ],
  "last_run": {
   "reason": "done",
-  "list": 1318,
-  "det": 5741,
-  "amt": 1484,
-  "none": 4257,
-  "nofield": 89,
+  "list": 60,
+  "det": 373,
+  "amt": 108,
+  "none": 265,
+  "nofield": 8,
   "mism": 0,
   "nohdr": 0,
   "blocks": 0,
   "fail": 0,
-  "days": 1258,
-  "heal": 8,
-  "heal_days": 7,
-  "pending_seen": 5905
+  "days": 13,
+  "heal": 0,
+  "heal_days": 0,
+  "pending_seen": 432
  },
  "amt_v": 4
 }
