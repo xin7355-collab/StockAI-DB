@@ -34,13 +34,18 @@ await page.waitForFunction(() => typeof app !== 'undefined' && !!app.renderDeck 
 
 const R = await page.evaluate(async () => {
     const out = {};
+    // 🧱 V82.7.8 跟 App 自己的 init 隔開(同 test_leadlive):init 會 switchAppTab('desk') → renderDeck、_checkMarketAlerts → 背景 _invExitScan。
+    //   機器很忙的時候(四驗證平行 6 條)那一次還沒畫完,測試再叫 renderDeck 會被 _deckBusy 直接 return → 讀到上一輪的畫面(8 條一起紅);
+    //   背景掃描也可能搶在測試前面把 _invExitAt 設成剛剛 → 測試那次被節流、拿到舊結果。
+    app._checkMarketAlerts = () => {};
+    const idle = async () => { for (let k = 0; k < 600 && app._deckBusy; k++) await new Promise(r => setTimeout(r, 50)); return !app._deckBusy; };
     const rows = []; for (let i = 0; i < 60; i++) { const c = i < 40 ? 95 + (i % 5) : 100 + (i - 39) * 0.5; const d = new Date(Date.UTC(2026, 5, 1) + i * 86400000).toISOString().slice(0, 10).replace(/-/g, '/'); rows.push({ date: d, open: c, high: c + 1, low: c - 1, close: c, volume: 1000 }); }
     const buyDate = rows[50].date.replace(/\//g, '-');   // 抱 9 天 → 不到期,落在「盯 / 沒有」那一區也要有徽章
     app.currentSymbolId = '9999';
     app._getInventory = () => [{ symbol: '2221', cost: 90, shares: 2, buyDate }];
     app.getStockName = s => ({ '2221': '大甲' }[s] || s);
     await app.idb.put('proTerm_kline_2221', { data: rows, ts: Date.now() });
-    const render = async () => { app._invExitAt = 0; await app.renderDeck(); const el = document.querySelector('[data-exitrow="2221"]'); return { attBox: !!document.querySelector('[data-exitatt]'), row: el ? el.innerText.replace(/\s+/g, ' ') : null, note: (el && el.querySelector('[data-dispohold]')) ? el.querySelector('[data-dispohold]').getAttribute('data-dispohold') : null, noteTxt: (el && el.querySelector('[data-dispohold]')) ? el.querySelector('[data-dispohold]').innerText.replace(/\s+/g, ' ') : '' }; };
+    const render = async () => { await idle(); app._invExitAt = 0; await app.renderDeck(); const el = document.querySelector('[data-exitrow="2221"]'); return { attBox: !!document.querySelector('[data-exitatt]'), row: el ? el.innerText.replace(/\s+/g, ' ') : null, note: (el && el.querySelector('[data-dispohold]')) ? el.querySelector('[data-dispohold]').getAttribute('data-dispohold') : null, noteTxt: (el && el.querySelector('[data-dispohold]')) ? el.querySelector('[data-dispohold]').innerText.replace(/\s+/g, ' ') : '' }; };
     // ⓒ 對照:不在名單
     app.attentionStatus = {};
     out.none = await render();

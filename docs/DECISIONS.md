@@ -29,6 +29,7 @@
   - selftest ⑪(8 條):3 批回算 + 當晚觸發 → 買 / 3 批當晚 → skip + free / 2 當晚 + 1 回算 → 買 / 回算觸發照舊 skip / 凍結的 skip 不變 / 檔頭 free・openLive。突變兩個方向都紅:池子改回全部 → ⑪a・c・e・f 紅;一律只算當晚 → ③・⑪d 紅。
   - App `_dipDeckHtml`:「買點已經過了」那張卡 `b.bf` 多一行「💡 這一批是事後才算出來的(買點那時候還沒發給你)→ 不佔『同時最多 3 批』的名額」(`data-dipbf`);📖 怎麼做補一條(你另外買了的話名額自己扣一批)。`_dipAlertSweep` / worker `crashDipLines` 只讀 `st`,不用改。
   - `test_dipdeck` ⑨ 4 條(bf 沒標 → 有那行;當晚發的 / 你標了的 ⛔;📖 有那條)+ `INJECT=nobf` → 紅。
+- 🧪 四驗證平行跑時 `test_dispohold` 8 條一起紅(單獨跑全過;V82.7.7 在 CPU 滿載下也會紅 = 不是這次改的):測試跟 App 自己的 init 沒隔開 —— init 正在畫決策台時測試再叫 `renderDeck` 會被 `_deckBusy` 直接 return、讀到上一輪的畫面 → 測試改成等 `_deckBusy` 變 false 再畫、`_checkMarketAlerts` 換成空的(陷阱 #69);自己起一個慢 3 秒的 renderDeck:舊測試必紅、新測試照過。`test_leadlive` / `test_fishapp` 同一輪也紅(15 秒內畫出來 / 魚的輪廓差 3px),單獨跑與 CPU 滿載下兩版都過、這次沒動它們的程式 → 只記錄。
 - 已知限制:App / Telegram 照「模型帳」算名額(當晚發的都算你買了);開「空頭不開新倉」沒買的那幾批照樣佔名額、另外自己買了回算批的要自己扣 —— 要照「你標了哪幾批」算,得 App 與 worker 一起改(worker 有 `dipMine`),這次 ⛔ 做。
 
 ### 經驗
