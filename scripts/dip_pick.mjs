@@ -9,6 +9,9 @@
 //   ③ 下一個開盤日**開盤**買,10 檔等金額;開盤 ≥ 昨收 ×(1 + 漲停 − 0.3%)= 買不到,⛔ 不遞補
 //   ④ 抱 40 個交易日:觸發那天往後數第 40 個交易日收盤賣(買進那天算第 1 天)
 //   ⑤ 每一批拿總資金 1 成;同時最多 3 批 —— 第 4 次觸發時前面 3 批都還沒賣 → 這次不買(記一筆 skip)
+//      🐞 V82.7.8:名額只算「當晚就發給你」的批 —— bf(第一次寫進檔案時買點已經過了)沒有人買得到,⛔ 佔名額
+//      (11/06 上線那天回算的 3 批佔滿名額 → 11/06~11/25 五次當晚發的大跌全被寫成「這次不買」)。
+//      回算的觸發(bf)照舊算全部未賣的批 = 歷史照回測的資金規則模擬;已經寫進檔案的批照舊凍結(⛔ 回頭改 skip)。
 //
 // 產物 data/dip_pick.json(⛔ 只增不改):
 //   batches[] 每一次觸發一筆。第一次寫進檔案就**凍結**名單 / 昨收 / 限價 / 是否 skip(⛔ 之後資料修正也不改,
@@ -109,13 +112,18 @@ export function buildDip(ctx, twc, old, opt = {}) {
     const cache = new Map(), out = [], taken = [];
     for (const i of trig) {
         const t = cal[i], ob = oldBy.get(t);
-        taken.splice(0, taken.length, ...taken.filter(e => e > i));   // 還沒賣的批(賣出那天收盤賣掉,當天觸發就有空位)
+        taken.splice(0, taken.length, ...taken.filter(e => e.e > i));   // 還沒賣的批(賣出那天收盤賣掉,當天觸發就有空位)
         let skip, list, frozen = false, late = 0, why = '';
         const b = i + 1 <= last ? cal[i + 1] : addOpenDays(t, 1, closed);
+        // 是不是回算:第一次寫進檔案時已經過了買點(舊批照舊檔的旗標)
+        const before = T.d < b || (T.d === b && T.min < 9 * 60);
+        const isBf = ob ? !!ob.bf : !before;
+        // 名額池:當晚就發的觸發只算當晚就發的未賣批(bf 沒人買得到);回算的觸發照舊算全部(= 回測的資金規則)
+        const pool = isBf ? taken : taken.filter(e => !e.bf);
         if (ob) { skip = ob.st === 'skip'; list = ob.L || []; frozen = true; why = ob.why || ''; }
         else {
             if (t <= through) late = 1;                                 // 以前那幾輪沒看到這一天(資料後來才補上)
-            skip = taken.length >= R.maxB;
+            skip = pool.length >= R.maxB;
             list = [];
             if (skip) why = `手上已經有 ${R.maxB} 批還沒賣(同時最多 ${R.maxB} 批)`;
             else {
@@ -128,12 +136,12 @@ export function buildDip(ctx, twc, old, opt = {}) {
                 if (!list.length) { skip = true; why = '那天的熱門股資料不足(資料最前面那段)'; }
             }
         }
-        if (!skip) taken.push(i + R.H);
+        if (!skip) taken.push({ e: i + R.H, bf: isBf });
         const sIdx = i + R.H, sp = sIdx > last ? 1 : 0;
         const s = sIdx <= last ? cal[sIdx] : addOpenDays(cal[last], sIdx - last, closed);
         const row = { t, ix: r2(ir[i] * 100), b, s, sp, bear: ctx.bear ? ctx.bear[i] | 0 : 0 };
         if (skip) {
-            const freeAt = taken.length ? Math.min(...taken) : null;    // 最早那一批哪天賣
+            const freeAt = pool.length ? Math.min(...pool.map(e => e.e)) : null;    // 佔名額的批裡最早哪天賣
             row.st = 'skip';
             row.why = why;
             if (freeAt != null && /批還沒賣/.test(why)) row.free = freeAt <= last ? cal[freeAt] : addOpenDays(cal[last], freeAt - last, closed);
@@ -161,8 +169,7 @@ export function buildDip(ctx, twc, old, opt = {}) {
         if (ob) { row.pub = ob.pub; if (ob.bf) row.bf = 1; if (ob.late) row.late = 1; }
         else {
             row.pub = T.d;
-            const before = T.d < b || (T.d === b && T.min < 9 * 60);
-            if (!before) row.bf = 1;
+            if (isBf) row.bf = 1;
             if (late) row.late = 1;
         }
         out.push(row);
@@ -171,11 +178,12 @@ export function buildDip(ctx, twc, old, opt = {}) {
     for (const [t, ob] of oldBy) if (!idx.has(t) || !D.set.has(idx.get(t))) { if (!out.some(r => r.t === t)) out.push({ ...ob, gone: 1 }); }
     out.sort((a, c) => a.t < c.t ? -1 : 1);
     const open = out.filter(r => !r.gone && (r.st === 'hold' || r.st === 'wait'));
+    const openLive = open.filter(r => !r.bf);                          // 當晚就發的未賣批(= 會佔名額的)
     return {
-        v: 1, rule: { ...R, txt: `加權收盤跌 ≥${R.X}% → 隔天開盤買熱門股(近 20 日成交金額前 ${R.U})當天跌最多 ${R.N} 檔 → 抱 ${R.H} 個交易日收盤賣;每批 ${Math.round(R.W * 100)}% 資金、同時最多 ${R.maxB} 批` },
+        v: 1, rule: { ...R, txt: `加權收盤跌 ≥${R.X}% → 隔天開盤買熱門股(近 20 日成交金額前 ${R.U})當天跌最多 ${R.N} 檔 → 抱 ${R.H} 個交易日收盤賣;每批 ${Math.round(R.W * 100)}% 資金、同時最多 ${R.maxB} 批(只算當晚就發出的批)` },
         asof: cal[last], partial: partial ? 1 : 0, through: cal[lastClosed],
-        updated: now.toISOString(), open: open.length,
-        free: open.length >= R.maxB ? open.map(r => r.s).sort()[0] : null,
+        updated: now.toISOString(), open: open.length, openLive: openLive.length,
+        free: openLive.length >= R.maxB ? openLive.map(r => r.s).sort()[0] : null,
         batches: out,
     };
 }
@@ -217,7 +225,7 @@ async function main() {
         console.log(`  ${b.t} 加權 ${b.ix}% → 買 ${b.b} ・賣 ${b.s}${b.sp ? '(預估)' : ''} ・${nm}${b.bf ? ' ・回算' : ''}`);
     }
     fs.writeFileSync(OUT, JSON.stringify(res));
-    console.log(`✅ ${OUT}:${res.batches.length} 筆(還沒賣 ${res.open} 批)・資料到 ${res.asof}${res.partial ? '(最後一根是盤中,不判)' : ''}`);
+    console.log(`✅ ${OUT}:${res.batches.length} 筆(還沒賣 ${res.open} 批,其中當晚就發、佔名額的 ${res.openLive} 批)・資料到 ${res.asof}${res.partial ? '(最後一根是盤中,不判)' : ''}`);
 }
 
 // ───────── selftest ─────────
@@ -304,6 +312,31 @@ function selftest() {
     const tmp = path.join(fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'dip-')), 'x.json');
     fs.writeFileSync(tmp, JSON.stringify({ batches: [{ t: 'a' }] }) + '"}],"x":1}'); T(loadOld(tmp)?.batches?.[0]?.t === 'a', '⑩ 完整 JSON + 尾巴 → 救前面');
     fs.writeFileSync(tmp, '{"batches":[{"t":'); T(!!loadOld(tmp)?._bad, '⑩ 救不回 → _bad(⛔ 當成沒有舊檔默默蓋掉)');
+    // ⑪ 🐞 V82.7.8 名額只算「當晚就發給你」的批:回算(bf)的批沒人買得到 ⛔ 佔名額(2026-11 上線那天回算的 3 批擋掉五次大跌)
+    //    265 / 270 / 280 三批到 299 都還沒賣;299 那天再跌 4%
+    const twcX = twc.slice(); twcX[265] = twcX[264] * 0.965; twcX[270] = twcX[269] * 0.965;
+    const twcY = twcX.slice(); twcY[299] = twcY[298] * 0.96;
+    const base = buildDip(ctx, twcX, null, { now });                    // 2030 才第一次寫 → 全部是回算
+    base.batches = base.batches.filter(b => b.t < cal[299]); base.through = cal[298];
+    const open3 = ['265', '270', '280'].map(k => cal[+k]);
+    T(open3.every(t => { const r = base.batches.find(b => b.t === t); return r && r.st === 'hold' && r.bf === 1; }), '⑪ 前提:265 / 270 / 280 三批到 299 都還沒賣、都是回算');
+    const clone = (liveTs) => { const o = JSON.parse(JSON.stringify(base)); for (const r of o.batches) if (liveTs.includes(r.t)) delete r.bf; return o; };
+    const nowEve = new Date(dOf(cal[299]).getTime() + (19 - 8) * 3600e3);
+    const ra = buildDip(ctx, twcY, clone([]), { now: nowEve }), a299 = ra.batches.find(b => b.t === cal[299]);
+    T(a299 && a299.st === 'wait' && !a299.bf && a299.L.length === 10, '⑪a 未賣的 3 批都是回算 + 當晚觸發 → 照買(wait、10 檔)⛔ 被回算的批擋掉');
+    T(ra.open === 4 && ra.openLive === 1 && ra.free === null, '⑪f 檔頭:未賣 4 批、佔名額的只有當晚那 1 批 → 沒有「哪天才有空位」');
+    const rb = buildDip(ctx, twcY, clone(open3), { now: nowEve }), b299 = rb.batches.find(b => b.t === cal[299]);
+    const s265 = rb.batches.find(b => b.t === cal[265]).s;
+    T(b299 && b299.st === 'skip' && /3 批/.test(b299.why) && b299.free === s265 && !b299.L, '⑪b 3 批都是當晚發的 → skip、寫最早那批的賣出日');
+    T(rb.openLive === 3 && rb.free === s265, '⑪f 檔頭:3 批當晚發的佔滿 → free = 最早那批賣出日');
+    const c299 = buildDip(ctx, twcY, clone([cal[270], cal[280]]), { now: nowEve }).batches.find(b => b.t === cal[299]);
+    T(c299 && c299.st === 'wait', '⑪c 2 批當晚發 + 1 批回算 → 還有 1 個名額 → 照買');
+    const nowLate = new Date(dOf(addOpenDays(cal[299], 1, new Set())).getTime() + 1.5 * 3600e3);
+    const d299 = buildDip(ctx, twcY, clone([]), { now: nowLate }).batches.find(b => b.t === cal[299]);
+    T(d299 && d299.bf === 1 && d299.st === 'skip', '⑪d 回算的觸發(買點 09:30 才第一次寫)照舊算全部 → 3 批都還沒賣 → skip(歷史照回測的資金規則)');
+    const oe = clone([]); oe.batches.push({ t: cal[299], ix: -4, b: addOpenDays(cal[299], 1, new Set()), s: 'x', st: 'skip', why: `手上已經有 3 批還沒賣(同時最多 3 批)`, free: 'y', pub: cal[299] }); oe.through = cal[299];
+    const e299 = buildDip(ctx, twcY, oe, { now: nowEve }).batches.find(b => b.t === cal[299]);
+    T(e299 && e299.st === 'skip' && /3 批/.test(e299.why) && !e299.L && !('free' in e299), '⑪e 已經寫進檔案的 skip 照舊凍結(⛔ 回頭改成買);佔名額的批都是回算 → 不寫「哪天才有空位」');
     console.log(`selftest:${ok} 過 / ${bad} 失敗`);
     process.exit(bad ? 1 : 0);
 }

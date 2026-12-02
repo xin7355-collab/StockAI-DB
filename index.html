@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V82.7.7 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V82.7.8 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -922,7 +922,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.7.7</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.7.8</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -9065,10 +9065,13 @@ ${list}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V82.7.7',
+    _APP_VERSION: 'V82.7.8',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V82.7.8', d: [
+            '📉 大跌撿便宜修正:「同時最多 3 批」只算當晚就發給你的那幾批,功能上線前事後才算出來的那幾批不再佔名額 → 下一次加權收盤跌 3% 以上,決策台會照常列出隔天開盤要買的股票',
+        ], dt: '2026-12-02' },
         { v: 'V82.7.7', d: [
             '🏛️ 手上或正在看的股票公告「接到訂單」或「公司要辦現金增資 / 私募」時,📰 今天碰到的專欄會跳出一篇:金額大小跟之後一個月的走勢沒有關係,不用因為金額大就急著追或急著賣',
         ], dt: '2026-11-30' },
@@ -9375,17 +9378,6 @@ ${list}
             '👆 手機上頂端那排按鈕(搜尋、AI、設定、提醒)和消息面 / 大盤 / 個股的分頁鈕,手指點得到的範圍放大到 44×44,比較不會點錯;桌機不變',
         ], dt: '2026-11-02' },
         { v: 'V80.2.0', d: ['🔬 產業作戰室的研究紀錄更新(大股東、董監事申報賣股那一題,資料補到 2010 年後有結論了:只能當參考;選股的波動門檻照舊);這個 App 的規則沒有變'], dt: '2026-11-02' },
-        { v: 'V80.1.9', d: [
-            '🚨 上櫃股票的「注意股」現在也用櫃買中心的官方名單了(以前只能用公式推估);個股頁「這檔離被關還有幾步」會寫官方列它的理由和公告日',
-            '🏷️ 同一張卡片多一行:證交所還把它列在哪些名單 —— 全額交割(變更交易)、被理財節目異常推薦、停資停券、暫停先賣後買當沖',
-            '🗓️ 證交所公告的休市日(像中秋、教師節),當天晚上就會把那天多出來的假 K 棒清掉',
-            '💰 設定多一格「最低手續費」(預設 20 元,在手續費折數下面):券商每一筆至少收這麼多,算淨賺淨賠時買、賣兩邊都照這個收,小額、零股的淨損益會比以前少一點、比較接近對帳單;很多券商零股最低只收 1 元,自己查清楚再改。「零股操作」說明的金額門檻也改成用你的設定算',
-            '📊 庫存頁多一行「本週持股賺賠多少:大盤帶動多少、個股自己多少」,點開看每一檔(拿 0050 當大盤,沒算股利)',
-            '🪁 勝率鏡子多一段「賣掉之後」:每一筆賣掉後最多看 20 個交易日、跟同一段大盤比,幾筆賣飛(少賺多少)、幾筆賣對(少賠多少);還不到 20 天的標「才 N 天」',
-            '🗂️ App 內 AI 的回答底下多一行「這段用到」哪些本站資料;回答裡的股票代號、公司名、「引號裡的話」在給它的資料裡找不到的,會列成「未核對」,要用之前自己查證',
-            '🫧 產業作戰室「板塊輪動」的泡泡多了淡淡的小點,是每一顆前 5 天的位置(只是位置紀錄,不是買賣訊號)',
-            '🔬 產業作戰室的研究紀錄更新(趨勢樣板、👑 換一種排名、大漲家數開關這三題都沒有比現在的做法好,選股和 👑 的規則不變)',
-        ], dt: '2026-11-02' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
     _verCmp(a, b) { const A = this._verTuple(a), B = this._verTuple(b); for (let i = 0; i < 3; i++) { if (A[i] !== B[i]) return A[i] - B[i]; } return 0; },
@@ -23289,6 +23281,7 @@ TWSE(證交所)監視標的之一,當股價/量能/籌碼異常時公告為「�
             if (b.st === 'wait' || (b.st === 'hold' && !tagged)) {
                 return `<div class="py-2 border-b border-[#21262d]" data-dipbatch="${esc(b.t)}" data-dipstate="${b.st === 'wait' ? 'passed' : 'hold'}">
                     <div class="text-[12px] text-gray-300 leading-relaxed">${head} → ⏰ 買點(${esc(this._dW(b.b))} 09:00 開盤)已經過了:這一批沒買就不用補(⛔ 追)。有買的話按下面那顆,這幾檔照這一批的規則${sellTxt}。</div>
+                    ${b.bf ? `<div class="text-[11px] text-gray-400 mt-0.5 leading-relaxed" data-dipbf="1">💡 這一批是事後才算出來的(買點那時候還沒發給你)→ 不佔「同時最多 3 批」的名額。</div>` : ''}
                     ${tagBtn}<details class="mt-1"><summary class="text-[10px] text-gray-500 cursor-pointer">看這一批的 ${L.length} 檔 ▾</summary>${rows}</details></div>`;
             }
             return `<div class="py-2 border-b border-[#21262d]" data-dipbatch="${esc(b.t)}" data-dipstate="mine">
@@ -23308,6 +23301,7 @@ TWSE(證交所)監視標的之一,當股價/量能/籌碼異常時公告為「�
                     <div>・⚠️ 不是每一批都賺,中途可能賠不少;賠的時候也照樣抱到第 40 天(整套就是這樣做的,⛔ 中途停損)。</div>
                     <div>・⛔ 自動下單不會買這一批(它只照 🔥 名單);開著自動下單的人,這一批的錢要另外留(帳戶總資金以外)。</div>
                     <div>・按「✅ 我有買這一批」之後,這幾檔不套三條出場,決策台、提醒都照這一批的賣出日講;賣出日那天早上會提醒你。</div>
+                    <div>・「同時最多 3 批」只算當晚就發給你的那幾批;事後才算出來的那幾批(買點那時候還沒發給你)不佔名額 —— 你有另外買的話,名額自己扣一批。</div>
                 </div></details>
         </div>`;
     },

@@ -9,7 +9,8 @@
  *  ⑥ 大跌事件:最近兩個交易日的才跳、第一次用這一版更早的⛔ 塞進鈴鐺、每段每種一次;類別 = 📉 大跌事件
  *  ⑦ 交叉提醒⛔ 同一件事叫兩次(跌 3% / 跌 20% 那兩則讓給這兩類)
  *  ⑧ 畫面⛔ 研究字樣(lib_retailbad)、⛔ 成交額前 100(👑 的字眼)、390px 不橫捲
- *  注入:INJECT=nogate(拿掉「只在有批次時出現」)/ INJECT=passed(買點永遠沒過)/ INJECT=mine(標了也照套三條出場)→ 必紅
+ *  ⑨ 🐞 V82.7.8 事後才算出來的批(bf)→ 買點已過那張卡多一行「不佔名額」;當晚發的、你標了的⛔ 出現(決定性對照)
+ *  注入:INJECT=nogate(拿掉「只在有批次時出現」)/ INJECT=passed(買點永遠沒過)/ INJECT=mine(標了也照套三條出場)/ INJECT=nobf(拿掉「不佔名額」那行)→ 必紅
  */
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import { fileURLToPath } from 'url';
@@ -23,6 +24,7 @@ const ORIG = SRC, INJ = process.env.INJECT || '';
 if (INJ === 'nogate') SRC = SRC.replace("if (!open.length && !skips.length) return '';", '');
 if (INJ === 'passed') SRC = SRC.replace("_dipBuyPassed(b) { const T = this._tpeMinutes(); return T.ymd > b.b || (T.ymd === b.b && T.min >= 9 * 60); },", '_dipBuyPassed(b) { return false; },');
 if (INJ === 'mine') SRC = SRC.replace('                if (_dm.has(sym)) continue;', '');
+if (INJ === 'nobf') SRC = SRC.replace('${b.bf ? `<div class="text-[11px] text-gray-400 mt-0.5 leading-relaxed" data-dipbf="1">', '${false ? `<div class="text-[11px] text-gray-400 mt-0.5 leading-relaxed" data-dipbf="1">');
 if (INJ && SRC === ORIG) { console.log('❌ 注入沒有注進去'); process.exit(1); }
 const TMP = path.join(ROOT, `_t_dipdeck_${process.pid}.html`);
 fs.writeFileSync(TMP, SRC);
@@ -52,7 +54,7 @@ try {
         A._loadDipData = async () => A._dipData;
         A._mktBear60 = async () => ({ on: false });
         const pick = { v: 1, through: '2026-11-05', batches: [
-            { t: '2026-10-15', ix: -3.41, b: '2026-10-16', s: '2026-12-14', sp: 1, st: 'hold', dh: 13, L: L10.map(x => ({ ...x, s: String(+x.s + 100), o: 99 })) },
+            { t: '2026-10-15', ix: -3.41, b: '2026-10-16', s: '2026-12-14', sp: 1, st: 'hold', dh: 13, bf: 1, L: L10.map(x => ({ ...x, s: String(+x.s + 100), o: 99 })) },
             { t: '2026-11-05', ix: -3.2, b: '2026-11-06', s: '2026-12-31', sp: 1, st: 'wait', L: L10 },
             { t: '2026-07-17', ix: -6.47, b: '2026-07-20', s: '2026-09-11', st: 'skip', why: '手上已經有 3 批還沒賣(同時最多 3 批)' },
         ] };
@@ -66,11 +68,15 @@ try {
         o.buyTxt = div.innerText; o.buyState = [...div.querySelectorAll('[data-dipstate]')].map(e => e.dataset.dipstate);
         o.rows = div.querySelectorAll('[data-dipbatch="2026-11-05"] [data-dipsym]').length;
         o.skipN = div.querySelectorAll('[data-dipskip]').length;
+        o.bfHold = (div.querySelector('[data-dipbatch="2026-10-15"] [data-dipbf]') || {}).innerText || '';
+        o.bfBuy = div.querySelectorAll('[data-dipbatch="2026-11-05"] [data-dipbf]').length;
+        o.howTxt = [...div.querySelectorAll('details')].map(d => d.textContent || '').find(t => /📖 怎麼做/.test(t)) || '';
         o.wide = Math.max(...[...div.querySelectorAll('*')].map(e => e.getBoundingClientRect().right)) - 390;
         div.remove();
         // ③ 過了 09:00
         now = { ymd: '2026-11-06', min: 9 * 60 + 5, wd: 'Fri' };
         div.innerHTML = A._dipDeckHtml({}); o.passedState = [...div.querySelectorAll('[data-dipstate]')].map(e => e.dataset.dipstate); o.actPassed = A._dipAct;
+        o.bfPassed = div.querySelectorAll('[data-dipbatch="2026-11-05"] [data-dipbf]').length;
         now = { ymd: '2026-11-05', min: 19 * 60, wd: 'Thu' };
         div.innerHTML = A._dipDeckHtml({ bearGate: true }); o.bearState = [...div.querySelectorAll('[data-dipstate]')].map(e => e.dataset.dipstate); o.actBear = A._dipAct;
         // ④ 標了「我有買這一批」
@@ -82,6 +88,7 @@ try {
         A.toggleDipMine('2026-10-15');
         o.mine1 = [...A._dipMine()];
         div.innerHTML = A._dipDeckHtml({}); o.mineState = [...div.querySelectorAll('[data-dipstate]')].map(e => e.dataset.dipstate);
+        o.bfMine = div.querySelectorAll('[data-dipbatch="2026-10-15"] [data-dipbf]').length;
         now = { ymd: '2026-12-15', min: 10 * 60, wd: 'Tue' };
         o.mineAfter = [...A._dipMine()];
         now = { ymd: '2026-11-05', min: 19 * 60, wd: 'Thu' };
@@ -169,8 +176,12 @@ try {
     ok('⑦ 這兩類關掉 → 交叉提醒照叫(決定性對照)', /加權跌 3%/.test(R.crossTitleOff) && /離高點 20%/.test(R.crossTitleOff), R.crossTitleOff);
     ok('⑧ 類別排在 👑 換倉日後面', R.cats.indexOf('crash') === 1 && R.cats.indexOf('dip') === 2, JSON.stringify(R.cats));
     ok('⑧ 決策台登記:st gene、預設開、⛔ 解鎖區', R.secDip && R.secDip.st === 'gene' && R.secDip.def === true && !R.secDip.unlock);
-    const bad = badOf(R.buyTxt + '\n' + R.ceBodies.join('\n') + '\n' + R.secDip.d);
+    const bad = badOf(R.buyTxt + '\n' + R.ceBodies.join('\n') + '\n' + R.secDip.d + '\n' + R.bfHold + '\n' + R.howTxt);
     ok('⑧ ⛔ 研究字樣(lib_retailbad)', !bad.length, JSON.stringify(bad));
+    ok('⑨ 事後才算出來的批(bf、沒標)→ 多一行「不佔名額」', /事後才算出來/.test(R.bfHold) && /不佔「同時最多 3 批」的名額/.test(R.bfHold), R.bfHold);
+    ok('⑨ 當晚發的那一批(明天要買 / 過了 09:00)⛔ 出現(決定性對照)', R.bfBuy === 0 && R.bfPassed === 0, `${R.bfBuy} / ${R.bfPassed}`);
+    ok('⑨ 你標了「我有買」的回算批 ⛔ 出現(錢是你自己的)', R.bfMine === 0, R.bfMine);
+    ok('⑨ 📖 怎麼做:名額只算當晚就發給你的', /只算當晚就發給你的那幾批/.test(R.howTxt), R.howTxt.slice(0, 120));
     ok('⑧ ⛔ 👑 的字眼(成交額前 100 / 換倉 / 領頭羊)', !/成交額前 ?100|換倉|領頭羊|👑/.test(R.buyTxt + R.secDip.d), '');
     ok('⑧ 390px 不橫捲', R.wide <= 2, R.wide);
     ok('⑧ 無 pageerror', !errs.length, errs.join(' | '));
