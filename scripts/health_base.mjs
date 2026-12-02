@@ -84,12 +84,12 @@ export function fallsOf(b50, bases, th = -0.15) {
     });
 }
 
-function eqOf(rows) {
+export function eqOf(rows) {
     const d = [], v = [];
     for (const r of rows) { const x = (+r.cash || 0) + (+r.park || 0) + (+r.mv || 0); if (!(x > 0)) continue; d.push(String(r.d).slice(0, 10)); v.push(x); }
     return { d, v };
 }
-function readLead(dir) {
+export function readLead(dir) {
     const fs_ = fs.readdirSync(dir).filter(f => /^eq_\d+\.json$/.test(f));
     return fs_.map(f => eqOf(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).rows || []));
 }
@@ -98,7 +98,7 @@ function readPark(prefix) {
     const fs_ = fs.readdirSync(dir).filter(f => f.startsWith(pre) && f.endsWith('.json'));
     return fs_.map(f => { const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); return eqOf(j.rows || []); });
 }
-function read50(DATA, from, to) {
+export function read50(DATA, from, to) {
     const bars = JSON.parse(fs.readFileSync(path.join(DATA, '_bench0050.json'), 'utf8')).map(r => ({ d: String(r.date).replace(/\//g, '-').slice(0, 10), c: +r.close })).filter(x => x.c > 0 && x.d >= from && x.d <= to);
     const raw = JSON.parse(fs.readFileSync(path.join(DATA, '_div0050.json'), 'utf8'));
     const d50 = Array.isArray(raw) ? raw : (raw.h || ((raw.d || raw)['0050'] || {}).h || []);

@@ -288,6 +288,7 @@ node scripts/test_home.mjs
 node scripts/test_audit.mjs
 node scripts/leader_probe.mjs --selftest
 node scripts/health_base.mjs --selftest
+node scripts/entry_timing_probe.mjs --selftest
 node scripts/embed_health_base.mjs --selftest
 node scripts/test_confimg.mjs
 node scripts/test_fishhome.mjs

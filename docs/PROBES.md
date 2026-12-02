@@ -3,6 +3,12 @@
 ⭐ 每支探針「回答什麼・何時該重跑」。做新探針前先在這裡 grep,做完在表裡加一列。
 ⚠️ `scripts/check_lab_coverage.py` 讀這份比對 `pro.html` 的實測總表。
 
+### ⏱️ V82.7.9(2026-12-02)起跑點運氣 + 分批進場(EXP-20261202-02 ⛔;LAB `entry-timing`)
+- 使用者 12/02「一開始投入 100 萬然後遇到大跌,績效會不會不像你說的那麼好」。
+- 👑 逐日淨值(兩個目錄分開,同一個會互蓋):`DATA_DIR=$S/d16 DIV=$S/d16/_div16.json WINS=2011-01-03 END=2026-11-06 SETS='[["現行",{"ddHalf":{"th":20,"lo":0.5,"rec":"hi"}}]]' EQ_DIR=$S/eqE node --max-old-space-size=9000 scripts/leader_probe.mjs $S/lpE.json`(約 35 秒;全攻 = `SETS='[["全攻",{}]]' EQ_DIR=$S/eqF`)。
+- `scripts/entry_timing_probe.mjs`(新):`LEAD_EQ=$S/eqE LEAD_EQ_REF=$S/eqF DATA_DIR=$S/d16 node scripts/entry_timing_probe.mjs out.json`(約 12 秒)→ 每條路徑每一天都當起跑日,一次放 vs 分 3 / 6 / 12 個月(還沒放的停 0050 含息),1 / 3 / 5 年分位、低於本金比例、最倒楣起跑日、H 天內帳上最低、起跑後最長連續低於本金;判定只看 3 年四條(程式裡寫死 `GATE`)。重用 `health_base.mjs` 的 `quantile` / `readLead` / `read50`(V82.7.9 起 export)。`--selftest` 18 條(N=1 == 一次放、一路漲一次放好、開頭腰斬分批好、0050 只用之前的值、判定邊界、篩選、最倒楣那天);`ET_INJECT=peek` 必紅。
+- 結果 `research/entry_timing_20261202/`:分批 3 年後最倒楣 5% 只差 ±1 萬、中位少 2~11 萬 → ⛔ App 不加分批建議。⏭️ 規則改了(換 👑 參數 / 收一半門檻)才重跑;⛔ 別再用「分批放比較安全」重問同一題。
+
 ### 🏛️🌎 V82.6.9(2026-11-25)美國官方關稅動作 / 全球一起大跌 / 大跌撿美股(EXP-20261125-01 / -02 / -03,三個都 ⛔)
 - **`scripts/tariff_event_probe.mjs`(新,selftest 12 條;EXP-20261125-03)**:`IDX_LONG IDX_EARLY TWII_NOW [EVENTS] node scripts/tariff_event_probe.mjs out.json`(約 1 分)。事件名單 `research/tariff_events_20261125.json`(登記前寫死:美國第一次公開、正式、有具體稅率的那天;範圍 = 對中國 / 對台灣 / 對全部或多數國家;同方向 5 個日曆天內併一次;方向相反撞同一個台股交易日兩個都拿掉)→ 第一個台灣日期 > 美國日期的台股交易日;
   反應日收盤之後 20 天 vs「同一級第一天漲跌、不是關稅」的日子(2010 起、離事件 ±5 天以外,隨機 4,000 次雙尾);顛不顛 / 方向六格借 `daytype_probe.cellStat`(同星期幾、分層置換、BH)。結果:加碼 29 次 20 天差 +0.69pp(p 0.48、兩段方向相反)⛔;隔天 23/29 跌、漲跌超過 1.5% 51.7% vs 18.6%(29 次 < 30 門檻,只描述)。產物 `research/tariff_20261125/out.json|out.txt`。
