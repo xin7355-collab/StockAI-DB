@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V82.7.9 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V82.8.0 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -922,7 +922,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.7.9</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.8.0</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -4020,7 +4020,7 @@ const QCORE = (() => {
 })();
 // ==QCORE END==
 const app = {
-    settings: { fugleToken1: '', fugleToken2: '', fugleToken3: '', fugleToken4: '', fugleToken5: '', groqKey: '', openrouterKey: '', geminiKey1: '', geminiKey2: '', finmindKey1: '', finmindKey2: '', finmindKey3: '', finmindKey4: '', massiveKey: '', aiPrompt: '', voiceAlert: false, watchlistAlert: false, alertStrict: true, deckFinAccel: false, deckShow: null, strategy: 'park', stratUnlock: false, bearGate: false, hotRule: 'mean', hotMigr7949: 1, stratMigr7993: 1, exitMigr765: 1, exitMigr776: 1, deckMigr7912: 1, deckMigr7982: 1, stratMigr819: 1, riskAlertThreshold: 60,  fontSize: 'medium', workerUrl: '', botUsername: '', cloudCode: '' },
+    settings: { fugleToken1: '', fugleToken2: '', fugleToken3: '', fugleToken4: '', fugleToken5: '', groqKey: '', openrouterKey: '', geminiKey1: '', geminiKey2: '', finmindKey1: '', finmindKey2: '', finmindKey3: '', finmindKey4: '', massiveKey: '', aiPrompt: '', voiceAlert: false, watchlistAlert: false, alertStrict: true, deckFinAccel: false, deckShow: null, strategy: 'park', stratUnlock: false, bearGate: false, hotRule: 'mean', hotMigr7949: 1, stratMigr7993: 1, deckShowFix7880: 1, exitMigr765: 1, exitMigr776: 1, deckMigr7912: 1, deckMigr7982: 1, stratMigr819: 1, riskAlertThreshold: 60,  fontSize: 'medium', workerUrl: '', botUsername: '', cloudCode: '' },
     MAX_FAV_PER_GROUP: 50,
     // 🚨 處置神器全域名單(radar_miner.py 生成 data/attention_status.json,前端啟動時 fetch 一次)
     attentionStatus: {},
@@ -4758,6 +4758,20 @@ const app = {
             if (!saved.stratMigr7993) {
                 if (this.settings.strategy === 'gene') { this.settings.strategy = 'park'; this.settings.geneMoved7993 = 1; }
                 this.settings.stratMigr7993 = 1;
+                try { localStorage.setItem('proTerminalSettings', JSON.stringify(this.settings)); } catch (_) {}
+            }
+            // 🔧 V82.8.0 決策台顯示開關被「存成關」修一次(陷阱 #70;使用者 12/03「選擇高檔飆股策略沒有看到推薦股票」):
+            //   以前 toggleDeckShow 存整張 `_deckShow()` → 在 👑 時動任何一格,🔥 今天可以買的 / 📈 符合進場 / 🅿️ / 📉 大跌撿便宜
+            //   (只有 🅿️ / 🔥 才有)一起被存成 false;在 🅿️ 時動 → 👑 那張表被存成 false(上面兩次搬家都跳過選 👑 的人,所以一直留著)。
+            //   分不出是你自己關的還是被連帶存的 → 只把「有 st / unlock 的區塊」存的 false 刪掉、回預設;一般區塊照你存的(⛔ 動任何紀錄)
+            //   + 刪掉本來就不該存的 books / ddhalf。旗標看 `saved`(預設值裡也放了 deckShowFix7880:1 → 新裝的人不用修)。
+            if (!saved.deckShowFix7880) {
+                const _ds = this.settings.deckShow;
+                if (_ds && typeof _ds === 'object' && !Array.isArray(_ds)) {
+                    for (const c of (this._DECK_SECTIONS || [])) if ((c.st || c.unlock) && _ds[c.k] === false) delete _ds[c.k];
+                    delete _ds.books; delete _ds.ddhalf;
+                }
+                this.settings.deckShowFix7880 = 1;
                 try { localStorage.setItem('proTerminalSettings', JSON.stringify(this.settings)); } catch (_) {}
             }
         }
@@ -9065,10 +9079,13 @@ ${list}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V82.7.9',
+    _APP_VERSION: 'V82.8.0',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V82.8.0', d: [
+            '🔧 換過策略之後,決策台「今天可以買的」「大跌撿便宜」這幾塊可能被藏起來、看不到推薦股票 → 修好了,被藏起來的會恢復顯示(想收起來的,設定裡再關一次)',
+        ], dt: '2026-12-03' },
         { v: 'V82.7.9', d: [
             '🔬 產業作戰室的研究紀錄更新(一開始就碰到大跌、要不要分好幾個月慢慢放進去);這個 App 的規則沒有變',
         ], dt: '2026-12-02' },
@@ -9373,12 +9390,6 @@ ${list}
         { v: 'V80.2.2', d: [
             '🗽 川普那一格:他寫「300 BILLION」這種大數字的發文,翻成「3,000 億」不會再被當成數字對不上而改顯示英文(之前這樣被擋的,會自動再翻一次)',
             '👆 手機上個股頁最上面那排(返回、🤖、搜尋股名、☆ 加自選、🔔 到價提醒)和觀察抽屜 🗡️,手指點得到的範圍放大到 44×44,比較不會點錯;桌機不變',
-        ], dt: '2026-11-02' },
-        { v: 'V80.2.1', d: [
-            '🗽 大盤 › 消息面多一格「川普」:上個台股收盤到今天開盤前,川普在 Truth Social 發了什麼(台北時間、中文翻譯、點一下看原文);講到關稅 / 中國 / 台灣 / 晶片 / 協議的會標出來,下面一行寫「這種晚上之後,隔天 0050 開盤漲或跌超過 1% 的比例」—— 只是整理他說了什麼,⛔ 不是買賣訊號',
-            '📰 外資現貨大賣超、或台幣一天大貶到「一年裡最多的那幾天」,專欄會跳出「外資提款機的隔天,要不要跟著賣?」那篇(怎麼做:手上的照你的出場規則走,不用先賣)',
-            '📰 「常見的追高買點」多兩種:多頭排列拉回 20 日均線、多頭排列 5 日急漲(手上或自選碰到時,🔔 安靜記一筆)',
-            '👆 手機上頂端那排按鈕(搜尋、AI、設定、提醒)和消息面 / 大盤 / 個股的分頁鈕,手指點得到的範圍放大到 44×44,比較不會點錯;桌機不變',
         ], dt: '2026-11-02' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
@@ -23417,8 +23428,12 @@ TWSE(證交所)監視標的之一,當股價/量能/籌碼異常時公告為「�
     toggleDeckShow(k, on) {
         if (k === 'books') { this.setLeadBooks(on ? 2 : 1); return; }   // 📚 V79.2.6 兩本帳:⛔ 不存進 deckShow
         if (k === 'ddhalf') { this.setLeadDdHalf(on); try { this._renderDeckShowList(); } catch (_) {} return; }   // ✂️ V82.0.7 ⛔ 不存進 deckShow
-        const cur = this._deckShow(); cur[k] = !!on;
-        this.settings.deckShow = cur;
+        // 🔧 V82.8.0 只存你動的那一格(陷阱 #70)—— ⛔ 存整張 `_deckShow()`:那張會把「別的策略才有 / 還沒解鎖」的區塊算成關,
+        //   以前一起存進去 → 在 👑 時動任何一格,換回 🅿️ / 🔥 後「今天可以買的」「大跌撿便宜」一直藏著(使用者 12/03「看不到推薦股票」)
+        const prev = this.settings && this.settings.deckShow;
+        const raw = (prev && typeof prev === 'object' && !Array.isArray(prev)) ? { ...prev } : {};
+        raw[k] = !!on;
+        this.settings.deckShow = raw;
         try { this.saveSettings?.(); } catch (_) {}
         try { this._renderDeckShowList(); this._renderStratBox(); } catch (_) {}
         try { this.renderDeck?.(); } catch (_) {}

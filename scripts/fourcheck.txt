@@ -265,6 +265,7 @@ node scripts/test_trapbal.mjs
 python3 scripts/test_free_fund.py
 node scripts/test_dtlab.mjs
 node scripts/test_deckbuytbl.mjs
+node scripts/test_deckshow.mjs
 node scripts/test_lugap.mjs
 node scripts/test_leadtiming.mjs
 node scripts/test_leadheld.mjs
