@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05 01:25 +0800",
+  "updated": "2026-12-05 02:54 +0800",
   "us10y_yield": 5.08,
   "us10y_error": null,
   "fi_spot_net": -412.18,
@@ -18,23 +18,23 @@
   "fi_complex_error": null,
   "us2y_yield": 4.86,
   "us2y_error": null,
-  "usdtwd": 33.024,
+  "usdtwd": 33.047,
   "usdtwd_error": null,
-  "usdtwd_chg_pct": 0.19,
-  "usdtwd_chg_5d": 0.32,
-  "krw": 1316.41,
-  "krw_chg_pct": -0.69,
-  "krw_chg_5d": -2.02,
+  "usdtwd_chg_pct": 0.26,
+  "usdtwd_chg_5d": 0.39,
+  "krw": 1318.09,
+  "krw_chg_pct": -0.57,
+  "krw_chg_5d": -1.89,
   "krw_error": null,
-  "cny": 6.654,
-  "cny_chg_pct": -0.1,
-  "cny_chg_5d": -0.15,
+  "cny": 6.655,
+  "cny_chg_pct": -0.09,
+  "cny_chg_5d": -0.14,
   "cny_error": null,
-  "copper": 5.66,
-  "copper_chg_pct": 0.74,
-  "copper_chg_5d": 2.58,
+  "copper": 5.662,
+  "copper_chg_pct": 0.79,
+  "copper_chg_5d": 2.64,
   "copper_error": null,
-  "fear_greed": 41.1,
+  "fear_greed": 40.3,
   "fear_greed_label": "恐懼",
   "fear_greed_error": null,
   "retail_ls_pct": -29.1,
@@ -48,21 +48,21 @@
   "m1b_pct": 87.0,
   "m1b_label": "M1B年增 6.34% · 熱度 87% (過熱⚠️)",
   "m1b_note": "由 FRED M1SL 年增率換算流動性熱度;FRED 失敗時為 null",
-  "gold_usd": 3787.5,
-  "gold_chg_pct": 0.44,
+  "gold_usd": 3783.8,
+  "gold_chg_pct": 0.34,
   "gold_error": null,
-  "wti_oil": 82.72,
-  "wti_chg_pct": -1.94,
+  "wti_oil": 83.19,
+  "wti_chg_pct": -1.39,
   "wti_error": null,
-  "dxy": 104.81,
-  "dxy_chg_pct": -0.22,
+  "dxy": 104.91,
+  "dxy_chg_pct": -0.12,
   "dxy_error": null,
-  "btc_usd": 50606.2,
-  "btc_chg_pct": -4.07,
+  "btc_usd": 49613.46,
+  "btc_chg_pct": -5.95,
   "btc_error": null,
-  "vix": 20.06,
-  "vix_chg_pct": 8.67,
-  "vix_error": "VIX 恐慌指數:Cboe 斷路:HTTP 403 → 備援 yfinance ・VIX 恐慌指數:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "vix": 20.89,
+  "vix_chg_pct": 13.16,
+  "vix_error": "VIX 恐慌指數:Cboe 斷路:HTTP 403 → 備援 yfinance ・VIX 恐慌指數:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
   "nikkei": 59944.73,
   "nikkei_chg_pct": -2.7,
   "nikkei_error": null,
@@ -72,36 +72,36 @@
   "kospi": 5241.55,
   "kospi_chg_pct": -5.01,
   "kospi_error": "來源回舊資料(2026-12-03),已保留 2026-12-04 的值",
-  "sp500": 7324.75,
-  "sp500_chg_pct": -1.1,
-  "sp500_error": "標普 500:Cboe 斷路中:HTTP 403 → 備援 yfinance ・標普 500:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
-  "nasdaq": 24285.77,
-  "nasdaq_chg_pct": -1.97,
-  "nasdaq_error": "那斯達克:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
-  "dji": 51071.18,
-  "dji_chg_pct": -0.17,
-  "dji_error": "道瓊:Cboe 斷路中:HTTP 403 → 備援 yfinance ・道瓊:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
-  "sox": 9468.78,
-  "sox_chg_pct": -5.33,
-  "sox_error": "費半:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
-  "tsm": 360.14,
-  "tsm_chg_pct": -4.23,
-  "tsm_error": "台積電ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance ・台積電ADR:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
-  "asx": 34.47,
-  "asx_chg_pct": -3.42,
-  "asx_error": "日月光ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance ・日月光ADR:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
-  "umc": 13.94,
-  "umc_chg_pct": -3.66,
-  "umc_error": "聯電ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance ・聯電ADR:美東 12:25 抓的,美股還沒收盤(盤中價,方向待確認)",
-  "es_fut": 7338.0,
+  "sp500": 7295.84,
+  "sp500_chg_pct": -1.49,
+  "sp500_error": "標普 500:Cboe 斷路中:HTTP 403 → 備援 yfinance ・標普 500:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "nasdaq": 24177.59,
+  "nasdaq_chg_pct": -2.4,
+  "nasdaq_error": "那斯達克:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "dji": 50856.47,
+  "dji_chg_pct": -0.59,
+  "dji_error": "道瓊:Cboe 斷路中:HTTP 403 → 備援 yfinance ・道瓊:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "sox": 9466.03,
+  "sox_chg_pct": -5.36,
+  "sox_error": "費半:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "tsm": 360.35,
+  "tsm_chg_pct": -4.17,
+  "tsm_error": "台積電ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance ・台積電ADR:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "asx": 34.56,
+  "asx_chg_pct": -3.17,
+  "asx_error": "日月光ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance ・日月光ADR:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "umc": 13.97,
+  "umc_chg_pct": -3.46,
+  "umc_error": "聯電ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance ・聯電ADR:美東 13:55 抓的,美股還沒收盤(盤中價,方向待確認)",
+  "es_fut": 7307.75,
   "es_fut_chg_pct": null,
-  "es_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 7338.0 vs 日線末根 7338.0(2026-12-04),差 0.0 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
-  "ym_fut": 51140.0,
+  "es_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 7307.75 vs 日線末根 7307.75(2026-12-04),差 0.0 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
+  "ym_fut": 50920.0,
   "ym_fut_chg_pct": null,
-  "ym_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 51140.0 vs 日線末根 51140.0(2026-12-04),差 0.0 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
-  "nq_fut": 27088.25,
+  "ym_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 50920.0 vs 日線末根 50920.0(2026-12-04),差 0.0 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
+  "nq_fut": 26974.25,
   "nq_fut_chg_pct": null,
-  "nq_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 27088.25 vs 日線末根 27088.25(2026-12-04),差 0.0 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
+  "nq_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 26974.25 vs 日線末根 26975.0(2026-12-04),差 0.3 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
   "ust10y": 5.08,
   "ust10y_chg_pct": 0.2,
   "ust10y_error": null,
@@ -118,14 +118,14 @@
       "etf": "SMH",
       "name": "美半導體",
       "desc": "AI 伺服器(SMH + NVDA + SMCI 黃金比例,廣達/緯創/鴻海主旋律)",
-      "price": 444.79,
-      "chg_pct": -6.23,
+      "price": 444.62,
+      "chg_pct": -6.17,
       "components": [
         {
           "ticker": "SMH",
           "name": "美半導體",
-          "price": 444.79,
-          "chg": -5.2,
+          "price": 444.62,
+          "chg": -5.23,
           "weight": 0.4,
           "ok": true,
           "err": null
@@ -133,8 +133,8 @@
         {
           "ticker": "NVDA",
           "name": "輝達(晶片供貨體感)",
-          "price": 138.66,
-          "chg": -7.91,
+          "price": 138.99,
+          "chg": -7.69,
           "weight": 0.4,
           "ok": true,
           "err": null
@@ -142,46 +142,46 @@
         {
           "ticker": "SMCI",
           "name": "美超微(財報供應鏈指引)",
-          "price": 24.65,
-          "chg": -4.94,
+          "price": 24.64,
+          "chg": -4.99,
           "weight": 0.2,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -5.2
+      "primary_only_chg": -5.23
     },
     "power": {
       "etf": "GRID",
       "name": "美智慧電網",
       "desc": "重電基建對標 (GEV/POWL/ETN)",
-      "price": 161.22,
-      "chg_pct": -2.1,
+      "price": 161.01,
+      "chg_pct": -2.23,
       "components": [
         {
           "ticker": "GRID",
           "name": "美智慧電網",
-          "price": 161.22,
-          "chg": -2.1,
+          "price": 161.01,
+          "chg": -2.23,
           "weight": 1.0,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -2.1
+      "primary_only_chg": -2.23
     },
     "packaging": {
       "etf": "SOXX",
       "name": "半導體 SOXX",
       "desc": "先進封裝(SOXX + TSM + ASML 黃金比例,CoWoS 弘塑/辛耘/萬潤)",
-      "price": 139.15,
-      "chg_pct": -4.31,
+      "price": 139.18,
+      "chg_pct": -4.35,
       "components": [
         {
           "ticker": "SOXX",
           "name": "半導體 SOXX",
-          "price": 139.15,
-          "chg": -5.53,
+          "price": 139.18,
+          "chg": -5.51,
           "weight": 0.4,
           "ok": true,
           "err": null
@@ -189,8 +189,8 @@
         {
           "ticker": "TSM",
           "name": "台積電 ADR(資本支出)",
-          "price": 360.28,
-          "chg": -4.19,
+          "price": 360.34,
+          "chg": -4.18,
           "weight": 0.4,
           "ok": true,
           "err": null
@@ -198,27 +198,27 @@
         {
           "ticker": "ASML",
           "name": "艾司摩爾(設備拉貨)",
-          "price": 1339.22,
-          "chg": -2.12,
+          "price": 1335.58,
+          "chg": -2.39,
           "weight": 0.2,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -5.53
+      "primary_only_chg": -5.51
     },
     "cpo": {
       "etf": "MRVL",
       "name": "邁威爾(光通訊主導)",
       "desc": "CPO 光通訊(MRVL + AVGO,V23.1 糾正:原 IGV 軟體 ETF 對錯方向)",
-      "price": 153.16,
-      "chg_pct": -6.45,
+      "price": 153.62,
+      "chg_pct": -6.39,
       "components": [
         {
           "ticker": "MRVL",
           "name": "邁威爾(光通訊主導)",
-          "price": 153.16,
-          "chg": -5.13,
+          "price": 153.62,
+          "chg": -4.85,
           "weight": 0.5,
           "ok": true,
           "err": null
@@ -226,46 +226,46 @@
         {
           "ticker": "AVGO",
           "name": "博通(光通訊主導)",
-          "price": 317.37,
-          "chg": -7.76,
+          "price": 316.79,
+          "chg": -7.93,
           "weight": 0.5,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -5.13
+      "primary_only_chg": -4.85
     },
     "cooling": {
       "etf": "XLI",
       "name": "美工業",
       "desc": "散熱液冷供應鏈對標 (VRT/TT)",
-      "price": 171.38,
-      "chg_pct": -0.53,
+      "price": 171.03,
+      "chg_pct": -0.74,
       "components": [
         {
           "ticker": "XLI",
           "name": "美工業",
-          "price": 171.38,
-          "chg": -0.53,
+          "price": 171.03,
+          "chg": -0.74,
           "weight": 1.0,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -0.53
+      "primary_only_chg": -0.74
     },
     "robot": {
       "etf": "BOTZ",
       "name": "美機器人 BOTZ",
       "desc": "機器人(BOTZ + TSLA Optimus 題材外溢,所羅門/台灣精銳)",
-      "price": 30.61,
-      "chg_pct": -2.81,
+      "price": 30.51,
+      "chg_pct": -2.94,
       "components": [
         {
           "ticker": "BOTZ",
           "name": "美機器人 BOTZ",
-          "price": 30.61,
-          "chg": -2.62,
+          "price": 30.51,
+          "chg": -2.96,
           "weight": 0.5,
           "ok": true,
           "err": null
@@ -273,65 +273,65 @@
         {
           "ticker": "TSLA",
           "name": "特斯拉(Optimus 人形機器人題材)",
-          "price": 411.95,
-          "chg": -3.01,
+          "price": 412.39,
+          "chg": -2.91,
           "weight": 0.5,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -2.62
+      "primary_only_chg": -2.96
     },
     "finance": {
       "etf": "XLF",
       "name": "美金融",
       "desc": "金融避風港對標 (JPM/BAC)",
-      "price": 56.64,
-      "chg_pct": 0.07,
+      "price": 56.41,
+      "chg_pct": -0.34,
       "components": [
         {
           "ticker": "XLF",
           "name": "美金融",
-          "price": 56.64,
-          "chg": 0.07,
+          "price": 56.41,
+          "chg": -0.34,
           "weight": 1.0,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": 0.07
+      "primary_only_chg": -0.34
     },
     "leo": {
       "etf": "ITA",
       "name": "美航太",
       "desc": "低軌衛星 / 航太對標 (IRDM/RKLB)",
-      "price": 73.53,
-      "chg_pct": -0.29,
+      "price": 73.36,
+      "chg_pct": -0.51,
       "components": [
         {
           "ticker": "ITA",
           "name": "美航太",
-          "price": 73.53,
-          "chg": -0.29,
+          "price": 73.36,
+          "chg": -0.51,
           "weight": 1.0,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -0.29
+      "primary_only_chg": -0.51
     },
     "dram": {
       "etf": "MU",
       "name": "美光",
       "desc": "DRAM 記憶體(MU + 三星 + SK海力士;HBM 現貨報價待付費源)",
-      "price": 728.43,
-      "chg_pct": 0.19,
+      "price": 730.19,
+      "chg_pct": 0.29,
       "components": [
         {
           "ticker": "MU",
           "name": "美光",
-          "price": 728.43,
-          "chg": -4.29,
+          "price": 730.19,
+          "chg": -4.06,
           "weight": 0.4,
           "ok": true,
           "err": null
@@ -355,39 +355,39 @@
           "err": null
         }
       ],
-      "primary_only_chg": -4.29
+      "primary_only_chg": -4.06
     },
     "defense": {
       "etf": "PPA",
       "name": "美航太國防 ETF",
       "desc": "軍工國防對標(PPA;台股 漢翔/雷虎/龍德造船)",
-      "price": 163.6,
-      "chg_pct": -0.45,
+      "price": 163.41,
+      "chg_pct": -0.57,
       "components": [
         {
           "ticker": "PPA",
           "name": "美航太國防 ETF",
-          "price": 163.6,
-          "chg": -0.45,
+          "price": 163.41,
+          "chg": -0.57,
           "weight": 1.0,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -0.45
+      "primary_only_chg": -0.57
     },
     "wafer": {
       "etf": "SOXX",
       "name": "半導體 SOXX",
       "desc": "矽晶圓(SOXX+TSM 近似 proxy,無純美股晶圓 ETF;台股 環球晶/中美晶/合晶)",
-      "price": 139.15,
-      "chg_pct": -4.99,
+      "price": 139.18,
+      "chg_pct": -4.98,
       "components": [
         {
           "ticker": "SOXX",
           "name": "半導體 SOXX",
-          "price": 139.15,
-          "chg": -5.53,
+          "price": 139.18,
+          "chg": -5.51,
           "weight": 0.6,
           "ok": true,
           "err": null
@@ -395,46 +395,46 @@
         {
           "ticker": "TSM",
           "name": "台積電 ADR(晶圓需求)",
-          "price": 360.28,
-          "chg": -4.19,
+          "price": 360.34,
+          "chg": -4.18,
           "weight": 0.4,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -5.53
+      "primary_only_chg": -5.51
     },
     "pcb": {
       "etf": "SOXX",
       "name": "半導體 SOXX",
       "desc": "PCB/載板(SOXX 近似 proxy,載板隨半導體資本支出;台股 欣興/南電/景碩)",
-      "price": 139.15,
-      "chg_pct": -5.53,
+      "price": 139.18,
+      "chg_pct": -5.51,
       "components": [
         {
           "ticker": "SOXX",
           "name": "半導體 SOXX",
-          "price": 139.15,
-          "chg": -5.53,
+          "price": 139.18,
+          "chg": -5.51,
           "weight": 1.0,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -5.53
+      "primary_only_chg": -5.51
     },
     "asic": {
       "etf": "AVGO",
       "name": "博通(客製晶片)",
       "desc": "ASIC 矽智財(AVGO+MRVL 客製晶片需求;台股 世芯/創意/晶心科)",
-      "price": 317.37,
-      "chg_pct": -6.71,
+      "price": 316.79,
+      "chg_pct": -6.7,
       "components": [
         {
           "ticker": "AVGO",
           "name": "博通(客製晶片)",
-          "price": 317.37,
-          "chg": -7.76,
+          "price": 316.79,
+          "chg": -7.93,
           "weight": 0.6,
           "ok": true,
           "err": null
@@ -442,33 +442,33 @@
         {
           "ticker": "MRVL",
           "name": "邁威爾(客製晶片)",
-          "price": 153.16,
-          "chg": -5.13,
+          "price": 153.62,
+          "chg": -4.85,
           "weight": 0.4,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -7.76
+      "primary_only_chg": -7.93
     },
     "security": {
       "etf": "CIBR",
       "name": "美網路資安 ETF",
       "desc": "資安(CIBR;台股 安碁資訊/零壹/精誠)",
-      "price": 110.5,
-      "chg_pct": -0.22,
+      "price": 110.46,
+      "chg_pct": -0.25,
       "components": [
         {
           "ticker": "CIBR",
           "name": "美網路資安 ETF",
-          "price": 110.5,
-          "chg": -0.22,
+          "price": 110.46,
+          "chg": -0.25,
           "weight": 1.0,
           "ok": true,
           "err": null
         }
       ],
-      "primary_only_chg": -0.22
+      "primary_only_chg": -0.25
     }
   },
   "upcoming_macro_events": [
@@ -1093,37 +1093,37 @@
     }
   ],
   "macro_events_ai": {
-    "updated": "2026-12-05 01:26",
+    "updated": "2026-12-05 02:56",
     "model": "qwen/qwen3.8-27b",
-    "summary": "現在外資台指期空單超過十萬口，加上韓股日經大跌、標普也跌，市場情緒明顯偏空。這兩週最關鍵的是 12/9 的 FOMC 和博通財報，以及 12/17 的美光財報，這些事件會直接決定半導體與網通族群的後續走勢，需密切留意數據是否符合預期。",
+    "summary": "現在外資在台指期空單掛得很重（-10.6萬口），加上韓股日經昨天跌得嚇人，市場情緒偏緊繃。這兩週最大的變數是12/9的FOMC和博通財報，這兩件事會直接決定AI硬體族群的生死，建議把注意力集中在這兩天，其他日子相對平淡。",
     "focus": [
       {
         "date": "2026-12-09",
         "event": "FOMC 聯準會利率決議",
-        "impact": "影響全球資金流向與美元走勢，進而影響外資在台股的進出意願。",
-        "action": "盯隔天凌晨公布的利率決定與鮑爾記者會內容，看是否出現超預期的鷹派或鴿派言論。",
+        "impact": "全球流動性風向球，影響台股整體估值與外資流向。",
+        "action": "盯台灣時間12/10凌晨公布的利率決議聲明與鮑爾記者會，看是否維持利率不變或釋放降息訊號。",
         "level": "⚠️"
       },
       {
         "date": "2026-12-09",
         "event": "博通(AVGO) 財報",
-        "impact": "直接影響 ASIC 與網通族群（如創意、世芯）的業績預期與股價波動。",
-        "action": "盯財報中的營收、EPS 以及對 AI 晶片需求的指引，看是否強於市場預期。",
-        "level": "⚠️"
-      },
-      {
-        "date": "2026-12-10",
-        "event": "美國 CPI 消費者物價指數",
-        "impact": "影響聯準會後續降息路徑的預期，進而影響全球風險資產估值。",
-        "action": "盯公布的 CPI 年增率與月增率數字，看通膨是否降溫或反彈。",
+        "impact": "ASIC與網通設備龍頭，直接牽動創意(3443)、世芯(3661)等ASIC概念股。",
+        "action": "盯12/9美股盤後公布的財報數字，特別是AI相關營收占比與下季指引。",
         "level": "⚠️"
       },
       {
         "date": "2026-12-17",
         "event": "美光(MU) 財報",
-        "impact": "直接影響記憶體族群（如南亞科、華邦電、威剛）的景氣循環判斷。",
-        "action": "盯財報中的 DRAM/NAND 價格趨勢、庫存水位以及下季展望。",
+        "impact": "記憶體大廠，影響南亞科(2408)、華邦電(2344)、威剛(3260)等記憶體族群。",
+        "action": "盯12/17美股盤後財報，看DRAM/NAND價格趨勢與庫存水位。",
         "level": "⚠️"
+      },
+      {
+        "date": "2026-12-10",
+        "event": "美國 CPI 消費者物價指數",
+        "impact": "通膨數據影響聯準會後續政策空間，間接影響台股大盤。",
+        "action": "盯12/10公布的CPI年增率與月增率，看是否高於預期。",
+        "level": "✅"
       }
     ]
   },
@@ -1143,24 +1143,24 @@
   "wti_date": "2026-12-04",
   "dxy_date": "2026-12-04",
   "btc_date": "2026-12-04",
-  "vix_intraday": "12:25",
+  "vix_intraday": "13:55",
   "vix_date": "2026-12-04",
   "nikkei_date": "2026-12-04",
   "hsi_date": "2026-12-04",
   "kospi_date": "2026-12-04",
-  "sp500_intraday": "12:25",
+  "sp500_intraday": "13:55",
   "sp500_date": "2026-12-04",
-  "nasdaq_intraday": "12:25",
+  "nasdaq_intraday": "13:55",
   "nasdaq_date": "2026-12-04",
-  "dji_intraday": "12:25",
+  "dji_intraday": "13:55",
   "dji_date": "2026-12-04",
-  "sox_intraday": "12:25",
+  "sox_intraday": "13:55",
   "sox_date": "2026-12-04",
-  "tsm_intraday": "12:25",
+  "tsm_intraday": "13:55",
   "tsm_date": "2026-12-04",
-  "asx_intraday": "12:25",
+  "asx_intraday": "13:55",
   "asx_date": "2026-12-04",
-  "umc_intraday": "12:25",
+  "umc_intraday": "13:55",
   "umc_date": "2026-12-04",
   "es_fut_date": "2026-12-04",
   "ym_fut_date": "2026-12-04",
@@ -1173,24 +1173,24 @@
     "hi_60d": 49822.55,
     "lo_60d": 36033.29,
     "date": "2026-12-04",
-    "src": "本機 ^TWII.json"
+    "src": "線上 data 分支 raw(本機沒有 ^TWII.json)"
   },
   "taifex_tx_now": {
-    "price": 40850.0,
-    "chg": 0.41,
+    "price": 40665.0,
+    "chg": -0.04,
     "est": false,
     "date": "2026-12-05",
-    "time": "01:25:53",
+    "time": "02:55:58",
     "src": "期交所行情網(盤後)",
     "sess": "night",
     "error": null
   },
-  "jpy": 160.57,
-  "jpy_chg_pct": -0.01,
+  "jpy": 160.61,
+  "jpy_chg_pct": 0.02,
   "jpy_error": null,
-  "jpy_chg_3d": 0.6,
-  "gold_chg_3d": 4.43,
-  "wti_chg_3d": -4.32,
+  "jpy_chg_3d": 0.62,
+  "gold_chg_3d": 4.32,
+  "wti_chg_3d": -3.71,
   "blackswan": {
     "jpy_surge": false,
     "metal_oil_spike": false,
@@ -1211,7 +1211,7 @@
   "twii_close": 40963.46,
   "tw_closed": {
     "src": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule",
-    "fetched": "2026-12-05 01:26",
+    "fetched": "2026-12-05 02:56",
     "years": [
       2027
     ],
@@ -1272,7 +1272,7 @@
       "2027-12-31": "117年中華民國開國紀念日"
     },
     "fetched_by_year": {
-      "2027": "2026-12-05 01:26"
+      "2027": "2026-12-05 02:56"
     }
   },
   "premkt_recent": [
