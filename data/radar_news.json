@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 18:56 UTC",
+  "updated": "2026-12-04 20:06 UTC",
   "count": 15,
   "data": [
     {
@@ -12,7 +12,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "輝達延後財報引發AI類股重挫",
+      "ai_reason": "輝達延後財報致AI類股重挫，台積電ADR跟跌",
       "important": true
     },
     {
@@ -25,7 +25,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "AI龍頭未達標引發美股下跌",
+      "ai_reason": "OpenAI未達財務目標，衝擊AI供應鏈情緒",
       "important": true
     },
     {
@@ -52,7 +52,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利多",
-      "ai_reason": "AI熱潮推升富豪財富，利好半導體",
+      "ai_reason": "AI熱潮推升財富，有利科技股",
       "important": true
     },
     {
@@ -65,7 +65,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "OpenAI未達營收目標，晶片股重挫",
+      "ai_reason": "OpenAI未達營收目標，台積電ADR重挫",
       "important": true
     },
     {
@@ -95,7 +95,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "收購創星強化智慧記憶體技術佈局",
+      "ai_reason": "收購強化智慧記憶體技術佈局",
       "important": true
     },
     {
@@ -108,7 +108,20 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "神盾收購創星電路，強化AI與智慧記憶體布局",
+      "ai_reason": "神盾收購創星，強化AI與記憶體IC設計佈局",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "輸銀三大核心業務穩健成長 明年完成百億增資",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663391",
+      "published_time": "Fri, 04 Dec 2026 20:09:43 +0800",
+      "matched_keywords": [
+        "增資"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "輸銀業務成長，支持出口企業資金需求",
       "important": true
     },
     {
@@ -125,6 +138,20 @@
       "important": true
     },
     {
+      "source_name": "Yahoo 即時財經",
+      "title": "OpenAI財務拉警報？年化營收落後目標兩成　7500億算力支出成重擔",
+      "link": "https://tw.news.yahoo.com/openai%E8%B2%A1%E5%8B%99%E6%8B%89%E8%AD%A6%E5%A0%B1-%E5%B9%B4%E5%8C%96%E7%87%9F%E6%94%B6%E8%90%BD%E5%BE%8C%E7%9B%AE%E6%A8%99%E5%85%A9%E6%88%90-7500%E5%84%84%E7%AE%97%E5%8A%9B%E6%94%AF%E5%87%BA%E6%88%90%E9%87%8D%E6%93%94-191500118.html",
+      "published_time": "Fri, 04 Dec 2026 19:15:00 +0800",
+      "matched_keywords": [
+        "營收",
+        "不如預期"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "OpenAI營收落後且取消上市，AI需求恐降溫",
+      "important": true
+    },
+    {
       "source_name": "中央社財經",
       "title": "雙鴻11月營收年增7成　首度衝破40億大關",
       "link": "https://www.cna.com.tw/news/afe/202612040260.aspx",
@@ -135,7 +162,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "營收創歷史新高，年增逾七成",
+      "ai_reason": "營收年增71%創歷史新高",
       "important": true
     },
     {
@@ -150,7 +177,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "營收創新高，記憶體需求升溫",
+      "ai_reason": "營收創新高，記憶體需求與價格雙升",
       "important": true
     },
     {
@@ -164,7 +191,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利空",
-      "ai_reason": "股價短線急漲，面臨監管抓關風險",
+      "ai_reason": "股價短線急漲，面臨監管調查風險",
       "important": true
     },
     {
@@ -178,34 +205,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "利多",
-      "ai_reason": "先進封裝投產，帶動相關供應鏈需求",
-      "important": true
-    },
-    {
-      "source_name": "中央社財經",
-      "title": "美伊戰爭能源衝擊下 OECD仍上修今年全球經濟成長至3.2%",
-      "link": "https://www.cna.com.tw/news/aopl/202612040252.aspx",
-      "published_time": "Fri, 04 Dec 2026 18:50:58 +0800",
-      "matched_keywords": [
-        "戰爭",
-        "上修"
-      ],
-      "cat": "🌍 地緣管制",
-      "ai_sentiment": "利多",
-      "ai_reason": "全球經濟成長上修，有利外需",
-      "important": true
-    },
-    {
-      "source_name": "自由財經",
-      "title": "千金股高力12/7起打入處置股票  雙鴻、力旺等50檔列注意股",
-      "link": "https://ec.ltn.com.tw/article/breakingnews/5663329",
-      "published_time": "Fri, 04 Dec 2026 18:37:26 +0800",
-      "matched_keywords": [
-        "處置股"
-      ],
-      "cat": "📈 股價異動",
-      "ai_sentiment": "利空",
-      "ai_reason": "高力等7檔股票將被處置，引發市場恐慌",
+      "ai_reason": "先進封裝擴產帶動相關供應鏈需求",
       "important": true
     }
   ]

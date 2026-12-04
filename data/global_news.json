@@ -1,22 +1,31 @@
 {
-  "updated": "2026-12-04 18:56 UTC",
+  "updated": "2026-12-04 20:06 UTC",
   "items": [
+    {
+      "source": "韓股記憶體",
+      "title": "New York loses a shot at ‘thousands of good-paying jobs’ as SK Hynix pulls the plug on a roughly $45B chip project - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXU4SUtveFBLTWlSTExOcTZ2cU1DZ290Z0pMdWtxd1owUktHR1FQVHVjdDRoTmFfY2ZmYXZlTXJjNnRpSW96TGRzSndrQVZXbFl0X3FQQm9xV3NNaFk4emJwMFNnNktXZWcySzBWQ1ZSSk5tQ0dLZ3Brb29PaHlaR2ZyWkZycU5QN05XTmFoNndTVXZlOVE?oc=5",
+      "published": "Fri, 04 Dec 2026 19:25:00 GMT",
+      "title_zh": "SK海力士撤資450億美元紐約晶片案",
+      "impact": "顯示美國半導體投資放緩，可能影響台系供應鏈訂單預期。",
+      "impact_level": "bearish"
+    },
+    {
+      "source": "Huang Nvidia",
+      "title": "6 takeaways from the Senate’s fiery hearing with Nvidia CEO Jensen Huang - NBC News",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPa3JfR2FFLVN4ZXk4ZkdSNTZ5ZmNHdlhKSENsOHlWY2xSNV9SNkEzN3pZSnFFTW95NDAwMUJuTUc2eUZINjUyem04cEtGX2kzT0Z5b19xeC1OVzlrWjhQaDJyMExnTDNDcTNaNURFYTB1Z2R1SVlWVGZmaHRWOXIzUVdzWkQ2emF3QWlSOUs1TWZRTkhVaVNUeExnbw?oc=5",
+      "published": "Fri, 04 Dec 2026 19:15:00 GMT",
+      "title_zh": "參院聽證會：黃仁勳回應六大焦點",
+      "impact": "若聽證會未引發實質監管風險，市場將視為利空出盡，對台積電等供",
+      "impact_level": "bullish"
+    },
     {
       "source": "📊 巨頭財報",
       "title": "A 64-Year-Old Who Bought 1,000 Micron Shares at $234 Just Watched a Report on OpenAI's Revenue Send It Down 5%. Here's What's Left of His $493,000 Gain - 24/7 Wall St.",
       "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxQOE5vaGx6RWJ1Si04Y1V4b0ZLNlhDRDRpSkUzRGRMSDNUSFl3RUdGclJNcVNVUm9kN3llSE1yYmhaV2F1MDR4RHFxLXJteG1KQnlqbWl2MTVEU2QwVmY0d3psRmRPT2xCX3VRX1B3cWdVaDBwMi1QTzJncTMzeEd1TWs5RFpJX0pYVnJQbm9CdF9vaWNkTEFJcjRPSWVnbEI3WUFESWVsR1c4dllqZ2ROb1FTeGR0ZGRCZWNJaXNUenNrOHdfbGwxUmdQeEVzc2oyX0JhRTNDeFN0cGZnMnp0SU42QXlYcVYxekRjVXlRbVk5ajVFN000LUotNm02d01rS3owdHdDWThGWVNjeGNyRmtNY2k?oc=5",
       "published": "Fri, 04 Dec 2026 18:52:00 GMT",
-      "title_zh": "美光股價跌5%，64歲買家獲利49.3萬美元",
-      "impact": "美光股價下跌可能拖累台積電等供應鏈股價，對台股構成利空。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "🌍 油價航運",
-      "title": "US strikes second Iranian sea drone trying to lay mines in Strait of Hormuz: CENTCOM - KATU",
-      "url": "https://news.google.com/rss/articles/CBMijANBVV95cUxPY0E4SHREa1JudzRfanJyT1FLcy1pX3JKWmZTbEJ2VWlLNGRJYTRpZFhUVTlGRURGc0dvSzc2NUFlV3FFX2JLcjRuZW5oZjdNNUl4dFVTVGUzOWFtczlyQUNVdl9RRGwxcDhfTzVaSFN1YVNUajg1cGNVQUc3Rnl5UVZDWVptSHdVMnY2N091X2Vna0haM0lFSElnMzcwekJsQkhwRW5TSE5sVnZ6QUFlTWFILWpGY0JSamN4YU5aZnBNcWJIRVoyRU11aHNCV1pBZ2ppYzNhMkhYdk5HZG1GN0VhZDRidTNzU0UxSm9JcGFMakJzUWI1T0FnSVoxbmlmd25Ja0pUeHVpSlRUY0s2NjRfNE1yb0h6d1lkR2dtZnhibmNtSFV6b0Q1WVctMG9YOURrZUdmU1BkLWs2QUg5MzRJZ0l5NmVCcG5pdGZ3UWswNlRxRUNmekVPX1NFWTZ5azAtWlQ5THJuS2FBYlp1am0zblZyMW85bEpsWmE0UnJBVGt6MW45WlFhN2g?oc=5",
-      "published": "Fri, 04 Dec 2026 18:43:35 GMT",
-      "title_zh": "美軍擊毀霍爾木茲海峽第二艘伊朗水雷無人機",
-      "impact": "中東局勢升級推升油價與避險情緒，利空台股。",
+      "title_zh": "美光股價跌5% 64歲買家獲利49.3萬美元",
+      "impact": "美光股價下跌反映市場對AI營收的擔憂，可能拖累台積電等相關供",
       "impact_level": "bearish"
     },
     {
@@ -24,8 +33,8 @@
       "title": "West Lafayette lawsuits over SK hynix rezoning dismissed - WLFI",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQU3lXaW1BUWQ5dUE1LUpmRWNMbHJacFFDcmxqVEVZMmlyYnQtUnVTdm1HYjAyLUZZYmlpR1JNbXFERnpLSG9BenlNY3h5b0ltWmpFQzcxUFhrWDZHcTRYeTNwSjNYT1Q2N01Bd1R2bDVrdzRHY0VMdW1UZG5NcW9sdk9udTVvb1gxd0ZqNmJ4dFBZSFXSAacBQVVfeXFMTTB1ZjZPdVl2aGdjLXZxS1hJeDNEZ05GeFdqNE9LMHk0REFZbTZ2SkVNaVZ5ZVZaUUZOMTBKa3lRajhvWmtJU2FPOUxVMGM2V0tNM2xQZVRnbnhVckdoQk04SlVvdUFtV215czAzQkZBb2luZkVva3R5Q09ZQkExVlJQb29sNlFadTJ1Z1Y0YVotdGVxQmtlNFFFREYyZWdpdkdtdWF3WnM?oc=5",
       "published": "Fri, 04 Dec 2026 18:34:00 GMT",
-      "title_zh": "SK海力士西拉法葉區劃訴訟遭駁回",
-      "impact": "訴訟解除可能加速SK海力士美國建廠進度，利好半導體供應鏈。",
+      "title_zh": "SK海力士西拉法葉區變更訴訟遭駁回",
+      "impact": "訴訟解除有助於穩定SK海力士的營運預期，對台供應鏈情緒正面。",
       "impact_level": "bullish"
     },
     {
@@ -33,7 +42,7 @@
       "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
       "url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
       "published": "Fri, 04 Dec 2026 18:33:59 GMT",
-      "title_zh": "Nvidia股價暴跌 美股因AI疑慮下滑",
+      "title_zh": "Nvidia股價重挫 美股因AI疑慮下跌",
       "impact": "Nvidia作為台積電最大客戶，其股價下跌可能引發市場對AI",
       "impact_level": "bearish"
     },
@@ -42,26 +51,26 @@
       "title": "Oracle AI Agent Memory and NVIDIA OpenShell for Multi-Agent Workflows - Oracle Blogs",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNzdSLXlGUmpJeDZyZVVSSjN1elFHUHhyb08yOWtaRkhTcUNCUUNabXc2b0lIZVJSNE50alZYR0lOOEhvT3pvR05UYW12cUVERC0zZnBGQlhqa182SlNSUXh3dng1UDVwWnlYUVBrcWZJOENhSFk5U2hMLXFhOE56Z3dOWVRjd2UtUzdIU0ItQkx6X0ZicEFZdk9PcmRjc2tBMDJzR3lB?oc=5",
       "published": "Fri, 04 Dec 2026 18:25:02 GMT",
-      "title_zh": "Oracle AI代理記憶與NVIDIA多代理工作流",
-      "impact": "強化AI基礎設施合作，利好相關科技股。",
+      "title_zh": "Oracle AI記憶與NVIDIA多代理工作流",
+      "impact": "強化AI基礎設施生態，利好相關概念股。",
       "impact_level": "bullish"
     },
     {
-      "source": "📊 巨頭財報",
-      "title": "Should You Forget Nvidia and Buy These 3 AI Semiconductor Stocks Instead? - Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQl9PZmhwMk93VWlES19mMjhSV0FzOVhlcGNrWXhqWTFWekIwUXhPbXNXOVZOMHFxeENPZFdPOUpoRUZJZEIwYWJZalktQjlTV1BYMzRJS3pwN09hWXJwWi03WHRTV1hLNTlDeEdLZ0NCSFFvSUZ5c205MjJIeGZNUnJ2bWtKZDItMk9jZVJUUmdBSThMRXpjNzJ2dnNHVDRJYTRFMGptMA?oc=5",
-      "published": "Fri, 04 Dec 2026 18:14:00 GMT",
-      "title_zh": "別買輝達，改買這3檔AI晶片股",
-      "impact": "市場資金可能從輝達轉向其他AI晶片股，對台股的影響中性。",
-      "impact_level": "neutral"
+      "source": "🔥 停產事故",
+      "title": "Blast at Russia's main nuclear research center kills 5 employees - DW.com",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQc3d2bTdOdkluS3BacDlvbXcxblo1czZ1NjQzTk5sMkhMNmRreUtpOGpiTkNKdUt6WnBZMlY4ZFp2UGpuR0ZoLXFZb1NxTEYyMG1hTVB2cVBLUTVfUXBxNXp5cnZIMG5tRGdtQ3hwOGhiclNvcGoxVmw3U1FkeDZZRjhpTDBhWllXeVNLblFteG1aM2Y0bld3dXg4VdIBmwFBVV95cUxORkd3RnFQTGJyckpwQ3B6cHdiT1RTOGpCUHlIQTVfdG0wLUM1cjhyU3VyVjhfN3BFc2d1d1ZUMURPUGlwcGJnWms4eUtSV1RsLW40VnNTS01oLXVKU0ZmY0llUjVlZ1VIck5nQ21ZSzVyd19IMFA4dWJMaC14c2RsSnBUUE9OamJZLW44V2xDd0tYLTVDY2ctM056dw?oc=5",
+      "published": "Fri, 04 Dec 2026 18:22:30 GMT",
+      "title_zh": "俄核研中心爆炸致5死",
+      "impact": "地緣政治風險升高引發市場避險情緒，利空台股。",
+      "impact_level": "bearish"
     },
     {
       "source": "📊 巨頭財報",
       "title": "Earnings Calendar Spotlight On SailPoint As Security Software Stocks Shine - Investor's Business Daily",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSUt4LTRCdlVQdjNqekFyWnZocHlmc1B0QmtoU2VhTklWRHFBcmtYVlU5bDUyTnM2REZnUjlMRi01MGhteDNaeXhhYlk0YktUbUZlejl3d1pLUFNudThWVnNMV1NyRXFBS2JjbDVfY3FOY1pqZHRyVzlnZG40UDhoU2hqbVdiNHRIaGs0MWxLeWx1ZzJCRDBQRE5BOXBnZzQtTDNRQ3dQNk85ekZ0VEZLMkwtcw?oc=5",
       "published": "Fri, 04 Dec 2026 17:55:00 GMT",
-      "title_zh": "資安股亮眼，SailPoint財報受矚",
-      "impact": "資安軟體板塊走強並聚焦SailPoint財報，顯示市場對該領",
+      "title_zh": "SailPoint財報受矚目 資安軟體股表現亮眼",
+      "impact": "資安軟體股表現亮眼，可能帶動相關科技股情緒，對台股科技類股有",
       "impact_level": "bullish"
     },
     {
@@ -69,26 +78,17 @@
       "title": "Elon Musk Loses $37 Billion Friday As Tesla And SpaceX Shares Slide - Forbes",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUS1tQm90OUktUGxXQ1lEUHNIZ3l1SG15QnEwWWd6OE9ZalIzdDdCV0tZWmNNLVNNUUxzRExSV1NWRl9DODMxSU5FajZmRkRiZW96V1YyS0VPMW8tbVVCa2lXem9RZTNUR2k3aDUtdFF6YjZyT2hMXzZfczdrbWJldlFMc2ZXRnVHRmVsc3ZaSkxCbnB1bGx4Ym1SSF9Nc3NsTl9neUtjcE1VRUgxZ1pBalBwWW5rdU9LU2YzQg?oc=5",
       "published": "Fri, 04 Dec 2026 17:49:43 GMT",
-      "title_zh": "馬斯克週五蒸發370億美元",
-      "impact": "科技股領頭羊特斯拉股價下跌，可能引發市場對科技成長股的避險情",
+      "title_zh": "馬斯克週五資產蒸發370億美元",
+      "impact": "科技巨頭財報疲弱引發市場對成長股估值擔憂，利空台積電等相關供",
       "impact_level": "bearish"
     },
     {
-      "source": "🏢 雲端巨頭",
-      "title": "Google data center developer eyes Augusta Township for another project - Planet Detroit",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNMWc5WXJKX3Nub0FTSEZVa052RXR5N1kyNkV4QmRhb25TUXgxa2NtUW44UzQ2RjFBbHY4NU5uT1BuQjVvTllpZTFUWjg5QVQ4MVkyeTE3V1loQ0lxZ0pNTUZjYVdXRUVsdlVkZ096MFE2TUlMTHdmRjdTODlNWldBemYtZnNoVHNhc2xubTMyLWRpQQ?oc=5",
-      "published": "Fri, 04 Dec 2026 17:29:50 GMT",
-      "title_zh": "谷歌數據中心開發商擬在奧古斯塔鎮再建項目",
-      "impact": "顯示AI基礎設施需求持續強勁，利好相關科技硬體供應鏈。",
-      "impact_level": "bullish"
-    },
-    {
-      "source": "🌍 油價航運",
-      "title": "Banks Hike Oil Price Forecasts on Prolonged Gulf Disruptions - EnergyNow.com",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNkJCUnJ0UGhBRDNCcWRtN1QzR2h5eEl4TEoxWGVaaVowMXA5NWxtM19jYnA5OUtYanNlZTloLUM2VFZTenhiazU5M1VjWU1vM2JXVTM4bUd6NG9FMnlQMWlDRVpWalJIQTY0V2c0QS1KeWdtQVFHa184aW56NEdGMWdPNi1kLUM5eW1YU0xJLU83ZkFWd1E?oc=5",
-      "published": "Fri, 04 Dec 2026 17:26:33 GMT",
-      "title_zh": "銀行上調油價預測 海灣中斷延宕",
-      "impact": "油價預期上調推升通膨與能源成本，利空台股整體表現。",
+      "source": "📊 巨頭財報",
+      "title": "Why Nvidia Stock Just Dropped Again - Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1NN3pOejdnay0tS21scFotZnpBRjBSdll0NVJrNjUyTjJNUGNVQWNMalBwVWZHMEhYMzQza1hualRjRFdWUEF6OWhCUldfblNDRkNVMnBsQzVhS0JUR0ItbU9lekFpbVNJZUdZMHJiRHpPaWpOWWc?oc=5",
+      "published": "Fri, 04 Dec 2026 17:45:00 GMT",
+      "title_zh": "輝達股價再度下跌",
+      "impact": "作為台積電最大客戶，輝達股價下跌可能引發市場對AI晶片需求疲",
       "impact_level": "bearish"
     }
   ]
