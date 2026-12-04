@@ -18,7 +18,8 @@
     "ts": "07/13 10:32",
     "idx": { "txf": {"p":23150,"c":0.85,"v":12345}, "mxf": {...},
              "twii": {"p":40388.1,"c":1.73}, "twoii": {...} },   # 📈 V82.0.9 現貨加權 / 櫃買(盤前模式沒有)
-    "data": { "2330": {"p":1085.0,"c":1.2,"v":18342}, ... }   # p=價 c=漲跌% v=量
+    "data": { "2330": {"p":1085.0,"c":1.2,"v":18342}, ... },  # p=價 c=漲跌% v=量
+    "dd": "2026-12-04"   # 📅 V82.8.1 資料是哪一天的(每檔最後成交日期最多的那天;算不出來就沒有這欄)
   }
 
 ⚠️ 本檔在無網路/無憑證 sandbox 無法實測;請在 GitHub Actions(有 Secrets)Run 看 log 驗證。
@@ -42,17 +43,60 @@ PRE_START_MIN = 8 * 60 + 30
 PRE_END_MIN = 9 * 60
 
 
-def _is_premarket():
+def _is_premarket(now=None):
     """台北平日 08:30~09:00 = 期貨已開、現貨未開。
     ⚠️ 排程延遲到 09:00 之後才跑 → 自動走一般模式(那時現貨已開,全市場掃是對的)。"""
-    n = datetime.now(TW)
+    n = now or datetime.now(TW)
     if n.weekday() >= 5:
         return False
     return PRE_START_MIN <= (n.hour * 60 + n.minute) < PRE_END_MIN
 
 
+def _too_early(now=None):
+    """台北平日 08:30 以前 = 現貨與期貨日盤都還沒開 → 快照抓到的全是**昨天的值**。
+    🚨 V82.8.1 Cloudflare Worker 台北 08:00 就叫醒這支(workflow 首輪無條件跑一次)→ 以前照樣寫 live_quotes.json:
+       內容是昨天收盤 + 昨天的漲跌,時間戳卻是今天 08:02 → App 把昨天收盤當成今天的現價、整個早上不動
+       (使用者 12/04「最近怎麼不太跳動現價」)。⛔ 這段時間一個檔都不寫;週末手動測試照常跑。"""
+    n = now or datetime.now(TW)
+    if n.weekday() >= 5:
+        return False
+    return (n.hour * 60 + n.minute) < PRE_START_MIN
+
+
 def _now_str():
     return datetime.now(TW).strftime('%m/%d %H:%M')
+
+
+def _ts_day(st):
+    """Shioaji 快照的 `ts` → 'YYYY-MM-DD'(拿不到回 None)。
+    `ts` = 台北牆上時間當成 UTC 的奈秒(stock_futures_night.json 的 `st` 實測:夜盤 05:00 收盤 → 04:59:57、
+    日盤 13:45 收 → 13:44:20)。台北 08:00 以後不管當 UTC 或 +8 解讀都是同一天 → 只取日期。"""
+    try:
+        v = float(st)
+        if not (v > 0):
+            return None
+        return datetime.fromtimestamp(v / 1e9, tz=timezone.utc).strftime('%Y-%m-%d')
+    except Exception:
+        return None
+
+
+def _data_day(days, now=None):
+    """每檔最後成交的日期 → 這份快照的「資料是哪一天的」(`dd`;出現最多的那天,同票取晚的)。
+    🚨 V82.8.1 寫入時間是今天、內容是上一個交易日(12/04 08:02 那份 / 放假日 / 週末手動跑)→ App 看 `dd` 擋掉。
+    ⛔ 離今天超過 10 天或在明天以後的日期不算(單位萬一變了,寧可不寫 dd —— App 只會退回看寫入時間,⛔ 不會把好的擋掉)。"""
+    n = (now or datetime.now(TW)).date()
+    lo, hi = n - timedelta(days=10), n + timedelta(days=1)
+    cnt = {}
+    for d in days:
+        try:
+            x = datetime.strptime(str(d), '%Y-%m-%d').date()
+        except Exception:
+            continue
+        if lo <= x <= hi:
+            cnt[str(d)] = cnt.get(str(d), 0) + 1
+    if not cnt:
+        return None
+    return max(cnt.items(), key=lambda kv: (kv[1], kv[0]))[0]
 
 
 def _snap_num(snap, *names):
@@ -175,6 +219,9 @@ def _usage_line(api, tag=''):
 
 
 def main():
+    if _too_early():
+        print(f'⏰ 台北 {_now_str()}:08:30 以前現貨與期貨日盤都還沒開,抓到的會是昨天的值 → 這一輪不產出任何檔(等 08:45 的迴圈)')
+        return
     key = os.environ.get('SHIOAJI_API_KEY', '').strip()
     sec = os.environ.get('SHIOAJI_SECRET_KEY', '').strip()
     if not key or not sec:
@@ -237,6 +284,7 @@ def main():
     print(f'📋 股票/ETF 合約 {len(stock_contracts)} 檔(已濾除權證/ETN),批次抓快照中…')
 
     data = {}
+    days = []          # 📅 V82.8.1 每檔最後成交的日期 → `dd`
     B = 400
     for i in range(0, len(stock_contracts), B):
         batch = stock_contracts[i:i + B]
@@ -277,9 +325,14 @@ def main():
                             rec['amp'] = round((float(hi) - float(lo)) / pc * 100, 1)
                     except Exception: pass
                 data[str(code)] = rec
+                days.append(_ts_day(_snap_num(snap, 'ts')))
             except Exception:
                 continue
     print(f'✅ 股票快照 {len(data)} 檔')
+    dd = _data_day(days)
+    _today = datetime.now(TW).strftime('%Y-%m-%d')
+    print(f'📅 資料日期 dd={dd}({sum(1 for d in days if d == dd)}/{len(days)} 檔的最後成交在這天)'
+          + ('' if dd in (None, _today) else f' ⚠️ 不是今天 {_today}(休市或還沒開盤)→ App 會用收盤價、⛔ 當成今天的現價'))
     if not data:
         _usage_line(api, '(快照 0 檔時)')
 
@@ -310,10 +363,48 @@ def main():
         'idx': idx,
         'data': data,
     }
+    if dd:
+        payload['dd'] = dd   # 📅 V82.8.1 資料是哪一天的(App `_liveFresh` 要它等於今天)
     with open('live_quotes.json', 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
     print(f'✅ 全市場即時快照完成:{len(data)} 檔股票 + 台指期 {len(idx)} → live_quotes.json')
 
 
+def _selftest():
+    ok = bad = 0
+
+    def T(c, m):
+        nonlocal ok, bad
+        if c:
+            ok += 1
+        else:
+            bad += 1
+            print('❌', m)
+    thu = lambda hh, mm: datetime(2026, 12, 3, hh, mm, tzinfo=TW)    # 2026-12-03 星期四
+    sat = lambda hh, mm: datetime(2026, 12, 5, hh, mm, tzinfo=TW)    # 2026-12-05 星期六
+    T(thu(8, 2).weekday() == 3 and sat(8, 2).weekday() == 5, '前提:12/03 星期四、12/05 星期六')
+    T(_too_early(thu(8, 2)) and not _is_premarket(thu(8, 2)), '08:02(Worker 叫醒那一輪)= 太早 → 不寫任何檔')
+    T(_too_early(thu(8, 29)), '08:29 還是太早')
+    T(not _too_early(thu(8, 30)) and _is_premarket(thu(8, 30)), '08:30 = 盤前模式(只抓期貨、只寫 live_index.json)')
+    T(_is_premarket(thu(8, 59)) and not _too_early(thu(8, 59)), '08:59 還是盤前')
+    T(not _too_early(thu(9, 0)) and not _is_premarket(thu(9, 0)), '09:00 = 一般模式(全市場快照)')
+    T(not _too_early(thu(15, 0)) and not _is_premarket(thu(15, 0)), '15:00 盤後手動測試照常跑')
+    T(not _too_early(sat(8, 2)) and not _is_premarket(sat(8, 2)), '週末手動測試照常跑(⛔ 擋)')
+    # 📅 dd:資料是哪一天的(ts 照 stock_futures_night.json 實測的形狀:台北牆上時間當 UTC 的奈秒)
+    T(_ts_day(1796360397030000000) == '2026-12-04', 'ts 1796360397030000000(夜盤 04:59:57)→ 2026-12-04')
+    T(_ts_day(1796305460629000000) == '2026-12-03', 'ts 1796305460629000000(日盤 13:44:20)→ 2026-12-03')
+    T(_ts_day(None) is None and _ts_day(0) is None and _ts_day('x') is None, 'ts 拿不到 → None(⛔ 猜)')
+    fri = datetime(2026, 12, 4, 10, 0, tzinfo=TW)
+    T(_data_day(['2026-12-04'] * 5 + ['2026-12-03'] * 2, fri) == '2026-12-04', '多數是今天 → dd = 今天')
+    T(_data_day(['2026-12-03'] * 7, fri) == '2026-12-03', '08:02 那份(全是昨天收盤)→ dd = 昨天 → App 擋掉')
+    T(_data_day(['2026-12-03', '2026-12-04'], fri) == '2026-12-04', '同票取晚的(⛔ 把好的擋掉)')
+    T(_data_day([_ts_day(1796305460), None, None], fri) is None, '單位變了(秒不是奈秒 → 1970 年)→ 不寫 dd(⛔ 擋掉好的)')
+    T(_data_day([], fri) is None and _data_day(['2026-12-06'] * 3, fri) is None, '沒有 / 明天以後 → 不寫 dd')
+    print(f'selftest:{ok} 過 / {bad} 失敗')
+    return 1 if bad else 0
+
+
 if __name__ == '__main__':
+    if '--selftest' in sys.argv:
+        sys.exit(_selftest())
     main()

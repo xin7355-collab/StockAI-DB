@@ -44,7 +44,7 @@ const R = await page.evaluate(async () => {
     const realWin = app._preOpenFutWindow;
     // ⚠️ V78.1.2 V77.0.4 起 `_liveIdx` 要「今天的快照」才讀(`_liveFresh` 看 `_liveUpdated`)——
     //   舊測資沒蓋時間戳 → 每個情境都退回去抓網路(沙箱連不到)→ 整條不顯 = 7 條假紅燈。
-    app._liveUpdated = new Date().toISOString();
+    app._liveUpdated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()) + 'T10:30:00+08:00';   // ⚠️ V82.8.1 快照要「今天、09:00 以後寫的」才算數 → ⛔ 用現在時間(台北 09:00 前跑會假紅)
     // 真實時間窗函式:直接驗它對各種時刻的判斷(⛔ 不改系統時間)
     out.winFnSrc = String(realWin);
 

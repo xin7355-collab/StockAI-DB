@@ -108,7 +108,7 @@ const R = await page.evaluate(async () => {
     out.nameTwoLayer = !!nmEl && nmEl.children.length === 2 && /測試三/.test(nmEl.children[0].innerText) && nmEl.children[1].innerText.trim() === '1003' && nmEl.children[1].getBoundingClientRect().top > nmEl.children[0].getBoundingClientRect().top;
     out.rebNote = host.querySelector('[data-leaderrebnote]')?.innerText || '';
     // 即時快照是今天的 → 現價用快照、今天欄用快照漲跌、換倉價後面的 % 跟著現價算
-    app._liveQuotes = { '1003': { p: 120, c: 2.5 } }; app._liveUpdated = new Date().toISOString();
+    app._liveQuotes = { '1003': { p: 120, c: 2.5 } }; app._liveUpdated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()) + 'T10:30:00+08:00';   // ⚠️ V82.8.1 快照要「今天、09:00 以後寫的」才算數 → ⛔ 用現在時間(台北 09:00 前跑會假紅)
     host.innerHTML = await app._leaderDeckHtml();
     const r3 = host.querySelector('[data-leaderrow="1003"]');
     out.live = { c: r3.querySelector('[data-leaderclose]').textContent, flag: r3.querySelector('[data-leaderclose]').dataset.leaderlive, reb: r3.querySelector('[data-leaderreb]').innerText, lqr: r3.querySelector('[data-lqr]').innerText, txt: r3.innerText };

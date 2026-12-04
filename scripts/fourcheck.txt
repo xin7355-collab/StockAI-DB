@@ -266,6 +266,9 @@ python3 scripts/test_free_fund.py
 node scripts/test_dtlab.mjs
 node scripts/test_deckbuytbl.mjs
 node scripts/test_deckshow.mjs
+node scripts/test_invprice.mjs
+python3 live_snapshot_miner.py --selftest
+node scripts/test_livefresh.mjs
 node scripts/test_lugap.mjs
 node scripts/test_leadtiming.mjs
 node scripts/test_leadheld.mjs

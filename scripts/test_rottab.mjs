@@ -188,7 +188,7 @@ const lv = await pl.evaluate(async () => {
     // 每一檔給一個固定的假漲跌(代號雜湊),價格 = 100
     const h = s => { let x = 0; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) % 1000; return +((x / 100) - 5).toFixed(2); };
     app._liveQuotes = Object.fromEntries(syms.map(s => [s, { p: 100, c: h(s), v: 1 }]));
-    app._liveUpdated = new Date().toISOString(); app._liveTs = '10:30';
+    app._liveUpdated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()) + 'T10:30:00+08:00'; app._liveTs = '10:30';   // ⚠️ V82.8.1 快照要「今天、09:00 以後寫的」才算數 → ⛔ 用現在時間(台北 09:00 前跑會假紅)
     app._clOpenK = null; app._renderConceptLive();
     const md = a => { const b = a.slice().sort((p, q) => p - q); const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
     const truth = [...S.tmem.entries()].map(([k, m]) => { const cs = m.map(x => h(x[0])); return { k, med: md(cs), up: cs.filter(c => c > 0).length, dn: cs.filter(c => c < 0).length, n: cs.length }; })

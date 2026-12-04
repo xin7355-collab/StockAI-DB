@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V82.8.0 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V82.8.1 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -922,7 +922,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.8.0</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.8.1</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -3351,6 +3351,8 @@
                             <span id="invCostBasis" class="text-[10px] font-bold font-mono text-gray-500">成本 --</span>
                         </div>
                     </div>
+                    <!-- 💹 V82.8.1 現價是哪來、幾點的(_invSrcPaint;使用者 12/04「最近怎麼不太跳動現價」—— 以前看不出現價其實是昨天收盤;⛔ 另開卡) -->
+                    <div id="invPriceSrc" data-invsrc class="hidden text-[10px] text-gray-500 mt-1 text-center leading-snug"></div>
                     <!-- 📊 本週持股賺賠拆成「大盤帶動 / 個股自己」(_invWeekAttrFill 背景算好才填;⛔ 另開一張卡 —— 併進這張統計卡) -->
                     <div id="invWeekAttr" class="hidden mt-1.5 pt-1.5 border-t border-[#21262d]"></div>
                 </div>
@@ -9079,10 +9081,13 @@ ${list}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V82.8.0',
+    _APP_VERSION: 'V82.8.1',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V82.8.1', d: [
+            '🔧 庫存的現價開盤後會跟著更新了:以前早上有時一直停在昨天收盤,今天漲跌也算錯(例如一天跌超過 10%);現在盤中至少每 5 分鐘更新一次(設定裡填富果金鑰會即時跳),庫存頁上面多一行小字,寫現價是幾點的、從哪裡來;還沒開盤或放假時會寫「現價是哪一天的收盤」',
+        ], dt: '2026-12-04' },
         { v: 'V82.8.0', d: [
             '🔧 換過策略之後,決策台「今天可以買的」「大跌撿便宜」這幾塊可能被藏起來、看不到推薦股票 → 修好了,被藏起來的會恢復顯示(想收起來的,設定裡再關一次)',
         ], dt: '2026-12-03' },
@@ -9387,10 +9392,6 @@ ${list}
             '📅 新專欄「星期五大跌」:大盤星期五跌很多,下一個交易日通常還比較弱,不用急著撿;另外一篇「大盤大漲那天」:很會跳的股票隔天比較容易繼續走,穩的股票沒差',
             '🗓️ 「星期一容易跌」是誤會:平常的星期一跟別天差不多,只是偶爾會重摔;真正要留意的是「星期五大跌之後的那個星期一」',
         ], dt: '2026-11-03' },
-        { v: 'V80.2.2', d: [
-            '🗽 川普那一格:他寫「300 BILLION」這種大數字的發文,翻成「3,000 億」不會再被當成數字對不上而改顯示英文(之前這樣被擋的,會自動再翻一次)',
-            '👆 手機上個股頁最上面那排(返回、🤖、搜尋股名、☆ 加自選、🔔 到價提醒)和觀察抽屜 🗡️,手指點得到的範圍放大到 44×44,比較不會點錯;桌機不變',
-        ], dt: '2026-11-02' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
     _verCmp(a, b) { const A = this._verTuple(a), B = this._verTuple(b); for (let i = 0; i < 3; i++) { if (A[i] !== B[i]) return A[i] - B[i]; } return 0; },
@@ -50711,6 +50712,8 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
         const cur = Number(item.currentPrice);
         if (cur > 0 && Math.abs(price - cur) / cur > 0.15) return;
         item.currentPrice = price;
+        // 💹 V82.8.1 WebSocket 的一筆成交 = 今天富果的價(標日期 + 時間 → 15 秒快照輪詢⛔ 拿比較舊的快照蓋掉它)
+        item.priceD = this._invToday(); item.priceSrc = 'fugle'; item.priceTs = Date.now();
         // 節流:多個 tick 合併到下一個動畫影格才刷 DOM(最多 ~60fps,局部只改變動格,省效能不亂跳)
         if (!this._invWsRaf && typeof requestAnimationFrame === 'function') {
             this._invWsRaf = requestAnimationFrame(() => { this._invWsRaf = null; try { this._updateInvCells(); } catch (_) {} });
@@ -50726,9 +50729,110 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
         } catch (_) {}
     },
 
+    // 💹 V82.8.1 庫存現價的「今天」= 台北日曆日(報價日期 / 參考價日期都跟它比)
+    _invToday() { try { return this._tpeMinutes().ymd; } catch (_) { return this.getTodayStr().replace(/\//g, '-'); } },
+    // 💹 V82.8.1 參考價(平盤價)對到跳動單位:個股 `_tickOf`;ETF 50 元以下 0.01、以上 0.05(快照的漲跌 % 只到小數 2 位,反推會差一點點)
+    _refTick(sym, v) {
+        const x = +v;
+        if (!(x > 0) || !isFinite(x)) return null;
+        const t = this._isEtfSym(sym) ? (x < 50 ? 0.01 : 0.05) : this._tickOf(x);
+        return +(Math.round(x / t) * t).toFixed(2);
+    },
+    // 💹 V82.8.1 一筆「今天的」報價寫進庫存那一檔 —— 快照 / 富果 / 備用報價三條路共用(⛔ 各寫一套)
+    //   現價 + 今天的參考價 + 兩個日期 + 來源 + 時間。參考價沒有(快照沒有漲跌 %)→ 只換現價,昨收交給 K 線
+    _invSetQuote(item, q) {
+        item.currentPrice = q.p;
+        if (q.ref > 0) { item.prevCloseLive = q.ref; item.prevCloseD = q.d; }
+        item.priceD = q.d; item.priceSrc = q.src; item.priceTs = q.ts || 0;
+    },
+    // 📸 V82.8.1 今天的全市場快照 → 這一檔(refreshInventoryPrices 與 15 秒快照輪詢共用)。
+    //   回 true = 這一檔有「今天、而且不比快照舊」的價(套上了,或手上的富果價比快照新 → ⛔ 再去打備用報價)。
+    //   參考價 = 快照價 ÷ (1 + 漲跌%),對到跳動單位。⛔ 富果今天的報價(REST / WebSocket)比這份快照新 → 不蓋
+    _invApplySnap(item) {
+        if (!item || !item.symbol) return false;
+        const lq = this._liveQuote(item.symbol);
+        if (!lq || !(+lq.p > 0)) return false;
+        const today = this._invToday(), at = Date.parse(this._liveUpdated) || 0;
+        if (item.priceD === today && item.priceSrc === 'fugle' && (+item.priceTs || 0) > at) return true;
+        const c = (lq.c != null && lq.c !== '' && isFinite(+lq.c) && +lq.c > -100) ? +lq.c : null;
+        const ref = c != null ? this._refTick(item.symbol, +lq.p / (1 + c / 100)) : null;
+        this._invSetQuote(item, { p: +lq.p, ref, d: today, src: 'snap', ts: at });
+        return true;
+    },
+    // 🌅 V82.8.1 今天還沒有任何報價(盤前 / 休市 / 全部抓不到)→ 現價 = 最新一天的收盤(K 線最後一根 / 報價商帶的舊日期報價,日期新的贏)
+    //   ⛔ 以前照留「上次存的現價」→ 那可能是好幾天前盤中的某一筆
+    _invUseClose(item, extra) {
+        const today = this._invToday(), cand = [];
+        const kl = this._invKlineCache && this._invKlineCache[item.symbol];
+        const lb = Array.isArray(kl) && kl.length ? kl[kl.length - 1] : null;
+        if (lb && +lb.close > 0) cand.push({ d: String(lb.date || lb.t || '').slice(0, 10).replace(/\//g, '-'), p: +lb.close });
+        (extra || []).forEach(x => { if (x && x.d && +x.p > 0) cand.push({ d: x.d, p: +x.p }); });
+        let best = null;
+        for (const c of cand) if (/^\d{4}-\d{2}-\d{2}$/.test(c.d) && c.d <= today && (!best || c.d > best.d)) best = c;
+        if (!best) return false;
+        item.currentPrice = best.p; item.priceD = best.d; item.priceSrc = 'close'; item.priceTs = 0;
+        return true;
+    },
+    // 💹 V82.8.1 庫存頁一行小字:現價是哪來、幾點的(⛔ 另開卡;跟決策台 `_deckLiveNote` 同一套說法:
+    //   富果即時 / 還沒開盤 / 今天休市 / 沒金鑰去哪裡填)。「收盤」那幾種一律寫出是哪一天的收盤(`_dW`)
+    _invSrcText() {
+        const inv = (this.inventory || []).filter(i => i && i.symbol);
+        if (!inv.length) return '';
+        const today = this._invToday(), cnt = { fugle: 0, snap: 0, yahoo: 0, close: 0 };
+        let md = '';
+        for (const it of inv) {
+            const src = (it.priceD === today && /^(fugle|snap|yahoo)$/.test(it.priceSrc || '')) ? it.priceSrc : 'close';
+            cnt[src]++;
+            if (src !== 'close') continue;
+            let d = String(it.priceD || '').slice(0, 10);
+            if (!d) { const kl = this._invKlineCache && this._invKlineCache[it.symbol], lb = Array.isArray(kl) && kl.length ? kl[kl.length - 1] : null; d = lb ? String(lb.date || '').slice(0, 10).replace(/\//g, '-') : ''; }
+            if (d && d > md) md = d;
+        }
+        const mdTxt = md ? `${this._dW(md)} 收盤` : '最近一天的收盤';
+        const keys = ((this._getFugleKeys && this._getFugleKeys()) || []).filter(k => k && String(k).trim()).length;
+        const ph = this._deckStreamPhase(), at = this._liveAt();
+        const hm = at ? `${String(Math.floor(at.min / 60)).padStart(2, '0')}:${String(at.min % 60).padStart(2, '0')}` : '';
+        const rest = (cnt.close && cnt.close < inv.length) ? `;${cnt.close} 檔還是 ${mdTxt}` : '';
+        if (cnt.fugle && cnt.fugle >= cnt.snap) return (ph === 'open' ? '⚡ 現價跟著富果盤中即時跳動' : '✅ 現價 = 今天的價(富果)') + rest;
+        if (cnt.snap) {
+            if (at && at.min >= 13 * 60 + 30) return `✅ 現價 = 今天收盤(全市場快照 ${hm})` + rest;
+            return `⏱️ 現價是 ${hm} 的全市場快照,盤中約 5 分鐘更新一次${keys ? '' : ';到 ⚙️ 設定填富果金鑰就會即時跳'}` + rest;
+        }
+        if (cnt.yahoo) return '⏱️ 現價來自備用報價(可能慢幾分鐘)' + rest;
+        // 全部都是收盤價:週末 / 休市(富果報價全是舊日期,或今天 09:05 以後寫的快照內容是上一個交易日)/ 盤前 / 盤中抓不到
+        const holiday = ph === 'idle' || this._mktClosedToday() || !!(at && at.ymd === today && at.min >= 9 * 60 + 5 && this._liveDD && this._liveDD < today);
+        if (holiday) return `📅 今天休市 → 現價是 ${mdTxt}`;
+        if (ph === 'pre') return `🌅 還沒開盤 → 現價是 ${mdTxt},09:00 開盤後會跳`;
+        if (ph === 'open') return `⏳ 還沒拿到今天的價 → 先顯示 ${mdTxt},會自動再試`;
+        return `⏳ 還沒拿到今天的收盤價 → 先顯示 ${mdTxt}`;
+    },
+    _invSrcPaint() {
+        const el = document.getElementById('invPriceSrc');
+        if (!el) return;
+        let t = '';
+        try { t = this._invSrcText(); } catch (_) { t = ''; }
+        el.textContent = t;
+        el.classList.toggle('hidden', !t);
+    },
+    // 📸 V82.8.1 15 秒快照輪詢(庫存頁開著時)→ 每一檔套上今天的快照,再局部刷新(⛔ 不打任何外部 API)
+    _invSnapTick() {
+        let n = 0;
+        for (const it of (this.inventory || [])) { try { if (this._invApplySnap(it)) n++; } catch (_) {} }
+        if (!this._updateInvCells()) this.renderInventory();
+        return n;
+    },
     async refreshInventoryPrices() {
         // V17.15 — serial for await → Promise.all 並行,5 庫存從 ~10s 降到 ~2s
         //          單檔 fetch 失敗用 catch 不阻塞其他檔(showOK=false 各自獨立)
+        // 💹 V82.8.1 現價只收「今天的」(使用者 12/04 09:31 截圖:現價全是 12/03 收盤、中信金今天 −11.17%):
+        //   ① 今天的全市場快照 → ② 富果(報價日期 = 今天才收,比快照新就蓋過)→ ③ 兩個都沒有才試備用報價(日期也要是今天)
+        //   → ④ 都沒有(盤前 / 休市 / 全失敗):今天稍早拿到的照留,否則現價 = 最新一天的收盤、今天漲跌 = 0
+        //   ⛔ 以前:富果 / 備用報價**不看日期**而且排在快照前面 → 開盤前的報價、轉址代理的舊快取都被當成現價;
+        //      快照只有在兩個都失敗才用;報價商的昨收存進手機沒標日期 → 隔天、隔週還在用
+        // 📸 快照超過 1 分鐘沒讀 → 先讀一次(一個檔 = 全市場、同一個網站,⛔ 不打外部 API;剛開 App 那一輪要先有它才排得出順序)
+        try { if (Date.now() - (this._liveLoadedAt || 0) > 60e3) await this._loadLiveQuotes(); } catch (_) {}
+        const today = this._invToday();
+        const ymd = v => { const d = this._quoteDay(v); return d ? d.replace(/\//g, '-') : ''; };
         await Promise.all((this.inventory || []).map(async (item) => {
             try {
                 // 🐛 V58.3 提速:歷史 K 只在本 session 第一輪抓(朱家泓淘汰法用),之後輪詢只打即時報價
@@ -50739,23 +50843,28 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
                         this._invKlineCache[item.symbol] = data.slice(-30);
                     }
                 }
-                // 📸 V63.2 先用全市場快照當「即時基準」(一次讀全市場,開頁瞬間就有價,不用等 Fugle)
-                const lq = this._liveQuote(item.symbol);
-                if (lq && Number(lq.p) > 0 && !(Number(item.currentPrice) > 0)) item.currentPrice = lq.p;
+                // ① 📸 V63.2 全市場快照(一次讀全市場,開頁瞬間就有今天的價 + 今天的參考價)
+                let live = this._invApplySnap(item);
+                // ② 富果:報價日期是今天才收(開盤前那筆是昨天的)
                 const fugle = await this.fetchFugleData(item.symbol, 15000);
-                if (fugle && Number(fugle.price) > 0) {
-                    item.currentPrice = fugle.price;
-                    if (Number(fugle.prevClose) > 0) item.prevCloseLive = fugle.prevClose;   // 官方昨收,供漲跌幅算(防採礦舊收盤誤判漲停)
-                } else {
-                    // 🐛 V54.x 修:Fugle 無 token / 429 時補 Yahoo 即時報價備援(對齊個股頁的 fetchFugle→Yahoo 鏈),
-                    //    否則庫存頁露出採礦殘留的舊收盤(上櫃股 5483 顯 196.5,即時實際 210.5,與個股頁不一致)
-                    const yq = await this._fetchYahooQuote(item.symbol).catch(() => null);
-                    if (yq && Number(yq.price) > 0) {
-                        item.currentPrice = yq.price;
-                        if (Number(yq.prevClose) > 0) item.prevCloseLive = yq.prevClose;
-                    } else if (lq && Number(lq.p) > 0) {
-                        item.currentPrice = lq.p;   // Fugle+Yahoo 都失敗 → 用快照現價(至少即時,不露採礦舊收盤)
+                const fd = fugle ? ymd(fugle.date) : '';
+                if (fugle && Number(fugle.price) > 0 && fd === today) {
+                    this._invSetQuote(item, { p: +fugle.price, ref: +fugle.prevClose > 0 ? +fugle.prevClose : null, d: today, src: 'fugle',
+                                              ts: (this._fugleCache && this._fugleCache[item.symbol] && this._fugleCache[item.symbol].ts) || Date.now() });
+                    live = true;
+                }
+                // ③ 🐛 V54.x 備用報價(富果沒金鑰 / 429):⛔ 有今天的快照就不打(以前每一輪每一檔都打轉址代理);日期也要是今天
+                let yq = null;
+                if (!live) {
+                    yq = await this._fetchYahooQuote(item.symbol).catch(() => null);
+                    if (yq && Number(yq.price) > 0 && ymd(yq.date) === today) {
+                        this._invSetQuote(item, { p: +yq.price, ref: +yq.prevClose > 0 ? +yq.prevClose : null, d: today, src: 'yahoo', ts: Date.now() });
+                        live = true;
                     }
+                }
+                // ④ 都沒有今天的 → 今天稍早拿到的照留(比收盤新);否則用最新一天的收盤
+                if (!live && item.priceD !== today) {
+                    this._invUseClose(item, [fugle && { d: fd, p: +fugle.price }, yq && { d: ymd(yq.date), p: +yq.price }]);
                 }
             } catch (e) { console.warn(`[refreshInv] ${item.symbol}`, e?.message); }
         }));
@@ -50788,9 +50897,9 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
         const totalPnL = totalVal - totalCost;
         const totalPct = cost > 0 && price > 0 ? ((price - cost) / cost) * 100 : 0;
         const klineArr = this._invKlineCache?.[item.symbol] || [];
+        const _today = this._invToday();   // 💹 V82.8.1 台北日曆日(跟報價 / 參考價的日期同一把尺)
         let prevClose = price, todayChgPct = 0, todayPnL = 0, hasPrev = false;
         if (klineArr.length >= 1) {
-            const _today = this.getTodayStr().replace(/\//g, '-');
             let pc = null;
             for (let i = klineArr.length - 1; i >= 0; i--) {
                 const d = String(klineArr[i].date || klineArr[i].t || '').slice(0, 10).replace(/\//g, '-');
@@ -50800,7 +50909,11 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
             if (pc == null && klineArr.length >= 2) pc = +klineArr[klineArr.length - 2].close;
             if (pc && pc > 0) { prevClose = pc; todayChgPct = (price - prevClose) / prevClose * 100; todayPnL = (price - prevClose) * shares * 1000; hasPrev = true; }
         }
-        if (Number(item.prevCloseLive) > 0) { prevClose = Number(item.prevCloseLive); todayChgPct = (price - prevClose) / prevClose * 100; todayPnL = (price - prevClose) * shares * 1000; hasPrev = true; }
+        // 💹 V82.8.1 報價商 / 快照給的「今天的參考價」只有日期是今天才用 —— 以前存進手機沒標日期,
+        //    隔天、隔週還拿來當昨收(12/04 中信金 −11.17%、GIS-KY −14.01%,一天根本跌不了那麼多);沒日期的舊值一律不理
+        if (Number(item.prevCloseLive) > 0 && item.prevCloseD === _today) { prevClose = Number(item.prevCloseLive); todayChgPct = (price - prevClose) / prevClose * 100; todayPnL = (price - prevClose) * shares * 1000; hasPrev = true; }
+        // 🌅 V82.8.1 現價不是今天的(盤前 / 休市:現價 = 上一個交易日收盤)→ 今天還沒有漲跌 = 0
+        if (item.priceD && item.priceD < _today && price > 0) { prevClose = price; todayChgPct = 0; todayPnL = 0; hasPrev = true; }
         return { price, cost, shares, totalCost, totalVal, totalPnL, totalPct, prevClose, todayChgPct, todayPnL, hasPrev };
     },
 
@@ -50849,6 +50962,7 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
         setEl('invTotalPnLPct', (tPct > 0 ? '+' : '') + tPct.toFixed(2) + '%', `text-[10px] font-bold font-mono ${tCol}`);
         setEl('invMarketVal', Math.round(totalValNTD).toLocaleString(), 'text-base md:text-lg font-black font-mono text-white');
         setEl('invCostBasis', '成本 ' + Math.round(totalCostNTD).toLocaleString(), 'text-[10px] font-bold font-mono text-gray-500');
+        try { this._invSrcPaint(); } catch (_) {}   // 💹 V82.8.1 現價是哪來、幾點的
         return true;
     },
 
@@ -50890,6 +51004,7 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
                 const el = document.getElementById(id);
                 if (el) el.innerText = '--';
             });
+            try { this._invSrcPaint(); } catch (_) {}   // 💹 V82.8.1 空庫存 → 那一行收起來
             this._invWeekAttrFill().catch(() => {});   // 📊 空庫存 → 那一行收起來
             return;
         }
@@ -51022,6 +51137,7 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
         setEl('invTotalPnLPct', (tPct>0?'+':'') + tPct.toFixed(2) + '%', `text-[10px] font-bold font-mono ${tCol}`);
         setEl('invMarketVal', Math.round(totalValNTD).toLocaleString(), 'text-base md:text-lg font-black font-mono text-white');
         setEl('invCostBasis', '成本 ' + Math.round(totalCostNTD).toLocaleString(), 'text-[10px] font-bold font-mono text-gray-500');
+        try { this._invSrcPaint(); } catch (_) {}   // 💹 V82.8.1 現價是哪來、幾點的
         // 🔌 V68.9.1 庫存檔數/代號變動 → 同步 WS 訂閱(新增/刪除即時納入毫秒串流)
         try { this._syncInvWsStream(); } catch (_) {}
         this._invWeekAttrFill().catch(() => {});   // 📊 本週大盤帶動 vs 個股自己(背景算,⛔ 擋住清單)
@@ -57562,14 +57678,29 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
     //   ⭐ 判準綁「**資料的日期**」不是「有沒有做過」—— 同陷阱 #10。
     //   ⚠️ 用**台北日曆日**比:收盤後(如今天 15:55)那份仍算今天,因為那時它就是最新價;
     //      ⛔ 不可改成「只有 09:00~13:30 才算」—— 那會讓盤後整段沒有現價可用。
+    //   🌅 V82.8.1 再加兩條(使用者 12/04 09:31「最近怎麼不太跳動現價」;陷阱 #71「寫入時間是今天、內容是昨天」):
+    //      ① 寫入時間要 ≥ 台北 09:00 —— 12/04 08:02 那份(Worker 08:00 叫醒、首輪照跑)內容是 12/03 收盤 + 12/03 的漲跌,
+    //         只看日期就被當成今天的現價 → 庫存整個早上停在昨天收盤
+    //      ② 採礦有寫「資料是哪一天的」(`dd`,每檔最後成交時間的日期)→ 要等於今天(放假日 / 週末手動跑:寫入是今天、內容是上一個交易日)
+    //      ⛔ 盤後那段照算今天(15:55 那份 ≥ 09:00、dd = 今天)。
+    _liveAt() {
+        try {
+            const d = new Date(this._liveUpdated || '');
+            if (isNaN(+d)) return null;
+            const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d);
+            const g = k => (p.find(x => x.type === k) || {}).value || '';
+            return { ymd: `${g('year')}-${g('month')}-${g('day')}`, min: ((+g('hour')) % 24) * 60 + (+g('minute')), ms: +d };
+        } catch (_) { return null; }
+    },
     _liveFresh() {
         try {
-            const u = this._liveUpdated;
-            if (!u) return false;
-            const d = new Date(u);
-            if (isNaN(+d)) return false;
-            const day = x => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(x);
-            return day(d) === day(new Date());
+            const at = this._liveAt();
+            if (!at) return false;
+            const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            if (at.ymd !== today) return false;
+            if (at.min < 9 * 60) return false;                           // ① 開盤前寫的 = 上一個交易日的值
+            if (this._liveDD && this._liveDD !== today) return false;     // ② 資料本身不是今天的(休市 / 週末手動跑)
+            return true;
         } catch (_) { return false; }
     },
     // ⛔ 快照不是今天的就一律回 null —— 讓呼叫端走它既有的「沒有即時價」那條路(顯收盤),
@@ -57583,6 +57714,15 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
         // ⛔ 「從來沒載到快照檔」(workflow 還沒跑過)⛔ 不算過期 —— 那沒有東西好解釋,
         //    回空字串讓呼叫端走它原本的靜默路徑。要解釋的是「有快照、但不是今天的」。
         if (!this._liveQuotes || !Object.keys(this._liveQuotes).length) return '';
+        // 🌅 V82.8.1 今天寫的、卻被擋下(開盤前寫的 / 內容是上一個交易日)→ ⛔ 寫「停在今天幾點」(看起來像今天的),要講內容是哪天的
+        const at = this._liveAt();
+        let today = '';
+        try { today = this._tpeMinutes().ymd; } catch (_) {}
+        if (at && today && at.ymd === today) {
+            const hm = `${String(Math.floor(at.min / 60)).padStart(2, '0')}:${String(at.min % 60).padStart(2, '0')}`;
+            if (at.min < 9 * 60) return `<div class="text-[10px] text-yellow-300 mt-1">⚠️ 全市場即時快照是今天 ${hm} 開盤前抓的,還不是今天的成交價、不是今天的 → 這裡先用<b>收盤價</b>,09:00 開盤後會換成今天的。</div>`;
+            if (this._liveDD && this._liveDD !== today) return `<div class="text-[10px] text-yellow-300 mt-1">⚠️ 全市場即時快照的內容是 ${this._dW(this._liveDD)} 的、不是今天的(今天可能休市)→ 這裡用<b>收盤價</b>。</div>`;
+        }
         const when = this._liveTs || (this._liveUpdated ? this._dW(String(this._liveUpdated).slice(0, 10)) : '');
         return `<div class="text-[10px] text-yellow-300 mt-1">⚠️ 全市場即時快照停在 ${when || '更早之前'},不是今天的 → 這裡改用<b>收盤價</b>,⛔ 不拿舊快照當現價。</div>`;
     },
@@ -57610,6 +57750,7 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
     _twiiToday() { return this._idxToday('twii'); },
     _twiiTodayPct() { const t = this._twiiToday(); return t ? t.pct : null; },
     async _loadLiveQuotes() {
+        this._liveLoadedAt = Date.now();   // 📸 V82.8.1 庫存重抓時「超過 1 分鐘沒讀過才讀」用(記「試過」的時間 → 失敗也不會連環重試)
         try {
             const ghBase = window.location.href.split('?')[0].split('#')[0];
             const url = new URL('data/live_quotes.json', ghBase).href + `?t=${Date.now()}`;
@@ -57621,6 +57762,7 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
                 this._liveIdx = j.idx || {};
                 this._liveUpdated = j.updated || null;
                 this._liveTs = j.ts || '';
+                this._liveDD = /^\d{4}-\d{2}-\d{2}$/.test(String(j.dd || '')) ? j.dd : null;   // 📅 V82.8.1 資料是哪一天的(舊檔沒有 = 只看寫入時間)
                 return true;
             }
         } catch (_) {}   // 檔不存在(快照 workflow 還沒跑)= 正常,靜默走 Fugle 舊路
@@ -58085,11 +58227,16 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
     },
 
     // 盤中每 15 秒重讀快照(一個檔=全市場,無 429 風險);盤後停,省流量
+    //   🕜 V82.8.1 收盤那一拍(13:30 抓、約 13:32 才上網站)也要讀得到 → 輪詢多跑到台北 13:40(以前 13:30 就停 → 開著 App 的人停在 13:25 那份)
+    _livePollOn() {
+        try { const t = this._tpeMinutes(); return !/Sat|Sun/.test(t.wd) && t.min >= 9 * 60 && t.min <= 13 * 60 + 40; }
+        catch (_) { return this.isMarketOpen ? this.isMarketOpen() : true; }
+    },
     _startLiveQuotePoll() {
         this._stopLiveQuotePoll();
         this._loadLiveQuotes();   // 立即載一次(開 App 就有基準價)
         this._liveTimer = setInterval(async () => {
-            if (!(this.isMarketOpen ? this.isMarketOpen() : true)) return;
+            if (!this._livePollOn()) return;
             if (document.hidden) return;
             const changed = await this._loadLiveQuotes();
             if (!changed) return;
@@ -58099,7 +58246,7 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
             try {
                 const tab = this.navStack?.[this.navStack.length - 1];
                 if (tab === 'fav') this._patchFavPrices();
-                else if (tab === 'inv') this.renderInventory();
+                else if (tab === 'inv') this._invSnapTick();   // 📸 V82.8.1 新快照 → 庫存每一檔的現價跟著換(以前只重畫、⛔ 沒寫進庫存 → 現價不動)
                 else if (tab === 'market') { this.renderMarketBreadth(); const _rt = document.getElementById('subContent_rot'); if (_rt && _rt.offsetParent) this._renderConceptLive(); }   // ⚡ V79.9.6 概念股盤中即時跟著快照刷   // 📊 V67.2 大盤盤中刷新(🗑️ V79.3.5 狀態機死卡已刪)
             } catch (_) {}
         }, 15000);

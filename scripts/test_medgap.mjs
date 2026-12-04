@@ -45,7 +45,7 @@ const run = ({ h = hist(60, 0.4), live = null, taiex = null }) => page.evaluate(
     app._liveQuotes = a.live;
     // ⚠️ V78.1.2 V77.0.4 起即時快照要「是今天的」才算數(`_liveFresh` 看 `_liveUpdated`)——
     //   舊測資沒給時間戳 → 盤中那幾條全被當成「昨天的快照」退回收盤檔 = 假紅燈。有給快照就蓋今天的戳。
-    app._liveUpdated = a.live ? new Date().toISOString() : null;
+    app._liveUpdated = a.live ? new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()) + 'T10:30:00+08:00' : null;   // ⚠️ V82.8.1 快照要「今天、09:00 以後寫的」才算數 → ⛔ 用現在時間(台北 09:00 前跑會假紅)
     app._liveIdx = (a.live && a.taiex != null) ? { twii: { p: 40000, c: a.taiex } } : {};
     app._idxLiveF = {}; app._idxDaily = {};
     return { s: app._medGapState(), html: app._medGapHtml() };
@@ -121,7 +121,7 @@ const viaDaily = (lastIsToday) => page.evaluate(a => {
     const today = tpe(Date.now()), prevDay = tpe(Date.now() - 86400e3);
     app._breadthHist = [];
     app._liveQuotes = Object.fromEntries(Array.from({ length: 600 }, (_, i) => [`s${i}`, { c: i < 300 ? 1 : 3 }]));   // 中位數 +2
-    app._liveUpdated = new Date().toISOString();
+    app._liveUpdated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()) + 'T10:30:00+08:00';   // ⚠️ V82.8.1 快照要「今天、09:00 以後寫的」才算數 → ⛔ 用現在時間(台北 09:00 前跑會假紅)
     app._liveIdx = {}; app._idxLiveF = {}; app._idxDaily = {};
     app.processMacroData({ taiex: [{ date: '2026-01-01', close: 41570 }, { date: a.lastIsToday ? today : prevDay, close: 39700 }], tpex: [{ date: '2026-01-01', close: 300 }, { date: a.lastIsToday ? today : prevDay, close: 304 }], fiShort: null });
     return { s: app._medGapState(), html: app._medGapHtml(), tw: app._twiiToday() };
