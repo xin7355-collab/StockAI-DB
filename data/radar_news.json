@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 17:26 UTC",
+  "updated": "2026-12-04 18:56 UTC",
   "count": 15,
   "data": [
     {
@@ -12,7 +12,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "輝達延後財報引發AI類股拋售",
+      "ai_reason": "輝達延後財報引發AI類股重挫",
       "important": true
     },
     {
@@ -25,7 +25,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "AI龍頭未達標，衝擊科技股情緒",
+      "ai_reason": "AI龍頭未達標引發美股下跌",
       "important": true
     },
     {
@@ -39,19 +39,6 @@
       "cat": "🌍 地緣管制",
       "ai_sentiment": "利空",
       "ai_reason": "AI基建融資延宕，衝擊半導體需求",
-      "important": true
-    },
-    {
-      "source_name": "中央社財經",
-      "title": "AI與科技股占比低　倫敦FTSE 100首破1萬1千點",
-      "link": "https://www.cna.com.tw/news/afe/202612040320.aspx",
-      "published_time": "Fri, 04 Dec 2026 23:00:30 +0800",
-      "matched_keywords": [
-        "新高"
-      ],
-      "cat": "📈 股價異動",
-      "ai_sentiment": "中立",
-      "ai_reason": "資金避險流出AI股，間接影響台股科技權重",
       "important": true
     },
     {
@@ -78,7 +65,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "OpenAI未達營收目標，拖累台積電ADR重挫",
+      "ai_reason": "OpenAI未達營收目標，晶片股重挫",
       "important": true
     },
     {
@@ -95,7 +82,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "利多",
-      "ai_reason": "營收創新高，記憶體市況升溫",
+      "ai_reason": "營收創新高且年增逾兩倍",
       "important": true
     },
     {
@@ -121,20 +108,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "神盾收購創星，強化AI與記憶體佈局",
-      "important": true
-    },
-    {
-      "source_name": "自由財經",
-      "title": "輸銀三大核心業務穩健成長 明年完成百億增資",
-      "link": "https://ec.ltn.com.tw/article/breakingnews/5663391",
-      "published_time": "Fri, 04 Dec 2026 20:09:43 +0800",
-      "matched_keywords": [
-        "增資"
-      ],
-      "cat": "📊 財務事件",
-      "ai_sentiment": "利多",
-      "ai_reason": "輸銀業務成長，有利出口企業融資",
+      "ai_reason": "神盾收購創星電路，強化AI與智慧記憶體布局",
       "important": true
     },
     {
@@ -161,7 +135,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "營收創歷史新高，年增率達71%",
+      "ai_reason": "營收創歷史新高，年增逾七成",
       "important": true
     },
     {
@@ -176,7 +150,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "營收創新高，記憶體價格持續上漲",
+      "ai_reason": "營收創新高，記憶體需求升溫",
       "important": true
     },
     {
@@ -190,7 +164,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利空",
-      "ai_reason": "股價短線急漲，面臨監管調查風險",
+      "ai_reason": "股價短線急漲，面臨監管抓關風險",
       "important": true
     },
     {
@@ -204,7 +178,34 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "利多",
-      "ai_reason": "先進封裝投產擴產，利好台系供應鏈",
+      "ai_reason": "先進封裝投產，帶動相關供應鏈需求",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "美伊戰爭能源衝擊下 OECD仍上修今年全球經濟成長至3.2%",
+      "link": "https://www.cna.com.tw/news/aopl/202612040252.aspx",
+      "published_time": "Fri, 04 Dec 2026 18:50:58 +0800",
+      "matched_keywords": [
+        "戰爭",
+        "上修"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利多",
+      "ai_reason": "全球經濟成長上修，有利外需",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "千金股高力12/7起打入處置股票  雙鴻、力旺等50檔列注意股",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663329",
+      "published_time": "Fri, 04 Dec 2026 18:37:26 +0800",
+      "matched_keywords": [
+        "處置股"
+      ],
+      "cat": "📈 股價異動",
+      "ai_sentiment": "利空",
+      "ai_reason": "高力等7檔股票將被處置，引發市場恐慌",
       "important": true
     }
   ]
