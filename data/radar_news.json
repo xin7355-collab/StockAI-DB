@@ -1,0 +1,211 @@
+{
+  "updated": "2026-12-04 17:26 UTC",
+  "count": 15,
+  "data": [
+    {
+      "source_name": "自由財經",
+      "title": "AI類股全倒！輝達延後提交財報文件早盤重摔9％  台積電ADR跌5％",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663535",
+      "published_time": "Sat, 05 Dec 2026 00:12:49 +0800",
+      "matched_keywords": [
+        "財報"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "輝達延後財報引發AI類股拋售",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "OpenAI傳未達財務目標　美股早盤多走低",
+      "link": "https://www.cna.com.tw/news/afe/202612040323.aspx",
+      "published_time": "Fri, 04 Dec 2026 23:19:37 +0800",
+      "matched_keywords": [
+        "不如預期"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "AI龍頭未達標，衝擊科技股情緒",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "路透：美晶片出口新規上路後　亞洲AI基建融資遭延宕",
+      "link": "https://www.cna.com.tw/news/aopl/202612040322.aspx",
+      "published_time": "Fri, 04 Dec 2026 23:19:35 +0800",
+      "matched_keywords": [
+        "出口管制"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利空",
+      "ai_reason": "AI基建融資延宕，衝擊半導體需求",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "AI與科技股占比低　倫敦FTSE 100首破1萬1千點",
+      "link": "https://www.cna.com.tw/news/afe/202612040320.aspx",
+      "published_time": "Fri, 04 Dec 2026 23:00:30 +0800",
+      "matched_keywords": [
+        "新高"
+      ],
+      "cat": "📈 股價異動",
+      "ai_sentiment": "中立",
+      "ai_reason": "資金避險流出AI股，間接影響台股科技權重",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "AI熱潮助攻！全球億萬富豪財富、人數雙創新高  亞洲最多",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663500",
+      "published_time": "Fri, 04 Dec 2026 22:30:01 +0800",
+      "matched_keywords": [
+        "突破",
+        "新高"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "利多",
+      "ai_reason": "AI熱潮推升富豪財富，利好半導體",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "OpenAI未達內部營收目標！美科技股盤前大跌 台積電ADR重挫3.3％",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663475",
+      "published_time": "Fri, 04 Dec 2026 21:57:59 +0800",
+      "matched_keywords": [
+        "營收"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "OpenAI未達營收目標，拖累台積電ADR重挫",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "華邦電 11 月營收突破 300 億元大關創新高，前 11 個月年增超過 200%",
+      "link": "https://finance.technews.tw/2026/12/04/winbonds-november-revenue-surpasses-nt30-billion-mark-hitting-a-new-high/",
+      "published_time": "Fri, 04 Dec 2026 13:40:29 +0000",
+      "matched_keywords": [
+        "出貨",
+        "突破",
+        "合併",
+        "營收",
+        "新高"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利多",
+      "ai_reason": "營收創新高，記憶體市況升溫",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "神盾收購創星電路設計   強化智慧記憶體技術",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663454",
+      "published_time": "Fri, 04 Dec 2026 21:29:09 +0800",
+      "matched_keywords": [
+        "收購"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "收購創星強化智慧記憶體技術佈局",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "神盾以換股加現金收購創星電路設計 95% 股權，搶攻 AI 與智慧記憶體版圖",
+      "link": "https://finance.technews.tw/2026/12/04/egis-acquires-95-stake-in-chuangxing-circuit-design-via-stock-and-cash-deal/",
+      "published_time": "Fri, 04 Dec 2026 13:20:20 +0000",
+      "matched_keywords": [
+        "收購"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "神盾收購創星，強化AI與記憶體佈局",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "輸銀三大核心業務穩健成長 明年完成百億增資",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663391",
+      "published_time": "Fri, 04 Dec 2026 20:09:43 +0800",
+      "matched_keywords": [
+        "增資"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "輸銀業務成長，有利出口企業融資",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "外陸資11月淨匯出82.78億美元　創單月新高",
+      "link": "https://www.cna.com.tw/news/afe/202612040274.aspx",
+      "published_time": "Fri, 04 Dec 2026 20:02:45 +0800",
+      "matched_keywords": [
+        "新高"
+      ],
+      "cat": "📈 股價異動",
+      "ai_sentiment": "利空",
+      "ai_reason": "外資單月淨匯出創新高，大盤承壓",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "雙鴻11月營收年增7成　首度衝破40億大關",
+      "link": "https://www.cna.com.tw/news/afe/202612040260.aspx",
+      "published_time": "Fri, 04 Dec 2026 19:14:15 +0800",
+      "matched_keywords": [
+        "營收",
+        "新高"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "營收創歷史新高，年增率達71%",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "華邦電11月營收衝破300億元 再創新高",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663354",
+      "published_time": "Fri, 04 Dec 2026 19:12:46 +0800",
+      "matched_keywords": [
+        "合併",
+        "營收",
+        "新高"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "營收創新高，記憶體價格持續上漲",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "飆股聯茂有危險了！最快12/8「抓去關」",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663351",
+      "published_time": "Fri, 04 Dec 2026 19:10:27 +0800",
+      "matched_keywords": [
+        "低軌衛星",
+        "漲停"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "利空",
+      "ai_reason": "股價短線急漲，面臨監管調查風險",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "英特爾秀肌肉！9倍光罩先進封裝已投產  砸27億美元馬國擴產",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5663341",
+      "published_time": "Fri, 04 Dec 2026 19:05:13 +0800",
+      "matched_keywords": [
+        "擴產",
+        "先進封裝"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利多",
+      "ai_reason": "先進封裝投產擴產，利好台系供應鏈",
+      "important": true
+    }
+  ]
+}
