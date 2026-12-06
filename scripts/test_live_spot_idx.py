@@ -104,6 +104,7 @@ def run(premarket=False, **kw):
     if os.environ.get('INJECT') == 'nocall':
         M._fetch_spot_index = lambda api: {}
     M._is_premarket = lambda: premarket
+    M._too_early = lambda: False   # ⏰ 釘住時鐘:V82.8.1 起台北平日 08:30 以前整支不寫檔(那條由 live_snapshot_miner --selftest 測)→ ⛔ 讓這支跟著真的時鐘在半夜變紅
     os.environ['SHIOAJI_API_KEY'] = 'k'
     os.environ['SHIOAJI_SECRET_KEY'] = 's'
     cwd = os.getcwd()

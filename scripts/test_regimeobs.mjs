@@ -4,11 +4,12 @@
 //   使用者 12/06 的 16 題規格:先研究 + 網站紙上帳觀察(⛔ App 選項、⛔ 自動下單、⛔ Telegram);觀察 ≥ 6 個月而且碰過 ≥ 1 次切換才決定下一步;
 //   失靈 → 自動退到保守檔(全部 0050 不動)、換回來要使用者點頭;有事才驗(切換滿 5 天 / 失靈)。
 //
-// ⛔ 釘住(INJECT=1 注入七種壞寫法,每一種都要叫得出來):
+// ⛔ 釘住(INJECT=1 注入九種壞寫法,每一種都要叫得出來):
 //   ⓐ `_bearMap()` == `_leadBearAt()` 每一天(同一條空頭定義,⛔ 第二份)
 //   ⓐ2 ⭐ 真資料:`_bearMap()` / `_rngMap()` == 回測用的 scripts/regime_days.mjs `regimeOf()` 每一天(都讀 data/^TWII.json;盤整 = 年線 ±5% 內含、空頭優先)
 //   ⓑ 決定性對照:reg 永遠不是空頭、沒有退場 → 跟 🅿️ 那一列逐日一模一樣(o.reg 只加不改)
 //   ⓒ 空頭看「前一個交易日收盤」:第一個空頭收盤日 X 當天照常停 0050、X 的下一天收盤才全換現金(那天還跟著 0050 動)、再下一天起淨值不動
+//   ⓒ2 ⭐ 第一天(起算日)看起算日前一個交易日(reg.d0,= 回測 BEAR_LAG=1 用整段日曆的 i−1):前一天空頭 → 第一天就放現金(⛔ 先停 0050 隔天再賣);⓪ 整條 _raceLoad 有把 d0 傳進去(ⓖ3)
 //   ⓓ 空頭那幾天名單上到觸發價也不買;空頭結束那天收盤照常停回 0050
 //   ⓓ2 〰️ 盤整(前一天收盤在年線 ±5% 內、不是空頭):到觸發價也不買、0050 照停(淨值跟著 0050 動);盤整最後一天的名單隔天也不買、盤整結束隔天照常買(決定性對照:不理盤整那版三檔都買)
 //   ⓔ 失靈退場:退場那天收盤手上的股票全賣、全部停 0050;之後空頭也照抱 0050(淨值跟著 0050 動)、⛔ 再買;使用者點頭的 resume 之後恢復
@@ -28,12 +29,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'pro.html'), 'utf8');
 
 const INJ = {
-  sameday: ["const bearT = !!(reg && dPrev && reg.bear(dPrev))", "const bearT = !!(reg && dPrev && reg.bear(d))"],
+  sameday: ["const bearT = !!(reg && dR && reg.bear(dR))", "const bearT = !!(reg && dR && reg.bear(d))"],
   nosell: ["if (psh > 0 && p > 0) { cash += psh * p * (1 - h); psh = 0; }", "if (false) { cash += psh * p * (1 - h); psh = 0; }"],
   nofb: ["fbT = !!(reg && reg.fbOn && reg.fbOn(d));", "fbT = false;"],
-  rngsameday: ["const rngT = !!(reg && reg.rng && dPrev && !bearT && reg.rng(dPrev));", "const rngT = !!(reg && reg.rng && dPrev && !bearT && reg.rng(d));"],
+  rngsameday: ["const rngT = !!(reg && reg.rng && dR && !bearT && reg.rng(dR));", "const rngT = !!(reg && reg.rng && dR && !bearT && reg.rng(d));"],
   rngsell: ["} else if (bearT) {   // 🧭 空頭", "} else if (bearT || rngT) {   // 🧭 空頭"],
-  norng: ["const rngT = !!(reg && reg.rng && dPrev && !bearT && reg.rng(dPrev));", "const rngT = false;"],
+  norng: ["const rngT = !!(reg && reg.rng && dR && !bearT && reg.rng(dR));", "const rngT = false;"],
+  nod0: ["const dR = i ? dPrev : (reg && reg.d0) || null;", "const dR = dPrev;"],
+  nod0load: ["const reg0 = { bear: d => !!bm.get(d), rng: d => !!rm.get(d), d0 }", "const reg0 = { bear: d => !!bm.get(d), rng: d => !!rm.get(d) }"],
   rngbear: ["m.set(d, !bm.get(d) && Math.abs(c[n] / mL - 1) <= B / 100);", "m.set(d, Math.abs(c[n] / mL - 1) <= B / 100);"],
 };
 
@@ -90,6 +93,10 @@ async function run(html) {
     const v = d => G.eq.find(q => q.d === d).v, vP = d => P.eq.find(q => q.d === d).v;
     out.c = { vXm1: v(CAL[iX - 1]), vX: v(X), vX1: v(CAL[iX + 1]), vX2: v(CAL[iX + 2]), vX3: v(CAL[iX + 3]), pX: vP(X), pX1: vP(CAL[iX + 1]) };
     out.d = { buy: G.cnt.buy, bear: G.cnt.bear, bearDays: G.cnt.bearDays, vYm1: v(CAL[CAL.indexOf(Y) - 1]), vY: v(Y), vY1: v(CAL[CAL.indexOf(Y) + 1]), vY2: v(CAL[CAL.indexOf(Y) + 2]), h2: PRO._RACE_PCOST / 100 };
+    // ⓒ2 起算日 = X 的下一天(前一天 X 收盤空頭):給 d0 → 第一天就放現金;不給 d0(舊寫法)→ 第一天先停 0050
+    { const days0 = CAL.filter(d => d >= CAL[iX + 1]), cap = PRO._CAP_RULE.cap;
+      const H1 = PRO._raceHot({ ...base, days: days0, lists: new Map(), reg: { ...reg, d0: X } }), H0 = PRO._raceHot({ ...base, days: days0, lists: new Map(), reg });
+      out.c2 = { v0: H1.eq[0].v, v1: H1.eq[1].v, v5: H1.eq[5].v, bd: H1.cnt.bearDays, n: days0.length, nBear: CAL.filter(d => d >= X && bm.get(d)).length, w0: H0.eq[0].v, cap }; }
     // ⓔ 失靈退場:Y 之後第 3 天名單 B 到觸發價買進 → 第 10 天收盤失靈(F)→ 第 11 天收盤全賣、全部 0050;resume 在第 30 天
     const iY = CAL.indexOf(Y), dB = CAL[iY + 3], F = CAL[iY + 10];
     { const px = {}; for (let k = 3; k <= 25; k++) px[CAL[iY + k]] = 60; base.K.B = kl(px); }
@@ -112,6 +119,8 @@ async function run(html) {
   ok('ⓑ ⭐ 決定性對照:reg 永遠不是空頭 → 跟 🅿️ 那一列逐日一模一樣(而且真的有買)', R.b.same && R.b.buyP === 1, JSON.stringify(R.b));
   ok('ⓒ ⭐ 空頭看「前一天收盤」:X 當天照常跟著 0050 動、X+1 收盤才換現金(那天還跟著 0050 動)、X+2 起淨值不動',
      R.c.vX > R.c.vXm1 && R.c.vX1 > R.c.vX && Math.abs(R.c.vX2 - R.c.vX1) < 1e-6 && Math.abs(R.c.vX3 - R.c.vX2) < 1e-6 && Math.abs(R.c.vX - R.c.pX) < 1e-6, JSON.stringify(R.c));
+  ok('ⓒ2 ⭐ 第一天看起算日前一個交易日(reg.d0):前一天空頭 → 第一天起 100 萬原封不動放現金(⛔ 先停 0050 隔天再賣);不給 d0 的舊寫法第一天會停 0050(決定性對照)',
+     R.c2.v0 === R.c2.cap && R.c2.v1 === R.c2.cap && R.c2.v5 === R.c2.cap && R.c2.bd >= 6 && R.c2.w0 < R.c2.cap, JSON.stringify(R.c2));
   ok('ⓓ 空頭那幾天到觸發價也不買(A 沒買、名單有記到);空頭結束那天收盤照常停回 0050(之後又跟著 0050 漲)',
      R.d.buy === 0 && R.d.bear >= 1 && R.d.bearDays >= 10 && Math.abs(R.d.vY - R.d.vYm1) < 1e-6 && Math.abs(R.d.vY1 / R.d.vY - (1 - R.d.h2 / 2) ** 2) < 1e-9 && R.d.vY2 > R.d.vY1, JSON.stringify(R.d));
   ok('ⓔ 失靈退場:退場那天收盤手上的 1 檔賣掉、全部停 0050(之後跟著 0050 漲)、退場後 ⛔ 再買(沒退場那版會買)',
@@ -260,6 +269,24 @@ async function run(html) {
   ok('ⓖ 整條串起來:連 2 格 21 天報酬低於歷史 2.5% → regObs.fb = 第 2 格最後一天;那一列之後全部 0050(沒有空頭 → 其他天跟 🅿️ 一樣)',
      !!G.fb && G.blocks && G.blocks.filter(b => b[2]).length >= 2 && G.blocks.findIndex(b => b[2]) >= 0 && G.fb === G.blocks[G.blocks.findIndex((b, i) => b[2] && i > 0 && G.blocks[i - 1][2])][0] && G.fbDays > 0, JSON.stringify(G));
   ok('ⓖ2 歷史門檻還沒產生 → ⛔ 判失靈(fb = null)', G.noBase == null, JSON.stringify(G.noBase));
+  // ⓖ3 整條 _raceLoad:起算日前一個交易日是空頭 → 🧭 那一列第一天就是現金(= d0 有傳進 _raceHot);🅿️ 照常停 0050;觀察那一塊的「現在」= 空頭
+  const G3 = await page.evaluate(async () => {
+    const wk = (a, b) => { const r = []; for (let d = new Date(a + 'T00:00:00Z'); d <= new Date(b + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w && w < 6) r.push(d.toISOString().slice(0, 10)); } return r; };
+    const CAL = wk('2026-06-01', '2027-02-26'), S = '2026-12-07';
+    PRO._twii = { m: new Map(CAL.map((d, i) => [d, i < 110 ? 20000 + 10 * i : 21090 - 100 * (i - 109)])), days: CAL.slice() }; PRO._bearMapC = null; PRO._rngMapC = null;   // 11/02 起一路跌 = 起算日前一天已經是空頭
+    const K50 = CAL.map((d, i) => ({ date: d.replace(/-/g, '/'), open: 100 + i * 0.05, high: 100 + i * 0.05, low: 100 + i * 0.05, close: 100 + i * 0.05, volume: 1 }));
+    PRO.fetchJson = async (u) => { if (/pick_history/.test(u)) return { days: [] }; if (/dividends_hist/.test(u)) return { d: {} }; if (/0050/.test(u)) return K50; return []; };
+    PRO._poliDiv = null; PRO._rlK = {};
+    const keep = PRO._REGIME_OBS; PRO._REGIME_OBS = { ...keep, start: S, resume: [] };
+    PRO._regObs = null; PRO._regObsSig = null; PRO._regObsP = null;
+    const r = await PRO._raceLoad(S), O = PRO._regimeObsInfo(r);
+    const reg = r.rows.find(x => x.k === 'reg'), park = r.rows.find(x => x.k === 'park'), pd = CAL[CAL.indexOf(S) - 1];
+    const out = { pdBear: !!PRO._bearMap().get(pd), r0: reg.eq[0] && reg.eq[0].v, r1: reg.eq[1] && reg.eq[1].v, p0: park.eq[0] && park.eq[0].v, bd: reg.bearDays, n: r.days, cur: O.cur, cap: PRO._CAP_RULE.cap };
+    PRO._REGIME_OBS = keep; PRO._bearMapC = null; PRO._rngMapC = null;
+    return out;
+  });
+  ok('ⓖ3 ⭐ 整條 _raceLoad:起算日前一天空頭 → 🧭 第一天就是現金(100 萬原封不動)、每一天都算空頭;🅿️ 照常停 0050;觀察那一塊「現在」= 空頭',
+     G3.pdBear && G3.r0 === G3.cap && G3.r1 === G3.cap && G3.bd === G3.n && G3.p0 < G3.cap && G3.cur === 'bear', JSON.stringify(G3));
 
   // ⓗ 畫面
   const U = await page.evaluate(async () => {

@@ -7054,7 +7054,7 @@ const PRO = {
     const { days, lists, K, b50, div, rule } = o, park = !!o.park;
     const cap = o.cap || this._CAP_RULE.cap, lot = o.lot || this._CAP_RULE.lot;
     const COST = this._STL_COST, h = this._RACE_PCOST / 200;
-    // 🧭 V82.8.2 o.reg = { bear(d) → 那天收盤是不是空頭, rng(d) → 那天收盤是不是盤整(V82.8.3), fbOn(d) → 失靈退場中 }(只有「情境切換」那一列給;⛔ 不給 = 一個數字都不變)
+    // 🧭 V82.8.2 o.reg = { bear(d) → 那天收盤是不是空頭, rng(d) → 那天收盤是不是盤整(V82.8.3), fbOn(d) → 失靈退場中, d0 → 起算日前一個交易日 }(只有「情境切換」那一列給;⛔ 不給 = 一個數字都不變)
     const reg = o.reg || null;
     let cash = cap, psh = 0;
     const live = [], trades = [], eq = [];
@@ -7062,8 +7062,10 @@ const PRO = {
     for (let i = 0; i < days.length; i++) {
       const d = days[i], dPrev = i ? days[i - 1] : null, p = this._raceAt50(b50, d);
       // 🧭 今天照「前一個交易日收盤」的狀態做(⛔ 用今天的 —— 收盤前還不知道今天收盤是不是空頭;= 回測 BEAR_LAG=1)
-      const bearT = !!(reg && dPrev && reg.bear(dPrev)), fbT = !!(reg && reg.fbOn && reg.fbOn(d));
-      const rngT = !!(reg && reg.rng && dPrev && !bearT && reg.rng(dPrev));   // 〰️ V82.8.3 盤整也看前一個交易日收盤(空頭優先)
+      //   第一天(起算日)看起算日前一個交易日 reg.d0(= 回測用整段日曆的 i−1;⛔ 第一天一律當照常 → 12/04 收盤空頭、12/07 起算那天卻先停 0050、隔天再賣)
+      const dR = i ? dPrev : (reg && reg.d0) || null;
+      const bearT = !!(reg && dR && reg.bear(dR)), fbT = !!(reg && reg.fbOn && reg.fbOn(d));
+      const rngT = !!(reg && reg.rng && dR && !bearT && reg.rng(dR));   // 〰️ V82.8.3 盤整也看前一個交易日收盤(空頭優先)
       if (bearT) cnt.bearDays++; if (rngT) cnt.rngDays++; if (fbT) cnt.fbDays++;
       // ⓪ 除息(持有中的股票 + 停著的 0050)
       const dv = this._raceDivDay(live, psh, d, dPrev, K, b50, div); psh = dv.psh; cash += dv.cash;
@@ -7218,7 +7220,8 @@ const PRO = {
     const RO = this._REGIME_OBS;
     if (RO && !(opt && opt.noReg)) {
       try {
-        const bm = this._bearMap(), rm = this._rngMap(), reg0 = { bear: d => !!bm.get(d), rng: d => !!rm.get(d) }, regOf = fb => (fb ? { ...reg0, fbOn: d => this._regFbOn(d, fb) } : reg0);
+        const bm = this._bearMap(), rm = this._rngMap(), i0 = T.days.indexOf(days[0]), d0 = i0 > 0 ? T.days[i0 - 1] : null;   // d0 = 起算日前一個交易日(第一天的情境看它)
+        const reg0 = { bear: d => !!bm.get(d), rng: d => !!rm.get(d), d0 }, regOf = fb => (fb ? { ...reg0, fbOn: d => this._regFbOn(d, fb) } : reg0);
         let fb = null, G;
         if (S === RO.start) {   // 這一條就是觀察那條帳:先不退場跑一次 → 失靈規則 → 有觸發才從那天起退場重跑
           const G0 = this._raceHot({ ...base, rule: RO.exit, park: true, reg: reg0 });
