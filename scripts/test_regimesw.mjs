@@ -195,6 +195,44 @@ else {
     const jg = (WF.match(/\n  judge:\n[\s\S]*$/) || [''])[0];
     const iOld = jg.indexOf('run-id: ${{ inputs.cache_run }}'), iNew = jg.indexOf('⬇️ 這一輪的統計');
     ok('ⓘ3 judge:有 cache_run 先接那一輪的統計、再用這一輪的蓋過去', iOld > 0 && iNew > iOld && /if: \$\{\{ inputs\.cache_run != '' \}\}/.test(jg), `${iOld} ${iNew}`);
+    // ⓘ4 cache_run2(再早一輪)最先接 → 三輪可以一起判;stage=judge = 只重判(什麼回測都不跑:build / exit / d04 / ctrl / hb 都不認得 judge)
+    const iOld2 = jg.indexOf('run-id: ${{ inputs.cache_run2 }}');
+    const runsOn = k => (WF.match(new RegExp(`\\n  ${k}:\\n[\\s\\S]*?\\n    if: ([^\\n]*)`)) || [])[1] || '';
+    ok('ⓘ4 judge 依序接 cache_run2 → cache_run → 這一輪;stage=judge 只跑 judge',
+       iOld2 > 0 && iOld2 < iOld && /if: \$\{\{ inputs\.cache_run2 != '' \}\}/.test(jg) && /options: \[[^\]]*\bjudge\b[^\]]*\]/.test(WF)
+       && ['build', 'exit', 'd04', 'ctrl', 'hb'].every(k => runsOn(k) && !/judge/.test(runsOn(k)) && !/always\(\)/.test(runsOn(k))), `${iOld2} ${iOld} ${['build', 'exit', 'd04', 'ctrl', 'hb'].map(runsOn).join(' | ')}`);
+}
+
+// ── ⓙ stage=plc:一種平移一個 job(PLC1~PLC6,一套約 10 分 → 約 15 分跑完、一種壞掉不拖垮其他幾種),judge 先合(剛好 6 份才合)再判;
+//   2004~2010 同一次跑 B0,A1,A2,<placebo> → 題 C 五關一次判完
+{
+    const WF = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'regime_wf.yml'), 'utf8');
+    const board = (WF.match(/\n  board:\n[\s\S]*?(?=\n  # ── 題 B)/) || [''])[0], d04 = (WF.match(/\n  d04:\n[\s\S]*?(?=\n  # ── 對照)/) || [''])[0];
+    const jg = (WF.match(/\n  judge:\n[\s\S]*$/) || [''])[0];
+    const plcCase = (board.match(/PLC\[1-6\]\)[\s\S]*?;;/) || [''])[0];
+    ok('ⓙ plc = PLC1~PLC6 六個 job、PLC 那一段 ⛔ 迴圈跑 6 種;base 照登記有 A1P(A1 的安慰劑,只描述)',
+       /'\["PLC1","PLC2","PLC3","PLC4","PLC5","PLC6"\]'/.test(board) && !!plcCase && !/for j in/.test(plcCase) && /'\["A","A2","A1P","HOT","RNG"\]'/.test(board), board.slice(0, 160));
+    ok('ⓙ2 PLC<j> 只跑第 j 種平移、統計檔名加 .s<j>(⛔ 6 個 job 互蓋)、不認得的群 → 紅',
+       /PLC\[1-6\]\)[\s\S]*?j=\$\{G#PLC\}[\s\S]*?DAYGATE_SHIFT="\$\(rg_shift "\$j"\)"[\s\S]*?mv "\$T\/out\/\$\{s\}_plc__\$w\.json" "\$T\/out\/\$\{s\}_plc__\$w\.s\$j\.json"/.test(board) && /\*\) rg_fail "不認得的群/.test(board), '');
+    ok('ⓙ3 plc 也跑 2004~2010:B0,A1,A2,<placebo>(C4 要跟 A1 同一次判)',
+       /if: \$\{\{ inputs\.stage == 'all' \|\| inputs\.stage == 'd04' \|\| inputs\.stage == 'plc' \}\}/.test(d04) && /SETS: \$\{\{ inputs\.stage == 'plc' && format\('B0,A1,A2,\{0\}', inputs\.placebo\) \|\| inputs\.d04_sets \}\}/.test(d04), d04.slice(0, 160));
+    // ⓙ4 judge 那段合併真的跑一次(bash -e -o pipefail,真的 regime_gate pool):6 份 → 合成 102 條;5 份 → 警告、不合;沒有 → 什麼都不做
+    const loop = (jg.match(/\n( *)for f in \/tmp\/all\/\*_plc__\*\.s1\.json; do\n[\s\S]*?\n\1done\n/) || [''])[0];
+    const tmp3 = fs.mkdtempSync(path.join(os.tmpdir(), 'rgplc-'));
+    const fakeP = j => ({ win: 'long', from: '2011-01-03', to: '2026-09-24', sum: {}, paths: Array.from({ length: 17 }, (_, i) => ({ from: `p${i}`, fin: 1e6 * (2 + j + i / 10), mdd: -(20 + j), b50fin: 1.1e7 })) });
+    const runLoop = (dir) => spawnSync('bash', ['-eo', 'pipefail', '-c', loop.replace(/\/tmp\/all/g, dir) + '\necho LOOP_OK'], { cwd: ROOT, encoding: 'utf8' });
+    const d6 = path.join(tmp3, 'six'), d5 = path.join(tmp3, 'five'), d0 = path.join(tmp3, 'none');
+    for (const d of [d6, d5, d0]) fs.mkdirSync(d);
+    for (const j of [1, 2, 3, 4, 5, 6]) fs.writeFileSync(path.join(d6, `RNGb_plc__long.s${j}.json`), JSON.stringify(fakeP(j)));
+    for (const j of [1, 2, 3, 4, 5]) fs.writeFileSync(path.join(d5, `RNGb_plc__long.s${j}.json`), JSON.stringify(fakeP(j)));
+    const r6 = runLoop(d6), r5 = runLoop(d5), r0 = runLoop(d0);
+    const p6 = fs.existsSync(path.join(d6, 'RNGb_plc__long.json')) ? JSON.parse(fs.readFileSync(path.join(d6, 'RNGb_plc__long.json'), 'utf8')) : null;
+    const o3 = r => `${r.status} ${String(r.stdout).slice(-200)} ${String(r.stderr).slice(-200)}`;
+    ok('ⓙ4 judge 那段:6 份 → 合成 RNGb_plc__long.json(102 條,judge 讀得到的檔名)', !!loop && r6.status === 0 && /LOOP_OK/.test(r6.stdout) && p6 && p6.paths.length === 102 && p6.sum.n === 102, o3(r6));
+    ok('ⓙ5 少一份(5 種平移)→ ::warning:: 不合、整步照常(C3 ⏳,⛔ 安靜地少算)',
+       r5.status === 0 && /::warning::RNGb_plc__long 只有 5 種平移/.test(r5.stdout) && !fs.existsSync(path.join(d5, 'RNGb_plc__long.json')), o3(r5));
+    ok('ⓙ6 沒有安慰劑檔(base / exit / d04 那幾輪)→ 什麼都不做、不倒', r0.status === 0 && /LOOP_OK/.test(r0.stdout) && fs.readdirSync(d0).length === 0, o3(r0));
+    try { fs.rmSync(tmp3, { recursive: true, force: true }); } catch (_) {}
 }
 
 console.log();
