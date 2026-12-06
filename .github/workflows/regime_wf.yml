@@ -9,6 +9,8 @@ name: 🧭 情境切換三題 (regime_wf)
 #   d04  = 2004~2010(d04_sets 那幾組;d04_exit 可換賣法)
 #   ctrl = 對照:四套出場照最近成績自動換 vs 固定吊燈 vs 隨機(.claude/rules/strategy.md 規定先重跑)
 #   plc  = 只跑題 C 的安慰劑(placebo 那幾組;cache_run = 之前那次 base 的 run id,直接拿它的快取,不重建)
+#   hb   = 作戰室紙上帳那一套(hb_set)的失靈門檻 + 🅿️ 新口徑門檻:拿 cache_run 那次的 17 條 16 年淨值算好、壓成一行印進 log
+#          (HB_REG| / HB_PARK|;artifact 在本機抓不到 —— Azure blob 被網路政策擋 → 從 job log 收)
 # ⛔ 排程(手動才跑,一次約 3~5 小時);⛔ 寫任何分支;資料分支先在 pin job 釘住版本 → 每一個 job 吃同一份資料。
 
 on:
@@ -19,7 +21,7 @@ on:
         required: false
         default: 'all'
         type: choice
-        options: [all, base, exit, d04, ctrl, plc]
+        options: [all, base, exit, d04, ctrl, plc, hb]
       only:
         description: '題 B 只跑這幾種(例 H5,T8;空白 = 五種全跑)'
         required: false
@@ -44,6 +46,10 @@ on:
         description: '釘住資料版本(data,klines_deep,stock_deep 三個 commit,逗號;空白 = 現在最新)'
         required: false
         default: ''
+      hb_set:
+        description: 'stage=hb 用:紙上帳用哪一套(A1 / A2 / HOTx / RNGx;cache_run = 那次 base 的 run id)'
+        required: false
+        default: 'A1'
 
 concurrency:
   group: regime-wf-${{ inputs.stage }}
@@ -346,10 +352,52 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+  # ── hb:紙上帳那一套的失靈門檻(_HEALTH_BASE.s.reg)+ 🅿️ 新口徑(B0,NOLOCK=1)的門檻 → 印進 log
+  hb:
+    name: 🩺 失靈門檻(紙上帳那一套)
+    if: ${{ inputs.stage == 'hb' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          SET: ${{ inputs.hb_set }}
+          RUN: ${{ inputs.cache_run }}
+        run: |
+          [ -n "$RUN" ] || { echo "::error::stage=hb 要填 cache_run(之前那次 base 的 run id)"; exit 1; }
+          case "$SET" in A1) g=A;; A2) g=A2;; HOTa|HOTb|HOTc) g=HOT;; RNGa|RNGb|RNGc) g=RNG;; *) echo "::error::hb_set=$SET 不認得(A1 / A2 / HOTx / RNGx)"; exit 1;; esac
+          echo "g=$g" >> "$GITHUB_OUTPUT"
+      - name: ⬇️ 那一套的淨值
+        uses: actions/download-artifact@v4
+        with:
+          name: rg-stats-${{ steps.g.outputs.g }}
+          path: /tmp/hb/${{ steps.g.outputs.g }}
+          run-id: ${{ inputs.cache_run }}
+          github-token: ${{ github.token }}
+      - name: ⬇️ 🅿️(B0)的淨值
+        if: ${{ steps.g.outputs.g != 'A' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: rg-stats-A
+          path: /tmp/hb/A
+          run-id: ${{ inputs.cache_run }}
+          github-token: ${{ github.token }}
+      - name: 🩺 算 → 印進 log
+        env:
+          SET: ${{ inputs.hb_set }}
+          G: ${{ steps.g.outputs.g }}
+        run: |
+          set -o pipefail
+          for d in /tmp/hb/*; do mkdir -p "$d/x" && zstd -d -q -c "$d"/eq_*.tar.zst | tar -x -C "$d/x"; done
+          node scripts/health_base.mjs --add reg '🧭 情境切換（觀察中）' "/tmp/hb/$G/x/eq/$SET" "/tmp/hb/$G/${SET}__long.json" /tmp/hb_reg.json
+          node scripts/health_base.mjs --replace park /tmp/hb/A/x/eq/B0 /tmp/hb/A/B0__long.json /tmp/hb_park.json
+          node -e "const fs=require('fs'),a=JSON.parse(fs.readFileSync('/tmp/hb_reg.json','utf8')),b=JSON.parse(fs.readFileSync('/tmp/hb_park.json','utf8'));console.log('HB_REG|'+JSON.stringify(a.s.reg));console.log('HB_PARK|'+JSON.stringify(b.s.park))"
+
   judge:
     name: ⚖️ 照登記的條件判
     needs: [board, exit, d04, ctrl]
-    if: ${{ always() }}
+    if: ${{ always() && inputs.stage != 'hb' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
