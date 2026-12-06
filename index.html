@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V82.8.1 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V82.8.2 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -922,7 +922,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.8.1</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.8.2</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -9081,10 +9081,13 @@ ${list}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V82.8.1',
+    _APP_VERSION: 'V82.8.2',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V82.8.2', d: [
+            '🔬 產業作戰室的研究紀錄更新(照大盤情勢自動換做法:空頭時放現金、盤整時先不買、賺一點就先賣這幾種,都還沒有好到可以採用);這個 App 的規則沒有變',
+        ], dt: '2026-12-06' },
         { v: 'V82.8.1', d: [
             '🔧 庫存的現價開盤後會跟著更新了:以前早上有時一直停在昨天收盤,今天漲跌也算錯(例如一天跌超過 10%);現在盤中至少每 5 分鐘更新一次(設定裡填富果金鑰會即時跳),庫存頁上面多一行小字,寫現價是幾點的、從哪裡來;還沒開盤或放假時會寫「現價是哪一天的收盤」',
         ], dt: '2026-12-04' },
@@ -9386,12 +9389,6 @@ ${list}
             '📰 專欄:大盤一天跌超過 3% 那天,多一篇「跌破整數關卡就是買點嗎?」(只有打開進階功能 › 專欄的人看得到)',
             '⛔ 選股、買賣規則、自動下單一個都沒改'
         ] },
-        { v: 'V81.0.0', d: [
-            '🔀 進階功能(連點版本號 5 次)多一項「交叉提醒」:同一檔今天碰到好幾件事(大盤大跌或大漲、鎖漲停、跌破月線、進注意股…)合在一起講 —— 這一檔過去碰到之後怎樣、像它這種股性的股票怎樣、你該照哪一條規則走;碰到會跳通知,一檔一天最多一則(勿擾時段照樣不吵)',
-            '📊 進階功能多一項「這套策略每年賺多少」:就在設定裡,你選的這一套每一年(那一年 1 月放 100 萬重來)賺賠多少、同一年買 0050 放著多少、那一年最多賠多少;上面還有 100 萬一路滾 16 年變多少、賣掉的那幾筆有幾成有賺;可以切換看別套',
-            '📅 新專欄「星期五大跌」:大盤星期五跌很多,下一個交易日通常還比較弱,不用急著撿;另外一篇「大盤大漲那天」:很會跳的股票隔天比較容易繼續走,穩的股票沒差',
-            '🗓️ 「星期一容易跌」是誤會:平常的星期一跟別天差不多,只是偶爾會重摔;真正要留意的是「星期五大跌之後的那個星期一」',
-        ], dt: '2026-11-03' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
     _verCmp(a, b) { const A = this._verTuple(a), B = this._verTuple(b); for (let i = 0; i < 3; i++) { if (A[i] !== B[i]) return A[i] - B[i]; } return 0; },
