@@ -182,6 +182,17 @@ else {
     try { fs.rmSync(tmp2, { recursive: true, force: true }); } catch (_) {}
 }
 
+// ── ⓘ stage=hb:artifact 本機抓不到(Azure blob 被擋)→ 失靈門檻在 CI 算好、壓成一行印進 log;judge 那步 hb 時不跑
+{
+    const WF = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'regime_wf.yml'), 'utf8');
+    const hbJob = (WF.match(/\n  hb:\n[\s\S]*?(?=\n  judge:)/) || [''])[0];
+    ok('ⓘ hb job:只在 stage=hb、拿 cache_run 那次的淨值、--add reg + --replace park、印 HB_REG| / HB_PARK|',
+       /if: \$\{\{ inputs\.stage == 'hb' \}\}/.test(hbJob) && /run-id: \$\{\{ inputs\.cache_run \}\}/.test(hbJob)
+       && /health_base\.mjs --add reg '🧭 情境切換（觀察中）'/.test(hbJob) && /health_base\.mjs --replace park/.test(hbJob)
+       && /'HB_REG\|'/.test(hbJob) && /'HB_PARK\|'/.test(hbJob) && /options: \[[^\]]*\bhb\b[^\]]*\]/.test(WF), hbJob.slice(0, 200));
+    ok('ⓘ2 judge 在 stage=hb 時不跑(⛔ 抓不到這一輪的 rg-stats-* 而整輪變紅)', /judge:[\s\S]{0,120}if: \$\{\{ always\(\) && inputs\.stage != 'hb' \}\}/.test(WF), '');
+}
+
 console.log();
 console.log(fails.length ? `❌ ${fails.length} 條失敗:${fails.join(' / ')}` : '✅ REGIME_PASS(全部通過)');
 process.exit(fails.length ? 1 : 0);

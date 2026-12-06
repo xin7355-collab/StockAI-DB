@@ -103,6 +103,16 @@ export function addSet(H, k, name, paths, to = H && H.seal) {
     const tag = ` + ${k} ← regime_wf 那一套的 EQUITY_OUT`;
     return { ...H, s: { ...H.s, [k]: rest }, src: String(H.src || '').includes(tag) ? H.src : String(H.src || '') + tag };
 }
+/** 🧭 V82.8.2 只有 🅿️(park)可以換成新口徑的 17 條(看板現在的配方:NOLOCK=1 那一版);👑 / 0050 ⛔ 動。
+ *   要明講 --replace park 才會走這裡(⛔ 跟 --add 共用入口,免得一不小心蓋掉) */
+export function replacePark(H, paths, to = H && H.seal) {
+    if (!H || !H.s || !H.s.park) throw new Error('沒有原本的 _HEALTH_BASE.s.park');
+    if (paths.length !== 17) throw new Error(`park 有 ${paths.length} 條,要剛好 17 條(16 年那一段)`);
+    const cut = to ? paths.map(p => { let n = 0; while (n < p.d.length && p.d[n] <= to) n++; return { d: p.d.slice(0, n), v: p.v.slice(0, n) }; }) : paths;
+    const { _mid, ...rest } = baseOf(cut, 'park', H.s.park.name || '🅿️ 高檔飆股+停車 0050');
+    const tag = ' + park 換成 regime_wf B0(NOLOCK=1)';
+    return { ...H, s: { ...H.s, park: rest }, src: String(H.src || '').includes(tag) ? H.src : String(H.src || '') + tag };
+}
 /** pro.html 裡現在那一行 _HEALTH_BASE */
 export function readEmbedded(proPath) {
     const m = fs.readFileSync(proPath, 'utf8').match(/^  _HEALTH_BASE: (.*),\n/m);
@@ -175,6 +185,10 @@ function selftest() {
     t(H8b.s.reg.to <= '2011-12-30' && H8b.s.reg.days < H8.s.reg.days, `⑧b 封存日之後的日子 ⛔ 拿來定門檻(切在 ${H8b.s.reg.to})`);
     t(H8.s.reg && H8.s.reg.paths === 17 && !('_mid' in H8.s.reg) && JSON.stringify(H8.s.lead) === JSON.stringify(H0.s.lead) && H8.s.park === H0.s.park && e8 === 2 && addSet(H8, 'reg', '🧭', p17).src === H8.src,
         '⑧ --add 多一套 reg:原本三套不動、⛔ 蓋 park、⛔ 16 條、重跑不會把來源字串越接越長');
+    const H10 = replacePark(H0, p17);
+    let e10 = 0; try { replacePark(H0, p17.slice(0, 9)); } catch (_) { e10++; }
+    t(H10.s.park.paths === 17 && H10.s.park.k === 'park' && H10.s.lead === H0.s.lead && H10.s['0050'] === H0.s['0050'] && e10 === 1 && replacePark(H10, p17).src === H10.src,
+        '⑩ --replace park:只換 park、👑 / 0050 不動、9 條 → 擋、重跑來源字串不變長');
     const e9 = eqOf([{ d: '2020-01-02', cash: 1, park: 2, mv: 3, dip: 4 }, { d: '2020-01-03', cash: 1, park: 2, mv: 3 }]);
     t(e9.v[0] === 10 && e9.v[1] === 6, '⑨ eqOf:有 dip 那一袋就加進去、沒有 = 0');
     console.log(`\n${bad ? '❌' : '✅'} selftest ${ok}/${ok + bad}`);
@@ -215,7 +229,22 @@ function mainAdd(a) {
     console.log(`✅ 寫入 ${out}(原本的 ${KEEP.join(' / ')} 沒動)`);
 }
 
+/** 🧭 V82.8.2 node scripts/health_base.mjs --replace park <eq 資料夾> <stats.json(long)> <out.json>(只有 park 可以;👑 / 0050 ⛔) */
+function mainReplace(a) {
+    const [k, dir, statsF, out] = a;
+    if (k !== 'park' || !dir || !statsF || !out) { console.error('用法:health_base.mjs --replace park <eq 資料夾> <stats.json> <out.json>(⛔ 只收 park)'); process.exit(1); }
+    const S = JSON.parse(fs.readFileSync(statsF, 'utf8'));
+    if (S.win !== 'long') { console.error(`🚨 ${statsF} 是 ${S.win} 那一段,要 16 年那一段(long)`); process.exit(1); }
+    const paths = (S.paths || []).map(p => eqOf(JSON.parse(fs.readFileSync(path.join(dir, p.f), 'utf8')).rows || []));
+    const H0 = readEmbedded(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'pro.html')), H = replacePark(H0, paths);
+    const o = H0.s.park, b = H.s.park, p = x => (x * 100).toFixed(1) + '%';
+    console.log(`🅿️ 舊 ${o.from}~${o.to} → 新 ${b.from}~${b.to}・連續 21 天 2.5%(失靈門檻)${p(o.q[21][1])} → ${p(b.q[21][1])}・中途最多賠中間 ${p(o.mdd[1])} → ${p(b.mdd[1])}`);
+    fs.writeFileSync(out, JSON.stringify(H));
+    console.log(`✅ 寫入 ${out}(👑 / 0050 沒動)`);
+}
+
 const _isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
 if (_isMain && process.argv.includes('--selftest')) process.exit(selftest());
 else if (_isMain && process.argv[2] === '--add') mainAdd(process.argv.slice(3));
+else if (_isMain && process.argv[2] === '--replace') mainReplace(process.argv.slice(3));
 else if (_isMain) main();
