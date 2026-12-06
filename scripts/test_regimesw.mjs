@@ -15,6 +15,8 @@
  *   ⓕ DIP:一批的大小 = 前一天收盤總市值 × w × 買得到的比例、買進那天的價值、賣出那天錢回來、損益照公式;
  *          有設 BEAR_MODE 時空頭那批不買;同時最多 maxB 批;窗口內一批都沒碰到 → exit 1
  *   ⓖ 不認得 / 沒配好的組合 → exit 1(DAYGATE_MODE=bogus・沒配 DAYGATE・parkhalf / cash 沒配 PARK=idle・DIP 配 FILTER=bear60)
+ *   ⓗ scripts/regime_wf.sh 的 rg_board 在 GitHub 的 bash(-e -o pipefail)下照樣跑完(log 沒有 🐻 那幾種行 ⛔ 一聲不響地結束);
+ *      引擎失敗要有 ::error::;注入舊的那一行(12/06 第一輪)要真的倒
  * ⚠️ 真跑引擎(repo `data/` 前 12 檔;先 `bash scripts/fetch_testdata.sh`),快取 5 份平行建,約 3~5 分鐘。
  * 注入(逐一確認會紅):吊燈 exB 那行改回直接判 a.exit → ⓐ 紅;cash 模式收盤不賣 0050 → ⓑ 紅;half 那行拿掉 → ⓒ 紅;
  *   parkhalf 調整拿掉 → ⓓ 紅;HALFREL 剩下那一半用整筆 ret → ⓔ 紅;DIP 用今天的總市值 → ⓕ 紅
@@ -158,6 +160,28 @@ else {
     for (const [tag, e, re] of bad) { const x = run('bad_' + tag, e); ok(`ⓖ ${tag} → exit 1`, x.r.status === 1 && re.test(x.out), `${x.r.status} ${x.out.slice(-160)}`); }
     try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (_) {}
 }
+// ── ⓗ scripts/regime_wf.sh 在 GitHub 的 bash 設定(-e -o pipefail)下照樣跑得完 ——
+//   12/06 第一輪:B0 的 log 沒有 🐻 / 🚦 那幾種行 → `grep | tail` 回 1 → 2004~2010 那個 job 一聲不響地整個結束
+//   (本機試跑沒開 -e 所以沒踩到)。這裡用假的 node(不真跑引擎)直接走 rg_board,並把舊的那一行注入回去確認會倒。
+{
+    const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'rgsh-')), bin = path.join(tmp2, 'bin');
+    fs.mkdirSync(bin); fs.mkdirSync(path.join(tmp2, 'log'));
+    const fake = (code, line) => fs.writeFileSync(path.join(bin, 'node'), `#!/bin/sh\necho "fake engine"\n${line ? `echo "${line}"\n` : ''}exit ${code}\n`, { mode: 0o755 });
+    const sh = (src, grp) => spawnSync('bash', ['-eo', 'pipefail', '-c', `export PATH="${bin}:$PATH"; source "${src}"; T="${tmp2}"; NSYM=1; rg_board ${grp} "1,2"; echo REACHED`], { cwd: ROOT, encoding: 'utf8' });
+    const SH = path.join(ROOT, 'scripts', 'regime_wf.sh'), cur = fs.readFileSync(SH, 'utf8');
+    fake(0, ''); const r1 = sh(SH, 'B0');
+    fake(0, '🐻 BEAR_MODE=cash:窗口內空頭 9 天'); const r2 = sh(SH, 'A1');
+    fake(1, ''); const r3 = sh(SH, 'B0');
+    const old = cur.replace(/\{ (grep -aE [^\n]*?) \|\| true; \} \| tail -4/, '$1 | tail -4'), SHo = path.join(tmp2, 'old.sh');
+    fs.writeFileSync(SHo, old); fake(0, ''); const r4 = sh(SHo, 'B0');
+    const o = r => `${r.status} ${String(r.stdout).slice(-160)} ${String(r.stderr).slice(-160)}`;
+    ok('ⓗ B0(log 沒有 🐻 / 🚦 那幾種行)在 bash -e -o pipefail 下照樣跑完', r1.status === 0 && /REACHED/.test(r1.stdout), o(r1));
+    ok('ⓗ2 有那幾種行就印出來', r2.status === 0 && /🐻 BEAR_MODE=cash/.test(r2.stdout) && /REACHED/.test(r2.stdout), o(r2));
+    ok('ⓗ3 引擎失敗 → ::error:: + 非 0(⛔ 安靜地過)', r3.status !== 0 && /::error::B0 失敗/.test(r3.stdout) && !/REACHED/.test(r3.stdout), o(r3));
+    ok('ⓗ4 注入 12/06 那一版(拿掉 || true)→ 真的一聲不響地倒(這條有鑑別力)', old !== cur && r4.status !== 0 && !/REACHED/.test(r4.stdout) && !/::error::/.test(r4.stdout), o(r4));
+    try { fs.rmSync(tmp2, { recursive: true, force: true }); } catch (_) {}
+}
+
 console.log();
 console.log(fails.length ? `❌ ${fails.length} 條失敗:${fails.join(' / ')}` : '✅ REGIME_PASS(全部通過)');
 process.exit(fails.length ? 1 : 0);
