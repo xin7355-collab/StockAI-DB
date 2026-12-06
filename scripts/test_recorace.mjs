@@ -13,7 +13,7 @@
 //   ⓖ 📒 🔥 那頁也是新買法,而且換起算日結果跟著變
 //   ⓗ 決定性對照:0050 成本 0 + 價格不動 → 🅿️ == 🔥(停車那段沒有任何影響);0050 漲 → 🅿️ > 🔥
 //   ⓘ 👑:每檔 = 總資產 ÷ N、開盤進出;起算日之前的換倉不算(空手開始)
-//   ⓙ 畫面:#recoRace 在 #recoCmpAll 前面、四列、起算日選擇、⛔ 無 🔴🟢、390px 不溢出、無 pageerror
+//   ⓙ 畫面:#recoRace 在 #recoCmpAll 前面、六列(V82.8.2 起多 🧭 情境切換)、起算日選擇、⛔ 無 🔴🟢、390px 不溢出、無 pageerror
 //   ⓚ 舊 🏁 表的 0050 == 這張的 📏(同一個數字,⛔ 同名不同義)
 //   ⓛ V80.0.7(使用者 10/30:「為何沒有單獨領頭羊策略」):👑 兩種都算(👑 停車 / 💵 錢放現金)、「你現在用的」跟設定走、
 //      還沒買過 → 👑 == 📏、💵 == 100 萬(決定性對照)而且寫原因;換倉日寫日期 ⛔「今天是換倉日」;兩張表起算日同一天;
@@ -212,8 +212,9 @@ async function run(html) {
   ok('ⓖ2 換起算日跟著變:預設 10/22 → 10/21 那筆不算(0 筆、只剩等明天的 Y1)', G.b.start === '2026-10-22' && G.b.n === 0 && G.b.pend.join() === 'Y1', JSON.stringify(G.b));
   ok('ⓘ2 👑 起算日之前的換倉不算、從空手開始:起算日在第一次成交之後 → 第二次換倉才買滿前 5 名',
      G.l1.n === 5 && G.l1.d0.join() === G.l2.F1 && G.l2.n === 5 && G.l2.d0.join() === G.l2.F2, JSON.stringify([G.l1, G.l2]));
-  ok('ⓙ 畫面:#recoRace 在 #recoCmpAll 前面、五列(🅿️ / 🔥 / 👑 / 💵 / 📏)、起算日 3 個 + 自訂、五條線',
-     G.j.ok && G.j.order && G.j.rows.join() === 'park,hot,lead,leadcash,0050' && G.j.chips === 4 && G.j.svg === 5 && G.j.on.join() === '2026-09-24', JSON.stringify({ ...G.j, txt: undefined }));
+  // 🧭 V82.8.2 多一列「情境切換（觀察中）」(緊接在 🅿️ 後面,它就是 🅿️ + 空頭換現金;細節在 test_regimeobs.mjs)
+  ok('ⓙ 畫面:#recoRace 在 #recoCmpAll 前面、六列(🅿️ / 🧭 / 🔥 / 👑 / 💵 / 📏)、起算日 3 個 + 自訂、六條線',
+     G.j.ok && G.j.order && G.j.rows.join() === 'park,reg,hot,lead,leadcash,0050' && G.j.chips === 4 && G.j.svg === 6 && G.j.on.join() === '2026-09-24', JSON.stringify({ ...G.j, txt: undefined }));
   ok('ⓙ2 ⛔ 無 🔴🟢、390px 不橫向溢出、有「⛔ 現在還不能說誰比較厲害」', !/[🔴🟢]/u.test(G.j.txt) && G.j.sx <= 2 && /現在還不能說誰比較厲害/.test(G.j.txt), `sx=${G.j.sx} sw=${G.j.sw}`);
   ok('ⓚ 舊 🏁 表的 0050 == 這張的 📏(同一個數字)', G.k.etf != null && G.k.race != null && Math.abs(G.k.etf - G.k.race) < 1e-9, JSON.stringify(G.k));
   // ⓛ V80.0.7:起算日 10/21、10/22 收盤才是第一次換倉(要等下一個交易日才買)
@@ -251,8 +252,8 @@ async function run(html) {
     return r;
   });
   const LP = Lx.park, LC = Lx.cash;
-  ok('ⓛa 👑 兩種都算:五列 park,hot,lead,leadcash,0050 + 五條線(⛔ 只照設定算一種)',
-     LP.rows.join() === 'park,hot,lead,leadcash,0050' && LC.rows.join() === LP.rows.join() && LP.svg === 5, JSON.stringify([LP.rows, LC.rows, LP.svg]));
+  ok('ⓛa 👑 兩種都算:六列 park,reg,hot,lead,leadcash,0050 + 六條線(⛔ 只照設定算一種)',
+     LP.rows.join() === 'park,reg,hot,lead,leadcash,0050' && LC.rows.join() === LP.rows.join() && LP.svg === 6, JSON.stringify([LP.rows, LC.rows, LP.svg]));
   ok('ⓛb「你現在用的」跟設定走:👑+停車 → lead、👑 錢放現金 → leadcash', LP.cur.join() === 'lead' && LC.cur.join() === 'leadcash', JSON.stringify([LP.cur, LC.cur]));
   ok('ⓛc ⭐ 決定性對照:還沒買過 → 👑+停車 == 📏 0050、💵 == 100 萬,而且寫出「第一次換倉在 10/22」與錢放哪',
      LP.lead != null && LP.e50 != null && Math.abs(LP.lead - LP.e50) <= 1 && LP.cash === 1000000 && LP.lead !== LP.cash
