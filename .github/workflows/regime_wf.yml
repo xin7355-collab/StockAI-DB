@@ -8,7 +8,10 @@ name: 🧭 情境切換三題 (regime_wf)
 #   exit = 題 B 五種賣法(一種一個 job,各自重建快取)
 #   d04  = 2004~2010(d04_sets 那幾組;d04_exit 可換賣法)
 #   ctrl = 對照:四套出場照最近成績自動換 vs 固定吊燈 vs 隨機(.claude/rules/strategy.md 規定先重跑)
-#   plc  = 只跑題 C 的安慰劑(placebo 那幾組;cache_run = 之前那次 base 的 run id,直接拿它的快取,不重建)
+#   plc  = 題 C 過了 C1 C2 的那幾組(placebo)補兩關:C3 安慰劑(6 種平移各一個 job:PLC1~PLC6,拿 cache_run 那次 base 的快取,不重建)
+#          + C4 2004~2010(d04 job 自動跑 B0,A1,A2,<placebo 那幾組>)→ judge 先把 6 份平移合起來(regime_gate pool)再判 → 題 C 五關同一次判完
+#          ⏱️ 一套 17 條 × 兩段約 65 分 → ⛔ 一個 job 跑 6 種平移(≈ 6.5 小時 > job 上限 355 分;12/06 base 的 A1P 就是這樣撞上限)
+#          A1 自己的安慰劑(只描述)= stage=plc placebo=A1x
 #   ⚖️ 有填 cache_run 時,judge 會先接那一輪的 rg-stats-*(再用這一輪的蓋過去)→ base 重跑 / plc 補跑都能跟之前那幾組一起判
 #   hb   = 作戰室紙上帳那一套(hb_set)的失靈門檻 + 🅿️ 新口徑門檻:拿 cache_run 那次的 17 條 16 年淨值算好、壓成一行印進 log
 #          (HB_REG| / HB_PARK|;artifact 在本機抓不到 —— Azure blob 被網路政策擋 → 從 job log 收)
@@ -131,7 +134,7 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
-  # ── base ④:每一群一個 job(17 條 × 兩段);plc = 之後補跑安慰劑(拿之前那次的快取)
+  # ── base ④:每一群一個 job(17 條 × 兩段,一群最多 3 套 ≈ 3.3 小時);plc = 之後補跑安慰劑(拿之前那次的快取,一種平移一個 job)
   board:
     name: 💼 ${{ matrix.g }}
     needs: [pin, build]
@@ -141,7 +144,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: ${{ fromJSON(inputs.stage == 'plc' && '["PLC"]' || '["A","A2","A1P","HOT","RNG"]') }}
+        g: ${{ fromJSON(inputs.stage == 'plc' && '["PLC1","PLC2","PLC3","PLC4","PLC5","PLC6"]' || '["A","A2","HOT","RNG"]') }}
     steps:
       - uses: actions/checkout@v4
       - name: 🌐 playwright 套件(引擎一開頭就 import;有快取不開瀏覽器 → ⛔ 不裝瀏覽器)
@@ -188,19 +191,20 @@ jobs:
               for s in B0 A1; do rg_board $s "$W"; rg_stats $s long ai; done ;;
             A2)
               rg_board A2 "$W"; rg_stats A2 long ai
-              # 決定性對照:空頭日期檔 + 「賣成現金」模式(平移 0)要跟 A1 的做法逐元相同(judge 那邊比);A1P = 再跑平移 6 種當安慰劑(只描述)
+              # 決定性對照:空頭日期檔 + 「賣成現金」模式(平移 0)要跟 A1 的做法逐元相同(judge 那邊比);A1 的安慰劑(只描述)= stage=plc placebo=A1x
               rg_board A1x "$W"; rg_stats A1x long ai ;;
-            A1P)
-              for j in 1 2 3 4 5 6; do rg_board A1_plc "$W" A1x "s${j}_" DAYGATE_SHIFT="$(rg_shift $j)"; done
-              RG_POOL=1 rg_stats A1_plc long ai ;;
             HOT|RNG)
               for x in a b c; do rg_board "$G$x" "$W"; rg_stats "$G$x" long ai; done ;;
-            PLC)
+            PLC[1-6])
+              # 一個 job 只跑一種平移(第 j 種 = 交易日數 × j / 7);17 條照常驗起點 → 檔名加 .s<j> 免得 6 個 job 互蓋;judge 再合(regime_gate pool)
               [ -n "$PLACEBO" ] || rg_fail "stage=plc 要填 placebo(例 RNGb)"
+              j=${G#PLC}
               for s in ${PLACEBO//,/ }; do
-                for j in 1 2 3 4 5 6; do rg_board "${s}_plc" "$W" "$s" "s${j}_" DAYGATE_SHIFT="$(rg_shift $j)"; done
-                RG_POOL=1 rg_stats "${s}_plc" long ai
+                rg_board "${s}_plc" "$W" "$s" "s${j}_" DAYGATE_SHIFT="$(rg_shift "$j")"
+                rg_stats "${s}_plc" long ai
+                for w in long ai; do mv "$T/out/${s}_plc__$w.json" "$T/out/${s}_plc__$w.s$j.json"; done
               done ;;
+            *) rg_fail "不認得的群 $G" ;;
           esac
           tar -C /tmp/rg -cf - eq | zstd -T0 -6 -q -o /tmp/rg/out/eq_$G.tar.zst
           tar -C /tmp/rg -czf /tmp/rg/out/log_$G.tgz log
@@ -274,7 +278,8 @@ jobs:
   d04:
     name: 🇹🇼 2004~2010
     needs: pin
-    if: ${{ inputs.stage == 'all' || inputs.stage == 'd04' }}
+    # plc 也跑:題 C 的 C4(2004~2010 同向)要跟 A1 放在同一次判;B0 / A2 一起跑 → 題 A 的 G3 / G4 在那一次也判得完整
+    if: ${{ inputs.stage == 'all' || inputs.stage == 'd04' || inputs.stage == 'plc' }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -299,11 +304,12 @@ jobs:
         env:
           RP: /tmp/rp/d04s
           T: /tmp/rg
-          SETS: ${{ inputs.d04_sets }}
+          SETS: ${{ inputs.stage == 'plc' && format('B0,A1,A2,{0}', inputs.placebo) || inputs.d04_sets }}
           DX: ${{ inputs.d04_exit }}
           RG_W0: '240'
         run: |
           source scripts/regime_wf.sh
+          echo "🇹🇼 2004~2010 跑這幾組:$SETS"
           [ -z "$DX" ] || rg_exit_env "$DX"
           rg_base_env; rg_cache; rg_sim_env; rg_lists; rg_aux
           W=$(rg_ws d04)
@@ -422,6 +428,13 @@ jobs:
       - name: ⚖️ judge
         run: |
           set -o pipefail
+          # 🎲 安慰劑:plc 那 6 個 job 各一種平移(<組>_plc__<段>.s<j>.json,judge 讀不到這種檔名)→ 剛好 6 份才合成 <組>_plc__<段>.json;少一份 = 那一組 C3 不判(⏳,⛔ 安靜地少算)
+          for f in /tmp/all/*_plc__*.s1.json; do
+            [ -e "$f" ] || continue
+            b=${f%.s1.json}; n=$(ls "$b".s?.json | wc -l)
+            if [ "$n" -eq 6 ]; then node scripts/regime_gate.mjs pool "$b.json" "$b".s?.json || exit 1
+            else echo "::warning::$(basename "$b") 只有 $n 種平移(要 6)→ 安慰劑那一關不判"; fi
+          done
           { ls /tmp/all | grep -v '\.tar\.zst$' | head -80; } || true   # ⛔ 只是列出來看:grep 沒東西 / head 先關 → pipefail 會把整步弄倒
           node scripts/regime_gate.mjs judge /tmp/all /tmp/regime_judge.json | tee /tmp/regime_judge.txt
           { echo '### 🧭 情境切換三題(EXP-20261206-01 / -02 / -03)'; echo; echo '```'; cat /tmp/regime_judge.txt; [ -f /tmp/all/ctrl.txt ] && { echo; cat /tmp/all/ctrl.txt; }; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -15,6 +15,7 @@
  *   node scripts/regime_gate.mjs stats <eq 資料夾> <DATA_DIR> <out.json> --win long|ai|d04 [--to YYYY-MM-DD] [--pool]
  *       eq 資料夾 = portfolio_backtest 的 EQUITY_OUT eq_{W}.json + SUMMARY_OUT sum_{W}.json(17 條);--pool = 安慰劑(幾種平移混在一起,不檢查條數)
  *   node scripts/regime_gate.mjs judge <stats 資料夾> <out.json>     檔名 <組>__<段>.json(組:B0 A1 A2 H5 H5_A1 … HOTa HOTa_plc …;段:long ai d04)
+ *   node scripts/regime_gate.mjs pool <out.json> <part.json …>       安慰劑每種平移各一個 job 跑(一個 job 跑 6 種 ≈ 6 小時 > job 上限 355 分)→ 把每份的 17 條接起來重算
  *   node scripts/regime_gate.mjs --selftest
  */
 import fs from 'fs';
@@ -39,6 +40,17 @@ export function summ(paths) {
         trades: paths.some(p => p.tn != null) ? Math.round(median(paths.map(p => p.tn).filter(x => x != null))) : null,
         beat: paths.filter(p => p.fin > p.b50fin).length, b50: Math.round(median(paths.map(p => p.b50fin))) };
 }
+/** 安慰劑分開跑的那幾份(每份 = 一種平移的 17 條)→ 接起來重算一次摘要(= 同一個資料夾 stats --pool 的結果)
+ *  ⛔ 不同段 / 不同起點 / 不同截止日混在一起;⛔ 條數不是 17 的倍數 */
+export function poolStats(parts) {
+    if (!parts || !parts.length) throw new Error('沒有東西可以合');
+    const p0 = parts[0];
+    for (const p of parts) if (p.win !== p0.win || p.from !== p0.from || p.to !== p0.to) throw new Error(`段不一樣:${p.win} ${p.from}~${p.to} vs ${p0.win} ${p0.from}~${p0.to}`);
+    const paths = parts.flatMap(p => p.paths || []);
+    if (!paths.length || paths.length % GATE.paths) throw new Error(`安慰劑條數 ${paths.length} 不是 ${GATE.paths} 的倍數`);
+    return { win: p0.win, to: p0.to, from: p0.from, sum: summ(paths), paths };
+}
+const statLine = (win, name, S) => `[${win}] ${name}:100 萬 → ${wan(S.fin)} 萬(最差 ${wan(S.finW)})・中途最多賠 ${S.mdd}%(最差一條 ${S.mddW}%)${S.win != null ? `・單筆勝率 ${S.win}%・每筆 ${S.per}%・${S.trades} 筆` : ''}・贏 0050 ${S.beat}/${S.n}・0050 含息 ${wan(S.b50)} 萬`;
 const g1 = s => !!s && Math.abs(s.mdd) <= GATE.mddMed && Math.abs(s.mddW) <= GATE.mddWorst;
 const g2 = (s, b) => !!s && !!b && (s.fin - 1e6) >= (b.fin - 1e6) * GATE.profit;
 const g3 = (s, b) => !!s && !!b && s.fin >= b.fin * GATE.d04Fin && Math.abs(s.mdd) <= Math.abs(b.mdd);
@@ -144,6 +156,15 @@ function selftest() {
     const J8 = judge(base({ A1: a1bad, RNGb: { long: s(pf('long'), -22, -25), ai: s(pf('ai'), -16, -25), d04: s(1.5e6, -39, -45) }, RNGb_plc: { long: s(pf('long'), -25.5, -25), ai: s(pf('ai'), -19, -25) } }), { rng: 29 });
     t(!J8.A.A1.pass && J8.C.RNGb.pass && J8.pick && J8.pick.set === 'RNGb' && J8.pick.rescue === 1, '⑧ A1 自己沒過、疊上某一種才過 → 紙上帳用那一套(標 rescue)');
     t(judge(base({ A1: a1bad })).pick === null, '⑧b 都沒過 → 不做紙上帳');
+    // ⑨ 安慰劑分 6 個 job 跑再合:接起來 == 全部放一起算(= stats --pool);段不一樣 / 條數不對 → 擋
+    const fake = (j, n = 17) => Array.from({ length: n }, (_, i) => ({ from: `2011-01-${String(3 + i).padStart(2, '0')}`, fin: 1e6 * (2 + j + i / 10), mdd: -(20 + j + i / 7), b50fin: 1.1e7, win: 30 + j, per: 1 + j / 10, tn: 900 + i }));
+    const part = (j, o = {}) => ({ win: 'long', from: '2011-01-03', to: '2026-09-24', paths: fake(j), ...o });
+    const P6 = poolStats([1, 2, 3, 4, 5, 6].map(j => part(j))), all = [1, 2, 3, 4, 5, 6].flatMap(j => fake(j));
+    t(P6.paths.length === 102 && JSON.stringify(P6.sum) === JSON.stringify(summ(all)) && JSON.stringify(poolStats([6, 5, 4, 3, 2, 1].map(j => part(j))).sum) === JSON.stringify(P6.sum),
+        '⑨ 6 份平移接起來 == 102 條一起算(順序不影響)');
+    const thr = f => { try { f(); return false; } catch (_) { return true; } };
+    t(thr(() => poolStats([part(1), part(2, { win: 'ai' })])) && thr(() => poolStats([part(1), part(2, { from: '2011-01-06' })])) && thr(() => poolStats([part(1), { ...part(2), paths: fake(2, 16) }])) && thr(() => poolStats([])),
+        '⑨b 段 / 起點不一樣、少一條、什麼都沒有 → 擋下(⛔ 安靜地少算)');
     console.log(`\n${bad ? '❌' : '✅'} regime_gate selftest ${ok}/${ok + bad}`);
     return bad ? 1 : 0;
 }
@@ -169,7 +190,16 @@ function cmdStats(a) {
     } else if (!paths.length || paths.length % GATE.paths) { console.error(`🚨 安慰劑條數 ${paths.length} 不是 ${GATE.paths} 的倍數`); process.exit(1); }
     const S = summ(paths);
     fs.writeFileSync(out, JSON.stringify({ win, to: TO, from: want[0], sum: S, paths }));
-    console.log(`[${win}] ${path.basename(out)}:100 萬 → ${wan(S.fin)} 萬(最差 ${wan(S.finW)})・中途最多賠 ${S.mdd}%(最差一條 ${S.mddW}%)${S.win != null ? `・單筆勝率 ${S.win}%・每筆 ${S.per}%・${S.trades} 筆` : ''}・贏 0050 ${S.beat}/${S.n}・0050 含息 ${wan(S.b50)} 萬`);
+    console.log(statLine(win, path.basename(out), S));
+}
+
+function cmdPool(a) {
+    const [out, ...ins] = a;
+    if (!out || !ins.length) { console.error('用法:regime_gate.mjs pool <out.json> <part.json …>'); process.exit(1); }
+    let P;
+    try { P = poolStats(ins.slice().sort().map(f => JSON.parse(fs.readFileSync(f, 'utf8')))); } catch (e) { console.error('🚨 ' + e.message); process.exit(1); }
+    fs.writeFileSync(out, JSON.stringify(P));
+    console.log(statLine(P.win, `${path.basename(out)}(${ins.length} 份合起來)`, P.sum));
 }
 
 function cmdJudge(a) {
@@ -205,5 +235,6 @@ if (_isMain) {
     if (cmd === '--selftest') process.exit(selftest());
     else if (cmd === 'stats') cmdStats(rest);
     else if (cmd === 'judge') cmdJudge(rest);
-    else { console.error('用法:regime_gate.mjs stats … | judge … | --selftest'); process.exit(1); }
+    else if (cmd === 'pool') cmdPool(rest);
+    else { console.error('用法:regime_gate.mjs stats … | judge … | pool … | --selftest'); process.exit(1); }
 }
