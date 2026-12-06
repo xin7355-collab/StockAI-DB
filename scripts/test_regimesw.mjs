@@ -191,6 +191,10 @@ else {
        && /health_base\.mjs --add reg '🧭 情境切換（觀察中）'/.test(hbJob) && /health_base\.mjs --replace park/.test(hbJob)
        && /'HB_REG\|'/.test(hbJob) && /'HB_PARK\|'/.test(hbJob) && /options: \[[^\]]*\bhb\b[^\]]*\]/.test(WF), hbJob.slice(0, 200));
     ok('ⓘ2 judge 在 stage=hb 時不跑(⛔ 抓不到這一輪的 rg-stats-* 而整輪變紅)', /judge:[\s\S]{0,120}if: \$\{\{ always\(\) && inputs\.stage != 'hb' \}\}/.test(WF), '');
+    // ⓘ3 有填 cache_run → judge 先接那一輪的 rg-stats-*,再接這一輪的(順序反了 = 舊的蓋掉新的)
+    const jg = (WF.match(/\n  judge:\n[\s\S]*$/) || [''])[0];
+    const iOld = jg.indexOf('run-id: ${{ inputs.cache_run }}'), iNew = jg.indexOf('⬇️ 這一輪的統計');
+    ok('ⓘ3 judge:有 cache_run 先接那一輪的統計、再用這一輪的蓋過去', iOld > 0 && iNew > iOld && /if: \$\{\{ inputs\.cache_run != '' \}\}/.test(jg), `${iOld} ${iNew}`);
 }
 
 console.log();

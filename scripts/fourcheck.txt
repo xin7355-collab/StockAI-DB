@@ -16,6 +16,7 @@ node scripts/test_exp_registry.mjs
 node scripts/test_evolve.mjs
 node scripts/lib_perf.mjs --selftest
 node scripts/research_pack.mjs --selftest
+python3 scripts/merge_stock_deep.py --selftest
 node scripts/lead_wf_probe.mjs --selftest
 node scripts/trade_base.mjs --selftest
 node scripts/embed_evolve.mjs --selftest
