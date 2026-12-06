@@ -197,6 +197,7 @@ node scripts/test_favvisible.mjs
 node scripts/test_daygate.mjs
 node scripts/test_regimesw.mjs
 node scripts/regime_gate.mjs --selftest
+node scripts/regime_obs_check.mjs --selftest
 node scripts/regime_days.mjs --selftest
 node scripts/regime_dip.mjs --selftest
 node scripts/test_panicsell.mjs
