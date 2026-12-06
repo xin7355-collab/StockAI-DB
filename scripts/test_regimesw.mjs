@@ -195,16 +195,23 @@ else {
     const jg = (WF.match(/\n  judge:\n[\s\S]*$/) || [''])[0];
     const iOld = jg.indexOf('run-id: ${{ inputs.cache_run }}'), iNew = jg.indexOf('⬇️ 這一輪的統計');
     ok('ⓘ3 judge:有 cache_run 先接那一輪的統計、再用這一輪的蓋過去', iOld > 0 && iNew > iOld && /if: \$\{\{ inputs\.cache_run != '' \}\}/.test(jg), `${iOld} ${iNew}`);
+    // ⓘ4 cache_run2(再早一輪)最先接 → 三輪可以一起判;stage=judge = 只重判(什麼回測都不跑:build / exit / d04 / ctrl / hb 都不認得 judge)
+    const iOld2 = jg.indexOf('run-id: ${{ inputs.cache_run2 }}');
+    const runsOn = k => (WF.match(new RegExp(`\\n  ${k}:\\n[\\s\\S]*?\\n    if: ([^\\n]*)`)) || [])[1] || '';
+    ok('ⓘ4 judge 依序接 cache_run2 → cache_run → 這一輪;stage=judge 只跑 judge',
+       iOld2 > 0 && iOld2 < iOld && /if: \$\{\{ inputs\.cache_run2 != '' \}\}/.test(jg) && /options: \[[^\]]*\bjudge\b[^\]]*\]/.test(WF)
+       && ['build', 'exit', 'd04', 'ctrl', 'hb'].every(k => runsOn(k) && !/judge/.test(runsOn(k)) && !/always\(\)/.test(runsOn(k))), `${iOld2} ${iOld} ${['build', 'exit', 'd04', 'ctrl', 'hb'].map(runsOn).join(' | ')}`);
 }
 
-// ── ⓙ stage=plc:一套 17 條 × 兩段約 65 分 → 一個 job 跑 6 種平移 ≈ 6.5 小時 > job 上限 355 分(12/06 base 的 A1P 就是這樣撞上限)
-//   → 一種平移一個 job(PLC1~PLC6),judge 先合(剛好 6 份才合)再判;2004~2010 同一次跑 B0,A1,A2,<placebo> → 題 C 五關一次判完
+// ── ⓙ stage=plc:一種平移一個 job(PLC1~PLC6,一套約 10 分 → 約 15 分跑完、一種壞掉不拖垮其他幾種),judge 先合(剛好 6 份才合)再判;
+//   2004~2010 同一次跑 B0,A1,A2,<placebo> → 題 C 五關一次判完
 {
     const WF = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'regime_wf.yml'), 'utf8');
     const board = (WF.match(/\n  board:\n[\s\S]*?(?=\n  # ── 題 B)/) || [''])[0], d04 = (WF.match(/\n  d04:\n[\s\S]*?(?=\n  # ── 對照)/) || [''])[0];
     const jg = (WF.match(/\n  judge:\n[\s\S]*$/) || [''])[0];
-    ok('ⓙ plc = PLC1~PLC6 六個 job;base 的群裡 ⛔ 有一群跑 6 套(for j in 1 2 3 4 5 6)',
-       /'\["PLC1","PLC2","PLC3","PLC4","PLC5","PLC6"\]'/.test(board) && !/for j in 1 2 3 4 5 6/.test(board) && /'\["A","A2","HOT","RNG"\]'/.test(board), board.slice(0, 160));
+    const plcCase = (board.match(/PLC\[1-6\]\)[\s\S]*?;;/) || [''])[0];
+    ok('ⓙ plc = PLC1~PLC6 六個 job、PLC 那一段 ⛔ 迴圈跑 6 種;base 照登記有 A1P(A1 的安慰劑,只描述)',
+       /'\["PLC1","PLC2","PLC3","PLC4","PLC5","PLC6"\]'/.test(board) && !!plcCase && !/for j in/.test(plcCase) && /'\["A","A2","A1P","HOT","RNG"\]'/.test(board), board.slice(0, 160));
     ok('ⓙ2 PLC<j> 只跑第 j 種平移、統計檔名加 .s<j>(⛔ 6 個 job 互蓋)、不認得的群 → 紅',
        /PLC\[1-6\]\)[\s\S]*?j=\$\{G#PLC\}[\s\S]*?DAYGATE_SHIFT="\$\(rg_shift "\$j"\)"[\s\S]*?mv "\$T\/out\/\$\{s\}_plc__\$w\.json" "\$T\/out\/\$\{s\}_plc__\$w\.s\$j\.json"/.test(board) && /\*\) rg_fail "不認得的群/.test(board), '');
     ok('ⓙ3 plc 也跑 2004~2010:B0,A1,A2,<placebo>(C4 要跟 A1 同一次判)',

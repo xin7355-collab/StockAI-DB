@@ -10,9 +10,11 @@ name: 🧭 情境切換三題 (regime_wf)
 #   ctrl = 對照:四套出場照最近成績自動換 vs 固定吊燈 vs 隨機(.claude/rules/strategy.md 規定先重跑)
 #   plc  = 題 C 過了 C1 C2 的那幾組(placebo)補兩關:C3 安慰劑(6 種平移各一個 job:PLC1~PLC6,拿 cache_run 那次 base 的快取,不重建)
 #          + C4 2004~2010(d04 job 自動跑 B0,A1,A2,<placebo 那幾組>)→ judge 先把 6 份平移合起來(regime_gate pool)再判 → 題 C 五關同一次判完
-#          ⏱️ 一套 17 條 × 兩段約 65 分 → ⛔ 一個 job 跑 6 種平移(≈ 6.5 小時 > job 上限 355 分;12/06 base 的 A1P 就是這樣撞上限)
-#          A1 自己的安慰劑(只描述)= stage=plc placebo=A1x
-#   ⚖️ 有填 cache_run 時,judge 會先接那一輪的 rg-stats-*(再用這一輪的蓋過去)→ base 重跑 / plc 補跑都能跟之前那幾組一起判
+#          ⏱️ 一套 17 條 × 兩段約 10 分(12/06 實測 B0 612 秒)→ 6 種平移拆成 6 個 job 平行約 15 分跑完,一種壞掉不拖垮其他幾種
+#          (base 的 A1P = A1 自己的安慰劑,事先登記「只描述」,照舊一個 job 跑 6 種 ≈ 65 分)
+#   ⚖️ 有填 cache_run 時,judge 會先接那一輪的 rg-stats-*(再用這一輪的蓋過去)→ base 重跑 / plc 補跑都能跟之前那幾組一起判;
+#      cache_run2 = 再早一輪(最先接)→ 三輪的統計可以一起判(例:賣法 / 2004~2010 / 對照在第一輪、題 A / C 在 base 重跑那輪、安慰劑在 plc 那輪)
+#   judge = 只重判(不跑任何回測):接 cache_run2 → cache_run 的統計再判一次(base 那輪被取消、或想把幾輪合起來判時用)
 #   hb   = 作戰室紙上帳那一套(hb_set)的失靈門檻 + 🅿️ 新口徑門檻:拿 cache_run 那次的 17 條 16 年淨值算好、壓成一行印進 log
 #          (HB_REG| / HB_PARK|;artifact 在本機抓不到 —— Azure blob 被網路政策擋 → 從 job log 收)
 # ⛔ 排程(手動才跑,一次約 3~5 小時);⛔ 寫任何分支;資料分支先在 pin job 釘住版本 → 每一個 job 吃同一份資料。
@@ -25,7 +27,7 @@ on:
         required: false
         default: 'all'
         type: choice
-        options: [all, base, exit, d04, ctrl, plc, hb]
+        options: [all, base, exit, d04, ctrl, plc, hb, judge]
       only:
         description: '題 B 只跑這幾種(例 H5,T8;空白 = 五種全跑)'
         required: false
@@ -43,7 +45,11 @@ on:
         required: false
         default: ''
       cache_run:
-        description: 'stage=plc 用:之前那次 base 的 run id(拿它的交易快取 / 觸發)'
+        description: 'stage=plc / hb 用:之前那次 base 的 run id(拿它的交易快取 / 觸發 / 淨值);judge 也會先接它的統計'
+        required: false
+        default: ''
+      cache_run2:
+        description: '只給 judge:再早一輪的 run id(先接它、再接 cache_run、最後這一輪 —— 後面的蓋前面的)'
         required: false
         default: ''
       data_ref:
@@ -134,7 +140,7 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
-  # ── base ④:每一群一個 job(17 條 × 兩段,一群最多 3 套 ≈ 3.3 小時);plc = 之後補跑安慰劑(拿之前那次的快取,一種平移一個 job)
+  # ── base ④:每一群一個 job(17 條 × 兩段;一套約 10 分,A1P 6 套約 65 分);plc = 之後補跑安慰劑(拿之前那次的快取,一種平移一個 job)
   board:
     name: 💼 ${{ matrix.g }}
     needs: [pin, build]
@@ -144,7 +150,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: ${{ fromJSON(inputs.stage == 'plc' && '["PLC1","PLC2","PLC3","PLC4","PLC5","PLC6"]' || '["A","A2","HOT","RNG"]') }}
+        g: ${{ fromJSON(inputs.stage == 'plc' && '["PLC1","PLC2","PLC3","PLC4","PLC5","PLC6"]' || '["A","A2","A1P","HOT","RNG"]') }}
     steps:
       - uses: actions/checkout@v4
       - name: 🌐 playwright 套件(引擎一開頭就 import;有快取不開瀏覽器 → ⛔ 不裝瀏覽器)
@@ -191,8 +197,11 @@ jobs:
               for s in B0 A1; do rg_board $s "$W"; rg_stats $s long ai; done ;;
             A2)
               rg_board A2 "$W"; rg_stats A2 long ai
-              # 決定性對照:空頭日期檔 + 「賣成現金」模式(平移 0)要跟 A1 的做法逐元相同(judge 那邊比);A1 的安慰劑(只描述)= stage=plc placebo=A1x
+              # 決定性對照:空頭日期檔 + 「賣成現金」模式(平移 0)要跟 A1 的做法逐元相同(judge 那邊比);A1P = 再跑平移 6 種當安慰劑(只描述)
               rg_board A1x "$W"; rg_stats A1x long ai ;;
+            A1P)
+              for j in 1 2 3 4 5 6; do rg_board A1_plc "$W" A1x "s${j}_" DAYGATE_SHIFT="$(rg_shift $j)"; done
+              RG_POOL=1 rg_stats A1_plc long ai ;;
             HOT|RNG)
               for x in a b c; do rg_board "$G$x" "$W"; rg_stats "$G$x" long ai; done ;;
             PLC[1-6])
@@ -410,6 +419,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # 先接之前那一輪(cache_run)的統計 —— 例:base 重跑時,賣法 / 2004~2010 / 對照那幾組直接用上一輪的(同一份 data_ref);再用這一輪的蓋過去
+      #   cache_run2(再早一輪)最先接 → 順序:cache_run2 → cache_run → 這一輪(後面的蓋前面的)
+      - name: ⬇️ 再早一輪的統計(cache_run2)
+        if: ${{ inputs.cache_run2 != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rg-stats-*
+          merge-multiple: true
+          path: /tmp/all
+          run-id: ${{ inputs.cache_run2 }}
+          github-token: ${{ github.token }}
       - name: ⬇️ 之前那一輪的統計(cache_run)
         if: ${{ inputs.cache_run != '' }}
         uses: actions/download-artifact@v4

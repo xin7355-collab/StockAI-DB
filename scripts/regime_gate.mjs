@@ -15,7 +15,7 @@
  *   node scripts/regime_gate.mjs stats <eq 資料夾> <DATA_DIR> <out.json> --win long|ai|d04 [--to YYYY-MM-DD] [--pool]
  *       eq 資料夾 = portfolio_backtest 的 EQUITY_OUT eq_{W}.json + SUMMARY_OUT sum_{W}.json(17 條);--pool = 安慰劑(幾種平移混在一起,不檢查條數)
  *   node scripts/regime_gate.mjs judge <stats 資料夾> <out.json>     檔名 <組>__<段>.json(組:B0 A1 A2 H5 H5_A1 … HOTa HOTa_plc …;段:long ai d04)
- *   node scripts/regime_gate.mjs pool <out.json> <part.json …>       安慰劑每種平移各一個 job 跑(一個 job 跑 6 種 ≈ 6 小時 > job 上限 355 分)→ 把每份的 17 條接起來重算
+ *   node scripts/regime_gate.mjs pool <out.json> <part.json …>       安慰劑每種平移各一個 job 跑(平行約 15 分、一種壞掉不拖垮其他)→ 把每份的 17 條接起來重算
  *   node scripts/regime_gate.mjs --selftest
  */
 import fs from 'fs';
