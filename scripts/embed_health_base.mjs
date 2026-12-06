@@ -15,7 +15,9 @@ const ANCHOR = '  _RISK_MENU: {';
 
 export function check(H) {
     const errs = [];
-    for (const k of ['lead', 'park', '0050']) {
+    // 🧭 V82.8.2 多出來的套(例 reg = 作戰室 📒 情境切換紙上帳的失靈門檻)照同樣的規矩驗(⛔ 只驗原本三套)
+    const extra = Object.keys((H && H.s) || {}).filter(k => !['lead', 'park', '0050'].includes(k));
+    for (const k of ['lead', 'park', '0050', ...extra]) {
         const b = H.s && H.s[k];
         if (!b) { errs.push(`沒有 ${k}`); continue; }
         if (k !== '0050' && b.paths < 17) errs.push(`${k} 只有 ${b.paths} 條`);
@@ -50,6 +52,8 @@ function selftest() {
     const qq = q.slice(); qq[3] = 0.5;
     t(check({ ...H, s: { ...H.s, lead: { ...B('lead', 17), q: { 5: q, 21: qq } } } }).some(e => /由小到大/.test(e)), '③ 百分位沒有由小到大 → 擋下');
     t(check({ ...H, rule: null }).some(e => /失效規則/.test(e)), '④ 沒寫失效規則 → 擋下');
+    t(check({ ...H, s: { ...H.s, reg: B('reg', 17) } }).length === 0 && check({ ...H, s: { ...H.s, reg: B('reg', 9) } }).some(e => /reg 只有 9/.test(e)),
+        '④b 🧭 多一套 reg:17 條 → 過;9 條 → 擋下(多出來的套也照同樣規矩驗)');
     const html0 = 'x\n  _RISK_MENU: {\n  a: 1,\n';
     const h1 = embed(html0, H), h2 = embed(h1, { ...H, seal: '2027-01-01' });
     t(h1.includes('  _HEALTH_BASE: {') && h1.indexOf('_HEALTH_BASE') < h1.indexOf('_RISK_MENU') && (h2.match(/_HEALTH_BASE/g) || []).length === 1 && h2.includes('2027-01-01'),

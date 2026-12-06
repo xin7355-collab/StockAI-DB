@@ -86,8 +86,28 @@ export function fallsOf(b50, bases, th = -0.15) {
 
 export function eqOf(rows) {
     const d = [], v = [];
-    for (const r of rows) { const x = (+r.cash || 0) + (+r.park || 0) + (+r.mv || 0); if (!(x > 0)) continue; d.push(String(r.d).slice(0, 10)); v.push(x); }
+    // 🧭 V82.8.2 + dip(大跌撿便宜那一袋,portfolio_backtest DIP=;沒有這個欄位 = 0 → 舊的三套一個數字都不變)
+    for (const r of rows) { const x = (+r.cash || 0) + (+r.park || 0) + (+r.mv || 0) + (+r.dip || 0); if (!(x > 0)) continue; d.push(String(r.d).slice(0, 10)); v.push(x); }
     return { d, v };
+}
+/** 🧭 V82.8.2 再加一套(作戰室 📒 紙上帳「🧭 情境切換(觀察中)」的失靈門檻 = 那一套自己的 17 條 16 年淨值):
+ *   H = pro.html 現在的 _HEALTH_BASE → s[k] = baseOf(paths)。⛔ 不准蓋掉原本那三套(lead / park / 0050 照 11/07 那次產的) */
+export const KEEP = ['lead', 'park', '0050'];
+export function addSet(H, k, name, paths, to = H && H.seal) {
+    if (!H || !H.s) throw new Error('沒有原本的 _HEALTH_BASE');
+    if (KEEP.includes(k)) throw new Error(`${k} 是原本那三套,⛔ 用 --add 蓋掉`);
+    if (paths.length !== 17) throw new Error(`${k} 有 ${paths.length} 條,要剛好 17 條(16 年那一段)`);
+    //   只用封存日(含)以前的日子建基準 —— 封存日之後的資料只拿來「驗」(⛔ 拿來定門檻)
+    const cut = to ? paths.map(p => { let n = 0; while (n < p.d.length && p.d[n] <= to) n++; return { d: p.d.slice(0, n), v: p.v.slice(0, n) }; }) : paths;
+    const { _mid, ...rest } = baseOf(cut, k, name);
+    const tag = ` + ${k} ← regime_wf 那一套的 EQUITY_OUT`;
+    return { ...H, s: { ...H.s, [k]: rest }, src: String(H.src || '').includes(tag) ? H.src : String(H.src || '') + tag };
+}
+/** pro.html 裡現在那一行 _HEALTH_BASE */
+export function readEmbedded(proPath) {
+    const m = fs.readFileSync(proPath, 'utf8').match(/^  _HEALTH_BASE: (.*),\n/m);
+    if (!m) throw new Error(`${proPath} 找不到 _HEALTH_BASE 那一行`);
+    return JSON.parse(m[1]);
 }
 export function readLead(dir) {
     const fs_ = fs.readdirSync(dir).filter(f => /^eq_\d+\.json$/.test(f));
@@ -146,6 +166,17 @@ function selftest() {
     t(f6.length === 1 && f6[0].e50 === -0.5 && f6[0].lead === 0 && f6[0].park === null, `⑥ 0050 跌 50% 那段:策略持平 → 0、還沒開始的策略 → null`);
     // ⑦ 百分位內插
     const arr = [0, 1, 2, 3, 4]; t(quantile(arr, 50) === 2 && quantile(arr, 25) === 1 && quantile(arr, 12.5) === 0.5, '⑦ 百分位線性內插');
+    // ⑧ 🧭 V82.8.2 --add:多一套 reg、原本三套一個字都不動;蓋原本那三套 / 條數不是 17 → 擋;eqOf 把 dip 那一袋算進去
+    const H0 = { src: 'x', seal: SEAL, rule: RULE, wins: WINS, lv: LV, s: { lead: { k: 'lead', q: { 21: [1] } }, park: { k: 'park' }, '0050': { k: '0050' } } };
+    const p17 = Array.from({ length: 17 }, (_, i) => mk(0.001 + i * 1e-5));
+    const H8 = addSet(H0, 'reg', '🧭', p17);
+    let e8 = 0; try { addSet(H0, 'park', 'x', p17); } catch (_) { e8++; } try { addSet(H0, 'reg', 'x', p17.slice(0, 16)); } catch (_) { e8++; }
+    const H8b = addSet({ ...H0, seal: '2011-12-30' }, 'reg', '🧭', p17);
+    t(H8b.s.reg.to <= '2011-12-30' && H8b.s.reg.days < H8.s.reg.days, `⑧b 封存日之後的日子 ⛔ 拿來定門檻(切在 ${H8b.s.reg.to})`);
+    t(H8.s.reg && H8.s.reg.paths === 17 && !('_mid' in H8.s.reg) && JSON.stringify(H8.s.lead) === JSON.stringify(H0.s.lead) && H8.s.park === H0.s.park && e8 === 2 && addSet(H8, 'reg', '🧭', p17).src === H8.src,
+        '⑧ --add 多一套 reg:原本三套不動、⛔ 蓋 park、⛔ 16 條、重跑不會把來源字串越接越長');
+    const e9 = eqOf([{ d: '2020-01-02', cash: 1, park: 2, mv: 3, dip: 4 }, { d: '2020-01-03', cash: 1, park: 2, mv: 3 }]);
+    t(e9.v[0] === 10 && e9.v[1] === 6, '⑨ eqOf:有 dip 那一袋就加進去、沒有 = 0');
     console.log(`\n${bad ? '❌' : '✅'} selftest ${ok}/${ok + bad}`);
     return bad ? 1 : 0;
 }
@@ -169,6 +200,22 @@ function main() {
     console.log(`✅ 寫入 ${out}`);
 }
 
+/** 🧭 V82.8.2 node scripts/health_base.mjs --add <k> <名字> <eq 資料夾> <那一段的 stats.json(regime_gate stats 的產物:17 條檔名)> <out.json>
+ *   → 讀 pro.html 現在的 _HEALTH_BASE,多一套 s[k],寫 out.json(再 node scripts/embed_health_base.mjs out.json 嵌回去) */
+function mainAdd(a) {
+    const [k, name, dir, statsF, out] = a;
+    if (!k || !name || !dir || !statsF || !out) { console.error('用法:health_base.mjs --add <k> <名字> <eq 資料夾> <stats.json> <out.json>'); process.exit(1); }
+    const S = JSON.parse(fs.readFileSync(statsF, 'utf8'));
+    if (S.win !== 'long') { console.error(`🚨 ${statsF} 是 ${S.win} 那一段,失靈門檻要用 16 年那一段(long)`); process.exit(1); }
+    const paths = (S.paths || []).map(p => eqOf(JSON.parse(fs.readFileSync(path.join(dir, p.f), 'utf8')).rows || []));
+    const H = addSet(readEmbedded(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'pro.html')), k, name, paths), b = H.s[k];
+    console.log(`${name}:${b.paths} 條 ${b.from}~${b.to}(${b.days} 天)・中途最多賠 ${(b.mdd[0] * 100).toFixed(1)} / ${(b.mdd[1] * 100).toFixed(1)} / ${(b.mdd[2] * 100).toFixed(1)}%`);
+    console.log(`   連續 21 天:1% ${(b.q[21][0] * 100).toFixed(1)}%・2.5% ${(b.q[21][1] * 100).toFixed(1)}%(失靈門檻)・中間 ${(b.q[21][5] * 100).toFixed(1)}%`);
+    fs.writeFileSync(out, JSON.stringify(H));
+    console.log(`✅ 寫入 ${out}(原本的 ${KEEP.join(' / ')} 沒動)`);
+}
+
 const _isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
 if (_isMain && process.argv.includes('--selftest')) process.exit(selftest());
+else if (_isMain && process.argv[2] === '--add') mainAdd(process.argv.slice(3));
 else if (_isMain) main();

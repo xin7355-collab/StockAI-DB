@@ -2650,9 +2650,10 @@ const PRO = {
       const [d, L] = R.lastList;
       nxt = `<div class="hm-sub" data-home-next="hot" style="margin-top:4px">🔥 ${md(d)} 那一晚的名單(下一個交易日收盤到觸發價才買):${L.map(q => `<b>${this._esc(this._nmTxt(String(q.s)))}</b> ${+q.trig > 0 ? '觸發價 ' + this._px(q.trig) : '<span title="沒有觸發價 = 自動下單不買">沒有觸發價</span>'}`).join(' ・')}</div>`;
     }
+    const obs = this._REGIME_OBS ? await this._regimeObsEnsure().catch(() => null) : null;   // 🧭 V82.8.2 情境切換（觀察中）一行
     el.innerHTML = `<div class="hm-sub">每一套都從 <b>${md(R.S)} 收盤</b>拿 100 萬開始,照 App 真正的買法算;數字 = 今天收盤全部賣掉拿回多少(已扣手續費、稅;紙上成績)。</div>`
       + (this._raceLiveNote(R.last) ? `<div class="hm-sub" data-home-race-live="1" style="color:var(--amber)">${this._raceLiveNote(R.last)}</div>` : '')
-      + (R.rows || []).map(row).join('') + nxt;
+      + (R.rows || []).map(row).join('') + nxt + this._regimeObsLine(obs);
   },
   // 🧹 雜訊清單 —— V79.8.0 起住在實測總表「⛔ 沒用」那一頁最下面的摺疊(#labNoiseWrap),打開才讀 index.html
   async renderNoise() {
@@ -6959,7 +6960,23 @@ const PRO = {
   //  ⑤ 📏 0050 = 起算日收盤買、配息再買回去(`_poliTr`)。「現在價值」一律 = **今天收盤全部賣掉拿回多少**(股票扣來回 0.44%、0050 扣賣出那一半)。
   _RACE_PCOST: 0.27,   // 0050 來回成本(= portfolio_backtest PARK_COST:手續費 0.1425%×6 折×2 + 證交稅 0.1%)
   // 🎨 線的顏色只分「哪一套」(⛔ 紅綠:燈號鐵則 —— 紅綠只講漲跌)
-  _RACE_COLORS: { park: '#38bdf8', hot: '#a8b3c4', lead: '#c4b5fd', leadcash: '#818cf8', '0050': '#f1f5f9' },
+  _RACE_COLORS: { park: '#38bdf8', reg: '#fbbf24', hot: '#a8b3c4', lead: '#c4b5fd', leadcash: '#818cf8', '0050': '#f1f5f9' },
+  // 🧭 V82.8.2 情境切換（觀察中）—— EXP-20261206-01 題 A 過關的那一套(使用者 12/06 的 16 題規格:先研究 + 網站紙上帳;觀察 ≥ 6 個月而且碰過 ≥ 1 次切換才決定下一步)
+  //   ⛔ 不是 App 的選項、⛔ 不接自動下單、⛔ Telegram / 散戶 App;新增或改一套 = 再問使用者(scripts/test_regimeobs.mjs 釘住)
+  //   規則:選股 / 買法 = 🅿️;出場固定吊燈 ATR 2 倍(⛔ 跟著設定換);前一個交易日大盤嚴格空頭(收盤 < 季線且月線 < 季線)→ 不買、收盤 0050 全換現金;
+  //   失靈:start 起每 21 個交易日看一次,連 2 次落在歷史(_HEALTH_BASE.s.reg)最差 2.5% → 隔天起全部 0050 不動;resume = 使用者點頭換回來的日子(⛔ 自己寫)
+  _REGIME_OBS: { start: '2026-12-07', set: 'A1', exit: 'atr2', minMonths: 6, minSwitch: 1, swDays: 5, resume: [] },
+  /** 加權每一天收盤是不是嚴格空頭(Map 日期 → bool;= `_leadBearAt` 同一條公式、同一個加總順序,⛔ 另寫一份定義) */
+  _bearMap() {
+    const T = this._twii; if (!T) return new Map();
+    if (this._bearMapC && this._bearMapC.T === T) return this._bearMapC.m;
+    const m = new Map(), c = T.days.map(d => T.m.get(d)), avg = (a, b) => { let t = 0; for (let i = a; i <= b; i++) t += c[i]; return t / (b - a + 1); };
+    for (let n = 59; n < c.length; n++) { const ma20 = avg(n - 19, n), ma60 = avg(n - 59, n); m.set(T.days[n], c[n] < ma60 && ma20 < ma60); }
+    this._bearMapC = { T, m };
+    return m;
+  },
+  /** 失靈退場中嗎:fb(觸發那一格的最後一天)之後、而且還沒有使用者點頭換回來(resume)的日子 */
+  _regFbOn(d, fb) { if (!fb || !(d > fb)) return false; return !(this._REGIME_OBS.resume || []).some(r => r > fb && r <= d); },
   /** 這一檔在 d(含)之前最近一根的收盤(停牌那幾天沿用最近一次;⛔ 找不到回 0) */
   _raceCloseAt(rows, d) {
     if (!rows || !rows.length || !d) return 0;
@@ -7020,11 +7037,16 @@ const PRO = {
     const { days, lists, K, b50, div, rule } = o, park = !!o.park;
     const cap = o.cap || this._CAP_RULE.cap, lot = o.lot || this._CAP_RULE.lot;
     const COST = this._STL_COST, h = this._RACE_PCOST / 200;
+    // 🧭 V82.8.2 o.reg = { bear(d) → 那天收盤是不是空頭, fbOn(d) → 失靈退場中 }(只有「情境切換」那一列給;⛔ 不給 = 一個數字都不變)
+    const reg = o.reg || null;
     let cash = cap, psh = 0;
     const live = [], trades = [], eq = [];
-    const cnt = { buy: 0, sold: 0, miss: 0, notrig: 0, held: 0, nocash: 0, nobar: 0, nolist: 0, lu: 0 };
+    const cnt = { buy: 0, sold: 0, miss: 0, notrig: 0, held: 0, nocash: 0, nobar: 0, nolist: 0, lu: 0, ...(reg ? { bear: 0, bearDays: 0, fbSell: 0, fbDays: 0 } : {}) };
     for (let i = 0; i < days.length; i++) {
       const d = days[i], dPrev = i ? days[i - 1] : null, p = this._raceAt50(b50, d);
+      // 🧭 今天照「前一個交易日收盤」的狀態做(⛔ 用今天的 —— 收盤前還不知道今天收盤是不是空頭;= 回測 BEAR_LAG=1)
+      const bearT = !!(reg && dPrev && reg.bear(dPrev)), fbT = !!(reg && reg.fbOn && reg.fbOn(d));
+      if (bearT) cnt.bearDays++; if (fbT) cnt.fbDays++;
       // ⓪ 除息(持有中的股票 + 停著的 0050)
       const dv = this._raceDivDay(live, psh, d, dPrev, K, b50, div); psh = dv.psh; cash += dv.cash;
       // ① 出場(收盤成交,錢當天回來 = 回測「今天到期的先出場」)
@@ -7033,7 +7055,8 @@ const PRO = {
         if (x.exitD && x.exitD <= d) { cash += x.sh * x.exitP - x.a0 * COST / 100 + x.dv; x.sold = true; live.splice(q, 1); cnt.sold++; }
       }
       // ② 買進:前一個交易日晚上的名單(起算日當天收盤之前沒有名單 → 第一天只停車)
-      if (dPrev) {
+      if (dPrev && (bearT || fbT)) { const L = lists.get(dPrev); if (L) cnt.bear += L.length; }   // 🧭 空頭 / 失靈退場中:名單照列、⛔ 買
+      else if (dPrev) {
         const L = lists.get(dPrev);
         if (!L) cnt.nolist++;
         else for (const q of L) {
@@ -7060,6 +7083,12 @@ const PRO = {
         }
       }
       // ③ 🅿️ 收盤把沒用到的錢停回 0050
+      if (fbT) {   // 🧭 失靈退場:手上的股票收盤全部賣掉、全部停 0050 不動(空頭也照抱 0050)
+        for (const x of live.splice(0)) { const c = this._raceCloseAt(K[x.sym], d); cash += x.sh * (c > 0 ? c : x.entry) - x.a0 * COST / 100 + x.dv; x.sold = true; x.fbD = d; cnt.fbSell++; }
+        if (p > 0 && cash > 1) { psh += cash * (1 - h) / p; cash = 0; }
+      } else if (bearT) {   // 🧭 空頭:停著的 0050 收盤全部換現金(⛔ 停回去)
+        if (psh > 0 && p > 0) { cash += psh * p * (1 - h); psh = 0; }
+      } else
       if (park && p > 0 && cash > 1) { psh += cash * (1 - h) / p; cash = 0; }
       // ④ 今天收盤全部賣掉拿回多少
       let v = cash + (psh > 0 && p > 0 ? psh * p * (1 - h) : 0);
@@ -7126,7 +7155,7 @@ const PRO = {
     return { eq, buyD: bars[0].d, buyP: bars[0].c };
   },
   /** 🩺 V82.0.3 可以另外傳起算日(App 體檢「這一波」用這一段的高點那天);⛔ 不傳 = 照舊用成績單選的那天 */
-  async _raceLoad(S0) {
+  async _raceLoad(S0, opt) {
     const S = S0 || this._recoStart(), cap = this._CAP_RULE.cap, h = this._RACE_PCOST / 200;
     await this._twiiLoad();
     const T = this._twii;
@@ -7166,6 +7195,26 @@ const PRO = {
     const mk = (k, name, R, extra) => { const v = fin(R); return Object.assign({ k, name, v, pnl: v == null ? null : v - cap, pct: v == null ? null : (v / cap - 1) * 100,
       vs50: (v != null && v50 != null && k !== '0050') ? v - v50 : null, dd: R && R.eq ? this._raceDd(R.eq) : null, eq: (R && R.eq) || [], cur: k === cur }, extra || {}); };
     out.rows.push(mk('park', this._stratName('park'), P, { buy: P.cnt.buy, sold: P.cnt.sold, hold: P.live.length, parkV: P.parkV }));
+    // 🧭 V82.8.2 情境切換（觀察中）:🅿️ 同一份名單 + 出場固定吊燈 + 前一天空頭不買、0050 換現金 + 失靈退場(日子由固定起算日那條帳決定)
+    const RO = this._REGIME_OBS;
+    if (RO && !(opt && opt.noReg)) {
+      try {
+        const bm = this._bearMap(), reg0 = { bear: d => !!bm.get(d) }, regOf = fb => (fb ? { ...reg0, fbOn: d => this._regFbOn(d, fb) } : reg0);
+        let fb = null, G;
+        if (S === RO.start) {   // 這一條就是觀察那條帳:先不退場跑一次 → 失靈規則 → 有觸發才從那天起退場重跑
+          const G0 = this._raceHot({ ...base, rule: RO.exit, park: true, reg: reg0 });
+          const C = this._healthCheck('reg', G0.eq);
+          fb = C && C.flag ? C.flag : null;
+          G = fb ? this._raceHot({ ...base, rule: RO.exit, park: true, reg: regOf(fb) }) : G0;
+          out.regObs = { check: C, fb, eq0: G0.eq };
+        } else {
+          const ob = await this._regimeObsEnsure();
+          fb = ob && ob.fb ? ob.fb : null;
+          G = this._raceHot({ ...base, rule: RO.exit, park: true, reg: regOf(fb) });
+        }
+        out.rows.push(mk('reg', this._stratName('reg'), G, { buy: G.cnt.buy, sold: G.cnt.sold, hold: G.live.length, parkV: G.parkV, bearDays: G.cnt.bearDays, fbDays: G.cnt.fbDays, fb }));
+      } catch (e) { out.rows.push(mk('reg', this._stratName('reg'), null, { err: String(e).slice(0, 80) })); }
+    }
     out.rows.push(mk('hot', this._stratName('hot'), C, { buy: C.cnt.buy, sold: C.cnt.sold, hold: C.live.length, nocash: C.cnt.nocash }));
     if (this._recoLeadOn()) {
       try {
@@ -7188,6 +7237,79 @@ const PRO = {
     out.rows.push(mk('0050', this._stratName('0050'), E, E ? { buyD: E.buyD, buyP: E.buyP } : { err: '讀不到 0050 那幾天的 K 線' }));
     out.e50 = E;
     return out;
+  },
+  /** 🧭 觀察那條帳(固定起算日 `_REGIME_OBS.start`,⛔ 跟著成績單換起算日):算一次、快取(簽名 = 起算日 + 出場) */
+  _regimeObsEnsure() {
+    const RO = this._REGIME_OBS; if (!RO) return Promise.resolve(null);
+    const sig = RO.start + '|' + RO.exit + '|' + (RO.resume || []).join(',');
+    if (this._regObsSig === sig && this._regObs) return Promise.resolve(this._regObs);
+    if (this._regObsSig === sig && this._regObsP) return this._regObsP;
+    this._regObsSig = sig; this._regObs = null;
+    const same = this._race && this._race.S === RO.start && this._raceSig === this._raceSigNow() ? this._race : null;
+    const p = this._regObsP = (same ? Promise.resolve(same) : this._raceLoad(RO.start)).then(R => this._regimeObsInfo(R))
+      .catch(e => ({ err: String(e).slice(0, 100) }))
+      .then(r => { if (this._regObsSig === sig) this._regObs = r; return r; })
+      .finally(() => { if (this._regObsP === p) this._regObsP = null; });
+    return p;
+  },
+  /** 觀察進度 + 事件(純函式,只讀 _raceLoad(RO.start) 的結果):切換(新情境維持 ≥ swDays 個交易日才算)、失靈、該不該重驗 */
+  _regimeObsInfo(R) {
+    const RO = this._REGIME_OBS, out = { start: RO.start, fb: null, days: 0, sw: [], cur: null, events: [], check: null };
+    if (!R || R.err || !R.days) { out.err = R && R.err ? R.err : null; out.wait = !R || !R.days; return out; }
+    const row = (R.rows || []).find(r => r.k === 'reg'), eq = row && row.eq ? row.eq : [];
+    out.days = R.days; out.last = R.last; out.fb = R.regObs ? R.regObs.fb : null; out.check = R.regObs ? R.regObs.check : null;
+    out.v = row ? row.v : null; out.dd = row ? row.dd : null; out.err = row && row.err ? row.err : null;
+    // 每一天照「前一天收盤」是什麼情境(第一天 = 起算日前一天的狀態)
+    const bm = this._bearMap(), T = this._twii, ds = eq.map(q => q.d);
+    const prevOf = d => { if (!T) return null; const i = T.days.indexOf(d); return i > 0 ? T.days[i - 1] : null; };
+    const st = ds.map(d => { const pd = prevOf(d); return pd ? (bm.get(pd) ? 'bear' : 'bull') : null; });
+    out.cur = st.length ? st[st.length - 1] : null;
+    // 一段一段:同一個情境連續幾天;新的一段 ≥ swDays 天才算一次切換(還沒滿的那一段標「還沒滿」)
+    let a = 0;
+    for (let i = 1; i <= st.length; i++) {
+      if (i === st.length || st[i] !== st[a]) {
+        if (a > 0) out.sw.push({ from: ds[a], to: ds[i - 1], k: st[a], n: i - a, ok: i - a >= RO.swDays, open: i === st.length });
+        a = i;
+      }
+    }
+    out.nSw = out.sw.filter(x => x.ok).length;
+    const mo = (() => { const [y0, m0, d0] = RO.start.split('-').map(Number), [y1, m1, d1] = String(out.last || RO.start).split('-').map(Number); return (y1 - y0) * 12 + (m1 - m0) - (d1 < d0 ? 1 : 0); })();
+    out.months = Math.max(0, mo);
+    out.ready = out.months >= RO.minMonths && out.nSw >= RO.minSwitch;
+    for (const x of out.sw.filter(x => x.ok)) out.events.push({ d: ds[ds.indexOf(x.from) + RO.swDays - 1], t: x.k === 'bear' ? '轉成空頭滿 ' + RO.swDays + ' 天' : '空頭結束滿 ' + RO.swDays + ' 天' });
+    if (out.fb) out.events.push({ d: out.fb, t: '失靈:連 2 次落在歷史最差 2.5% → 隔天起全部 0050' });
+    out.events.sort((x, y) => (x.d < y.d ? -1 : 1));
+    return out;
+  },
+  /** 🧭 觀察進度那一塊(📒 成績單「100 萬同一天起跑」底下;🏠 今天用 _regimeObsLine)—— ⛔ 紅綠、⛔ 叫人買賣 */
+  _regimeObsHtml(O) {
+    const RO = this._REGIME_OBS; if (!RO) return '';
+    const md = d => String(d || '').slice(5).replace('-', '/');
+    if (!O) return `<div class="note" data-regobs="loading" style="margin-top:6px">🧭 情境切換（觀察中）:⏳ 正在算觀察那條帳…</div>`;
+    if (O.wait) return `<div class="note" data-regobs="wait" style="margin-top:6px">🧭 情境切換（觀察中）:⏳ 從 <b>${md(RO.start)}</b> 收盤開始記 —— 那天收盤之後(採礦跑完)才有第一天。</div>`;
+    if (O.err) return `<div class="note" data-regobs="err" style="margin-top:6px">🧭 情境切換（觀察中）:⚠️ 算不出來(${this._esc(String(O.err))})</div>`;
+    const curT = O.fb && this._regFbOn(O.last, O.fb) ? '🛟 已自動退到保守檔:全部放 0050 不動(要你點頭才換回來)'
+      : O.cur === 'bear' ? '🐻 大盤空頭:不買新的股票、錢放現金(手上的照原規則賣)' : '照 🅿️ 做:收盤到觸發價才買、沒用到的錢停 0050';
+    const C = O.check, H = this._HEALTH_BASE, hasBase = !!(H && H.s && H.s.reg);
+    const chk = !hasBase ? '⏳ 失靈的門檻還沒產生(要等回測那 17 條)→ 先不判'
+      : !C ? '—' : C.blocks.length ? `每 21 個交易日看一次:${C.blocks.map(b => `${md(b.to)} ${this.fmt(b.r * 100, 1, true)}%${b.below ? ' ⚠️' : ''}`).join('・')}(落在歷史最差 2.5% 以內 = ${this.fmt(C.lim * 100, 1, true)}% 以下標 ⚠️;連 2 次 → 退到 0050)`
+      : `第一次檢查還要 ${C.left} 個交易日(每 21 個交易日一次;連 2 次落在歷史最差 2.5% 以內 = ${this.fmt(C.lim * 100, 1, true)}% 以下 → 退到 0050)`;
+    const sw = O.sw.length ? O.sw.map(x => `${md(x.from)}~${md(x.to)} ${x.k === 'bear' ? '🐻 空頭' : '照常'} ${x.n} 天${x.ok ? '' : x.open ? '(還沒滿 ' + RO.swDays + ' 天)' : '(沒滿 ' + RO.swDays + ' 天,不算)'}`).join('・') : '還沒換過';
+    const ev = O.events.length ? `<div class="note" data-regobs-ev="1" style="margin-top:3px;color:var(--amber)">🔔 <b>該重驗了</b>(有事才驗):${O.events.map(e => `${md(e.d)} ${this._esc(e.t)}`).join('・')} —— 重驗 = 用新的資料重跑同一套關卡,要改規則先問你。</div>` : '';
+    return `<div data-regobs="ok" style="margin-top:8px;padding-top:6px;border-top:1px solid var(--line)">
+      <div style="font-size:12px;font-weight:700">🧭 情境切換（觀察中）<span class="sigtag">${md(RO.start)} 起・第 ${O.days} 個交易日</span></div>
+      <div class="note" style="margin-top:2px">現在:${curT}</div>
+      <div class="note" style="margin-top:2px" data-regobs-progress="1">觀察進度:約 ${O.months} 個月 / ${RO.minMonths} 個月・情境換過 ${O.nSw} 次 / 至少 ${RO.minSwitch} 次${O.ready ? ' → ✅ 兩個都到了,可以決定下一步(要不要做成 App 的選項會先問你)' : ' → ⏳ 兩個都到才決定下一步'}</div>
+      <div class="note" style="margin-top:2px;font-size:10.5px">情境:${sw}</div>
+      <div class="note" style="margin-top:2px;font-size:10.5px" data-regobs-chk="1">失靈檢查:${chk}</div>${ev}
+      <div class="note" style="margin-top:2px;font-size:10.5px">⚠️ 紙上帳、⛔ 不是 App 的選項、⛔ 不會自動下單;這一套怎麼來的、回測成績在 🔬 實測總表「情境切換」。</div></div>`;
+  },
+  /** 🏠 今天那一行 */
+  _regimeObsLine(O) {
+    const RO = this._REGIME_OBS; if (!RO || !O || O.wait || O.err) return '';
+    const md = d => String(d || '').slice(5).replace('-', '/');
+    const cur = O.fb && this._regFbOn(O.last, O.fb) ? '🛟 已自動退到保守檔(全部 0050)' : O.cur === 'bear' ? '🐻 空頭:不買、錢放現金' : '照 🅿️ 做';
+    return `<div class="hm-sub" data-home-regobs="1" style="margin-top:4px">🧭 情境切換（觀察中）:${cur}・第 ${O.days} 個交易日・換過 ${O.nSw} 次${O.events.length ? `・<span style="color:var(--amber)">🔔 該重驗了(${md(O.events[O.events.length - 1].d)} ${this._esc(O.events[O.events.length - 1].t)})</span>` : ''}</div>`;
   },
   /** 📅 起算日選擇(成績單最上面;換了整張成績單一起重算) */
   _recoStartBar() {
@@ -7242,6 +7364,13 @@ const PRO = {
       return;
     }
     const R = this._race, cap = this._CAP_RULE.cap;
+    // 🧭 V82.8.2 情境切換（觀察中）的觀察進度:固定起算日那條帳(⛔ 跟著上面換起算日);還沒算好先放「計算中」、好了再畫一次(⛔ 迴圈:第二次就有快取)
+    let regObs = '';
+    if (this._REGIME_OBS) {
+      const O = this._regObs && this._regObsSig ? this._regObs : null;
+      regObs = this._regimeObsHtml(O);
+      if (!O) this._regimeObsEnsure().then(o => { if (o && document.getElementById('recoRace') && this._race === R) this._raceRender(); });
+    }
     const head = `<div class="big">🏁 100 萬同一天起跑 <span class="sigtag">${this._esc(R.S || this._recoStart())} 起${R.days ? `・${R.days} 個交易日` : ''}</span></div>${this._recoStartBar()}`;
     if (R.err && !(R.rows || []).length) { el.innerHTML = `<div class="fishcard" style="margin-top:10px" data-race="err">${head}<div class="note">⚠️ 算不出來(${this._esc(String(R.err))}),⛔ 不是 0 元。</div></div>`; return; }
     if (!R.days) { el.innerHTML = `<div class="fishcard" style="margin-top:10px" data-race="wait">${head}<div class="note">⏳ ${this._esc(R.S)} 還沒有收盤資料 —— 那天收盤之後(採礦跑完)才開始算。</div></div>`; return; }
@@ -7282,6 +7411,7 @@ const PRO = {
       ${R.rows.map(row).join('')}
       <div class="note" style="margin-top:6px" data-raceverdict="1">${verdict}</div>
       <div class="note" style="margin-top:2px;font-size:10.5px" data-racehot="1">${hotLine}${Hc.lu ? ` 🟥 其中 ${Hc.lu} 筆是收盤鎖漲停那天買的 —— 實際排隊可能買不到(數字照買到算)。` : ''}</div>
+      ${regObs}
       <details style="margin-top:5px">
         <summary style="cursor:pointer;list-style:none;font-size:10.5px;color:var(--dim2)">📖 怎麼算的 <span style="color:var(--dim2)">展開 ▾</span></summary>
         <div class="note" style="margin-top:5px;font-size:10.5px">
@@ -7293,6 +7423,7 @@ const PRO = {
           👑 / 💵 <b>只差錢放哪</b>:沒用到的錢停 0050 / 放現金。⚠️ 自動下單<b>不會幫 👑 停 0050</b>(分給 👑 的錢留現金),只靠自動下單的話會比較像 💵 那一列。<br>
           ✂️ V82.0.7 起 👑 預設「跌 20% 收一半」(11/12 那次換倉起生效);這裡的 👑 / 💵 還是<b>全攻版</b>(⛔ 沒算收一半)。<br>
           📏 0050:${md(R.S)} 收盤買、一直放著、配息再買回去。<br>
+          ${this._REGIME_OBS ? `🧭 情境切換（觀察中）:名單跟 🅿️ 一樣、出場固定吊燈 ATR 2 倍;<b>前一個交易日</b>大盤嚴格空頭 → 不買、收盤 0050 全換現金;連 2 次 21 天報酬落在歷史最差 2.5% → 隔天起全部 0050(失靈的日子由 ${md(this._REGIME_OBS.start)} 起那條帳決定)。<br>` : ''}
           💸 成本:股票來回 0.44%、0050 來回 ${this._RACE_PCOST}%;持有中碰到除息,現金股利入帳、配股加股數(二代健保沒扣)${R.divOk ? '' : '・⚠️ 這次股利檔沒載到,股利沒算進去'}。<br>
           ⚠️ 收盤成交、沒有滑價 = <b>紙上成績</b>,⛔ 不是你的實際損益;同一段時間買的會一起漲跌,幾十筆 ⛔ 不等於幾十次獨立的證據。
         </div></details></div>`;
@@ -8672,6 +8803,8 @@ const PRO = {
             how: ['🎯 選股:一年位置在最高 15% 以內 + 很會跳(波動率排前 40%)+ 這一招在這檔出現過 8 次以上,照「平均每次賺多少」排', '🚪 賣:從買進後最高收盤回落 2 倍 ATR / 跌破買進當天最低或 −5% / 最長抱 20 天,先到先賣', '💵 錢:每天最多 2 檔、每筆 15 萬;大盤空頭也照常買;沒買的錢放著現金'] },
     park: { n: '🅿️ 高檔飆股+停車 0050', ids: ['now949'], ver: 'V79.4.9 起預設・自動下單也會買賣 0050', q: '閒錢',
             how: ['🎯 選股:跟 🔥 高檔飆股 一模一樣', '🚪 賣:跟 🔥 高檔飆股 一模一樣', '🅿️ 錢:沒買股票的錢先停在 0050,要買股票時才賣 0050 —— 自動下單(設好帳戶總資金)也會照做,一天最多約 30 萬'] },
+    reg:  { n: '🧭 情境切換（觀察中）', ids: [], ver: 'V82.8.2 起・只在產業作戰室紙上帳觀察(⛔ App 選項、⛔ 自動下單)', q: '情境',
+            how: ['🎯 選股:跟 🅿️ 高檔飆股+停車 0050 一模一樣', '🚪 賣:吊燈 ATR 2 倍(固定,⛔ 跟著設定換)', '🐻 前一天大盤是空頭(收盤 < 季線、月線 < 季線)→ 不買新的、0050 收盤換現金;空頭結束照常停回 0050', '🛟 連 2 次「21 天報酬落在歷史最差 2.5%」→ 隔天起全部放 0050 不動,要你點頭才換回來'] },
     old949: { n: '🧊 保守排法+空頭不買(已換掉)', ids: ['now807'], ver: 'V78.0.7~V79.4.8 的預設,V79.4.9 換成 🅿️', q: '保守下界',
             how: ['🎯 選股:同 🔥 高檔飆股,但每一檔只挑最穩的 2 招(照保守的算法排)', '🚪 賣:同 🔥 高檔飆股', '💵 錢:每天最多 2 檔、每筆 15 萬;大盤嚴格空頭不開新倉;沒買的錢放現金'] },
     don:  { n: '🐢 唐奇安長抱(已換掉)', ids: ['now765'], ver: 'V77.6.5~V78.0.6 的預設,已被 🔥 高檔飆股 取代', q: '唐奇安',
