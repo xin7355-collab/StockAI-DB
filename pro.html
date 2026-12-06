@@ -7277,7 +7277,7 @@ const PRO = {
   /** 觀察進度 + 事件(純函式,只讀 _raceLoad(RO.start) 的結果):切換(新情境維持 ≥ swDays 個交易日才算)、失靈、該不該重驗 */
   _regimeObsInfo(R) {
     const RO = this._REGIME_OBS, out = { start: RO.start, fb: null, days: 0, sw: [], cur: null, events: [], check: null };
-    if (!R || R.err || !R.days) { out.err = R && R.err ? R.err : null; out.wait = !R || !R.days; return out; }
+    if (!R || R.err || !R.days) { out.err = R && R.err ? R.err : null; out.wait = !R || (!R.err && !R.days); return out; }   // ⚠️ 算不出來(讀不到加權 / 0050)⛔ 寫成「⏳ 還沒到起算日」
     const row = (R.rows || []).find(r => r.k === 'reg'), eq = row && row.eq ? row.eq : [];
     out.days = R.days; out.last = R.last; out.fb = R.regObs ? R.regObs.fb : null; out.check = R.regObs ? R.regObs.check : null;
     out.v = row ? row.v : null; out.dd = row ? row.dd : null; out.err = row && row.err ? row.err : null;

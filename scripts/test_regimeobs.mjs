@@ -4,7 +4,7 @@
 //   使用者 12/06 的 16 題規格:先研究 + 網站紙上帳觀察(⛔ App 選項、⛔ 自動下單、⛔ Telegram);觀察 ≥ 6 個月而且碰過 ≥ 1 次切換才決定下一步;
 //   失靈 → 自動退到保守檔(全部 0050 不動)、換回來要使用者點頭;有事才驗(切換滿 5 天 / 失靈)。
 //
-// ⛔ 釘住(INJECT=1 注入九種壞寫法,每一種都要叫得出來):
+// ⛔ 釘住(INJECT=1 注入十種壞寫法,每一種都要叫得出來):
 //   ⓐ `_bearMap()` == `_leadBearAt()` 每一天(同一條空頭定義,⛔ 第二份)
 //   ⓐ2 ⭐ 真資料:`_bearMap()` / `_rngMap()` == 回測用的 scripts/regime_days.mjs `regimeOf()` 每一天(都讀 data/^TWII.json;盤整 = 年線 ±5% 內含、空頭優先)
 //   ⓑ 決定性對照:reg 永遠不是空頭、沒有退場 → 跟 🅿️ 那一列逐日一模一樣(o.reg 只加不改)
@@ -14,6 +14,7 @@
 //   ⓓ2 〰️ 盤整(前一天收盤在年線 ±5% 內、不是空頭):到觸發價也不買、0050 照停(淨值跟著 0050 動);盤整最後一天的名單隔天也不買、盤整結束隔天照常買(決定性對照:不理盤整那版三檔都買)
 //   ⓔ 失靈退場:退場那天收盤手上的股票全賣、全部停 0050;之後空頭也照抱 0050(淨值跟著 0050 動)、⛔ 再買;使用者點頭的 resume 之後恢復
 //   ⓕ 觀察進度 `_regimeObsInfo`:新情境滿 5 個交易日才算一次切換、沒滿的不算;滿 6 個月 + 1 次切換才 ready;事件 = 切換滿 5 天那天 + 失靈
+//   ⓕ6 算不出來(讀不到加權 / 0050)→ 寫「⚠️ 算不出來」、⛔ 寫成「⏳ 還沒到起算日」(以前 wait 排在 err 前面)
 //   ⓕ4 三種情境(🐻 空頭 / 〰️ 盤整 / 照常):空頭 → 盤整也算一次切換;事件字樣「轉成盤整滿 5 天」;現在是盤整時畫面與 🏠 那一行寫盤整
 //   ⓖ 整條串起來(`_raceLoad` + `_healthCheck('reg')`):連 2 格 21 天報酬低於歷史 2.5% → regObs.fb = 第 2 格最後一天、那一列隔天起全部 0050
 //   ⓗ 畫面:六列裡有 🧭、觀察進度那一塊、🏠 今天一行;⛔ 🔴🟢、390px 不橫捲、無 pageerror
@@ -36,6 +37,7 @@ const INJ = {
   rngsell: ["} else if (bearT) {   // 🧭 空頭", "} else if (bearT || rngT) {   // 🧭 空頭"],
   norng: ["const rngT = !!(reg && reg.rng && dR && !bearT && reg.rng(dR));", "const rngT = false;"],
   nod0: ["const dR = i ? dPrev : (reg && reg.d0) || null;", "const dR = dPrev;"],
+  waitfirst: ["out.wait = !R || (!R.err && !R.days); return out; }", "out.wait = !R || !R.days; return out; }"],
   nod0load: ["const reg0 = { bear: d => !!bm.get(d), rng: d => !!rm.get(d), d0 }", "const reg0 = { bear: d => !!bm.get(d), rng: d => !!rm.get(d) }"],
   rngbear: ["m.set(d, !bm.get(d) && Math.abs(c[n] / mL - 1) <= B / 100);", "m.set(d, Math.abs(c[n] / mL - 1) <= B / 100);"],
 };
@@ -239,6 +241,12 @@ async function run(html) {
   ok('ⓕ5 現在是盤整 → 觀察那一塊寫「〰️ 大盤盤整…不買新的…0050」、情境列表有「〰️ 盤整」、🏠 那一行寫盤整;照常時寫「照 🅿️ 做」;⛔ 🔴🟢',
      F4.cur2 === 'rng' && /〰️ 大盤盤整\(在年線上下 5% 內\):不買新的股票、沒用到的錢照停 0050/.test(F4.h2) && /〰️ 盤整 \d+ 天/.test(F4.h2) && /〰️ 盤整:不買新的、0050 照停/.test(F4.l2)
      && F4.cur === 'bull' && /照 🅿️ 做/.test(F4.h) && !/[🔴🟢]/u.test(F4.h + F4.h2 + F4.l2), JSON.stringify({ cur: F4.cur, cur2: F4.cur2, l2: F4.l2, h2: F4.h2.replace(/<[^>]+>/g, '').slice(0, 300) }));
+
+  // ⓕ6 算不出來 ≠ 還沒到起算日
+  const F6 = await page.evaluate(() => { const o = PRO._regimeObsInfo({ S: '2026-12-07', days: 0, last: null, rows: [], err: '讀不到加權指數(交易日曆要靠它)' }), o2 = PRO._regimeObsInfo({ S: '2026-12-07', days: 0, last: null, rows: [], err: null });
+    const t = x => PRO._regimeObsHtml(x).replace(/<[^>]+>/g, ''); return { wait: o.wait, err: o.err, h: t(o), wait2: o2.wait, h2: t(o2), line: PRO._regimeObsLine(o) }; });
+  ok('ⓕ6 算不出來(讀不到加權)→ 寫「⚠️ 算不出來」、⛔ 寫成「⏳ 還沒到起算日」;真的還沒到 → ⏳;🏠 那一行兩種都不寫',
+     !F6.wait && /算不出來/.test(F6.h) && !/收盤開始記/.test(F6.h) && F6.wait2 && /收盤開始記/.test(F6.h2) && F6.line === '', JSON.stringify(F6));
 
   // ⓖ 整條串起來:_raceLoad(起算日 = 觀察起算日)+ 失靈規則
   const G = await page.evaluate(async () => {
