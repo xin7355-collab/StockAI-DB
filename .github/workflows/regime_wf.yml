@@ -362,7 +362,7 @@ jobs:
       - name: ⚖️ judge
         run: |
           set -o pipefail
-          ls /tmp/all | grep -v '\.tar\.zst$' | head -80
+          { ls /tmp/all | grep -v '\.tar\.zst$' | head -80; } || true   # ⛔ 只是列出來看:grep 沒東西 / head 先關 → pipefail 會把整步弄倒
           node scripts/regime_gate.mjs judge /tmp/all /tmp/regime_judge.json | tee /tmp/regime_judge.txt
           { echo '### 🧭 情境切換三題(EXP-20261206-01 / -02 / -03)'; echo; echo '```'; cat /tmp/regime_judge.txt; [ -f /tmp/all/ctrl.txt ] && { echo; cat /tmp/all/ctrl.txt; }; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

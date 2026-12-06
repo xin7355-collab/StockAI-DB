@@ -116,7 +116,8 @@ rg_board () {
   env $ex "$@" SELF=high+hivolat+nobear LIST_TRIG="$T/trig.ndjson" PARK=idle NOLOCK=1 WARMUPS="$W" \
       EQUITY_OUT="$T/eq/$n/eq_${tag}{W}.json" SUMMARY_OUT="$T/eq/$n/sum_${tag}{W}.json" \
       node --max-old-space-size="${RG_MEM:-7000}" scripts/portfolio_backtest.mjs "$NSYM" 2 > "$T/log/$n$tag.log" 2>&1 || { tail -30 "$T/log/$n$tag.log"; rg_fail "$n$tag 失敗"; }
-  grep -aE "^(🐻|🚦|🌡️|📉 DIP:|💵 HALFREL)" "$T/log/$n$tag.log" | tail -4
+  # ⛔ log 裡沒有這幾種行(B0 / T8 / T12)grep 回 1 → GitHub 的 bash(-e -o pipefail)會在這裡一聲不響地整個結束(12/06 第一輪 2004~2010 就這樣倒)
+  { grep -aE "^(🐻|🚦|🌡️|📉 DIP:|💵 HALFREL)" "$T/log/$n$tag.log" || true; } | tail -4
   echo "✅ $n$tag・$(rg_sec)"
 }
 
