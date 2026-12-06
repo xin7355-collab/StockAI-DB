@@ -356,8 +356,8 @@ const CONF = +(process.env.CONF || 2);     // 共振:同一天同一檔至少幾
 const _EXIT_ALIAS = { don: 'don20', atr: 'chand2', atr2: 'chand2', trail: 'trail8' };
 const EXIT_RAW = process.env.EXIT || 'ma5';
 const EXIT = _EXIT_ALIAS[EXIT_RAW] || EXIT_RAW;
-const _EXIT_OK = /^(?:ma\d+(?:be\d+)?(?:tp\d+)?(?:rr\d+(?:\.\d+)?)?(?:half\d+)?|trail\d+|chand\d+(?:\.\d+)?(?:_p\d+)?(?:pre\d+(?:\.\d+)?)?|chandd\d+(?:\.\d+)?|atrt\d+(?:\.\d+)?|don\d+w?|plow|sar|x5_20|none|(?:ma\d+|trail\d+|none)?tm\d+_\d+)$/;
-if (!_EXIT_OK.test(EXIT)) { console.error(`🚨 EXIT=${EXIT_RAW} 不認得(別名 ${Object.keys(_EXIT_ALIAS).join('|')};合法樣式 ma5 / ma5tp10 / trail8 / chand2 / don20 / don10w / plow / sar / x5_20 / none / ma5tm5_0)`); process.exit(1); }
+const _EXIT_OK = /^(?:ma\d+(?:be\d+)?(?:tp\d+)?(?:rr\d+(?:\.\d+)?)?(?:half\d+)?|trail\d+|chand\d+(?:\.\d+)?(?:_p\d+)?(?:pre\d+(?:\.\d+)?)?(?:be\d+)?(?:tp\d+)?(?:half\d+)?|chandd\d+(?:\.\d+)?|atrt\d+(?:\.\d+)?|don\d+w?|plow|sar|x5_20|none|(?:ma\d+|trail\d+|none)?tm\d+_\d+)$/;
+if (!_EXIT_OK.test(EXIT)) { console.error(`🚨 EXIT=${EXIT_RAW} 不認得(別名 ${Object.keys(_EXIT_ALIAS).join('|')};合法樣式 ma5 / ma5tp10 / trail8 / chand2 / chand2be5half5 / chand2tp8 / don20 / don10w / plow / sar / x5_20 / none / ma5tm5_0)`); process.exit(1); }
 if (EXIT !== EXIT_RAW) console.log(`🔁 EXIT=${EXIT_RAW} → 正規化成 ${EXIT}(App 的設定 key 對應回測的規則名)`);
 const MAXD = +(process.env.MAXD || 20);    // 最長持有幾個交易日
 // 🔁 V74.6.3「錯殺」的正解:出場之後條件恢復就買回(⛔ 不是「大跌時不出場」——那 12 種已實測全部沒用)
@@ -451,6 +451,11 @@ const LUDEFER = process.env.LUDEFER === '1';
 //   ⛔ 進 CACHE_KEY;不設時一個字都不變。⚠️ 股利(DIV_TRADES)仍按整筆算 → 先賣一半那組略被高估(對它有利,不會冤枉它)
 const HALFSIG = process.env.HALFSIG || '';
 if (HALFSIG && !/^(gate|ovh20|sham:0?\.\d+)$/.test(HALFSIG)) { console.error(`🚨 HALFSIG=${HALFSIG} 不認得(gate / ovh20 / sham:0.05)`); process.exit(1); }
+// 💵 V82.8.2 HALFREL=1:先賣一半(half{P} / HALFSIG)的那一半,錢在**賣的那天**回到帳上(以前等整筆出場才回來 = 對先賣一半那組偏保守)
+//   交易多兩欄 hd(先賣那天)/ hr(那一半賺幾 %);整筆的 ret 不變(兩半平均)→ 選股門檻的歷史成績不受影響;總損益跟不設時一樣,只差錢回來的時間。
+//   ⛔ 進 CACHE_KEY(交易多欄位);不設時一個字都不變。還沒驗過跟 ROTATE / PANIC_SELL 一起用 → 擋下。
+const HALFREL = process.env.HALFREL === '1';
+if (HALFREL && ((process.env.ROTATE || '').trim() || (process.env.PANIC_SELL || '').trim())) { console.error('🚨 HALFREL 還沒驗過跟 ROTATE / PANIC_SELL 一起用'); process.exit(1); }
 if (BEAR_EXIT && !['strict', 'ma60', 'strictlose'].includes(BEAR_EXIT)) { console.error(`🚨 BEAR_EXIT=${BEAR_EXIT} 不認得(strict|ma60|strictlose)`); process.exit(1); }
 // 🐻 V77.7.4 strictlose = 同 strict 的空頭日,但**只賣帳面虧損的**(收盤 < 進場價),賺錢的照原規則抱(外部建議「空頭只保留浮盈股票」)
 const FORCE_EXIT = (process.env.FORCE_EXIT || '').trim();
@@ -547,6 +552,42 @@ if (DAYGATE) {
     if (bad.length) { console.error(`🚨 DAYGATE 有 ${bad.length} 個日期格式不對(要 YYYY-MM-DD),例如 ${bad.slice(0, 3).join(', ')}`); process.exit(1); }
     DG_RAW = new Set(arr.map(String));
 }
+// 🌡️ V82.8.2 DAYGATE_MODE(EXP-20261206-03 題 C:過熱 / 盤整那幾天怎麼做;不設 = block = 原本的「不開新倉」,一個字都不變)
+//   half     = 那幾天照買,但每筆金額 ÷ 2
+//   parkhalf = half + 那幾天收盤把閒錢調成「一半停 0050、一半現金」(差不到閒錢 1% 不動;離開那幾天照常全部停回去;要 PARK=idle)
+//   cash     = 不開新倉 + 那幾天收盤把停在 0050 的錢全部賣掉放現金(= BEAR_MODE=cash 的動作,只是日子由檔案給 → 配 DAYGATE_SHIFT 就是「空頭日期平移」的安慰劑;
+//              決定性對照:檔案 = regime_days 的 bear.json 時跟 BEAR_MODE=cash BEAR_LAG=1 逐日相同,test_regimesw 釘住;要 PARK=idle)
+//   ⛔ 不進 CACHE_KEY(只動資金層);DAYGATE_SHIFT 的安慰劑照樣適用
+const DAYGATE_MODE = (process.env.DAYGATE_MODE || 'block').trim();
+if (!['block', 'half', 'parkhalf', 'cash'].includes(DAYGATE_MODE)) { console.error(`🚨 DAYGATE_MODE=${DAYGATE_MODE} 不認得(block | half | parkhalf | cash)`); process.exit(1); }
+if ((DAYGATE_MODE === 'parkhalf' || DAYGATE_MODE === 'cash') && (process.env.PARK || '').trim() !== 'idle') { console.error(`🚨 DAYGATE_MODE=${DAYGATE_MODE} 要配 PARK=idle(它在講「停在 0050 的錢」)`); process.exit(1); }
+if (DAYGATE_MODE !== 'block' && !DAYGATE) { console.error('🚨 DAYGATE_MODE 要跟 DAYGATE 一起設'); process.exit(1); }
+let dgHalf = 0, dgReb = 0;
+// 📉 V82.8.2 DIP=<檔>:大跌撿便宜資金袋(EXP-20261206-01 題 A 的 A2;檔案由 scripts/regime_dip.mjs 產生 = dip_pick.mjs 同一套規則的歷史批次)
+//   檔案 { w: 每批佔總市值幾成, maxB: 同時最多幾批, cost: 來回成本 %, batches: [{ t 觸發日, b 買進日(開盤買), s 賣出日(收盤賣), bear: 觸發日收盤是不是空頭, nb / N: 買得到幾檔 / 幾檔,
+//          m: [[日期, 那天收盤的價值 ÷ 開盤投入的錢(含息、沒扣成本)], …] }] }
+//   每一批 = 買進日前一天收盤的總市值(現金 + 0050 + 持股市價 + 撿便宜袋)× w ×(nb ÷ N);錢先用現金、不夠賣 0050(當天開盤價;沒有開盤價用前一天收盤)、再不夠就有多少買多少;
+//   同時最多 maxB 批(只算真的有買、而且賣出日在這次觸發日之後的批);有設 BEAR_MODE 時 bear:1 的批不買(空頭優先 = App 開空頭守門時的做法);已經買的抱到賣出日。
+//   逐日淨值多一欄 dip(gene_board 會加進市值);⛔ 不進 CACHE_KEY(只動資金層);不設時一個字都不變。還沒驗過跟逐年模式 / ROTATE / PANIC_SELL 一起用 → 擋下。
+const DIP = (process.env.DIP || '').trim();
+let DIP_CFG = null, DIP_BY_B = null;
+if (DIP) {
+    let j; try { j = JSON.parse(fs.readFileSync(DIP, 'utf8')); } catch (e) { console.error(`🚨 DIP 讀不到:${e.message}`); process.exit(1); }
+    if (!j || !Array.isArray(j.batches) || !j.batches.length) { console.error('🚨 DIP 檔案沒有 batches'); process.exit(1); }
+    if ((process.env.YEAR || '').trim() || YEARRUNS || (process.env.ROTATE || '').trim() || (process.env.PANIC_SELL || '').trim()) { console.error('🚨 DIP 還沒驗過跟 YEAR / YEARRUNS / ROTATE / PANIC_SELL 一起用'); process.exit(1); }
+    // ⛔ 那幾個開關會在一天的中間 continue → 昨天收盤的總市值(每一批的大小)就不會更新
+    if ((process.env.EQGATE || '').trim() || (process.env.CAL || '').trim() || /regime|bear60|otc/.test(process.env.FILTER || '')) { console.error('🚨 DIP 不跟 EQGATE / CAL / FILTER=regime|bear60|otc* 一起用(空頭請用 BEAR_MODE)'); process.exit(1); }
+    DIP_CFG = { w: +(j.w ?? 0.1), maxB: +(j.maxB ?? 3), cost: +(j.cost ?? COST0_DIP()) };
+    if (!(DIP_CFG.w > 0 && DIP_CFG.w <= 1) || !(DIP_CFG.maxB >= 1) || !(DIP_CFG.cost >= 0)) { console.error('🚨 DIP 的 w / maxB / cost 不合理'); process.exit(1); }
+    DIP_BY_B = new Map();
+    for (const b of j.batches) {
+        if (!b || !/^\d{4}-\d{2}-\d{2}$/.test(String(b.b)) || !/^\d{4}-\d{2}-\d{2}$/.test(String(b.s)) || !Array.isArray(b.m) || (!b.m.length && +b.nb > 0)) { console.error(`🚨 DIP 有一批格式不對(t=${b && b.t})`); process.exit(1); }   // 一檔都買不到(nb = 0)的批沒有逐日價值 = 合法,照「買不到」算
+        if (DIP_BY_B.has(b.b)) { console.error(`🚨 DIP 同一個買進日有兩批(${b.b})`); process.exit(1); }
+        DIP_BY_B.set(b.b, { t: String(b.t), b: String(b.b), s: String(b.s), bear: b.bear ? 1 : 0, f: (+b.nb || 0) / (+b.N || 10), m: new Map(b.m.map(([d, v]) => [String(d), +v])) });
+    }
+    console.log(`📉 DIP ${path.basename(DIP)}:${DIP_BY_B.size} 批(每批 ${(DIP_CFG.w * 100).toFixed(0)}% 總市值・同時最多 ${DIP_CFG.maxB} 批・來回成本 ${DIP_CFG.cost}%)`);
+}
+function COST0_DIP() { return 0.44; }
 // 😱 V82.5.5 PANIC_SELL=<門檻 %,負數,例 -3>:加權收盤比前一天跌到門檻(含)那天 → **下一個交易日開盤**把手上的個股全部賣掉,
 //   之後照名單規則再買(名單上又出現就照買;🅿️ 收盤閒錢照停 0050)—— 回答「大跌隔天嚇到全賣」比照出場規則走差多少(EXP-20261119-02)。
 //   ⭐ 那天開盤一價到底鎖跌停(lib_limit lockedBar)/ 停牌 → 賣不掉,隔天開盤再試(⛔ 假設一定賣得掉 —— 大跌隔天正是最多股票鎖跌停的時候)。
@@ -625,7 +666,7 @@ if (BEAR_EXIT) {
 // ⚠️ STOPFILL 只在非預設時才進 key —— 預設值的 key 字串跟舊版一模一樣(既有快取照樣重用)
 const _ckStopFill = STOPFILL !== 'stop' ? { STOPFILL } : {};
 // 🐻🚨 V77.6.8 兩個強制出場一定進 key(沒設就是空物件 → key 字串跟舊版一模一樣)
-const _ckForce = { ...(BEAR_EXIT ? { BEAR_EXIT } : {}), ...(FORCE_EXIT ? { FORCE_EXIT: FORCE_HASH } : {}), ...(LUDEFER ? { LUDEFER: 1 } : {}), ...(HALFSIG ? { HALFSIG } : {}) };
+const _ckForce = { ...(BEAR_EXIT ? { BEAR_EXIT } : {}), ...(FORCE_EXIT ? { FORCE_EXIT: FORCE_HASH } : {}), ...(LUDEFER ? { LUDEFER: 1 } : {}), ...(HALFSIG ? { HALFSIG } : {}), ...(HALFREL ? { HALFREL: 1 } : {}) };
 // 🔥 ALLFIRE 的交易清單不一樣(多出來的只留 🧬 那幾天 → 門檻也要進)⛔ 寫成一個變數,CACHE_KEY 那一行不可有巢狀大括號(十幾支測試用 [^}]* 抽它)
 const _ckAllFire = ALLFIRE ? { ALLFIRE: 1, AF_RANK, AF_VOL } : {};
 const _ckAfMax = (ALLFIRE && Number.isFinite(AF_VOLMAX)) ? { AF_VOLMAX } : {};   // 🧪 V80.1.7 不設 = 空物件 → key 字串跟舊版一樣
@@ -826,13 +867,15 @@ for (const sym of SCAN_SYMS) {
                         // 🕯️ V74.3.7 Chandelier 出場(twstock-research 的做法):進場後最高收盤 − K×ATR(14)。
                         //   跟 trailN 同族但用「該股自己的波動」當回落幅度,⛔ 不是固定 %。K 用 3(它的預設)。
                         //   ATR 只用進場日之前的資料算一次(零前視;動態逐日更新 ATR 的版本另測)。
-                        const chandK = /^chand(\d+(?:\.\d+)?)(?:_p\d+)?(?:pre\d+(?:\.\d+)?)?$/.test(a.exit) ? +RegExp.$1 : 0;   // 允許小數(chand1.5 / chand2.5 做敏感度網格)
+                        // 🎯 V82.8.2 吊燈後面可以接 be{P} / tp{P} / half{P}(EXP-20261206-02 題 B:`chand2be5half5` / `chand2tp8`)—— 先把那段尾巴拿掉再判吊燈本身;沒有尾巴 = 原字串,一個字都不變
+                        const exB = /^chand\d/.test(a.exit) ? a.exit.replace(/(?:be\d+)?(?:tp\d+)?(?:half\d+)?$/, '') : a.exit;
+                        const chandK = /^chand(\d+(?:\.\d+)?)(?:_p\d+)?(?:pre\d+(?:\.\d+)?)?$/.test(exB) ? +RegExp.$1 : 0;   // 允許小數(chand1.5 / chand2.5 做敏感度網格)
                         // 📉 V80.1.3 `chand2pre1.5` = 吊燈之外再加「今天收盤比昨天收盤跌超過 K × ATR21(算到昨天)就收盤賣」
                         //   (19 個專案評估 2-2,abu PreAtrNStop 的想法;⛔ 不設 pre 時一個字都不變;ATR 只用到昨天 = ⛔ 前視)
-                        const preK = chandK > 0 && /pre(\d+(?:\.\d+)?)$/.test(a.exit) ? +RegExp.$1 : 0;
+                        const preK = chandK > 0 && /pre(\d+(?:\.\d+)?)$/.test(exB) ? +RegExp.$1 : 0;
                         let chandATR = 0;
                         // 📐 V77.5.9 `chand2_p10` = ATR 期數改 10(預設 14,舊輸出不變)
-                        const chandP = /_p(\d+)(?:pre|$)/.test(a.exit) && chandK > 0 ? +RegExp.$1 : 14;
+                        const chandP = /_p(\d+)(?:pre|$)/.test(exB) && chandK > 0 ? +RegExp.$1 : 14;
                         if (chandK > 0) {
                             let tr = 0, k = 0;
                             for (let q = Math.max(1, eIdx - (chandP - 1)); q <= eIdx; q++) {
@@ -885,7 +928,7 @@ for (const sym of SCAN_SYMS) {
                         };
                         // SAR 初始:從進場日的最低起算,EP = 進場日最高
                         let sarV = data[eIdx].low, sarEP = data[eIdx].high, sarAF = 0.02;
-                        let halfDone = 0, halfRet = 0, dynStop = stop;
+                        let halfDone = 0, halfRet = 0, halfIdx = -1, dynStop = stop;
                         let peak = entry, tmHit = 0, sx = 0, sw = 0, fx = 0, ld = 0;   // fx:1 = 空頭清倉 ・2 = 事件強制(處置等)
                         // ⏳ 寬限期閘門:`gx(cond)` = 「這個移動/趨勢類出場成立了嗎」
                         //   🚧 空過守門的關鍵:⛔ 不可只數「有幾天在寬限期內」(那只要 GRACE>0 幾乎必然 >0,
@@ -917,8 +960,8 @@ for (const sym of SCAN_SYMS) {
                             if (tpP > 0 && c >= entry * (1 + tpP / 100)) { exitP = c; exitIdx = j; break; }
                             if (rrK > 0 && c >= entry + rrK * (entry - stop0)) { exitP = c; exitIdx = j; break; }
                             // ✂️ 分批:先出一半,剩下照底層規則走
-                            if (halfP > 0 && !halfDone && c >= entry * (1 + halfP / 100)) { halfDone = 1; halfRet = (c - entry) / entry * 100; }
-                            if (HS && !halfDone && hsAt(j)) { halfDone = 1; halfRet = (c - entry) / entry * 100; }
+                            if (halfP > 0 && !halfDone && c >= entry * (1 + halfP / 100)) { halfDone = 1; halfRet = (c - entry) / entry * 100; halfIdx = j; }
+                            if (HS && !halfDone && hsAt(j)) { halfDone = 1; halfRet = (c - entry) / entry * 100; halfIdx = j; }
                             // 🐢 唐奇安:收盤跌破前 N 日最低(⛔ 不含今天)
                             if (donN > 0 && (!donWait || j - donN >= eIdx)) {
                                 // 🐛 V77.4.9 `j − donN` 可能 < 0(don55 在歷史前段)→ 以前直接 `data[-3].low` 崩掉;
@@ -976,6 +1019,7 @@ for (const sym of SCAN_SYMS) {
                                    entry, stop: stop0,   // 💰 風險法算張數要用(⛔ 別在外面重算,基準會不一致)
                                    ret: retAll, tm: tmHit, hf: halfDone, re: (i === forceEntry ? 1 : 0),
                                    sx, sw, sg: sx ? (stop - exitP) / entry * 100 : 0, ap: _apAt(i), fx, ...(ld ? { ld } : {}),
+                                   ...(a.halfRel && halfDone && halfIdx < exitIdx ? { hd: data[halfIdx].date, hr: halfRet } : {}),
                                    ...(a.psrc ? { xs: ((a.ext || {})[data[i - 1].date] || [0, 0])[0], xa: ((a.ext || {})[data[i - 1].date] || [0, 0])[1] } : {}) });
                         // 🔁 排下一次買回:原始訊號才重置次數,買回那一筆繼續用剩下的額度
                         if (a.allFire) { out[out.length - 1].seq = i >= seqNext ? 1 : 0; if (i >= seqNext) seqNext = exitIdx + 1; i++; continue; }
@@ -1001,7 +1045,7 @@ for (const sym of SCAN_SYMS) {
         if (HS) out.push({ __hs: [hsDays, hsHits] });
         return out;
     }, { rows, entry: ENTRY, gapCap: GAPCAP, exit: EXIT, maxD: MAXD, stop: STOP, reentry: REENTRY, reMax: RE_MAX, grace: GRACE, stopFill: STOPFILL, luDefer: LUDEFER,
-         bearDays: BEAR_DAYS ? [...BEAR_DAYS] : null, bearMode: BEAR_EXIT, forceSell: fsell, halfSig: HALFSIG, sym, ...(ALLFIRE ? { allFire: 1 } : {}),
+         bearDays: BEAR_DAYS ? [...BEAR_DAYS] : null, bearMode: BEAR_EXIT, forceSell: fsell, halfSig: HALFSIG, sym, ...(ALLFIRE ? { allFire: 1 } : {}), ...(HALFREL ? { halfRel: 1 } : {}),
          ...(PSRC ? { psrc: 1, ext: PSRC_MAP[sym] || null } : {}) });
     // 🔥 ALLFIRE:多出來的(seq=0)只留訊號日是 🧬 的(同 selfOk 的 high + hivolat;featOf 同一份)
     const _af = ALLFIRE ? featOf(rows) : null;
@@ -1157,6 +1201,7 @@ const PARK_COST = +(process.env.PARK_COST || 0.27);   // ETF 來回:手續費 0.
 if (BEAR_MODE && FILTER.includes('bear60')) { console.error('🚨 BEAR_MODE 不跟 FILTER=bear60 一起設(兩個都在講空頭那天怎麼做)→ 先設 FILTER='); process.exit(1); }
 if (BEAR_MODE === 'cash' && PARK !== 'idle') { console.error('🚨 BEAR_MODE=cash 要配 PARK=idle(它在講「停在 0050 的錢」)'); process.exit(1); }
 let parkOf = null;   // ⚠️ 真正的初始化在 `days` 之後(它要用 days 對齊)
+let parkOpenOf = null;   // 📉 DIP 用:0050 開盤價(只有設 DIP 時才讀)
 // 🏪 V74.6.3 **櫃買指數**環境(FILTER=otcflat / otcbull)—— 使用者:「加上其它指數當變因」
 //   ⭐ 動機(regime_multi_probe 實測):加權是**市值加權**(台積電主導),而這套打法做的是
 //   **中小型股**(位階高+波動高)→ 用加權判斷「有沒有行情」是看錯指數。
@@ -1294,6 +1339,10 @@ if (PARK === '0050' || PARK === 'idle') {
         console.error(`🚨 PARK=0050 但只讀到 ${_cov}/${days.length} 天的 0050 收盤 → ⛔ 不靜默放行`); process.exit(1);
     }
     parkOf = k => _arr[k];
+    if (DIP) {   // 📉 DIP 開盤買的那一刻要賣 0050 → 用 0050 當天的開盤價(檔案沒有開盤價那天回 null → 呼叫端退回前一天收盤)
+        const _om = new Map(JSON.parse(fs.readFileSync(BENCH0050, 'utf8')).map(r => [String(r.date || '').replace(/\//g, '-').slice(0, 10), +r.open]));
+        parkOpenOf = k => { const v = _om.get(days[k]); return v > 0 ? v : null; };
+    }
 }
 // ── 📅 行事曆特徵(純日期運算,零採礦;⛔ 全部只用「當天以前就知道的事」→ 無前視偏誤)
 const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();          // 0=日 1=一 … 5=五
@@ -1846,6 +1895,49 @@ let cash = CAPITAL;          // 現金
 let parkSh = 0, parkBasis = 0, parkPnL = 0, parkBuy = 0, parkSell = 0, parkDays = 0, parkShort = 0;   // 🔀 停泊部位(parkShort = 現金 + 0050 湊不到一筆、⛔ 賣的次數)
 const parkLog = [];   // 🔀 每一段停泊 {in,out,basis,pnl} —— ⛔ 一定要留,否則停泊那條腿做不了穩健性檢定
 let parkInD = null;
+let hrN = 0;   // 💵 HALFREL:先賣那一半提早回來幾筆
+// 📉 DIP 這個起點的狀態:手上的批、昨天收盤的總市值、統計
+let dipOpen = [], dipEqPrev = CAPITAL; const dipSt = { seen: 0, bought: 0, skipBear: 0, skipFull: 0, noMoney: 0, pnl: 0, sold50: 0 }; dgHalf = 0; dgReb = 0;
+const dipVal = d => { let v = 0; for (const o of dipOpen) { const r = o.B.m.get(d); if (r > 0) o.last = r; v += o.amt * (1 - DIP_CFG.cost / 200) * (o.last || 1); } return v; };
+// 📉 DIP:① 今天是某一批的買進日 → 開盤買(錢 = 昨天收盤總市值 × w × 買得到的比例;先用現金、不夠賣 0050 的開盤價)② 今天是賣出日 → 收盤賣,錢回來
+const dipDay = (i, d) => {
+    const B = DIP_BY_B.get(d);
+    if (B && dipEqPrev != null) {
+        dipSt.seen++;
+        const busy = dipOpen.filter(o => o.B.s > B.t).length;
+        if (BEAR_MODE && B.bear) dipSt.skipBear++;
+        else if (busy >= DIP_CFG.maxB) dipSt.skipFull++;
+        else if (!(B.f > 0)) dipSt.noMoney++;
+        else {
+            let want = dipEqPrev * DIP_CFG.w * B.f;
+            if (cash < want && parkSh > 0 && parkOf) {
+                const po = (parkOpenOf && parkOpenOf(i)) || parkOf(i - 1) || parkOf(i);
+                if (po > 0) {
+                    const pps = po * (1 - PARK_COST / 200), sh = Math.min(parkSh, (want - cash) / pps), pro = sh * pps, bp = parkBasis * sh / parkSh;
+                    parkPnL += pro - bp; parkBasis -= bp; parkSh -= sh; cash += pro; parkSell++; dipSt.sold50++;
+                    if (parkSh < 1e-9) { parkSh = 0; parkBasis = 0; }
+                }
+            }
+            const amt = Math.min(want, cash);
+            if (amt > 1) { cash -= amt; dipOpen.push({ B, amt, last: 1 }); dipSt.bought++; } else dipSt.noMoney++;
+        }
+    }
+    const due = dipOpen.filter(o => o.B.s <= d);
+    if (due.length) {
+        for (const o of due) { const r = o.B.m.get(d) || o.B.m.get(o.B.s) || o.last || 1; const pro = o.amt * (1 - DIP_CFG.cost / 200) * r * (1 - DIP_CFG.cost / 200); cash += pro; dipSt.pnl += pro - o.amt; }
+        dipOpen = dipOpen.filter(o => o.B.s > d);
+    }
+};
+// 💵 HALFREL:先賣的那一半今天收盤賣掉 → 錢回來(剩下那一半繼續抱)
+const hrDay = i => {
+    for (const x of live) {
+        if (x._hi != null && !x._hp && x._hi <= i && outIdx(x) > i) {
+            const a0 = x._amt || LOT, h = a0 / 2;
+            cash += h + h * (x.hr - COST) / 100; realized += h * (x.hr - COST) / 100;
+            x._hp = 1; x._amt0 = a0; x._amt = h; hrN++;
+        }
+    }
+};
 let realized = 0;            // 已實現損益
 // 📐 V77.5.9 volpar:之前幾天候選的 ATR%(參考中位數)+ 已算過的倍數(volsham 從這裡抽)
 const vpHist = [], vpK = []; let vpN = 0, vpSum = 0;
@@ -1864,7 +1956,14 @@ const pushEq = (i, d) => {
         mv += px > 0 && x.entry > 0 ? a0 * px / x.entry : a0;
     }
     const park = (PARK && parkOf) ? parkSh * (parkOf(i) || 0) : 0;
-    eqRows.push({ d, cash: Math.round(cash), park: Math.round(park), mv: Math.round(mv), cost: Math.round(cost), n: live.length });
+    eqRows.push({ d, cash: Math.round(cash), park: Math.round(park), mv: Math.round(mv), cost: Math.round(cost), n: live.length, ...(DIP_CFG ? { dip: Math.round(dipVal(d)) } : {}) });
+};
+// 📉 DIP 用:今天收盤的總市值(現金 + 0050 + 持股市價 + 撿便宜袋)—— 明天開盤那一批照這個數的 w 成買
+const _dipPx = new Map();
+const dipEquity = (i, d) => {
+    let mv = 0;
+    for (const x of live) { const a0 = x._amt || LOT; let px = pxAt(x.sym, d); if (px > 0) _dipPx.set(x.sym, px); else px = _dipPx.get(x.sym) || 0; mv += px > 0 && x.entry > 0 ? a0 * px / x.entry : a0; }
+    return cash + ((PARK && parkOf) ? parkSh * (parkOf(i) || 0) : 0) + mv + dipVal(d);
 };
 for (let i = 0; i < days.length; i++) {
     const d = days[i];
@@ -1884,8 +1983,16 @@ for (let i = 0; i < days.length; i++) {
         }
         if (_sold.size) live = live.filter(x => !_sold.has(x));
     }
+    if (DIP_CFG && i >= YR_FROM) dipDay(i, d);   // 📉 撿便宜:開盤買 / 收盤賣(函式在上面,⛔ 展開在這裡)
+    if (HALFREL) hrDay(i);                         // 💵 先賣的那一半今天收盤錢回來
     // 今天到期的先出場 → 錢回來
     for (const x of live.filter(x => outIdx(x) <= i)) {
+        if (HALFREL && x._hp) {   // 💵 剩下那一半:整筆 ret = 兩半平均 → 這一半 = 2 × ret − hr;股利照整筆(合計跟不設 HALFREL 一樣,只差前一半提早回來)
+            const a1 = x._amt0, h = a1 / 2, rr = 2 * x.ret - x.hr;
+            cash += h + (h * (rr - COST) + a1 * (x.dv || 0)) / 100; realized += h * (rr - COST) / 100;
+            x._amt = a1; x._hp = 0;
+            continue;
+        }
         // 💰 用**這一筆自己的投入金額**還原(等權時 _amt 就等於 LOT,結果與舊版完全相同)
         const a0 = x._amt || LOT;
         cash += a0 + a0 * (x.ret + (x.dv || 0) - COST) / 100;
@@ -2093,7 +2200,8 @@ for (let i = 0; i < days.length; i++) {
         fs.appendFileSync(EOD_DUMP, JSON.stringify(row) + '\n');
     }
     // 🚦 DAYGATE:這天不開新倉 —— 名單照排(上面已算)、手上的照出場、🅿️ 收盤照停 0050(⛔ 不 continue,停車那段要跑到)
-    if (DG_BLOCK && DG_BLOCK.has(d)) { dgBlk++; if (cand.length) dgCand += new Set(cand.map(x => x.t.sym)).size; cand.length = 0; }
+    //   🌡️ V82.8.2 DAYGATE_MODE=half / parkhalf 那幾天照買(金額在買進迴圈裡減半);block / cash 才清空候選(test_daygate ⓑs2 釘這一行:只清候選、⛔ continue)
+    const dgToday = !!(DG_BLOCK && DG_BLOCK.has(d)); if (dgToday) { dgBlk++; if (cand.length) dgCand += new Set(cand.map(x => x.t.sym)).size; if (DAYGATE_MODE === 'block' || DAYGATE_MODE === 'cash') cand.length = 0; }
     // 🐻 BEAR_MODE:空頭那天(skip / cash)同樣只是不買
     const bearToday = BEAR_MODE ? (BEAR_LAG ? (i > 0 && !notBear60(i - 1)) : !notBear60(i)) : false;
     if (bearToday) { bmDays++; if (BEAR_MODE !== 'half') { if (cand.length) bmCand += new Set(cand.map(x => x.t.sym)).size; cand.length = 0; } }
@@ -2137,6 +2245,7 @@ for (let i = 0; i < days.length; i++) {
             amt = Math.round(LOT * k);
         }
         if (BEAR_MODE === 'half' && bearToday) { amt = Math.round(amt / 2); bmHalf++; }
+        if (dgToday && (DAYGATE_MODE === 'half' || DAYGATE_MODE === 'parkhalf')) { amt = Math.round(amt / 2); dgHalf++; }
         if (SIZING === 'risk') {
             const per = (+t.entry || 0) - (+t.stop || 0);
             if (!(per > 0) || !(+t.entry > 0)) { continue; }
@@ -2198,6 +2307,7 @@ for (let i = 0; i < days.length; i++) {
         seen.add(t.sym); cash -= amt;
         t._amt = amt;
         t._d = d; t._i = i;   // 📤 TAKEN_OUT 用:記下實際成交那天(⛔ 事後才標環境會對不上)
+        if (HALFREL) { t._hp = 0; t._hi = t.hd ? calIdx(t.hd) : null; }   // 💵 先賣那一半哪一天回來(每個起點重設)
         if (PANIC_DAYS) { t._pp = 0; t._pan = null; }   // 😱 上一個起點留下來的標記清掉(⛔ 不設時交易物件一個欄位都不多)
         taken.push(t); live.push(t); picked++;
         if (SIZING === 'volpar' || SIZING === 'volsham') { vpN++; vpSum += amt; }
@@ -2209,13 +2319,40 @@ for (let i = 0; i < days.length; i++) {
         parkPnL += _v - parkBasis; parkLog.push({ in: parkInD, out: days[i], basis: parkBasis, pnl: _v - parkBasis }); cash += _v; parkSh = 0; parkBasis = 0; parkSell++; bmSell++;
     }
     // 🅿️ PARK=idle:收盤把今天沒用到的現金買 0050
+    if (dgToday && DAYGATE_MODE === 'cash') {
+        // 🌡️ 那幾天收盤:停在 0050 的錢全部賣掉放現金(跟 BEAR_MODE=cash 同一個動作,⛔ 停回去)
+        if (parkSh > 0 && parkOf && parkOf(i) > 0) {
+            const _v = parkSh * parkOf(i) * (1 - PARK_COST / 200);
+            parkPnL += _v - parkBasis; parkLog.push({ in: parkInD, out: days[i], basis: parkBasis, pnl: _v - parkBasis }); cash += _v; parkSh = 0; parkBasis = 0; parkSell++; dgReb++;
+        }
+    } else
+    if (dgToday && DAYGATE_MODE === 'parkhalf' && PARK === 'idle' && parkOf && parkOf(i) > 0 && !(BEAR_MODE === 'cash' && bearToday)) {
+        // 🌡️ 那幾天收盤:閒錢調成一半 0050、一半現金(差不到閒錢 1% 不動,⛔ 每天為了零頭來回)
+        const _px = parkOf(i), _pv = parkSh * _px, _tot = cash + _pv, _tg = _tot / 2;
+        if (_tot > 1 && Math.abs(_pv - _tg) > _tot * 0.01) {
+            if (_pv > _tg) {
+                const _sh = (_pv - _tg) / _px, _pro = _sh * _px * (1 - PARK_COST / 200), _bp = parkBasis * _sh / parkSh;
+                parkPnL += _pro - _bp; parkBasis -= _bp; parkSh -= _sh; cash += _pro; parkSell++;
+            } else {
+                const _b = Math.min(cash, _tg - _pv);
+                if (!parkSh) parkInD = days[i];
+                parkSh += _b * (1 - PARK_COST / 200) / _px; parkBasis += _b; cash -= _b; parkBuy++;
+            }
+            dgReb++;
+        }
+    } else
     if (PARK === 'idle' && parkOf && parkOf(i) > 0 && cash > 1 && !(BEAR_MODE === 'cash' && bearToday)) {
         if (!parkSh) parkInD = days[i];
         parkSh += cash * (1 - PARK_COST / 200) / parkOf(i); parkBasis += cash; cash = 0; parkBuy++;
     }
     openCnt.push(live.length);
-    equity.push(cash + (PARK && parkOf ? parkSh * (parkOf(i) || 0) : 0) + live.reduce((a, x) => a + (x._amt || LOT), 0));   // 持倉以成本計(保守,不逐日 mark-to-market)
+    if (DIP_CFG) dipEqPrev = dipEquity(i, d);   // 📉 明天開盤那一批照今天收盤的總市值買(⛔ 寫在 pushEq 後面 —— test_equity_out ⓑs2 釘主迴圈最後一行是 pushEq)
+    equity.push(cash + (PARK && parkOf ? parkSh * (parkOf(i) || 0) : 0) + live.reduce((a, x) => a + (x._amt || LOT), 0) + (DIP_CFG ? dipVal(d) : 0));   // 持倉以成本計(保守,不逐日 mark-to-market)
     pushEq(i, d);
+}
+if (DIP_CFG && dipOpen.length) {   // 📉 資料最後一天還沒到賣出日的批:照最後一天的價值結清(同停泊 0050 的做法)
+    for (const o of dipOpen) { const pro = o.amt * (1 - DIP_CFG.cost / 200) * (o.last || 1) * (1 - DIP_CFG.cost / 200); cash += pro; dipSt.pnl += pro - o.amt; }
+    dipOpen = [];
 }
 if (EQUITY_OUT) {
     fs.writeFileSync(EQUITY_OUT, JSON.stringify({ capital: CAPITAL, lot: LOT, warmup: WARMUP, from: days[YR_FROM], to: days[days.length - 1], rows: eqRows }));
@@ -2252,7 +2389,16 @@ if (process.env.STOPDIAG) {
 //    ⛔ 這是**事實統計**不是預測;要當成訊號用之前一定要過穩健性檢定。
 if (VOLCAP > 0) console.log(`🧱 成交量上限 VOLCAP=${VOLCAP}%(${VOLCAP_MODE}):超過的候選 ${vcHit} 次 ・減量 ${vcCut} ・跳過 ${vcSkip}` + (vcHit === 0 ? '  ⚠️ 0 次 = 這個上限在這組設定下碰不到' : ''));
 if (EQ_BLOCK) console.log(`🛡️ 淨值閘門 ${EQGATE}:實際擋掉 ${eqBlk} 個交易日的新倉`);
-if (DG_BLOCK) console.log(`🚦 DAYGATE:窗口內 ${dgBlk} 個交易日不開新倉,那幾天名單上有觸發的 ${dgCand} 檔次沒買`);
+if (DG_BLOCK && DAYGATE_MODE === 'block') console.log(`🚦 DAYGATE:窗口內 ${dgBlk} 個交易日不開新倉,那幾天名單上有觸發的 ${dgCand} 檔次沒買`);
+if (DG_BLOCK && DAYGATE_MODE !== 'block') {
+    console.log(`🌡️ DAYGATE_MODE=${DAYGATE_MODE}:窗口內 ${dgBlk} 個交易日` + (DAYGATE_MODE === 'cash' ? `・沒買的觸發 ${dgCand} 檔次・0050 賣成現金 ${dgReb} 次` : `・減半買了 ${dgHalf} 筆`) + (DAYGATE_MODE === 'parkhalf' ? `・0050 調成一半 ${dgReb} 次` : ''));
+    if (!dgBlk) { console.error('🚨 DAYGATE_MODE 設了但窗口內一天都沒碰到 → 沒生效(⛔ 不是「沒差別」)'); process.exit(1); }
+}
+if (HALFREL) console.log(`💵 HALFREL:先賣的那一半提早回來 ${hrN} 筆(實際成交 ${taken.length} 筆裡有先賣一半的 ${taken.filter(t => t.hd).length} 筆)`);
+if (DIP_CFG) {
+    console.log(`📉 DIP:窗口內碰到 ${dipSt.seen} 批・買了 ${dipSt.bought}・空頭不買 ${dipSt.skipBear}・已滿 ${DIP_CFG.maxB} 批不買 ${dipSt.skipFull}・沒錢 / 買不到 ${dipSt.noMoney}・為了買賣 0050 ${dipSt.sold50} 次・損益 ${Math.round(dipSt.pnl).toLocaleString()} 元`);
+    if (!dipSt.seen) { console.error('🚨 DIP 設了但窗口內一批都沒碰到 → 沒生效(⛔ 不是「沒差別」)'); process.exit(1); }
+}
 if (BEAR_MODE) {
     console.log(`🐻 BEAR_MODE=${BEAR_MODE}:窗口內空頭 ${bmDays} 天` + (BEAR_MODE === 'half' ? `・減半買了 ${bmHalf} 筆` : `・沒買的觸發 ${bmCand} 檔次`) + (BEAR_MODE === 'cash' ? `・0050 賣成現金 ${bmSell} 次` : ''));
     if (!bmDays) { console.error('🚨 BEAR_MODE 設了但窗口內一天都不是空頭 → 沒生效(⛔ 不是「沒差別」)'); process.exit(1); }
@@ -2263,7 +2409,7 @@ if (TAKEN_OUT) {
         const i = t._i, d = t._d, b2 = yBr(i);
         return {
             d, sym: t.sym, key: t.key, ret: t.ret,
-            outD: t.outD, fx: t.fx || 0, dv: t.dv || 0, ...(t._r ? { r: t._r } : {}), ...(t._pan ? { pan: { d: t._pan.d, ret: +t._pan.ret.toFixed(4), dv: +t._pan.dv.toFixed(4) } } : {}),   // 🪜 V77.7.4 每筆機會成本 / 賣掉後錯失(trade_alpha_probe)要用
+            outD: t.outD, fx: t.fx || 0, dv: t.dv || 0, ...(t._r ? { r: t._r } : {}), ...(t._pan ? { pan: { d: t._pan.d, ret: +t._pan.ret.toFixed(4), dv: +t._pan.dv.toFixed(4) } } : {}), ...((DG_BLOCK && DAYGATE_MODE !== 'block') || DIP_CFG || HALFREL ? { amt: t._amt, ...(t.hd ? { hd: t.hd } : {}) } : {}),   // 🪜 V77.7.4 每筆機會成本 / 賣掉後錯失(trade_alpha_probe)要用・🌡️ V82.8.2 新開關有設才多 amt / hd 兩欄(test_regimesw 驗金額減半 / 先賣一半那天)
             dow: new Date(d + 'T00:00:00Z').getUTCDay(),
             dom: +d.slice(8, 10),
             set: isSet(d) ? 1 : 0,
@@ -2477,7 +2623,9 @@ if (SUMMARY_OUT) {
     if (LISTOK_ON && !LISTK) summary.listBlk = listBlk;   // 🏭📞 V79.8.2 沒有名單時:當天候選被擋掉幾次
     if (VOLCAP > 0) summary.volcap = { pct: VOLCAP, mode: VOLCAP_MODE, hit: vcHit, cut: vcCut, skip: vcSkip };
     if (EQ_BLOCK) summary.eqgate = { rule: EQGATE, days: EQ_BLOCK.size, blocked: eqBlk };
-    if (DG_BLOCK) summary.daygate = { file: path.basename(DAYGATE), shift: +(DAYGATE_SHIFT || 0), days: DG_BLOCK.size, blocked: dgBlk, cand: dgCand };
+    if (DG_BLOCK) summary.daygate = { file: path.basename(DAYGATE), shift: +(DAYGATE_SHIFT || 0), days: DG_BLOCK.size, blocked: dgBlk, cand: dgCand, ...(DAYGATE_MODE !== 'block' ? { mode: DAYGATE_MODE, half: dgHalf, reb: dgReb } : {}) };
+    if (HALFREL) summary.halfRel = { early: hrN, half: taken.filter(t => t.hd).length };
+    if (DIP_CFG) summary.dip = { file: path.basename(DIP), ...dipSt, pnl: Math.round(dipSt.pnl) };
     if (BEAR_MODE) summary.bearMode = { mode: BEAR_MODE, days: bmDays, cand: bmCand, half: bmHalf, sell: bmSell, ...(BEAR_LAG ? { lag: 1 } : {}) };
     if (ROTATE) summary.rot = { mode: ROTATE, n: rotN, minHold: ROT_MIN };
     if (PANIC_DAYS) summary.panic = { th: +PANIC_SELL, shift: +(PANIC_SHIFT || 0), days: pnDays, n: pnN, lock: pnLock, stuck: pnStuck, u: pnN ? +(pnU / pnN).toFixed(3) : null };   // 😱 V82.5.5

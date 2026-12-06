@@ -83,7 +83,7 @@ const R = await page.evaluate(async () => {
     app._mktBear60 = async () => ({ on: false, c: 1, ma20: 1, ma60: 1 });
     const host = document.createElement('div'); host.style.width = '358px'; document.body.appendChild(host);
     // 📌 V78.3.3 現價(即時快照)/ 換倉價(pick_history 換倉日收盤):先固定成「沒有快照」+ 一份換倉價
-    app._liveQuotes = {}; app._liveUpdated = null;
+    app._liveQuotes = {}; app._liveUpdated = null; app._liveDD = null;
     app._leadRebPx = { D: '2026-09-24', v: { map: new Map([['1003', 80], ['1001', 125]]), err: null } };
     const _gsn = app.getStockName; app.getStockName = s => s === '1003' ? '測試三' : _gsn.call(app, s);
     // 📌 V78.5.9 pick_history 沒存到的那幾檔用 K 線「那一天」的收盤補:1005 那天收 50(前一天 999 ⛔ 不可拿);其他檔沒有那天的 K 線
@@ -108,7 +108,7 @@ const R = await page.evaluate(async () => {
     out.nameTwoLayer = !!nmEl && nmEl.children.length === 2 && /測試三/.test(nmEl.children[0].innerText) && nmEl.children[1].innerText.trim() === '1003' && nmEl.children[1].getBoundingClientRect().top > nmEl.children[0].getBoundingClientRect().top;
     out.rebNote = host.querySelector('[data-leaderrebnote]')?.innerText || '';
     // 即時快照是今天的 → 現價用快照、今天欄用快照漲跌、換倉價後面的 % 跟著現價算
-    app._liveQuotes = { '1003': { p: 120, c: 2.5 } }; app._liveUpdated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()) + 'T10:30:00+08:00';   // ⚠️ V82.8.1 快照要「今天、09:00 以後寫的」才算數 → ⛔ 用現在時間(台北 09:00 前跑會假紅)
+    app._liveQuotes = { '1003': { p: 120, c: 2.5 } }; app._liveUpdated = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()) + 'T10:30:00+08:00'; app._liveDD = app._liveUpdated.slice(0, 10);   // 📅 dd 也要換成今天(⛔ 留著真的 live_quotes.json 帶的上一個交易日 = 被判成舊快照)   // ⚠️ V82.8.1 快照要「今天、09:00 以後寫的」才算數 → ⛔ 用現在時間(台北 09:00 前跑會假紅)
     host.innerHTML = await app._leaderDeckHtml();
     const r3 = host.querySelector('[data-leaderrow="1003"]');
     out.live = { c: r3.querySelector('[data-leaderclose]').textContent, flag: r3.querySelector('[data-leaderclose]').dataset.leaderlive, reb: r3.querySelector('[data-leaderreb]').innerText, lqr: r3.querySelector('[data-lqr]').innerText, txt: r3.innerText };
@@ -118,7 +118,7 @@ const R = await page.evaluate(async () => {
     host.innerHTML = await app._leaderDeckHtml();
     out.stale = host.querySelector('[data-leaderrow="1003"] [data-leaderclose]').textContent;
     out.staleHdr = [host.querySelector('[data-lqhdr="px"]')?.innerText || '', host.querySelector('[data-lqhdr="chg"]')?.innerText || ''];
-    app._liveQuotes = {}; app._liveUpdated = null; app.getStockName = _gsn;
+    app._liveQuotes = {}; app._liveUpdated = null; app._liveDD = null; app.getStockName = _gsn;
     // _leaderRebPx 讀 pick_history 那天的 lead.rows.c(fetch stub)
     const _f = window.fetch; app._leadRebPx = null;
     window.fetch = async () => ({ ok: true, json: async () => ({ days: [{ d: '2026-09-23', lead: { rows: [{ s: '1003', c: 1 }] } }, { d: '2026-09-24', lead: { rows: [{ s: '1003', c: 77 }, { s: '1007', c: 55 }] } }] }) });

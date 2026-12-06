@@ -58,7 +58,7 @@ try {
 
     // ⓐ 日線只有上週五 → null;最後一根是今天 → close
     const A = await page.evaluate(([fri, tod]) => {
-        app._liveIdx = {}; app._liveUpdated = null; app._idxLiveF = {}; app._idxDaily = {}; app._idxAsOf = {};
+        app._liveIdx = {}; app._liveUpdated = null; app._liveDD = null; app._idxLiveF = {}; app._idxDaily = {}; app._idxAsOf = {};
         app.processMacroData(fri);
         const a1 = app._twiiToday(), a1o = app._idxToday('twoii');
         app.processMacroData(tod);
@@ -70,11 +70,11 @@ try {
 
     // ⓑ 優先序
     const B = await page.evaluate(([fri]) => {
-        app._liveIdx = {}; app._liveUpdated = null; app._idxLiveF = {}; app._idxDaily = {};
+        app._liveIdx = {}; app._liveUpdated = null; app._liveDD = null; app._idxLiveF = {}; app._idxDaily = {};
         app.processMacroData(fri);
         app._idxLiveF = { twii: { pct: 4.9, price: 41650, d: '2026-11-09', at: Date.now() } };
         const b1 = app._twiiToday();
-        app._liveIdx = { twii: { p: 41700, c: 5.03 } }; app._liveUpdated = new Date().toISOString();
+        app._liveIdx = { twii: { p: 41700, c: 5.03 } }; app._liveUpdated = new Date().toISOString(); app._liveDD = '2026-11-09';
         const b2 = app._twiiToday();
         app._liveIdx = {}; app._idxLiveF = { twii: { pct: -4.51, price: 39702, d: '2026-11-06', at: Date.now() } };
         const b3 = app._twiiToday();
@@ -86,7 +86,7 @@ try {
 
     // ⓒ 行情頁真的去抓
     const fugleQ = (d) => page.evaluate((dd) => {
-        app._liveIdx = {}; app._liveUpdated = null; app._idxLiveF = {}; app._idxDaily = {}; app._idxAsOf = {}; app._idxFugleAt = 0;
+        app._liveIdx = {}; app._liveUpdated = null; app._liveDD = null; app._idxLiveF = {}; app._idxDaily = {}; app._idxAsOf = {}; app._idxFugleAt = 0;
         app.settings.liveTwIndex = true;
         app._getFugleKeys = () => ['k1'];
         app._fugleCalls = 0;
@@ -140,7 +140,7 @@ try {
         app._idxLiveF = {}; app._idxDaily = {}; app._breadthHist = [];
         app.processMacroData(fri);
         app._liveQuotes = Object.fromEntries(Array.from({ length: 2000 }, (_, i) => [`s${i}`, { c: i < 470 ? -1 : (i < 1000 ? 1.5 : 2.5) }]));   // 76% 上漲、中位數 +2
-        app._liveUpdated = new Date().toISOString(); app._liveTs = '11/09 09:40';
+        app._liveUpdated = new Date().toISOString(); app._liveDD = '2026-11-09'; app._liveTs = '11/09 09:40';
         app._liveIdx = {};
         app.renderMarketBreadth();
         const t1 = document.getElementById('marketBreadthCard').innerText;

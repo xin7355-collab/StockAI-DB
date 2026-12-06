@@ -1,0 +1,374 @@
+name: 🧭 情境切換三題 (regime_wf)
+
+# 🧭 V82.8.2 實驗登錄 EXP-20261206-01(題 A:空頭換現金 + 大跌撿便宜)/ -02(題 B:五種賣法)/ -03(題 C:過熱・盤整 × 三種動作)。
+#   判定條件在跑之前寫死(research/experiments.ndjson 的 crit + scripts/regime_gate.mjs 的 GATE);步驟 = scripts/regime_wf.sh(本機小規模試跑用同一份)。
+#   資料:research_pack 的 d16(16 年含下市);2004~2010 用 d04 截到 2010-12-31。配方 = docs/PROBES.md「照 App 實際怎麼買」①~④。
+# stage:
+#   base = 建一次交易快取 / 名單 / 觸發(build)→ 題 A、題 C 各組平行跑 17 條 × 兩段(board)
+#   exit = 題 B 五種賣法(一種一個 job,各自重建快取)
+#   d04  = 2004~2010(d04_sets 那幾組;d04_exit 可換賣法)
+#   ctrl = 對照:四套出場照最近成績自動換 vs 固定吊燈 vs 隨機(.claude/rules/strategy.md 規定先重跑)
+#   plc  = 只跑題 C 的安慰劑(placebo 那幾組;cache_run = 之前那次 base 的 run id,直接拿它的快取,不重建)
+# ⛔ 排程(手動才跑,一次約 3~5 小時);⛔ 寫任何分支;資料分支先在 pin job 釘住版本 → 每一個 job 吃同一份資料。
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'all = base + exit + d04 + ctrl・或只跑其中一段'
+        required: false
+        default: 'all'
+        type: choice
+        options: [all, base, exit, d04, ctrl, plc]
+      only:
+        description: '題 B 只跑這幾種(例 H5,T8;空白 = 五種全跑)'
+        required: false
+        default: ''
+      d04_sets:
+        description: '2004~2010 要跑哪幾組(逗號)'
+        required: false
+        default: 'B0,A1,A2'
+      d04_exit:
+        description: '2004~2010 用哪一種賣法(空白 = 吊燈;題 B 過關的才填 H5 / T8 …,那時 d04_sets 填 H5_A1 這種)'
+        required: false
+        default: ''
+      placebo:
+        description: '題 C 要跑安慰劑的組(逗號,例 RNGb;空白 = 不跑)'
+        required: false
+        default: ''
+      cache_run:
+        description: 'stage=plc 用:之前那次 base 的 run id(拿它的交易快取 / 觸發)'
+        required: false
+        default: ''
+      data_ref:
+        description: '釘住資料版本(data,klines_deep,stock_deep 三個 commit,逗號;空白 = 現在最新)'
+        required: false
+        default: ''
+
+concurrency:
+  group: regime-wf-${{ inputs.stage }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  NSYM: '9999'
+
+jobs:
+  pin:
+    name: 📌 釘住資料版本
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      data: ${{ steps.p.outputs.data }}
+      kd: ${{ steps.p.outputs.kd }}
+      sd: ${{ steps.p.outputs.sd }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          REF: ${{ inputs.data_ref }}
+        run: |
+          set -e
+          if [ -n "$REF" ]; then
+            IFS=, read -r a b c <<< "$REF"
+            [ -n "$a" ] && [ -n "$b" ] && [ -n "$c" ] || { echo "::error::data_ref 要三個 commit(data,klines_deep,stock_deep)"; exit 1; }
+            { echo "data=$a"; echo "kd=$b"; echo "sd=$c"; } >> "$GITHUB_OUTPUT"
+            echo "📌 照輸入:$REF"; exit 0
+          fi
+          for b in data klines_deep stock_deep; do
+            s=$(git ls-remote origin "refs/heads/$b" | cut -f1)
+            [ -n "$s" ] || { echo "::error::找不到 $b 分支"; exit 1; }
+            echo "$b → $s"
+            case $b in data) echo "data=$s" >> "$GITHUB_OUTPUT";; klines_deep) echo "kd=$s" >> "$GITHUB_OUTPUT";; stock_deep) echo "sd=$s" >> "$GITHUB_OUTPUT";; esac
+          done
+
+  # ── base ①②③:交易快取 / 名單 / 觸發(吊燈 ATR 2 倍)—— 題 A、題 C 共用
+  build:
+    name: 🧱 交易快取 + 名單 + 觸發
+    needs: pin
+    if: ${{ inputs.stage == 'all' || inputs.stage == 'base' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🌐 playwright
+        run: |
+          npm i -D playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: 📦 研究資料包 d16(版本釘住)
+        env:
+          DATA_REF: ${{ needs.pin.outputs.data }}
+          KD_REF: ${{ needs.pin.outputs.kd }}
+          SD_REF: ${{ needs.pin.outputs.sd }}
+        run: |
+          set -o pipefail
+          node scripts/research_pack.mjs /tmp/rp 2>&1 | tail -6
+      - name: 🧱 ① 交易快取 → ② 名單 → ③ 判觸發
+        env:
+          RP: /tmp/rp/d16
+          T: /tmp/rg
+        run: |
+          source scripts/regime_wf.sh
+          rg_base_env; rg_cache; rg_sim_env; rg_lists
+          zstd -T0 -6 -q /tmp/rg/tc.ndjson -o /tmp/rg/tc.ndjson.zst
+          mkdir -p /tmp/up && mv /tmp/rg/tc.ndjson.zst /tmp/rg/trig.ndjson /tmp/up/ && cp /tmp/rp/d16/MANIFEST.json /tmp/up/
+          ls -la /tmp/up
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rg-cache
+          path: /tmp/up/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+
+  # ── base ④:每一群一個 job(17 條 × 兩段);plc = 之後補跑安慰劑(拿之前那次的快取)
+  board:
+    name: 💼 ${{ matrix.g }}
+    needs: [pin, build]
+    if: ${{ always() && needs.pin.result == 'success' && (needs.build.result == 'success' || (inputs.stage == 'plc' && inputs.cache_run != '')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        g: ${{ fromJSON(inputs.stage == 'plc' && '["PLC"]' || '["A","A2","A1P","HOT","RNG"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🌐 playwright 套件(引擎一開頭就 import;有快取不開瀏覽器 → ⛔ 不裝瀏覽器)
+        run: npm i -D playwright@1.49.1
+      - name: 📦 研究資料包 d16(版本釘住)
+        env:
+          DATA_REF: ${{ needs.pin.outputs.data }}
+          KD_REF: ${{ needs.pin.outputs.kd }}
+          SD_REF: ${{ needs.pin.outputs.sd }}
+        run: |
+          set -o pipefail
+          node scripts/research_pack.mjs /tmp/rp 2>&1 | tail -4
+      - name: ⬇️ 交易快取(這一次的)
+        if: ${{ inputs.stage != 'plc' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: rg-cache
+          path: /tmp/up
+      - name: ⬇️ 交易快取(之前那次 base 的)
+        if: ${{ inputs.stage == 'plc' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: rg-cache
+          path: /tmp/up
+          run-id: ${{ inputs.cache_run }}
+          github-token: ${{ github.token }}
+      - name: 💼 ④ 17 條 × 兩段
+        env:
+          RP: /tmp/rp/d16
+          T: /tmp/rg
+          G: ${{ matrix.g }}
+          PLACEBO: ${{ inputs.placebo }}
+        run: |
+          source scripts/regime_wf.sh
+          rg_base_env
+          a=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/up/MANIFEST.json','utf8')).hash)"); b=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/rp/d16/MANIFEST.json','utf8')).hash)")
+          [ "$a" = "$b" ] || rg_fail "資料包跟建快取那一份不一樣($a vs $b)→ 用 data_ref 釘同一個版本"
+          echo "📦 資料包 $b"
+          zstd -d -q /tmp/up/tc.ndjson.zst -o /tmp/rg/tc.ndjson && rm -f /tmp/up/tc.ndjson.zst && cp /tmp/up/trig.ndjson /tmp/rg/trig.ndjson
+          rg_sim_env; rg_aux
+          W=$(rg_ws long,ai)
+          case "$G" in
+            A)
+              for s in B0 A1; do rg_board $s "$W"; rg_stats $s long ai; done ;;
+            A2)
+              rg_board A2 "$W"; rg_stats A2 long ai
+              # 決定性對照:空頭日期檔 + 「賣成現金」模式(平移 0)要跟 A1 的做法逐元相同(judge 那邊比);A1P = 再跑平移 6 種當安慰劑(只描述)
+              rg_board A1x "$W"; rg_stats A1x long ai ;;
+            A1P)
+              for j in 1 2 3 4 5 6; do rg_board A1_plc "$W" A1x "s${j}_" DAYGATE_SHIFT="$(rg_shift $j)"; done
+              RG_POOL=1 rg_stats A1_plc long ai ;;
+            HOT|RNG)
+              for x in a b c; do rg_board "$G$x" "$W"; rg_stats "$G$x" long ai; done ;;
+            PLC)
+              [ -n "$PLACEBO" ] || rg_fail "stage=plc 要填 placebo(例 RNGb)"
+              for s in ${PLACEBO//,/ }; do
+                for j in 1 2 3 4 5 6; do rg_board "${s}_plc" "$W" "$s" "s${j}_" DAYGATE_SHIFT="$(rg_shift $j)"; done
+                RG_POOL=1 rg_stats "${s}_plc" long ai
+              done ;;
+          esac
+          tar -C /tmp/rg -cf - eq | zstd -T0 -6 -q -o /tmp/rg/out/eq_$G.tar.zst
+          tar -C /tmp/rg -czf /tmp/rg/out/log_$G.tgz log
+          ls -la /tmp/rg/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rg-stats-${{ matrix.g }}
+          path: /tmp/rg/out/
+          retention-days: 30
+          if-no-files-found: error
+
+  # ── 題 B:五種賣法,一種一個 job(各自重建快取 / 名單 / 觸發)
+  exit:
+    name: 🎯 賣法 ${{ matrix.x }}
+    needs: pin
+    if: ${{ inputs.stage == 'all' || inputs.stage == 'exit' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        x: [H5, H8, H10, T8, T12]
+    env:
+      X: ${{ matrix.x }}
+    steps:
+      - name: 🎯 這一種要不要跑
+        id: sel
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -z "$ONLY" ] || echo ",$ONLY," | grep -q ",$X,"; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "run=0" >> "$GITHUB_OUTPUT"; echo "⏭️ $X 不在 only 清單"; fi
+      - uses: actions/checkout@v4
+        if: steps.sel.outputs.run == '1'
+      - name: 🌐 playwright
+        if: steps.sel.outputs.run == '1'
+        run: |
+          npm i -D playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: 📦 研究資料包 d16(版本釘住)
+        if: steps.sel.outputs.run == '1'
+        env:
+          DATA_REF: ${{ needs.pin.outputs.data }}
+          KD_REF: ${{ needs.pin.outputs.kd }}
+          SD_REF: ${{ needs.pin.outputs.sd }}
+        run: |
+          set -o pipefail
+          node scripts/research_pack.mjs /tmp/rp 2>&1 | tail -6
+      - name: 🎯 快取 → 名單 → 觸發 → 單獨 / 疊空頭換現金 各 17 條 × 兩段
+        if: steps.sel.outputs.run == '1'
+        env:
+          RP: /tmp/rp/d16
+          T: /tmp/rg
+        run: |
+          source scripts/regime_wf.sh
+          rg_exit_env "$X"; rg_base_env; rg_cache; rg_sim_env; rg_lists
+          W=$(rg_ws long,ai)
+          for s in "$X" "${X}_A1"; do rg_board $s "$W"; rg_stats $s long ai; done
+          rm -f /tmp/rg/tc.ndjson
+          tar -C /tmp/rg -cf - eq | zstd -T0 -6 -q -o /tmp/rg/out/eq_$X.tar.zst
+          tar -C /tmp/rg -czf /tmp/rg/out/log_$X.tgz log
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.sel.outputs.run == '1'
+        with:
+          name: rg-stats-${{ matrix.x }}
+          path: /tmp/rg/out/
+          retention-days: 30
+          if-no-files-found: error
+
+  # ── 2004~2010(d04,只有上市;沒拿來挑過規則的舊年份)
+  d04:
+    name: 🇹🇼 2004~2010
+    needs: pin
+    if: ${{ inputs.stage == 'all' || inputs.stage == 'd04' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🌐 playwright
+        run: |
+          npm i -D playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: 📦 研究資料包 d04(版本釘住)→ 截到 2010-12-31
+        env:
+          DATA_REF: ${{ needs.pin.outputs.data }}
+          KD_REF: ${{ needs.pin.outputs.kd }}
+          SD_REF: ${{ needs.pin.outputs.sd }}
+          TW04: '1'
+        run: |
+          set -o pipefail
+          node scripts/research_pack.mjs /tmp/rp 2>&1 | tail -6
+          source scripts/regime_wf.sh
+          rg_cut04 /tmp/rp/d04 /tmp/rp/d04s 2010-12-31
+          rm -rf /tmp/rp/d04 /tmp/rp/d16
+      - name: 🇹🇼 快取 → 名單 → 觸發 → 17 條
+        env:
+          RP: /tmp/rp/d04s
+          T: /tmp/rg
+          SETS: ${{ inputs.d04_sets }}
+          DX: ${{ inputs.d04_exit }}
+          RG_W0: '240'
+        run: |
+          source scripts/regime_wf.sh
+          [ -z "$DX" ] || rg_exit_env "$DX"
+          rg_base_env; rg_cache; rg_sim_env; rg_lists; rg_aux
+          W=$(rg_ws d04)
+          for s in ${SETS//,/ }; do rg_board $s "$W"; rg_stats $s d04; done
+          rm -f /tmp/rg/tc.ndjson /tmp/rg/out/regime_days.json
+          tar -C /tmp/rg -cf - eq | zstd -T0 -6 -q -o /tmp/rg/out/eq_d04${DX}.tar.zst
+          tar -C /tmp/rg -czf /tmp/rg/out/log_d04${DX}.tgz log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rg-stats-d04${{ inputs.d04_exit }}
+          path: /tmp/rg/out/
+          retention-days: 30
+          if-no-files-found: error
+
+  # ── 對照:四套出場「照最近成績自動換」vs 固定吊燈 vs 隨機(V77.7.6 那一題在新資料上重跑;600 檔、都空頭不買)
+  ctrl:
+    name: 🔄 對照:自動換出場
+    needs: pin
+    if: ${{ inputs.stage == 'all' || inputs.stage == 'ctrl' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 🌐 playwright
+        run: |
+          npm i -D playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: 📦 研究資料包 d16(版本釘住)
+        env:
+          DATA_REF: ${{ needs.pin.outputs.data }}
+          KD_REF: ${{ needs.pin.outputs.kd }}
+          SD_REF: ${{ needs.pin.outputs.sd }}
+        run: |
+          set -o pipefail
+          node scripts/research_pack.mjs /tmp/rp 2>&1 | tail -4
+      - name: 🔄 四套各建快取 → 排程 → 17 條 × 兩段
+        env:
+          RP: /tmp/rp/d16
+          T: /tmp/rg
+        run: bash scripts/regime_ctrl.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rg-stats-ctrl
+          path: /tmp/rg/out/
+          retention-days: 30
+          if-no-files-found: error
+
+  judge:
+    name: ⚖️ 照登記的條件判
+    needs: [board, exit, d04, ctrl]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rg-stats-*
+          merge-multiple: true
+          path: /tmp/all
+      - name: ⚖️ judge
+        run: |
+          set -o pipefail
+          ls /tmp/all | grep -v '\.tar\.zst$' | head -80
+          node scripts/regime_gate.mjs judge /tmp/all /tmp/regime_judge.json | tee /tmp/regime_judge.txt
+          { echo '### 🧭 情境切換三題(EXP-20261206-01 / -02 / -03)'; echo; echo '```'; cat /tmp/regime_judge.txt; [ -f /tmp/all/ctrl.txt ] && { echo; cat /tmp/all/ctrl.txt; }; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rg-judge
+          path: |
+            /tmp/regime_judge.json
+            /tmp/regime_judge.txt
+          retention-days: 30

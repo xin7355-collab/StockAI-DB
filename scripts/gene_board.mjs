@@ -51,7 +51,7 @@ export function pathStats(rows, cal, tr, to) {
   const idx = new Map(cal.map((d, i) => [d, i]));
   const s = idx.get(R[0].d), e = idx.get(R.at(-1).d);
   if (s == null || e == null) throw new Error('路徑日期對不到日曆:' + R[0].d + ' / ' + R.at(-1).d);
-  const eq = R.map(r => r.cash + r.park + r.mv);
+  const eq = R.map(r => r.cash + r.park + r.mv + (r.dip || 0));   // 📉 V82.8.2 dip = 大跌撿便宜資金袋(portfolio_backtest DIP=;沒有那一欄 = 0,舊檔一個數字都不變)
   const cap = eq[0];
   let pk = -Infinity, dd = 0; for (const v of eq) { pk = Math.max(pk, v); dd = Math.min(dd, v / pk - 1); }
   const b = tr[e] / tr[s] * (1 - FEE) - 1;
