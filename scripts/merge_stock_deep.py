@@ -253,7 +253,9 @@ def div_rows(pk):
 def merge_divs(old, new):
     """{sym: [[date,...]]} 兩份合一:同一天以 old 為準。"""
     out = {}
-    for sym in set(old) | set(new):
+    # ⛔ 一定要排序:set 的順序跟著 PYTHONHASHSEED 每次不同 → 寫出來的 _div16.json 鍵的順序每次不同 → 同一份來源建出來的
+    #   研究資料包雜湊每次都不一樣(V82.8.2 regime_wf:建快取那個 job 跟各組自己建的那份對不上,五組全被守門擋下)
+    for sym in sorted(set(old) | set(new)):
         have = {x[0][:10]: x for x in old.get(sym, [])}
         for x in new.get(sym, []):
             have.setdefault(x[0][:10], x)
@@ -540,6 +542,15 @@ def selftest():
         # 只有除權息還原那種小比例(收盤 ÷ 原始 = 0.97)→ ⛔ 不算股數變化
         sc = share_scale([{'date': '2020-01-02', 'close': 97.0}], {'2020-01-02': 100.0})
         ok('⑩ 收盤 ÷ 原始 = 0.97(除權息還原)→ 倍數 1(⛔ 不是拆股)', sc == [1.0], sc)
+        # ⑪ 股利合併的輸出順序跟 PYTHONHASHSEED 無關(⛔ set 的順序 → 研究資料包雜湊每次不同)
+        import subprocess
+        code = ("import sys, json; sys.path.insert(0, 'scripts'); from merge_stock_deep import merge_divs; "
+                "o = {s: [['2020-01-0' + str(i % 9 + 1), 1]] for i, s in enumerate(['9904', '1101', '2330', '6505', '3008', '2454', '0050', '8069'])}; "
+                "print(json.dumps(merge_divs(o, {'1234': [['2021-01-05', 2]]})))")
+        outs = {subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, cwd=str(Path(__file__).resolve().parent.parent),
+                               env={**os.environ, 'PYTHONHASHSEED': str(seed)}).stdout for seed in (1, 2, 3, 99)}
+        keys = list(json.loads(next(iter(outs))).keys()) if len(outs) == 1 and next(iter(outs)).strip() else []
+        ok('⑪ 股利合併:四種 PYTHONHASHSEED 寫出來一模一樣、代號照順序', len(outs) == 1 and keys == sorted(keys) and len(keys) == 9, (len(outs), keys))
     print(f"\n{'✅ selftest 全過' if not bad else '❌ 失敗:' + ', '.join(bad)}")
     return 0 if not bad else 1
 
