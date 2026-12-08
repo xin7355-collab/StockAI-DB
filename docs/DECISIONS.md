@@ -4,6 +4,26 @@
 
 
 
+## V83.0.1(2026-12-08)🛡️ 外部文字送 AI 前先檢查(提示注入防護)+ 新聞標題 / 連結顯示前跳脫(順手抓到 4 個沒跳脫的新聞出口)
+
+- **起因**:12/08 skl 技能安裝的執行方案第 3 項(untrusted-content-guard)。派唯讀代理盤點「外部文字進 AI 提示詞」的位置 → 人工逐一讀原始碼核對。
+- **抓到的真問題(比提示注入更急)**:4 個新聞出口把外部文字直接塞進 innerHTML:
+  - `_renderGlobalNewsList` / `fetchGlobalNews`:標題、AI 寫的影響、來源、分類;連結只換了雙引號,`javascript:` 照樣過;「深入查」拿掉引號但留著 `&`,`&#39;` 在屬性裡會被解回引號。
+  - `_ovNewsHtml`:網址、標題、理由、來源、日期全部沒跳脫。
+  - 盤前報告 `runGlobalMarketAI`:AI 回的整段當 HTML(其他 AI 回覆早就有跳脫 `<`,只有它漏)。
+  - 新聞來源有 Reddit 這種任何人都能發文的;這一頁的瀏覽器裡存著使用者的金鑰。
+- **修法(顯示)**:`_escHtml`(內文)、新的 `_escAttr` / `_safeHref`(連結只准 http(s))、onclick 字串連 `&` `<` `>` 一起拿掉 / 換全形。盤前報告先跳脫再轉粗體;數字遮罩記號是私用區字元,跳脫碰不到,照 LINKAGE 規則在跳脫之後才換。
+- **修法(提示詞)**:
+  - 規則全 repo 一份:`lib_promptguard.py`(照抄技能的 content_guard.py)= index.html `<script id="contentGuardJs">`(照抄技能的 JS,只差註解裡的 `<\/script>`)。
+  - 採礦:universal_radar 三處(藏指令的 ⛔ 送 AI、⛔ 發布,連「湊滿 5 則」也補不回來,`guard_skipped` 計數)、trump_posts_miner(不翻、留原文)、confcall_qa(那題記 skip + guard,⛔ 下一輪重叫)、confcall_deck(那一句拿掉);api.py 三處(422 / 工具結果略過;後端目前沒部署)。
+  - App:新聞翻譯、盤前速讀、新聞綜合分析、行事曆深度分析、單一事件、盤前報告;藏指令的整則拿掉並在畫面講幾則沒送,其餘包亂數標記,系統規則放最前面。
+- **⛔ 沒接的**:`macro_miner.py`。外部文字只有證交所休市名稱與規則組出來的關稅句,風險低;而它在每日採礦的觸發路徑裡,推一次就跑一整輪採礦,划不來。
+- **真資料不誤擋**:data/ 底下新聞 / 川普發文 / 法說會逐字稿與簡報 108,422 段 → 0 段 high(23 段只有看不見的字元,清掉照送)。
+- **⚠️ 包標記的 id 每次都不一樣** → `_globalNewsPromptSection` 只過濾、⛔ 包標記(test_newsdup ⑩ 要「同樣輸入一字不差」),在組盤前報告提示詞那一刻才包。
+- **測試**:`test_promptguard.py`(規則逐字 + 兩邊行為比對 4,038 段 + 真資料 0 誤擋 + 出口靜態 + 行為)、`test_promptguard_ui.mjs`(真瀏覽器:4 個出口塞 `<img onerror>` / `javascript:` / `&#39;` 都跑不起來、6 支提示詞);兩支 INJECT=1 都全紅(把跳脫拿掉,惡意標題真的會在頁面上執行)。
+- **另外發現、這版沒處理**:開發工具 `tools/ui` 的 ECharts 5.5.0 有一則中度 XSS 公告(GHSA-fgmj-fm8m-jvvx,修正版 6.1.0 是不相容的大版本);App 從 CDN 載的也是 5.5.0 → 建議另排一次升級並用真引擎驗圖。
+- **怎麼換回**:`git revert` 這一版(防護與跳脫在同一個 commit)。
+
 ## V83.0.0(2026-12-08)🎨 外觀翻新:兩頁同一份設計代幣(THEME v1)+ 一段 CSS 對應全站(⛔ 改 class 字串)—— 作戰室對比不夠 1,208 → 5、散戶 App 31 → 12;焦點框 / aria-label / 觸控補齊;卡片位置與功能一個都沒動
 
 - **起因**:使用者 12/08「重新設計 ui」(跟 skl 技能一起交代)→ AskUserQuestion 選「兩頁都改・外觀翻新(推薦)・深色券商風再精緻(推薦)」。流程照 `ui-audit` 技能:診斷 → 改版 → 驗證,報告在 `.ui-audit/`(diagnosis / redesign / verification / summary)。
