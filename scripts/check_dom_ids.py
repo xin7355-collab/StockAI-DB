@@ -97,6 +97,10 @@ def check_dup_methods():
     這支掃「縮排 4 空格的 method 定義」,同名出現 >1 次就擋下來。
     """
     src = HTML.read_text(encoding="utf-8")
+    # 🛡️ V83.0.1 頁首那段 contentGuardJs 是照抄技能的獨立模組(自己一個 IIFE,⛔ 是 app 物件),
+    #   它自我測試裡縮排 4 格的 `check(…)` 是「呼叫」不是「定義」→ 掃之前只把這一段換成等量的空行(行號不變);
+    #   ⛔ 擴大成排除其他段落 —— app 物件本身照掃
+    src = re.sub(r'<script id="contentGuardJs">.*?</script>', lambda m: "\n" * m.group(0).count("\n"), src, count=1, flags=re.S)
     # 只認 app 物件層級(縮排剛好 4 空格)的 `name(` / `async name(`
     names = re.findall(r"^ {4}(?:async +)?([_a-zA-Z][\w]*) *\(", src, re.M)
     ban = {"if", "for", "while", "switch", "catch", "return", "typeof"}

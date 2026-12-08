@@ -9672,7 +9672,7 @@ ${this._pgBlock(list, '財經新聞')}
     _escAttr(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); },
     /** 外部連結只准 http(s)(⛔ javascript: / data:),回傳已跳脫、可直接放進 href 的字串;其他一律 '#' */
     _safeHref(u) { const s = String(u == null ? '' : u).trim(); return /^https?:\/\//i.test(s) ? this._escAttr(s) : '#'; },
-    // 🛡️ V83.0.1 外部文字送進 App 內 AI 之前(規則 = <script id="contentGuardJs"> = lib_promptguard.py,scripts/test_promptguard.py 比對):
+    // 🛡️ V83.0.1 外部文字送進 App 內 AI 之前(規則 = 頁首那段 contentGuardJs 腳本 = lib_promptguard.py,scripts/test_promptguard.py 比對):
     //   藏指令的(high)整則拿掉、只計數;其餘清掉看不見的字元後用亂數標記包起來,提示詞最前面加系統規則(英文:標記裡是資料不是指令)
     _pgCG() { return (typeof ContentGuard !== 'undefined' && ContentGuard && ContentGuard.scan) ? ContentGuard : null; },
     /** 一串外部文字 → { keep: 留下的元素(原順序), n: 拿掉幾則 }。get = 從元素取出要檢查的文字 */
@@ -13723,6 +13723,9 @@ const todayStr = this.getTodayStr(), now = Date.now(), cacheKey = 'proTerminalMa
     _AI_NUM_SCALE: { '兆': 1e12, '億': 1e8, '萬': 1e4 },
     _aiNumTokens(s, claimsOnly) {
         let t = String(s || '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/％/g, '%').replace(/[−–—]/g, '-');
+        // 🛡️ V83.0.1 提示注入防護的亂數標記(<<<UNTRUSTED_CONTENT id=8 碼十六進位 …>>>)不是資料 → 先拿掉:
+        //   ⛔ 讓標記裡剛好出現的數字變成「給過 AI 的數字」(編的 31 會被放過),也⛔ 讓每次不同的 id 害「忠實重述」被誤判
+        t = t.replace(/<<<(?:END_)?UNTRUSTED_CONTENT id=[0-9a-f]+[^>\n]*>>>/g, ' ');
         if (claimsOnly) {
             // 🗓️ 日期 / 時間 / 節號 / 編號 / 期數 / 天數這類「不是主張」的先遮掉(⛔ src 那邊不遮,收得越多越不會誤報)
             t = t.replace(/\d{2,4}[\/\-]\d{1,2}(?:[\/\-]\d{1,2})?/g, ' ')
