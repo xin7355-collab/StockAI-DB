@@ -222,6 +222,7 @@ node scripts/test_etfhold.mjs
 node scripts/test_dispohold.mjs
 node scripts/test_forceexit.mjs
 node scripts/test_noframe.mjs
+node scripts/test_theme.mjs
 node scripts/test_fishapp.mjs
 python3 scripts/test_futures_night_gate.py
 node scripts/test_mktwarn.mjs

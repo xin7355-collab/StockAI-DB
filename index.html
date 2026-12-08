@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V82.8.3 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V83.0.0 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -279,8 +279,8 @@
            小字門檻是 4.5:1 → iPhone 上看不清楚。一條 CSS 統一調亮,⛔ 不逐一改 2,000 處 class。
            深淺順序仍是 400 > 500 > 600(備註比次要淡)。特異度 (0,1,2) 贏 Tailwind 的 .text-gray-500 (0,1,0),
            但輸給 hover: / group-hover:(0,2,0)→ 滑過變亮照舊。⛔ 程式動態加別的文字色時要一併拿掉灰色(test_contrast 釘住)。 */
-        html body .text-gray-500 { color: #8b949e; }
-        html body .text-gray-600 { color: #858e98; }
+        html body .text-gray-500 { color: var(--t4, #8b949e); }   /* 🎨 V83.0.0 改讀代幣(值見樣式表最後的 THEME v1) */
+        html body .text-gray-600 { color: var(--t5, #858e98); }
         html { font-size: 100%; touch-action: manipulation; width: 100%; height: 100%; overflow: hidden; margin: 0; padding: 0; background-color: #0d1117; }
         /* 預設中型字體微放大 6%（內容字 14px → ~15px），維持小於 text-base (16px) 不破格 */
         html[data-font="medium"] { font-size: 106%; }
@@ -599,7 +599,7 @@
         border-radius: 0 !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
-        border-bottom: 1px solid #21262d !important;
+        border-bottom: 1px solid var(--hair, #21262d) !important;
     }
     /* ⏳ V78.1.6 總覽「時間到期」精簡卡:手機上下疊,≥768px 才左右兩欄(⛔ 不用 Tailwind 斷點 —— 沙箱載不到) */
     .ov-due-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -661,6 +661,68 @@
     [data-trump-post] { cursor: pointer; }
     [data-trump-post] .tp-txt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
     [data-trump-post].tp-open .tp-txt { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    /* ═══ 🎨 V83.0.0 外觀翻新(使用者 2026-12-08:兩頁都改・外觀翻新・深色券商風再精緻)═══════════════
+       ⭐ 同 V77.0.0 無框:一段 CSS 管全站 —— ⛔ 改 class 字串、⛔ 動版面結構;卡片位置與功能一個都沒動。
+       ⭐ 代幣(THEME v1)兩頁一字不差:pro.html 有同一段,scripts/test_theme.mjs 逐字比對。
+       特異度:`:root .x`(0,2,0)贏 Tailwind 的 .x(0,1,0);hover: / group-hover: 也是 (0,2,0) 而且 Tailwind 插在 <head> 最後 → 滑過變亮照舊。
+       ⛔ 不動:字級表(V44.2 預設那張)、外載字型、漸層 / 陰影、emoji、🔴🟢 只講漲跌、無框規則。
+       換回:刪掉這一段到「/V83.0.0」為止(+ 上面兩行灰字、無框那條線改回寫死的色碼,不改也一樣:有預設值)。 */
+    /* ===== 🎨 THEME v1(index.html 與 pro.html 一字不差)===== */
+    :root {
+        --ink: #0b1118; --slate: #121a24; --slate2: #18222e; --rule: #243142; --hair: #1a2431;
+        --t1: #e9eef5; --t2: #c6d0dc; --t3: #9fadbe; --t4: #8c99aa; --t5: #8592a3;
+        --up: #ff5a5f; --down: #2cc57a; --gold: #f2b544; --focus: #6cb6ff;
+    }
+    /* ===== /THEME v1 ===== */
+    /* 底 / 卡 / 浮起 三層只靠底色深淺分(⛔ 陰影);框線只留有意義的那些(無框規則照舊) */
+    html, body { background-color: var(--ink); }
+    body { color: var(--t2); }
+    :root .bg-\[\#0d1117\] { background-color: var(--ink); }
+    :root .bg-\[\#161b22\] { background-color: var(--slate); }
+    :root .bg-\[\#21262d\] { background-color: var(--slate2); }
+    :root .bg-\[\#0d1117\]\/95 { background-color: rgb(11 17 24 / .95); }
+    :root .bg-\[\#0d1117\]\/85 { background-color: rgb(11 17 24 / .85); }
+    :root .bg-\[\#0d1117\]\/80 { background-color: rgb(11 17 24 / .8); }
+    :root .bg-\[\#0d1117\]\/60 { background-color: rgb(11 17 24 / .6); }
+    :root .bg-\[\#0d1117\]\/50 { background-color: rgb(11 17 24 / .5); }
+    :root .bg-\[\#161b22\]\/85 { background-color: rgb(18 26 36 / .85); }
+    :root .border-\[\#30363d\] { border-color: var(--rule); }
+    :root .border-\[\#21262d\] { border-color: var(--hair); }
+    :root .border-\[\#30363d\]\/60 { border-color: rgb(36 49 66 / .6); }
+    :root .border-\[\#21262d\]\/60 { border-color: rgb(26 36 49 / .6); }
+    :root .border-\[\#21262d\]\/50 { border-color: rgb(26 36 49 / .5); }
+    :root .border-\[\#21262d\]\/40 { border-color: rgb(26 36 49 / .4); }
+    /* 文字:灰階換成跟藍墨底同一個色溫;深淺順序 100/200 > 300 > 400 > 500 > 600 不變,最淡的 600 在卡片底上也 ≥ 4.5:1 */
+    :root .text-gray-100, :root .text-gray-200 { color: var(--t1); }
+    :root .text-gray-300 { color: var(--t2); }
+    :root .text-gray-400 { color: var(--t3); }
+    /* 700 以前是 #374151(1.8:1,「載入中…」「現價 38,977」這些字幾乎看不到)→ 跟 600 同一階(分隔用的「·」也跟著亮一點,可接受) */
+    :root .text-gray-700 { color: var(--t5); }
+    /* 白字在橘底上(「庫」標籤、賣出鈕)3.6:1 → 深一階 5.2:1;決策台小紅點的數字白字在琥珀底上 2.2:1 → 改深字 */
+    :root .bg-orange-600 { background-color: #c2410c; }
+    :root #navBtnDeskDot { color: var(--ink); }
+    /* 漲跌:兩頁同一組紅綠(🔴 漲 / 🟢 跌;⛔ 拿來講風險 —— 風險照舊用 ✅⚠️⛔🚨) */
+    :root .text-red-400 { color: var(--up); }
+    :root .text-green-400 { color: var(--down); }
+    /* 「你現在在這裡」一律盤勢金(底部分頁以前是藍色;大盤 / 選股的分段鈕本來就是金色系)—— 連結照舊藍色 */
+    :root .nav-btn.active { color: var(--gold); }
+    /* 鍵盤 / 外接鍵盤的焦點框(以前一條都沒有;滑鼠點、手指點不會出現) */
+    :root :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    /* 數字等寬對齊(font-mono 本來就等寬;比例字型的數字也一起對齊) */
+    :root .font-mono { font-variant-numeric: tabular-nums; }
+    ::selection { background: rgb(242 181 68 / .35); color: var(--t1); }
+    /* 按下去的回饋:只亮一點(⛔ 動畫、⛔ 位移;觸控螢幕才有,滑鼠有 hover) */
+    @media (hover: none) { button:active:not(:disabled) { filter: brightness(1.18); } }
+    /* 庫存頁標題列:390px 以前被擠成一個字一行(「庫存 / 股」「點看說 / 明」)→ 每一塊不斷行、放不下就整塊換到下一行 */
+    #tabContentInv h2.cursor-pointer { flex-wrap: wrap; white-space: nowrap; row-gap: 2px; min-width: 0; }
+    /* 👆 觸控(只在觸控螢幕,⛔ 吃掉桌機空間):分段鈕直接撐到 44px;設定裡的開關 / 展開列用看不見的外擴,樣子不變 */
+    @media (pointer: coarse) {
+        #radarModeStrategyBtn, #radarModeEtfBtn, #radarModeCustomBtn, #tabContentMarket button.flex-1.cursor-pointer { min-height: 44px; }
+        #settingsModal label.relative.inline-flex::after { content: ''; position: absolute; left: -10px; right: -10px; top: -13px; bottom: -13px; }
+        #settingsModal details > summary { position: relative; }
+        #settingsModal details > summary::after { content: ''; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
+    }
+    /* ═══ /V83.0.0 ═══ */
     </style>
 </head>
 <body class="flex flex-col">
@@ -922,7 +984,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V82.8.3</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.0</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -1707,11 +1769,11 @@
             <!-- V46.0 — 整排放大到與個股置頂同尺寸 -->
             <div class="hdr-left flex items-center flex-shrink-0 pl-1 overflow-hidden gap-2">
                 <!-- 🔍 全螢幕搜尋(SVG line icon) -->
-                <button onclick="app.openGlobalSearchModal(); app.vibrate(30);" class="hdr-tap text-gray-300 hover:text-white flex-shrink-0 p-1" title="搜尋股票">
+                <button aria-label="搜尋股票" onclick="app.openGlobalSearchModal(); app.vibrate(30);" class="hdr-tap text-gray-300 hover:text-white flex-shrink-0 p-1" title="搜尋股票">
                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </button>
                 <!-- 🤖 AI 股神(V69.7.9 情境感知:自選頁開=自選股機器人,其它=庫存全解析) -->
-                <button onclick="app.openAiGodSmart(); app.vibrate(40);" class="hdr-tap text-[1.75rem] leading-none flex-shrink-0 transition-transform hover:scale-110" title="🤖 AI 股神(自選頁=自選股機器人)">🤖</button>
+                <button aria-label="AI 股神" onclick="app.openAiGodSmart(); app.vibrate(40);" class="hdr-tap text-[1.75rem] leading-none flex-shrink-0 transition-transform hover:scale-110" title="🤖 AI 股神(自選頁=自選股機器人)">🤖</button>
                 <!-- 🏭 V79.8.4 產業作戰室入口(V79.9.1 使用者:搬到 🤖 右邊):只有「🔓 進階功能 › 🏭 產業 pro」打開才顯示(_hdrProSync),預設藏起來 -->
                 <button id="hdrProBtn" onclick="app.openProTerm(); app.vibrate(30);" style="display:none;align-items:center;justify-content:center;width:28px;height:28px" class="flex-shrink-0 rounded-md border border-cyan-700 text-cyan-300 text-[13px] font-black leading-none" title="產業作戰室">產</button>
                 <!-- 🔖 V50.9 版本號已移至 ⚙️ 設定頁標題列(使用者要求:想看到又不佔置頂版面) -->
@@ -1725,12 +1787,12 @@
             <div id="headerWeather" class="hidden"></div>
             <div class="flex items-center gap-2.5 flex-shrink-0">
                 <!-- ⛏️ V51.6 採礦中圖示(⚙️ 左側):採礦中才顯示 + 慢閃,採礦完自動消失;點看採礦說明/資料日期 -->
-                <button id="minerHeaderBtn" onclick="app.showMinerInfoPopup(); app.vibrate(20);" class="hdr-tap hidden text-amber-400 hover:text-amber-300 text-[1.4rem] leading-none flex-shrink-0 animate-pulse-slow" title="採礦中 · 點看說明與資料日期">⛏️</button>
+                <button aria-label="採礦進度" id="minerHeaderBtn" onclick="app.showMinerInfoPopup(); app.vibrate(20);" class="hdr-tap hidden text-amber-400 hover:text-amber-300 text-[1.4rem] leading-none flex-shrink-0 animate-pulse-slow" title="採礦中 · 點看說明與資料日期">⛏️</button>
                 <!-- 📖 手冊已移入 🤖 AI 股神 彈窗(V46.9,置頂騰空間避免 🔔 溢出) -->
                 <!-- ⚙️ 設定 -->
-                <button onclick="app.openSettings(); app.vibrate(50);" class="hdr-tap text-gray-400 hover:text-white text-[1.55rem] transition-transform hover:rotate-90 flex-shrink-0" title="設定">⚙️</button>
+                <button aria-label="設定" onclick="app.openSettings(); app.vibrate(50);" class="hdr-tap text-gray-400 hover:text-white text-[1.55rem] transition-transform hover:rotate-90 flex-shrink-0" title="設定">⚙️</button>
                 <!-- 🔔 提醒(SVG line icon,有紅點 badge) -->
-                <button onclick="app.openPriceAlertModal(''); app.vibrate(30);" class="hdr-tap text-amber-300 hover:text-amber-200 flex-shrink-0 p-1 relative" title="到價監控提醒">
+                <button aria-label="到價提醒" onclick="app.openPriceAlertModal(''); app.vibrate(30);" class="hdr-tap text-amber-300 hover:text-amber-200 flex-shrink-0 p-1 relative" title="到價監控提醒">
                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     <span id="globalAlertDot" class="hidden absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-red-500 ring-1 ring-[#0d1117]"></span>
                 </button>
@@ -9081,10 +9143,15 @@ ${list}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V82.8.3',
+    _APP_VERSION: 'V83.0.0',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V83.0.0', d: [
+            '🎨 介面翻新:底色、卡片、文字換成同一套深藍灰,灰色小字變清楚(以前有些幾乎看不到);底部分頁選中的那一格改成金色;手機上幾顆比較小的按鈕變好按',
+            '🏭 產業作戰室也換成同一套顏色,淡色的字變清楚',
+            '⛔ 版面位置、功能、紅漲綠跌、買賣規則一個都沒改',
+        ], dt: '2026-12-08' },
         { v: 'V82.8.3', d: [
             '📒 產業作戰室的成績單多一列觀察用的紙上帳:大盤空頭時先不買、錢放現金,盤整時先不買新的股票(只在產業作戰室記帳);這個 App 的買賣建議沒有變',
         ], dt: '2026-12-06' },
@@ -9381,12 +9448,6 @@ ${list}
         { v: 'V81.0.3', d: [
             '🧭 大盤頁的反攻雷達:這一段修正裡出現「25 天內跌 15% 以上」時,多一行過去發生過的比例 —— 台股 1990 年起那 20 次,那一段的最低點一週內就到 8 次、一週到半年 7 次、半年以上 5 次;之後 60 天內又再低 5% 以上的比例,跟平常修正中隨便一天差不多。⛔ 不是會漲或會跌',
         ] },
-        { v: 'V81.0.2', d: [
-            '🤖 頂端那個「剛爆量啟動」泡泡拿掉了:它的量比是「今天到現在 ÷ 昨天整天」(以前說明寫錯成跟 5 天平均比),只收今天漲 1.5~6% 的,不是全部爆量的股票;照著買過去沒有比較好,所以不再出現',
-            '🏚️ 大盤頁「全市場跌到地板的有幾檔」改成只描述今天殺得多兇,⛔ 不再說「可以開始分批撿」;多一行過去發生過的比例',
-            '🏦 反攻雷達「外資期貨回補」那一格不再顯示「資料整編中(待對接)」;外資期貨抓不到時改用每日採礦那份',
-            '📰 專欄:大跌時多幾篇破解迷思(國安基金、3 年一次大跌、止跌訊號、剛爆量的股票、大跌時哪種股票先回來)—— 只有打開進階功能 › 專欄的人看得到',
-        ], dt: '2026-11-06' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
     _verCmp(a, b) { const A = this._verTuple(a), B = this._verTuple(b); for (let i = 0; i < 3; i++) { if (A[i] !== B[i]) return A[i] - B[i]; } return 0; },

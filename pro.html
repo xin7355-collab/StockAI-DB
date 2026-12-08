@@ -38,10 +38,19 @@
   ⚠️ AI 鏈名單是 index.html `_AI_CHAIN` 的副本(獨立頁不共用程式)→ 改名單要兩邊一起改。
 -->
 <style>
+    /* ===== 🎨 THEME v1(index.html 與 pro.html 一字不差)===== */
+    :root {
+        --ink: #0b1118; --slate: #121a24; --slate2: #18222e; --rule: #243142; --hair: #1a2431;
+        --t1: #e9eef5; --t2: #c6d0dc; --t3: #9fadbe; --t4: #8c99aa; --t5: #8592a3;
+        --up: #ff5a5f; --down: #2cc57a; --gold: #f2b544; --focus: #6cb6ff;
+    }
+    /* ===== /THEME v1 ===== */
+/* 🎨 V83.0.0 作戰室的變數改讀上面那份代幣(跟散戶 App 同一套);以前 --dim / --dim2 在底色上只有約 3.2 / 2.5:1 → 量到 1,208 處字太淡。
+   --up 直接用代幣那個(⛔ 再定義一次);--bg2 以前用了沒定義 → 補上。 */
 :root{
-  --bg:#070b12; --panel:#0e141f; --panel2:#131b29; --line:#1e2837; --line2:#2a3648;
-  --txt:#dbe4f0; --sub:#8b98ab; --dim:#5a6577; --dim2:#495669;
-  --blue:#3d8bfd; --cyan:#22d3ee; --amber:#f5b942; --violet:#a78bfa; --up:#ff5d5d; --dn:#3ddc84;
+  --bg:var(--ink); --panel:var(--slate); --panel2:var(--slate2); --line:var(--hair); --line2:var(--rule); --bg2:var(--slate2);
+  --txt:var(--t1); --sub:var(--t3); --dim:var(--t4); --dim2:var(--t5);
+  --blue:#3d8bfd; --cyan:#22d3ee; --amber:var(--gold); --violet:#a78bfa; --dn:var(--down);
   --mono:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -1064,6 +1073,20 @@ details.colart:not([open]){margin-bottom:6px}
 .cr-q span.cur{border-color:rgba(34,211,238,.55)}
 .cr-q span.part{border-style:dashed}
 .cr-fl{margin-top:8px}
+/* ═══ 🎨 V83.0.0 外觀翻新(跟散戶 App 同一版、同一份 THEME v1;使用者 2026-12-08:兩頁都改・外觀翻新・深色券商風再精緻)═══
+   ⛔ 改 class 名(.panel / .vcard 是測試的結構選擇器)、⛔ 動頁面結構。換回:刪掉這一段 + 上面 :root 改回寫死的色碼。 */
+body::before{display:none}                                    /* 背景的藍青光暈(裝飾漸層,ui.md ⛔)*/
+.tab-btn.on{background:rgb(242 181 68 / .14);color:var(--gold);border-color:rgb(242 181 68 / .55)}   /* 「你現在在這裡」= 盤勢金(兩頁一致)*/
+.sub-btn.on{background:rgb(242 181 68 / .12);border-color:rgb(242 181 68 / .5);color:var(--gold)}
+.preset:active{color:var(--gold);border-color:rgb(242 181 68 / .55)}
+.brand .logo{background:var(--slate2)}
+.vcard::before{background:var(--rule)}
+.go-btn{background:#2563eb}                                   /* 主要按鈕平色(白字 5.2:1)*/
+:root :focus-visible{outline:2px solid var(--focus);outline-offset:2px}   /* 鍵盤焦點框(以前 5 處 outline:none)*/
+.mono{font-variant-numeric:tabular-nums}
+::selection{background:rgb(242 181 68 / .35);color:var(--t1)}
+@media (hover:none){button:active:not(:disabled){filter:brightness(1.18)}}
+/* ═══ /V83.0.0 ═══ */
 </style>
 </head>
 <body>
@@ -11814,7 +11837,7 @@ const PRO = {
   //   ⛔ 兩邊是**兩個獨立檔案**,沒辦法互相 import → 只能各存一份,
   //     所以 `scripts/test_prohtml.mjs` ㊳ 直接比對 index.html 的 `_APP_VERSION`,
   //     忘了改就會被擋下來(⛔ 不可拿掉那條測試,否則這個號碼遲早對不上 = 比沒有更糟)。
-  VER: 'V82.8.3',
+  VER: 'V83.0.0',
   _ROT: {
     win: 20, spread: 1.95, top: 1.06, bot: -0.88,
     q1: 2.48, q2: 1.42, exBest: 1.83,

@@ -142,7 +142,11 @@ for (const [o, id] of [['desk', 'tabContentDesk'], ['market', 'tabContentMarket'
 const hov = await page.evaluate(() => {
     const b = document.createElement('button'); b.id = '__hov'; b.className = 'text-gray-500 hover:text-gray-200';
     b.textContent = 'hover test'; b.style.cssText = 'position:fixed;top:300px;left:20px;z-index:99999;padding:10px';
-    document.body.appendChild(b); return getComputedStyle(b).color;
+    document.body.appendChild(b);
+    // 🎨 V83.0.0 灰字改讀代幣 --t4 → 期望值跟代幣比(⛔ 釘當時的色碼);拿不到代幣 = 解析成繼承來的字色,一定對不上
+    const p = document.createElement('span'); p.style.color = 'var(--t4)'; document.body.appendChild(p);
+    const want = getComputedStyle(p).color; p.remove();
+    return { got: getComputedStyle(b).color, want };
 });
 await page.hover('#__hov');
 const hov2 = await page.evaluate(() => getComputedStyle(document.getElementById('__hov')).color);
@@ -160,7 +164,7 @@ ck(notSwitched.length === 0, `🚧 每一頁都真的切過去了(沒切到:${no
 const emptyPages = perPage.filter(x => /:0$/.test(x));
 ck(emptyPages.length === 0 && tot.n >= 150 && tot.pages >= 10, `🚧 空過守門:量到 ${tot.n} 段 / ${tot.pages} 頁・一段都沒有的頁:${emptyPages.join('、') || '無'}(太少 = 選擇器過時)`);
 ck(pct >= 97, `⭐ 灰色小字對比 ≥4.5:1 的比例 ${pct.toFixed(1)}%(門檻 97%;剩下的是彩色 chip 底)`);
-ck(hov === 'rgb(139, 148, 158)', `覆寫有贏過後插入的 Tailwind 規則(量到 ${hov})`);
+ck(hov.got === hov.want && hov.got !== 'rgb(107, 114, 128)', `覆寫有贏過後插入的 Tailwind 規則(量到 ${hov.got},代幣 --t4 = ${hov.want};Tailwind 原色 rgb(107, 114, 128) ⛔)`);
 ck(hov2 === 'rgb(229, 231, 235)', `hover: 仍能變亮(量到 ${hov2})`);
 console.log(fail.length ? `\n❌ CONTRAST_FAIL ${fail.length}` : '\n✅ CONTRAST_PASS');
 process.exit(fail.length ? 1 : 0);

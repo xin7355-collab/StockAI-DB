@@ -10,7 +10,7 @@
  *      跟 test_contrast 同一個假設:同特異度時 Tailwind 會贏前面的 <style>)。動態拼出來的顏色 class 用 safelist 補。
  *   ② ECharts 5.5.0:攔 jsDelivr → 回 tools/ui/node_modules 那份(同版本)。③ SortableJS:回空替身(截圖用不到拖拉)。
  *   ④ 其他外部網址一律擋掉(⛔ 等逾時)。⑤ data/ 用本機的(先 `bash scripts/fetch_testdata.sh`)。
- * 量測(每頁):文字對比 < 4.5:1(大字 < 3:1)的元素、看得見的可點元素 < 44×44、字 < 10px、
+ * 量測(每頁):文字對比 < 4.5:1(大字 < 3:1)的元素、看得見的可點元素 < 44×44、畫面內「點不準」(= test_tap44:中心 ±21px 點不到自己)、字 < 10px、
  *   橫向溢出(scrollTo(80,0) 後 scrollX > 2;⛔ 用 scrollWidth —— ui.md)。
  *
  * 用法:
@@ -80,7 +80,7 @@ const PROBE = () => {
     const opac = el => { let o = 1; for (let e = el; e && e !== document.documentElement; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
     const bgOf = el => { const stack = []; for (let e = el; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c && c[3] > 0) { stack.push(c); if (c[3] >= 1) break; } } let b = [255, 255, 255, 1]; for (let i = stack.length - 1; i >= 0; i--) b = over(stack[i], b); return b; };
     const desc = el => (el.id ? '#' + el.id : el.tagName.toLowerCase()) + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : '');
-    const out = { text: 0, low: [], small: 0, taps: 0, tiny: [] };
+    const out = { text: 0, low: [], small: 0, taps: 0, tiny: [], hit: 0, miss: [], coarse: matchMedia('(pointer: coarse)').matches };
     const seen = new Set();
     for (const el of document.querySelectorAll('body *')) {
         if (!el.childNodes.length) continue;
@@ -102,10 +102,17 @@ const PROBE = () => {
         if (r.bottom < 0 || r.top > innerHeight * 4) continue;               // 只看畫面附近(長頁面不全量)
         out.taps++;
         if (r.width < 44 || r.height < 44) out.tiny.push({ el: desc(el), w: Math.round(r.width), h: Math.round(r.height), t: (el.innerText || el.value || el.getAttribute('aria-label') || '').trim().slice(0, 16) });
+        // 點擊範圍(= test_tap44 的定義):中心往上下左右各 21px 點下去都點到它自己(看不見的外擴 ::after 也算)—— 只量整顆在畫面裡的
+        if (r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth) {
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            const pts = [[cx - 21, cy], [cx + 21, cy], [cx, cy - 21], [cx, cy + 21]].filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight);
+            out.hit++;
+            if (!pts.every(([x, y]) => { const h = document.elementFromPoint(x, y); return !!h && (h === el || el.contains(h)); })) out.miss.push({ el: desc(el), w: Math.round(r.width), h: Math.round(r.height), t: (el.innerText || el.value || el.getAttribute('aria-label') || '').trim().slice(0, 16) });
+        }
     }
     window.scrollTo(80, 0); out.scrollX = window.scrollX; window.scrollTo(0, 0);
     out.low.sort((a, b) => a.r - b.r); out.low = out.low.slice(0, 40); out.lowN = seen.size;
-    out.tinyN = out.tiny.length; out.tiny = out.tiny.slice(0, 40);
+    out.tinyN = out.tiny.length; out.tiny = out.tiny.slice(0, 40); out.missN = out.miss.length; out.miss = out.miss.slice(0, 40);
     return out;
 };
 
@@ -185,12 +192,12 @@ try {
 } finally { await browser.close(); }
 
 fs.writeFileSync(path.join(OUT, 'metrics.json'), JSON.stringify(metrics, null, 1));
-let lowT = 0, tinyT = 0, smallT = 0, ovf = [];
+let lowT = 0, tinyT = 0, smallT = 0, missT = 0, ovf = [];
 for (const [k, m] of Object.entries(metrics.pages)) {
     if (!m || Array.isArray(m)) continue;
-    lowT += m.lowN; tinyT += m.tinyN; smallT += m.small; if (m.scrollX > 2) ovf.push(k);
-    console.log(`${k.padEnd(26)} 字 ${String(m.text).padStart(4)}・對比不夠 ${String(m.lowN).padStart(3)}・< 10px ${String(m.small).padStart(3)}・可點 ${String(m.taps).padStart(3)}(< 44px ${m.tinyN})${m.scrollX > 2 ? '・⚠️ 橫向溢出' : ''}`);
+    lowT += m.lowN; tinyT += m.tinyN; smallT += m.small; missT += m.missN; if (m.scrollX > 2) ovf.push(k);
+    console.log(`${k.padEnd(26)} 字 ${String(m.text).padStart(4)}・對比不夠 ${String(m.lowN).padStart(3)}・< 10px ${String(m.small).padStart(3)}・可點 ${String(m.taps).padStart(3)}(< 44px ${m.tinyN}・畫面內點不準 ${m.missN}/${m.hit})${m.scrollX > 2 ? '・⚠️ 橫向溢出' : ''}`);
 }
 const pe = Object.entries(metrics.pages).filter(([k, v]) => Array.isArray(v) && v.length);
-console.log(`\n合計:對比不夠 ${lowT}・< 10px ${smallT}・可點 < 44px ${tinyT}・橫向溢出 ${ovf.length ? ovf.join(' ') : '0'}${pe.length ? `・pageerror ${pe.map(([k, v]) => k + ':' + v.length).join(' ')}` : ''}`);
+console.log(`\n合計:對比不夠 ${lowT}・< 10px ${smallT}・可點 < 44px ${tinyT}・畫面內點不準 ${missT}・橫向溢出 ${ovf.length ? ovf.join(' ') : '0'}${pe.length ? `・pageerror ${pe.map(([k, v]) => k + ':' + v.length).join(' ')}` : ''}`);
 console.log(`📁 ${path.relative(ROOT, OUT)}/(截圖 + metrics.json)`);
