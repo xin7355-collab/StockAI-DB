@@ -67,7 +67,7 @@
 
 ---
 
-## 📦 外部技能（從 skl 技能庫裝進來的，2026-09-24 / 2026-10-07 / 2026-10-17 / 2026-10-30）
+## 📦 外部技能（從 skl 技能庫裝進來的，2026-09-24 / 2026-10-07 / 2026-10-17 / 2026-10-30 / 2026-12-08）
 
 用 `xin7355-collab/skl` 的 `bootstrap_app.py install --skills … --no-hook` 裝的，清單在 `.claude/skills/.skl-vendor.json`。
 ⛔ **不要直接改這幾支的內容** —— 下次 update 會被蓋回去；要改就去 skl 改。
@@ -81,7 +81,18 @@
 | `context-budget` | 量上下文被誰吃掉(CLAUDE.md 2026-10-17 已 602KB,比 09-09 爆掉那次的 507KB 還大) | ⛔ 不自動刪 CLAUDE.md 內容 —— 要瘦身照 09-09 的做法把決策紀錄搬去 `docs/`,一個字不刪 |
 | `llm-cost-optimizer` | AI 額度:提示詞長度、`max_tokens`、快取(Gemini / Groq / OpenRouter) | ⛔ 不拿來改 AI 模型分工(CLAUDE.md 已定案);⛔ 不叫你改用 Claude API |
 | `strict-api` | 寫程式前先確認函式 / 套件版本真的存在(Shioaji 釘 `<1.7`、FinMind 資料集名曾猜錯) | ⛔ 不取代「先實跑再下結論」 —— 它只管 API 存不存在 |
+| `ui-audit` | 外觀翻新的主流程:診斷(10 類)→ 照範圍改 → 驗證;報告寫在 `.ui-audit/` | ⛔ 拿來改卡片位置 / 功能(2026-12-08 使用者選「外觀翻新」,結構不動);它要的 `design-taste-frontend` 用專案的官方 `frontend-design` 外掛代替 |
+| `ui-ux-pro-max` | ui-audit 的離線設計資料庫(純 Python):`scripts/search.py … --stack html-tailwind` 查看盤類 App 的配色 / 字級 / UX 規則 | ⛔ 照它換風格 —— 方向已定「深色券商風」;⛔ `--persist` 寫檔進 repo |
+| `redesign-existing-projects` | 既有頁面漸進升級、不破壞功能;數字 `tabular-nums`、拿掉純裝飾的框(跟 V77.0.0 無框同方向) | ⛔ 套「換外載字型(Geist / Outfit)」「背景圖 / 漸層 / 彩色陰影」「卡片改 masonry」這幾條 —— 跟 ui.md 衝突 |
+| `make-interfaces-feel-better` | 間距、字級、可點範圍、換行、焦點、數字等寬這些細節 | ⛔ 加陰影 / 動畫(ui.md:動畫要有理由、克制) |
+| `accessibility` | WCAG 2.2 AA:深色底文字對比、44px 觸控、焦點框(`test_contrast` / `test_tap44` 已釘住一部分) | ⛔ 為了「語意」改 DOM 結構(幾百支測試用 id / class 當選擇器) |
+| `design-qa` | 說「改好了」之前在真瀏覽器擋:沒反應的按鈕、佔位字、空白 / 載入狀態、焦點框被拿掉(3 支只用 Python 內建的腳本) | ⛔ 取代四驗證 |
+| `ui-design-system` | 產生一份設計代幣(顏色 / 字級 / 間距),散戶 App 與作戰室共用 | ⛔ 為了代幣改 Tailwind class 字串(照 V77.0.0「一條 CSS 管全站」) |
+| `llm-trading-agent-security` | `auto_trade.py`(真錢自動下單)的金額上限、先模擬、熔斷、金鑰保管稽核 | ⛔ 碰下單參數 / `PARK_LIVE_OK` / `LIVE`(CLAUDE.md 三件先問);它講的錢包 / MEV 那幾段跟台股無關 |
+| `untrusted-content-guard` | 川普發文 / 法說會 / 新聞送進 AI 前先擋提示注入;附規則一致的 Python + JS 兩份模組 | ⛔ 直接 import `.claude/skills/` 底下的檔(update 會換掉)—— 抄一份進 repo,測試比對有沒有漂移 |
 | `zh-tw-humanizer` | 寫給台灣散戶看的畫面文字、更新紀錄、專欄:交稿前用 `scripts/check.py`(只用 Python 內建)抓**大陸用語 / 隱形字元 / 引號**三類;它的「改寫不可加原文沒有的判斷、承諾、推銷」跟本站「只描述、不下指令」同一個方向 | ⛔ 不套「破折號」「emoji 密度」兩條(本站既有寫法;使用者 V25.8 明示保留 emoji);⛔ 不拿它整批重寫既有文案(會打壞釘字串的測試);「數據」不換(台灣財經用語也常用) |
+
+**2026-12-08**:使用者要「挑真正用得到的技能 + 重新設計 UI」→ 新裝 9 支(上表 `ui-audit` ~ `untrusted-content-guard`),安裝器順帶把 `app-guardrails-audit` 更新到 skl a2b56ac;`--no-hook --no-claude-md`(⛔ 碰 `.claude/settings.json` 與 CLAUDE.md)。⭐ **外部設計技能跟本站規則衝突時,一律以 CLAUDE.md / `.claude/rules/ui.md` 為準**:⛔ 外載字型、⛔ 漸層 / 背景圖 / 彩色陰影、emoji 保留、🔴🟢 只講漲跌、風險用 ✅⚠️⛔🚨、無框、數字 font-mono、字級只用字級表裡有的。沒裝:`design-taste-frontend`(已有官方 `frontend-design` 外掛)、`tw-stock`(採礦已涵蓋官方資料)、`commit-craft` / `red-green-proof`(本站推送規則與注入驗證已經更嚴)、`apple-hig-expert` / `performance-profiler`(這次用不到)。裝完全部 22 支、清單約 7,423 字(官方保底 8,000)—— 再加之前先檢討要不要拿掉用不到的。
 
 **2026-10-30**:新裝 `zh-tw-humanizer`;安裝器順帶把 `app-guardrails-audit` 更新到 skl 82ff80b(多了工作流權限 / 指令注入 / 機密檔被 commit 的檢查)。使用者給了 391 個候選,先讀說明、能試跑的先試跑,**寧缺勿濫**只裝 1 支。沒裝的:`full-page-screenshot`(試跑安全掃描 FAIL CMD-INJECT:用 `execSync` 拼字串跑指令 → ⛔ 不用 `--no-security-scan` 硬裝,整頁截圖照本站 Playwright 做法)/ `a11y-audit`(實跑 index + pro 479 筆:200 筆「div 有點擊沒鍵盤」+ 216 筆行內顏色,對只用手指點的手機 PWA 是雜訊;對比度已有 `test_contrast.mjs`)/ `tw-stock`(它的 5 個官方端點本站都在用)/ `tw-writing`(跟 zh-tw-humanizer 重疊,描述太像會互搶)/ `humanizer`(英文)/ `apple-hig-expert`(只有指引,UI 規範已定案)/ `adversarial-reviewer` / `code-reviewer` / `self-eval`(已有 scout + code-review)/ `statistical-analyst` / `data-quality-auditor`(已有 senior-data-scientist + `data_audit.py`)/ `zero-hallucination-coder`(已有 strict-api)/ `ship-gate`(會搶 /ship 的觸發)/ `playwright-pro` / `browser-automation`(測試慣例已完整)/ `performance-profiler`(給伺服器用)/ 其餘約 300 支行銷、經營、合規、雲端、專案管理跟這個 App 無關。
 

@@ -23,7 +23,8 @@ paths:
 | `/uicard` | 加卡片 / 改版面 / 改文案 | 改判定門檻(要先回測) |
 | 代理 `scout` | 同時掃前端/採礦/workflow 找 bug | 改任何檔案(它只回清單) |
 
-📦 **另有 7 支外部技能**(skl 技能庫裝的:`senior-data-scientist` / `senior-prompt-engineer` / `app-guardrails-audit` / `llm-cost-optimizer` / `strict-api` / `dependency-auditor` / `context-budget`;2026-10-17 移除 `sql-database-assistant`)——
+📦 **另有 17 支外部技能**(skl 技能庫裝的:`senior-data-scientist` / `senior-prompt-engineer` / `app-guardrails-audit` / `llm-cost-optimizer` / `strict-api` / `dependency-auditor` / `context-budget` / `zh-tw-humanizer`;2026-12-08 新裝介面翻新 7 支 `ui-audit` / `ui-ux-pro-max` / `redesign-existing-projects` / `make-interfaces-feel-better` / `accessibility` / `design-qa` / `ui-design-system` + `llm-trading-agent-security` / `untrusted-content-guard`;2026-10-17 移除 `sql-database-assistant`)——
+⭐ **外部設計技能跟 CLAUDE.md / `.claude/rules/ui.md` 衝突時以本站規則為準**(⛔ 外載字型 / 漸層 / 背景圖 / 彩色陰影;emoji、無框、🔴🟢 只講漲跌照舊)——
 ⛔ 不要直接改內容(update 會蓋回去),說明與更新指令見 `.claude/skills/README.md` 最後一節。
 
 ⛔ **三條不可違反的設計**(`scripts/test_skills.mjs` 釘住):
