@@ -13,6 +13,7 @@
 清單的說明與每條的用意:docs/FOURCHECK.md。
 """
 import argparse
+import glob
 import os
 import subprocess
 import sys
@@ -31,6 +32,41 @@ def load(path=LIST):
         if s and not s.startswith('#'):
             cmds.append(s)
     return cmds
+
+
+LEGACY_CHROME = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
+
+
+def ensure_browser():
+    """🌐 2026-12-08 雲端沙箱換了瀏覽器版本(chromium-1194 → 1243,資料夾也從 chrome-linux 變 chrome-linux64)
+    → 270 多支測試寫死的 /opt/pw-browsers/chromium-1194/… 不在了,一開瀏覽器就失敗(0.5 秒假紅一整排)。
+    ⭐ 一處處理、⛔ 不去改 270 支測試:① 設 PW_CHROMIUM(認這個變數的測試用它)② 在舊路徑建一個連到現有瀏覽器的連結
+    (寫死路徑的那些)。舊路徑本來就在 / 已經設了 PW_CHROMIUM → 什麼都不做。回傳要印的一行說明。"""
+    if os.path.exists(LEGACY_CHROME):
+        return ''
+    cands = [os.environ.get('PW_CHROMIUM') or '', '/opt/pw-browsers/chromium']
+    cands += sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome'), reverse=True)
+    real = next((os.path.realpath(c) for c in cands if c and os.path.exists(c)), '')
+    if not real:
+        return '⚠️ 找不到瀏覽器(/opt/pw-browsers 底下沒有 chromium)→ 開瀏覽器的測試會全紅'
+    os.environ.setdefault('PW_CHROMIUM', real)
+    try:
+        os.makedirs(os.path.dirname(LEGACY_CHROME), exist_ok=True)
+        os.symlink(real, LEGACY_CHROME)
+        return f'🌐 舊瀏覽器路徑不在 → PW_CHROMIUM={real},並在舊路徑建了連結'
+    except OSError as e:
+        return f'⚠️ 舊瀏覽器路徑不在,PW_CHROMIUM={real};連結建不起來({e.__class__.__name__})→ 寫死路徑的測試會紅'
+
+
+def missing_py():
+    """🐍 測試會 import 採礦程式(requests / pandas…)→ 新開的沙箱沒裝就一整排 0.1 秒假紅。只提醒,⛔ 自己裝。"""
+    miss = []
+    for m in ('requests', 'pandas', 'numpy', 'bs4', 'feedparser', 'yfinance'):
+        try:
+            __import__(m)
+        except Exception:
+            miss.append(m)
+    return miss
 
 
 def run_one(idx, cmd, logdir, timeout):
@@ -68,6 +104,13 @@ def main():
         return 1
     logdir = Path(a.logdir)
     logdir.mkdir(parents=True, exist_ok=True)
+    note = ensure_browser()
+    if note:
+        print(note, flush=True)
+    miss = missing_py()
+    if miss:
+        print(f'⚠️ 少了 Python 套件 {"、".join(miss)} → 先跑 python3 -m pip install -r requirements.txt'
+              f'(ddddocr 可略),不然 import 採礦程式的測試會一整排假紅', flush=True)
     print(f'🧪 四驗證:{len(cmds)} 條,平行 {a.jobs},log 在 {logdir}', flush=True)
     t0 = time.time()
     res = []
