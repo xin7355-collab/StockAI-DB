@@ -75,3 +75,7 @@ fin_deep/
 # 🎨 2026-12-08 離線截圖工具(scripts/ui_snap.mjs):依賴裝在 tools/ui(npm ci --prefix tools/ui),截圖不進版控
 tools/ui/node_modules/
 .ui-audit/shots/
+# 🔐 V83.0.2 auto_trade 安全稽核:永豐憑證與自動下單的狀態 / log / 成交檔 ⛔ 進版控(這個 repo 是公開的)
+*.pfx
+*.p12
+.stockai_auto_trade*

@@ -263,11 +263,12 @@ def load_state():
 
 
 _DRY_SAVE_LOGGED = False
+_SAVE_BROKEN = False   # 🔒 V83.0.2 狀態檔寫不進去過 → 這一次執行 ⛔ 再送任何單(docs/AUDIT_auto_trade.md F3)
 
 
 def save_state(st):
     # 🧪 V79.4.9 DRY_RUN ⛔ 不寫狀態檔(檢查代理 10/22 抓到:預覽跑過之後,同一天真的跑會以為「今天做過了」→ 跳過湊交割款)
-    global _DRY_SAVE_LOGGED
+    global _DRY_SAVE_LOGGED, _SAVE_BROKEN
     if DRY_RUN:
         if not _DRY_SAVE_LOGGED:
             log("🧪 DRY_RUN:狀態檔⛔ 不寫入(預覽不影響之後真的跑)")
@@ -293,7 +294,8 @@ def save_state(st):
             except OSError:
                 pass
     except Exception as e:
-        log(f"🚨 狀態檔寫入失敗({e})—— 重複下單的防護失效,請立刻停掉檢查")
+        _SAVE_BROKEN = True   # 🔒 V83.0.2 之後 _send_j 一律不送(以前只印這行、照樣下單 → 重開讀到舊狀態 = 重複下單)
+        log(f"🚨 狀態檔寫入失敗({e})—— 重複下單的防護失效 → 這一次執行起 ⛔ 再送任何單;請檢查磁碟 / 權限後重開")
 
 
 # 📒 每天第一次開要清掉的鍵(⛔ 只有這幾個;部位 pos / lead / lead2 / park、lead_day、lead_defer… 一律保留)
@@ -444,6 +446,24 @@ def _oid_of(tr):
         return ''
 
 
+def _trades_txt(trs):
+    """🔒 V83.0.2 log 只印委託摘要(編號 / 買賣 / 數量 / 價格 / 狀態)—— docs/AUDIT_auto_trade.md F1。
+    ⛔ 直接印永豐回傳的委託物件:裡面帶著帳戶(身分證字號、分公司、帳號),會跟著寫進 log,而程式出錯時會請你把 log 貼給 Claude。
+    ⛔ 絕不丟例外(印 log 失敗不可以讓已經送出去的單被當成沒送)。"""
+    out = []
+    for t in (trs or []):
+        try:
+            o = getattr(t, 'order', None)
+            act = getattr(getattr(o, 'action', None), 'value', None) or str(getattr(o, 'action', '') or '')
+            unit = '股' if 'Odd' in str(getattr(o, 'order_lot', '') or '') else '張'
+            stt = getattr(getattr(t, 'status', None), 'status', None)
+            stt = getattr(stt, 'value', None) or str(stt or '')
+            out.append(f"#{_oid_of(t) or '?'} {act} {getattr(o, 'quantity', '?')} {unit} @ {getattr(o, 'price', '?')} {stt}".strip())
+        except Exception:
+            out.append('#?')
+    return '、'.join(out) if out else '(沒有回傳委託)'
+
+
 def _ord_today(st, day):
     return [e for e in ((st or {}).get('ord') or []) if isinstance(e, dict) and e.get('d') == day]
 
@@ -585,6 +605,9 @@ def _send_j(api, sj, st, contract, px, shares, buy, book, sym, day, p=None, tr=0
             log(f"   🧾 {sym} {why}")
         e = _ord_add(st, day, sym, side, lot, q, px, book, p, tr)
         save_state(st)   # ⚠️ 先存「?」再送
+        if _SAVE_BROKEN:   # 🔒 V83.0.2 「?」存不進去 → ⛔ 送(送了也記不住,重開就會再送一次)
+            e['st'], e['err'] = 'err', '狀態檔寫不進去,沒送'
+            raise SendError(done_sh, RuntimeError('狀態檔寫不進去 → 為了不重複下單,這一次執行起不再送單(請檢查磁碟 / 權限後重開)'))
         try:
             sent = _send(api, sj, contract, px, q, buy)
         except Exception as err:
@@ -683,7 +706,7 @@ def _trim_one(api, sj, st, held, sym, pos, contract, px, tsh, book, today):
     if DRY_RUN:
         log("      🧪 DRY_RUN:不送單"); return 0
     try:
-        log(f"      ✅ 賣單 {_send_j(api, sj, st, contract, px, tsh, False, book, sym, today, p=pos, tr=1)}")
+        log(f"      ✅ 賣單 {_trades_txt(_send_j(api, sj, st, contract, px, tsh, False, book, sym, today, p=pos, tr=1))}")
         got = tsh
     except Exception as e:
         got = int(getattr(e, 'sent_sh', 0) or 0)
@@ -787,7 +810,7 @@ def leader_step(api, sj, st, meta, today):
         if DRY_RUN:
             log("      🧪 DRY_RUN:不送單"); continue
         try:
-            log(f"      ✅ 賣單 {_send_j(api, sj, st, contract, px, sh, False, book, sym, today, p=pos)}")
+            log(f"      ✅ 賣單 {_trades_txt(_send_j(api, sj, st, contract, px, sh, False, book, sym, today, p=pos))}")
             held.pop(sym, None); save_state(st)      # ⚠️ 送出後立刻移除(寧可漏一次,⛔ 不可重複送;沒成交的收工對帳會收回來)
         except Exception as e:
             got = _sold_part(held, sym, pos, sh, e)
@@ -954,7 +977,7 @@ def _buy_one(api, sj, st, held, r, px, slot, today, book='lead', extra=None, w=1
     if DRY_RUN:
         log("      🧪 DRY_RUN:不送單"); return 'dry'
     try:
-        log(f"      ✅ 買單 {_send_j(api, sj, st, api.Contracts.Stocks[sym], px, shares, True, book, sym, today)}")
+        log(f"      ✅ 買單 {_trades_txt(_send_j(api, sj, st, api.Contracts.Stocks[sym], px, shares, True, book, sym, today))}")
         got = shares
     except Exception as e:
         got = int(getattr(e, 'sent_sh', 0) or 0)
@@ -997,7 +1020,7 @@ def leader_defer_step(api, sj, st, today, phase):
             if DRY_RUN:
                 log("      🧪 DRY_RUN:不送單"); df['sell'].remove(sym); continue
             try:
-                log(f"      ✅ 賣單 {_send_j(api, sj, st, contract, px, sh, False, df.get('book') or 'lead', sym, today, p=pos)}")
+                log(f"      ✅ 賣單 {_trades_txt(_send_j(api, sj, st, contract, px, sh, False, df.get('book') or 'lead', sym, today, p=pos))}")
                 held.pop(sym, None); df['sell'].remove(sym); save_state(st)
             except Exception as e:
                 got = _sold_part(held, sym, pos, sh, e)
@@ -1210,7 +1233,7 @@ def leader_retry_step(api, sj, st, day, what='all'):
             if DRY_RUN:
                 log("      🧪 DRY_RUN:不送單"); continue
             try:
-                log(f"      ✅ 賣單 {_send_j(api, sj, st, contract, px, sh, False, book, sym, day, p=pos)}")
+                log(f"      ✅ 賣單 {_trades_txt(_send_j(api, sj, st, contract, px, sh, False, book, sym, day, p=pos))}")
                 held.pop(sym, None); save_state(st)      # ⚠️ 送出後立刻移除(沒成交的今天收工對帳會再收回來)
             except Exception as e:
                 got = _sold_part(held, sym, pos, sh, e)
@@ -1341,6 +1364,21 @@ def exit_line(rows, rule, entry_date):
     return (peak - 2 * atr) if atr > 0 else None
 
 
+def _with_today(rows, px, day):
+    """🐛 V83.0.2 K 線接上「現在這個價」當今天的收盤(純函式)—— docs/AUDIT_auto_trade.md F2。
+    最後一根已經是今天 → 換收盤;最後一根是之前的(盤中跑都是這樣:日 K 收盤後才更新)→ **接**一根今天的(開高低收先都用現價)。
+    ⛔ 舊寫法一律換掉最後一根 = 把**昨天**換成今天的價:昨天的收盤不見、抱幾天少算 1 天(最長 20 天變第 21 天才賣)、
+       進場隔天的出場線退回「近 20 日」代理。同 App 的 `_lastBarIsToday`。
+    K 線比今天還新(時鐘 / 資料錯)或不知道今天是哪天 → 照舊換最後一根(⛔ 亂接)。"""
+    if not rows:
+        return rows
+    d = str(day or '').replace('/', '-')[:10]
+    last = str(rows[-1].get('date', '')).replace('/', '-')[:10]
+    if not d or not last or last >= d:
+        return rows[:-1] + [dict(rows[-1], close=px)]
+    return rows + [{'date': d, 'open': px, 'high': px, 'low': px, 'close': px, 'volume': 0}]
+
+
 def held_trading_days(rows, entry_date):
     for i, r in enumerate(rows):
         if str(r.get('date', '')).replace('/', '-')[:10] == str(entry_date)[:10]:
@@ -1390,8 +1428,7 @@ def exit_step(api, sj, st):
             else:
                 rows = fetch_klines(sym)
                 # ⚠️ 把「現在這個價」當今天的收盤接上歷史 → 才跟回測的「收盤跌破」同一個定義
-                if rows:
-                    rows = rows[:-1] + [dict(rows[-1], close=px)]
+                rows = _with_today(rows, px, _day_of(st))   # 🐛 V83.0.2 最後一根是今天才換收盤,不是就接一根(⛔ 蓋掉昨天)
                 rule = pos.get('k') or EXIT_RULE
                 line = exit_line(rows, rule, pos.get('d')) if rows else None
                 held = held_trading_days(rows, pos.get('d')) if rows else None
@@ -1422,7 +1459,7 @@ def exit_step(api, sj, st):
                 else:
                     _fail_log(e, f"   ❌ {sym} 賣單沒送出:{e}(下一輪再試,會先問永豐有沒有收到)")
                 continue
-            log(f"   ✅ 賣單已送出 {len(sent)} 筆:{sent}")
+            log(f"   ✅ 賣單已送出 {len(sent)} 筆:{_trades_txt(sent)}")
             # ⚠️ 送出後立刻移除(寧可漏一次,⛔ 不可重複送賣單)
             st['pos'].pop(sym, None); save_state(st)
         except Exception as e:
@@ -1511,7 +1548,7 @@ def hot_step(api, sj, st, meta, picks, day):
         try:
             sent = _send_j(api, sj, st, contract, px, shares, True, 'pos', sym, day)
             got = shares
-            log(f"   ✅ 已送出 {len(sent)} 筆:{sent}")
+            log(f"   ✅ 已送出 {len(sent)} 筆:{_trades_txt(sent)}")
         except Exception as e:
             got = int(getattr(e, 'sent_sh', 0) or 0)
             if got <= 0:
@@ -1876,7 +1913,7 @@ def park_step(api, sj, st, day, sleep_fn=None):
             st['park_day'] = day; save_state(st); return 'late'
         c0 = api.Contracts.Stocks[PARK_SYM]
         try:
-            log(f"   ✅ 賣單 {_send_j(api, sj, st, c0, sell_px, sell_sh, False, 'park', PARK_SYM, day)}")
+            log(f"   ✅ 賣單 {_trades_txt(_send_j(api, sj, st, c0, sell_px, sell_sh, False, 'park', PARK_SYM, day))}")
             got = sell_sh
         except Exception as e:
             got = int(getattr(e, 'sent_sh', 0) or 0)
@@ -1920,7 +1957,7 @@ def park_step(api, sj, st, day, sleep_fn=None):
         log("🅿️ ⚠️ 查不到永豐 0050 庫存 → 今天⛔ 不買(買了之後沒辦法對帳哪些是自己的)")
         st['park_day'] = day; save_state(st); return 'nocash'
     try:
-        log(f"   ✅ 買單 {_send_j(api, sj, st, c0, buy_px, sh, True, 'park', PARK_SYM, day)}")
+        log(f"   ✅ 買單 {_trades_txt(_send_j(api, sj, st, c0, buy_px, sh, True, 'park', PARK_SYM, day))}")
         got = sh
     except Exception as e:
         got = int(getattr(e, 'sent_sh', 0) or 0)
