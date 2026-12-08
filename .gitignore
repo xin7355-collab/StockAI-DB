@@ -71,3 +71,7 @@ fin_deep/
 
 # 🧪 測試在 repo 根目錄暫時產生的 index.html 複本(跑完會自己刪;同源才讀得到 data/)—— ⛔ 進版控
 /.test_*.html
+
+# 🎨 2026-12-08 離線截圖工具(scripts/ui_snap.mjs):依賴裝在 tools/ui(npm ci --prefix tools/ui),截圖不進版控
+tools/ui/node_modules/
+.ui-audit/shots/

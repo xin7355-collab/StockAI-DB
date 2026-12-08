@@ -308,6 +308,12 @@ done
 
 
 <!-- 舊 CLAUDE.md 第 2069~2085 行 -->
+## 📸 2026-12-08 離線截圖 / 量測:`scripts/ui_snap.mjs`(巡邏工具,exit 0、⛔ 進四驗證)
+- 沙箱連不到 Tailwind / jsDelivr CDN 與 github.io → 直接開 index.html 是**沒有 Tailwind 的假畫面**(陷阱 #40)。這支用 `tools/ui` 的 `tailwindcss@3.4.19` 掃原始碼編 CSS、攔 CDN 換本機那份(ECharts 5.5.0 同版),截主要分頁 390×844(`--land` 加 844×390),並量:文字對比 < 4.5:1、字 < 10px、可點 < 44px、橫向溢出。
+- 第一次:`npm ci --prefix tools/ui` + `bash scripts/fetch_testdata.sh`;跑:`node scripts/ui_snap.mjs --out .ui-audit/shots/<名字> [--pages app,pro] [--dpr 2] [--scroll 2]`。截圖不進版控(`.ui-audit/shots/`)。
+- ⛔ `tools/ui/package.json` 不放 repo 根目錄:很多工作流在根目錄跑 `npm i -D playwright@1.49.1`,根目錄有 package.json 就會順便裝這些依賴。
+- 外觀翻新的診斷 / 改版 / 驗證報告在 `.ui-audit/`(ui-audit 技能的流程)。
+
 ## 📅 資料日期標示鐵則(V70.2.0,使用者要求:分不清今天還是上個交易日)
 - **任何顯示「資料」的卡片都要標日期**,格式一律走共用工具:`app._dW(raw, {y, rel})` → `07/28(二)`;
   重要卡片加 `{rel:1}` 顯「今日/昨日/N 天前」;需要過期提醒用 `app._dChip(raw, '標籤')`(≥4 天自動轉黃 + ⚠️)
