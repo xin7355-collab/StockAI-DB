@@ -102,7 +102,8 @@ const C = await pg.evaluate(async () => {
   // 決定性對照:把「那一批」塞成今天前 10 → 名單一條都不可以變(⛔ 不可再扣)
   PRO._fpvBatch = { date: D.LD.date, syms: lead10.slice(), today: true }; const tenInj = PRO._fpvTen(D, PRO._castPick(D), PRO._fpvBatch).map(x => x.sym); delete PRO._fpvBatch;
   // 🚫 不補魚:排行只剩 3 條 → 只有 3 條(⛔ 不拿魚池後段補)
-  const saveL = D.LD; const r3 = saveL.ranked.slice(0, 3), r3n = r3.length; D.LD = { ...saveL, ranked: r3, buy: saveL.buy.filter(x => r3.some(y => y.sym === x.sym)) }; const three = PRO._fpvTen(D, PRO._castPick(D)).length; D.LD = saveL;
+  // 🧪 2026-12-08 合成情境自洽:「今天要買的」放在這 3 條裡(以前沿用真資料的買單 → 12/08 👑 要買的不在前 3 → 照規則空手 0 條 = 假紅)
+  const saveL = D.LD; const r3 = saveL.ranked.slice(0, 3), r3n = r3.length; D.LD = { ...saveL, ranked: r3, buy: r3.slice(0, 2).map((y, i) => ({ sym: y.sym, rank: i + 1 })) }; const three = PRO._fpvTen(D, PRO._castPick(D)).length; D.LD = saveL;
   // 🎣 手動釣第 1 條:等咬鉤 → 按住收線(魚衝或張力高就放手)→ 破水 → 出卡
   const S = PRO._fpv, seen = [];
   for (let k = 0; k < 400 && S.G; k++) {

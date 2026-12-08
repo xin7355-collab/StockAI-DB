@@ -47,15 +47,19 @@ const R = await page.evaluate(async () => {
     let hits = 0; A._loadFinSlim = async () => { hits++; return null; };
     A.settings.deckFinAccel = true;   // 舊手機上還存著的設定
     A._pbEdge = { data_date: '2026-09-07', picks };
+    // 🧪 2026-12-08 合成情境要整組合成(testing.md ④):「📈 符合進場」讀今天的真資料(today_signals + screener),
+    //   12/08 那份剛好有 6225 → 混進名單 = 假紅。換成「載到了、今天沒有」,下面再用空過守門確認真的沒混進來。
+    A._deckFitScan = async () => ({ list: [], scanned: 0, bullSyms: 0, geneN: 0, date: '', upd: '', ready: true });
     await A.renderDeck();
     const el = document.getElementById('deckBuy');
     const order = [...el.querySelectorAll('[onclick*="app.analyze"], [onclick*="app._deckOpen"]')].map(b => (String(b.getAttribute('onclick')).match(/(?:analyze|_deckOpen)\('(\d+)'/) || [])[1]).filter(Boolean);   // 👆 V80.0.5 起整列是 _deckOpen
-    return { hits, txt: el.innerText.replace(/\s+/g, ' '), order: [...new Set(order)],
+    return { hits, txt: el.innerText.replace(/\s+/g, ' '), order: [...new Set(order)], fitRows: el.querySelectorAll('[data-deckfitrow]').length,
              rk: ['1000', '1001', '1002'].map(s => (A._deckRankOf(s) || {}).rank) };
 });
 await browser.close();
 
 ok('③ 舊設定 deckFinAccel = true 也⛔ 不抓財報、⛔ 沒有 📦 標籤', R.hits === 0 && !/只挑營收加速/.test(R.txt), `hits=${R.hits}`);
+ok('🚧 合成情境沒混進今天的真資料(「符合進場」0 列)', R.fitRows === 0, R.fitRows);
 ok('③b 名單 = 前 2 檔(⛔ 沒被過濾)', JSON.stringify(R.order) === '["1000","1001"]', JSON.stringify(R.order));
 ok('⑤ 決定性對照:`_deckRankOf` 名次 == 決策台畫面順序(第 3 檔不在名單 → 0)', JSON.stringify(R.rk) === '[1,2,0]', JSON.stringify(R.rk));
 ok('無 pageerror', errs.length === 0, errs.join(' | '));
