@@ -289,6 +289,16 @@ fresh()
 b = Broker(bal_err=True); e = send(b, {'d': D})
 ok('D2k 模擬帳戶 ⛔ 看交割款(⛔ 查餘額)', e is None and b.n() == 1 and b.bal_calls == 0, (e, b.bal_calls))
 ok('D2l 預設值:CASH_CHECK 開', DEF['CASH_CHECK'] is True, DEF['CASH_CHECK'])
+fresh(LIVE=True)
+b = Broker(bal=10**9)
+b.manual('2317', 'B', 'C', 1, 100.0); b.fill(0, 1, 100.0); b.trades[0]['dq'] = 1000   # 總成交量跟逐筆加總對不上(單位不同)
+_lt = b.list_trades
+b.list_trades = lambda: [NS(order=t.order, status=NS(**{**vars(t.status), 'deal_quantity': 1000}), contract=t.contract) for t in _lt()]
+for _ in range(3):
+    send(b, {'d': D}, sym='2330'); nxt()
+n_warn = has('總成交量')
+A._fill_rows(b, sj, D)
+ok('D2m 交割款檢查每一筆買單都問一次委託清單 → 逐筆「對不上」⛔ 每次都印(⛔ 洗版);收工記成交那支照印', n_warn == 0 and has('總成交量') == 1, (n_warn, LOGS[-3:]))
 
 
 # ═══ D3 同一個狀態檔只准一支 ═══

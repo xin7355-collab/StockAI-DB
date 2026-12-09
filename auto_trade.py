@@ -736,7 +736,7 @@ def _settle_owe(api, sj, st, day):
     ② 前一個交易日:程式自己的買全算、賣只算收工對帳確認成交的(⛔ 猜有沒有成交)
     ③ 10:00 前再加前兩個交易日程式自己的買(銀行可能還沒扣款;賣的那天錢可能還沒進來 → ⛔ 算)
     ⚠️ 前幾天你自己手動下的單程式不知道 → 不會算進去"""
-    rows = _fill_rows(api, sj, day, quiet=True)
+    rows = _fill_rows(api, sj, day, quiet=True, warn=False)
     if rows is not None:
         pay = sum(float(r.get('fq') or 0) * float(r.get('avg') or r.get('px') or 0)
                   + (max(0, int(r.get('q') or 0) - int(r.get('fq') or 0)) * float(r.get('px') or 0) if r.get('st') in _FILL_PENDING else 0.0)
@@ -2322,11 +2322,12 @@ def _order_ts(odt):
         return None
 
 
-def _fill_rows(api, sj, today, quiet=False):
+def _fill_rows(api, sj, today, quiet=False, warn=True):
     """📒 問永豐今天每一筆委託的成交回報 → list[dict];查不到 → None(⛔ 不猜)。⛔ 只讀:update_status / list_trades。
     單位:整張那筆的數量是「張」、零股那筆是「股」(永豐文件);成交回報自己的總成交量(deal_quantity)跟逐筆加總對不上 → 印出來。
     🧾 V82.0.4 送單守門 / 收工對帳也用這一支(quiet = 查不到時不印「成交回報」那句,呼叫端自己講);
-    多帶 ot(委託時間,秒)與 dqx(總成交量跟逐筆加總對不上 → 收工對帳只報告、⛔ 改紀錄)"""
+    多帶 ot(委託時間,秒)與 dqx(總成交量跟逐筆加總對不上 → 收工對帳只報告、⛔ 改紀錄)
+    🔐 V83.0.3 warn=False:逐筆的「對不上 / 讀不懂」不印(交割款檢查每一筆買單都會問一次 → ⛔ 洗版;收工那兩支照印)"""
     try:
         try:
             api.update_status(api.stock_account)
@@ -2349,7 +2350,7 @@ def _fill_rows(api, sj, today, quiet=False):
             amt = sum(float(getattr(d, 'price', 0) or 0) * float(getattr(d, 'quantity', 0) or 0) for d in deals)
             api_dq = getattr(s, 'deal_quantity', None)
             sym = str(getattr(c, 'code', '') or '')
-            if api_dq is not None and deals and abs(float(api_dq) - dq) > 1e-9:
+            if warn and api_dq is not None and deals and abs(float(api_dq) - dq) > 1e-9:
                 log(f"📒 ⚠️ {sym} 成交回報的總成交量 {api_dq} 跟逐筆加總 {dq:g} 對不上(單位可能不同)→ 照逐筆記,請到永豐 App 對一下")
             rows.append({
                 'd': today, 'oid': str(getattr(o, 'id', '') or getattr(o, 'seqno', '') or ''), 'sym': sym,
@@ -2361,7 +2362,8 @@ def _fill_rows(api, sj, today, quiet=False):
                 'dqx': bool(api_dq is not None and abs(float(api_dq) - dq) > 1e-9),
             })
         except Exception as e:
-            log(f"📒 ⚠️ 有一筆成交回報讀不懂({type(e).__name__}: {e}),略過")
+            if warn:
+                log(f"📒 ⚠️ 有一筆成交回報讀不懂({type(e).__name__}: {e}),略過")
     return rows
 
 
