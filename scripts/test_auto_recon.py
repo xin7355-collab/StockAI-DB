@@ -76,6 +76,7 @@ class Broker:
     def snapshots(self, cs):
         self.snap_calls[cs[0]] = self.snap_calls.get(cs[0], 0) + 1
         return [NS(close=self.px.get(cs[0], 100.0), change_rate=0.0, open=self.px.get(cs[0], 100.0), change_price=0.0)]
+    def account_balance(self): return NS(acc_balance=10**10, errmsg='')   # 💰 V83.0.3 D2 真實帳戶買之前看餘額(假:錢夠)
     def Order(self, **kw): return kw
     def place_order(self, contract, order):
         key = (contract, order['order_lot'])
@@ -136,6 +137,7 @@ def clk(h, m, day=9):   # 2026-11-09 = 週一;day=14 = 週六
     return lambda: (d, h * 60 + m, d.strftime('%Y-%m-%d'))
 NOSLEEP = lambda s: None
 D, D2 = '2026-11-09', '2026-11-10'
+A._TD.update({D: ['2026-11-06', '2026-11-05'], D2: ['2026-11-09', '2026-11-06'], '2026-12-01': ['2026-11-30', '2026-11-27']})   # 📅 V83.0.3 D6(⛔ 連網)
 PICKS = [{'s': '2330', 'trig': 100.0, 'stop': 95.0}]
 BULL = {'mkt': {'bear60': False}, 'data_date': '2026-11-06'}
 has = lambda frag: sum(frag in x for x in LOGS)
@@ -298,7 +300,7 @@ ok('⑨g 🔬 對照:全部成交 → 紀錄一個字都不改(1485 股)、標�
 POS = {'e': 100.0, 'sl': 95.0, 'd': '2026-10-01', 'sh': 1000, 'k': 'atr2', 'mh': 20, 'm': 'live'}
 fresh(LIVE=True)
 A.fetch_klines = lambda s: []
-b = Broker({'2330': 90.0})
+b = Broker({'2330': 90.0}, inv={'2330': (1000, 1000)})   # 📦 V83.0.3 D4 真實帳戶賣之前對庫存(假:有 1000 股)
 st = {'pos': {'2330': dict(POS)}, 'd': D}
 A.exit_step(b, sj, st)
 ok('⑩a 跌破停損送出賣單 → 照舊送出就從紀錄移除(⛔ 重複送)', b.n('2330', 'S') == 1 and '2330' not in st['pos'], (b.trades, st['pos']))
@@ -321,7 +323,7 @@ A.exit_step(b3, sj, st)
 ok('⑩c 🔬 對照:同一筆沒有 rs、還沒到停損 → 不賣、續抱', b3.n() == 0 and st['pos']['2330']['sh'] == 1000, b3.trades)
 fresh(LIVE=True)
 A.fetch_klines = lambda s: []
-b = Broker({'2330': 90.0})
+b = Broker({'2330': 90.0}, inv={'2330': (1000, 1000)})   # 📦 V83.0.3 D4 真實帳戶賣之前對庫存(假:有 1000 股)
 st = {'pos': {'2330': dict(POS)}, 'd': D}
 A.exit_step(b, sj, st)
 b.fill(0, 1, 90.0)
@@ -330,7 +332,7 @@ rep = A.reconcile_day(b, sj, st, D, now_fn=clk(13, 40), sleep_fn=NOSLEEP)
 ok('⑩d 🔬 對照:賣單全部成交 → ⛔ 收回來(紀錄維持沒有)', '2330' not in st['pos'] and not rep['applied'], (st['pos'], rep))
 fresh(LIVE=True)
 A.fetch_klines = lambda s: []
-b = Broker({'2330': 90.0})
+b = Broker({'2330': 90.0}, inv={'2330': (1000, 1000)})   # 📦 V83.0.3 D4 真實帳戶賣之前對庫存(假:有 1000 股)
 st = {'pos': {'2330': dict(POS)}, 'd': D}
 A.exit_step(b, sj, st)
 b.trades[0]['st'] = 'Cancelled'                 # 你在永豐 App 把程式的賣單取消了(程式自己從來不取消單)
@@ -466,6 +468,7 @@ def run_main(raise_in_hot):
     seq = [clk(13, 5)(), clk(13, 5)(), clk(13, 5)(), clk(13, 29)()]
     A.tpe_now = lambda: seq.pop(0) if len(seq) > 1 else seq[0]
     A.fetch_picks = lambda: (BULL, PICKS)
+    A.fetch_json = lambda rel: (_ for _ in ()).throw(RuntimeError('⛔ 測試不連網'))   # V83.0.3 main 開工會讀休市表 / 加權日期
     def hot(*a, **k):
         calls.append('hot')
         if raise_in_hot:
@@ -499,7 +502,7 @@ ok('⑱a2 ETF 證交稅 0.1%;讀不到進場價 → None(⛔ 猜)', A._realized(
    and A._realized({'sym': '2330', 'p': {}}, 1000, 90.0) is None)
 fresh(LIVE=True)
 A.fetch_klines = lambda s: []
-b = Broker({'2330': 90.0})
+b = Broker({'2330': 90.0}, inv={'2330': (1000, 1000)})   # 📦 V83.0.3 D4 真實帳戶賣之前對庫存(假:有 1000 股)
 st = {'pos': {'2330': dict(POS)}, 'd': D}
 A.exit_step(b, sj, st)
 b.fill(0, 1, 90.0); b.inv = {'2330': (0, 1000)}
@@ -511,7 +514,7 @@ def lock_case(pnl, pct=3.0, day=D, acct=1_000_000):
     fresh(LOSS_LOCK_PCT=pct, ACCOUNT_SIZE=acct)
     b = Broker({'2330': 101.0})
     st = {'done': [], 'pos': {}, 'd': day, 'pnl': {'2026-11': pnl}}
-    A.hot_step(b, sj, st, BULL, PICKS, day)
+    A.hot_step(b, sj, st, dict(BULL, data_date=A._TD[day][0]), PICKS, day)   # 📅 D6:名單是那天的前一個交易日
     return b.n()
 _n30 = lock_case(-30000)
 ok('⑱ 本月已實現 −30,000(= 本金 100 萬的 3.0%)→ 🔒 鎖住:⛔ 買新的 🔥、講一次為什麼', _n30 == 0 and has('本月已實現虧損') == 1, (_n30, LOGS[-3:]))

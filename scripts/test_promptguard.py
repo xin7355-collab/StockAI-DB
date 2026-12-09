@@ -9,6 +9,8 @@
   ⑥ 行為(把 Groq 換成假的,只看有沒有被叫):
      analyze_sentiment / default_translate 碰到藏指令的 → ⛔ 叫 AI;正常的 → 叫了而且有系統規則 + 標記
      confcall_deck.ai_prompt 藏指令的那一句不在提示詞裡;confcall_qa.ai_prompt 有包標記
+  ⑦ 🧩 V83.0.3 兩頁 ⛔ ECharts Lines 系列圖(5.5.0 的 XSS 公告 GHSA-fgmj-fm8m-jvvx 只在 Lines 圖 + 提示框 + 沒自訂格式時才中;
+     現在 0 處所以不升大版本 → 以後要畫 Lines,先升 ECharts 6.1 或自訂 tooltip.formatter 並跳脫);守門自己認得出兩種寫法
   INJECT=1:把 universal_radar 的檢查換成永遠「沒事」→ ⑥ 必紅;把 JS 規則改一個字 → ② 必紅
            (③ 是行為比對:拿掉 "all" 這種改法案例剛好都還有別的字撐著,所以逐字比對 ② 才是擋「只改一邊」的那一道)
 跑法:python3 scripts/test_promptguard.py ・INJECT=1 python3 scripts/test_promptguard.py
@@ -190,6 +192,13 @@ import confcall_qa as CQ  # noqa: E402
 sq, uq, srcq = CQ.ai_prompt('台積電', '[分析師] 明年資本支出多少? [公司] 約 400 億美元')
 ok('⑥ confcall_qa.ai_prompt:逐字稿包在標記裡、系統規則在最前面、拿去比數字的原文不變',
    '<<<UNTRUSTED_CONTENT' in uq and sq.startswith(PG.SYSTEM_RULES) and srcq.startswith('[分析師]'), uq[:200])
+
+# ═══ ⑦ ECharts Lines 系列圖(GHSA-fgmj-fm8m-jvvx / CVE-2026-45249)═══
+LINES = re.compile(r"""type\s*:\s*['"]lines['"]""")
+_lh = {f: len(LINES.findall(open(f, encoding='utf-8').read())) for f in ('index.html', 'pro.html')}
+ok('⑦ 兩頁都沒有 ECharts Lines 系列圖(5.5.0 的 XSS 只在 Lines 圖才中;要畫先升 6.1 或自訂 tooltip.formatter 並跳脫)', not any(_lh.values()), _lh)
+ok('⑦b 🔬 守門認得出來:type:\'lines\' / type: "lines" 都抓得到;type:\'line\'(折線圖)不算',
+   bool(LINES.search("{type:'lines',")) and bool(LINES.search('{ type: "lines" }')) and not LINES.search("{type:'line',"))
 
 if INJECT:
     print(f'\n{"✅ 注入有被抓到(" + str(len(fails)) + " 條紅)" if fails else "❌ 注入沒被抓到"}')

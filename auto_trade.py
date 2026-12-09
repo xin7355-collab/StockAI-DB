@@ -89,6 +89,17 @@ test_leaderdeck.mjs 拿同一份 screener.json 跨語言比對):
     ・「賣一半」那筆沒成交 → 收工對帳只收回那幾股、標 rt,隔天只補賣那幾股(⛔ 整檔賣)
     回測(d16・17 起點中位・100 萬・錢留現金 = 這支的做法):近 4 年 820.9 → 779.0 萬・中途最多賠 45.6% → 35.2%;
     16 年 7,284 → 3,286 萬(少一半以上)・57.9% → 40.6%。⚠️ 少賠的代價是長期少賺很多 —— 不想要就設 LEADER_DD_HALF=0
+
+═══════════════════════════════════════════════════════════════════════════
+🔐 V83.0.3 七道安全守門(使用者 12/08、12/09「都做,繼續」;⛔ 改任何選股 / 買賣規則;全文 docs/AUDIT_auto_trade.md)
+═══════════════════════════════════════════════════════════════════════════
+    🛑 停機:python3 auto_trade.py stop   → 正在跑的那支下一輪起不再送任何單(建家目錄的 .stockai_auto_trade.STOP)
+            python3 auto_trade.py resume → 恢復(刪掉那個檔);停機時也不賣 0050 湊交割款,會跳 🚨 叫你自己確認
+    🗓️ 休市 / 颱風假:官方休市表有今天 → 不交易;真實帳戶 0050 報價不是今天的 → 先不送(每一輪再看)
+    💰 真實帳戶買之前看交割戶餘額(扣掉還沒交割的)—— ⚠️ 永豐只支援永豐銀行 / 分戶帳 / LINE Bank 的交割戶查餘額,
+       別家查不到 → 那天不買(開工 log 會講);要關:CASH_CHECK=0(⚠️ 那就要你自己確保錢夠)
+    📦 真實帳戶賣之前對永豐庫存(不夠只賣有的、一股都沒有 ⛔ 賣)・🔒 同一個狀態檔只准一支在跑
+    🔥 名單要是前一個交易日收盤算的;一天最多 MAX_PICKS 檔(名單中途換了也一樣)・真實帳戶連續 3 次送單出錯 → 這次執行停送
 """
 import json
 import math
@@ -264,6 +275,18 @@ def load_state():
 
 _DRY_SAVE_LOGGED = False
 _SAVE_BROKEN = False   # 🔒 V83.0.2 狀態檔寫不進去過 → 這一次執行 ⛔ 再送任何單(docs/AUDIT_auto_trade.md F3)
+# 🔐 V83.0.3 安全守門 D1~D7(使用者 12/08、12/09「都做,繼續」;docs/AUDIT_auto_trade.md)
+#   ⛔ 改任何策略常數(live_fingerprint 指紋不變)—— 這幾個只管「這一筆能不能送」
+HALT_FILE = os.path.expanduser('~/.stockai_auto_trade.STOP')   # 🛑 D7 手動停機:這個檔在 → ⛔ 送任何單(刪掉就恢復)
+CASH_CHECK = (os.getenv('CASH_CHECK') or '1') != '0'            # 💰 D2 真實帳戶買之前看交割戶餘額(預設開;你的交割銀行永豐查不到才關)
+_ERR_STREAK_MAX = 3      # 🛑 D7 真實帳戶連續幾次「真的送單出錯」就停送(這一次執行)
+_SEND_ERR_N = 0
+_SEND_HALTED = ''        # 非空 = 這一次執行已經停送的原因
+_HALT_SEEN = ''          # 主迴圈上一輪看到的停機原因(拿掉 STOP 檔時講一聲「恢復」)
+_MKT_CLOSED = {}         # 🗓️ D1 {day: True 官方休市 / False 不是 / None 讀不到休市表}
+_MKT_OPEN = set()        # 🗓️ D1 已經確認有開盤的日子(確認一次就整天不再問)
+_TD = {}                 # 📅 D2 / D6 {day: [前一個交易日, 再前一個]}(讀網站 ^TWII.json 一次就記住;測試直接塞)
+_LOCK_FH = None          # 🔒 D3 拿著鎖的那個檔(程式結束 / 當掉時作業系統自動放開)
 
 
 def save_state(st):
@@ -299,7 +322,7 @@ def save_state(st):
 
 
 # 📒 每天第一次開要清掉的鍵(⛔ 只有這幾個;部位 pos / lead / lead2 / park、lead_day、lead_defer… 一律保留)
-DAILY_KEYS = ('d', 'done', 'bear_logged', 'mkt_warned', 'hot_buy_amt', 'lead_buy_amt', 'park_day', 'hot_after_park_logged')
+DAILY_KEYS = ('d', 'done', 'bear_logged', 'mkt_warned', 'hot_buy_amt', 'lead_buy_amt', 'park_day', 'hot_after_park_logged', 'hot_n')
 
 
 def reset_day(st, today):
@@ -578,18 +601,276 @@ def _send_gate(api, sj, st, sym, side, lot, q, px, book, day):
     return 'go', '查過永豐:確定沒有收到 → 重送一次(今天這一段只會重送這一次)'
 
 
+# ─── 🔐 V83.0.3 安全守門 D1~D7 ───────────────────────────────────────────────────────────────────────────────
+#   ⛔ 只「少做事、多檢查」:⛔ 改任何門檻 / 預設 / 規則(live_fingerprint 指紋不變)、⛔ 碰 LIVE / PARK_LIVE_OK。
+#   擋下來的一律 SendError(已送股數, GateHold('stop', 原因)) + _log_once → 安靜、下一輪自動再試(同送單守門)。
+def _halt_why():
+    """🛑 D7 現在要不要停送 → 原因(空字串 = 照常):存檔失敗(F3)/ 真實帳戶連續送單出錯 / 手動停機檔"""
+    if _SAVE_BROKEN:
+        return '狀態檔寫不進去 → 為了不重複下單,這一次執行起不再送單(請檢查磁碟 / 權限後重開)'
+    if _SEND_HALTED:
+        return _SEND_HALTED
+    try:
+        if os.path.exists(HALT_FILE):
+            return f'手動停機檔 {HALT_FILE} 在 → ⛔ 送任何單(刪掉這個檔、或打 python auto_trade.py resume 就恢復)'
+    except Exception:
+        pass
+    return ''
+
+
+def _closed_days():
+    """🗓️ D1 證交所官方休市表(網站 data/macro_risk.json 的 tw_closed.days,macro_miner 每 4 小時更新)→ set;讀不到回 None"""
+    try:
+        days = (((fetch_json('data/macro_risk.json') or {}).get('tw_closed') or {}).get('days'))
+        return {str(d)[:10] for d in days} if isinstance(days, list) else None
+    except Exception:
+        return None
+
+
+def _snap_day(snap):
+    """🗓️ D1 報價的日期(YYYY-MM-DD);沒有時間欄位 / 讀不懂 → None。
+    永豐 ts 是奈秒,官方範例 1779114600000000000 = 2026-05-18 14:30(台北時間當成 UTC 存)→ 用 UTC 換就是台北日期;
+    就算哪天改成真的 UTC,台股 09:00~13:30 換出來也是同一天 → 只比日期(⛔ 比時分)。"""
+    try:
+        ts = getattr(snap, 'ts', None)
+        if ts is None:
+            return None
+        ts = int(ts)
+        if ts <= 0:
+            return None
+        sec = ts / 1e9 if ts > 1e14 else (ts / 1e3 if ts > 1e11 else float(ts))
+        return datetime.fromtimestamp(sec, timezone.utc).strftime('%Y-%m-%d')
+    except Exception:
+        return None
+
+
+def _market_open(api, day, fetch=False):
+    """🗓️ D1 今天有沒有開盤 → (True / False, 原因)。
+    ① 官方休市表有今天 → 休市(整天;模擬 / 真實都算)。fetch=True 才上網讀(main 開工時一次);送單時只看讀過的結果
+    ② 真實帳戶:0050 最新報價不是今天的 → 還沒開盤 / 颱風假 → ⛔ 送(下一輪再看;確認開盤一次就整天不再問)
+       模擬帳戶:只警告(模擬環境的報價時間沒驗證過;真實帳戶遇到同樣情況會先不送)
+    查不到(休市表 / 時間欄位)→ 照舊送 + 警告一次(⛔ 因為查不到就整天不下單);報價那一次失敗 → 照舊、⛔ 記成有開盤"""
+    if fetch and day not in _MKT_CLOSED:
+        cd = _closed_days()
+        _MKT_CLOSED[day] = (day in cd) if cd is not None else None
+        if cd is None:
+            _log_once(('mkt-list?', day), "🗓️ ⚠️ 讀不到官方休市表(data/macro_risk.json)→ 只靠 0050 報價的日期判斷今天有沒有開盤")
+    if _MKT_CLOSED.get(day):
+        return False, f'{day} 是證交所公布的休市日'
+    if day in _MKT_OPEN:
+        return True, ''
+    try:
+        snap = api.snapshots([api.Contracts.Stocks[PARK_SYM]])[0]
+    except Exception as e:
+        _log_once(('mkt-snap?', day), f"🗓️ ⚠️ 0050 報價查不到({type(e).__name__})→ 這一次沒辦法確認今天有沒有開盤,照舊(下一次再查)")
+        return True, ''
+    sd = _snap_day(snap)
+    if sd is None:
+        _log_once(('mkt-ts?', day), "🗓️ ⚠️ 0050 報價沒有時間欄位 → 沒辦法確認今天有沒有開盤(颱風假會照常送單);照舊")
+        _MKT_OPEN.add(day)
+        return True, ''
+    if sd >= day:
+        _MKT_OPEN.add(day)
+        return True, ''
+    why = f'0050 最新報價是 {sd} 的(今天 {day})→ 今天可能休市 / 颱風假 / 還沒開盤'
+    if not LIVE:
+        _log_once(('mkt-sim', day), f"🗓️ ⚠️ {why};模擬帳戶照常(真實帳戶遇到這種情況會先不送單)")
+        return True, ''
+    return False, why
+
+
+def _prev_days(day, fetch=True):
+    """📅 今天之前最近兩個交易日 [前一個, 再前一個](讀網站 data/^TWII.json 的日期,同 👑 名單檢查:⛔ 用天數,過年連休也不會誤擋)。
+    讀過一次就記住;讀不到回 [](fetch=True 的下一次再讀)。送單那一刻用 fetch=False(⛔ 在送單時上網)"""
+    v = _TD.get(day)
+    if v or not fetch:
+        return list(v or [])
+    try:
+        tw = fetch_json('data/^TWII.json')
+        dates = sorted({str(r.get('date', '')).replace('/', '-')[:10] for r in (tw if isinstance(tw, list) else []) if isinstance(r, dict)})
+        prev = [d for d in dates if d and d < day][-2:][::-1]
+    except Exception:
+        prev = []
+    if prev:
+        _TD[day] = prev
+    return prev
+
+
+def _prev_trading_day(day, fetch=True):
+    p = _prev_days(day, fetch)
+    return p[0] if p else ''
+
+
+def _hot_list_fresh(meta, day):
+    """📅 D6 🔥 名單要是「今天之前最近一個交易日」收盤算的(同 👑)→ (True / False, 原因)"""
+    dd = str((meta or {}).get('data_date') or '').replace('/', '-')[:10]
+    if not dd:
+        return False, '🔥 名單沒有資料日(舊格式或壞檔)'
+    prev = _prev_trading_day(day)
+    if not prev:
+        return False, '讀不到加權指數的日期,沒辦法確認 🔥 名單是不是前一個交易日收盤算的(這一輪先不買,下一輪再試)'
+    if dd != prev:
+        return False, f'🔥 名單是 {dd} 收盤算的,不是今天之前最近的交易日 {prev}(今天 {day})'
+    return True, ''
+
+
+_BUY_FEE = 1.001425      # 💰 買進手續費(沒打折 = 保守)
+_SELL_NET = 1 - 0.004425  # 💰 賣出拿回來的(扣手續費 + 證交稅 0.3% = 保守)
+
+
+def _ent_amt(e):
+    """委託紀錄一筆的金額:收工對帳有對到成交(fq / avg)就用成交的,沒有就用委託的股數 × 價格"""
+    try:
+        if e.get('fq') is not None and e.get('avg'):
+            return float(e['fq']) * float(e['avg'])
+        if e.get('fq') is not None:
+            return 0.0
+        return float(e.get('q') or 0) * float(e.get('px') or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _settle_owe(api, sj, st, day):
+    """💰 D2 還沒交割、之後要付的淨額(要付的 − 會收到的)→ (金額, 說明)。
+    ① 今天:問永豐今天的每一筆委託(含你手動下的)—— 買 = 已成交 + 還掛著的、賣 = 已成交才算;查不到 → 只算程式自己的買單
+    ② 前一個交易日:程式自己的買全算、賣只算收工對帳確認成交的(⛔ 猜有沒有成交)
+    ③ 10:00 前再加前兩個交易日程式自己的買(銀行可能還沒扣款;賣的那天錢可能還沒進來 → ⛔ 算)
+    ⚠️ 前幾天你自己手動下的單程式不知道 → 不會算進去"""
+    rows = _fill_rows(api, sj, day, quiet=True)
+    if rows is not None:
+        pay = sum(float(r.get('fq') or 0) * float(r.get('avg') or r.get('px') or 0)
+                  + (max(0, int(r.get('q') or 0) - int(r.get('fq') or 0)) * float(r.get('px') or 0) if r.get('st') in _FILL_PENDING else 0.0)
+                  for r in rows if r.get('side') == 'B')
+        get = sum(float(r.get('fq') or 0) * float(r.get('avg') or r.get('px') or 0) for r in rows if r.get('side') == 'S')
+        note = '今天的單問過永豐'
+    else:
+        pay = sum(_ent_amt(e) for e in _ord_today(st, day)
+                  if e.get('side') == 'B' and e.get('st') in ('?', 'ok', 'adopt') and e.get('m', _mode()) == _mode())
+        get = 0.0
+        note = '今天的單查不到永豐,只算程式自己的買單'
+    owe = pay * _BUY_FEE - get * _SELL_NET
+    prev = _prev_days(day, fetch=False)
+    _, mins, _ = tpe_now()
+    if prev:
+        pay_days = set(prev[:2] if mins < 10 * 60 else prev[:1])
+        get_days = {prev[0]}
+    else:
+        try:
+            lo = (datetime.strptime(day, '%Y-%m-%d') - timedelta(days=4)).strftime('%Y-%m-%d')
+        except ValueError:
+            lo = day
+        pay_days, get_days = None, set()
+        note += '・前一個交易日還沒讀到 → 前 4 天的買單都算'
+    for e in st.get('ord') or []:
+        if not isinstance(e, dict) or e.get('m', _mode()) != _mode():
+            continue
+        d = str(e.get('d') or '')
+        if d >= day:
+            continue
+        if e.get('side') == 'B' and e.get('st') in ('?', 'ok', 'adopt') and (d in pay_days if pay_days is not None else d >= lo):
+            owe += _ent_amt(e) * _BUY_FEE
+        elif e.get('side') == 'S' and d in get_days and e.get('fq') is not None and e.get('avg'):
+            owe -= _ent_amt(e) * _SELL_NET
+    return owe, note
+
+
+def _cash_ok(api, sj, st, day, amt):
+    """💰 D2 真實帳戶買之前:交割戶餘額(account_balance().acc_balance,官方有寫的欄位)− 還沒交割的淨額 ≥ 這一筆 × 1.003。
+    ⛔ 用 settlements() 的正負號(官方沒寫,同 PARK_LIVE_OK 的理由);查不到餘額 → ⛔ 買(寧可少買,⛔ 違約交割)。
+    ⚠️ 永豐官方:餘額查詢只支援永豐銀行 / 分戶帳 / LINE Bank 的交割戶 —— 別家銀行會一直查不到(main 開工會先查一次講清楚)"""
+    try:
+        bal = api.account_balance()
+        if getattr(bal, 'errmsg', ''):
+            raise RuntimeError(str(getattr(bal, 'errmsg', '')))
+        cash = float(getattr(bal, 'acc_balance'))
+    except Exception as e:
+        return False, f'查不到交割戶餘額({type(e).__name__})→ 真實帳戶先不買(寧可少買,⛔ 違約交割)'
+    owe, note = _settle_owe(api, sj, st, day)
+    need = float(amt) * 1.003
+    if cash - owe < need:
+        return False, (f'交割戶餘額 {cash:,.0f} 元 − 還沒交割的 {owe:,.0f} 元({note})= {cash - owe:,.0f} 元,'
+                       f'不夠這一筆約 {need:,.0f} 元 → 先不買(⛔ 違約交割)')
+    return True, ''
+
+
+def _live_sell_qty(api, sj, st, sym, want, rec):
+    """📦 D4 真實帳戶賣之前先對永豐庫存(模擬帳戶照舊:回 want)。
+    rec = 這一本帳記著的這一檔股數(收一半時 want < rec);能賣的 = 永豐庫存 − 其他帳本記著的同一檔。
+    回 (股數, 原因):夠 → (want, '');不夠 → (還有的, 🚨 原因);一股都沒有 → (0, 原因);查不到庫存 → (None, 原因)"""
+    want, rec = int(want), int(rec)
+    if not LIVE or want <= 0:
+        return want, ''
+    real = _broker_qty(api, sj, sym)
+    if real is None:
+        return None, '查不到永豐庫存 → 這一輪先不賣(⛔ 不知道你手上還有沒有),下一輪再查'
+    others = max(0, int(_book_total(st, sym)) - rec)
+    avail = int(real) - others
+    if avail >= want:
+        return want, ''
+    if avail <= 0:
+        return 0, (f'永豐庫存 {real} 股、其他帳本記著 {others} 股 → 這一筆(程式記著 {rec} 股)永豐那邊已經沒有了 → ⛔ 賣;'
+                   '可能你已經手動賣掉、或那天沒成交 —— 請打開永豐 App 確認後把這段 log 傳給 Claude 清掉紀錄')
+    return avail, (f'永豐庫存只有 {real} 股(其他帳本記著 {others} 股)→ 這一筆只賣 {avail} 股(程式記著 {rec} 股),'
+                   '賣完把這筆紀錄清掉;差的那幾股可能那天只成交一部分、或你已經手動賣了,請到永豐 App 確認')
+
+
+def _acquire_lock(path):
+    """🔒 D3 同一個狀態檔同時只准一支在跑(排程那支 + 手動開的那支 → 兩邊都買、狀態檔後寫的蓋掉前面的)。
+    用作業系統的檔案鎖:程式結束 / 當掉時自動放開(⛔ 留下卡死的鎖)。
+    回 (檔案, 原因):(檔案, '') = 拿到了;(None, 原因) = 已經有一支在跑;(None, '') = 這個環境鎖不起來(照跑 + 警告)"""
+    try:
+        fh = open(path, 'a+')
+    except Exception:
+        return None, ''
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except Exception as e:
+        try:
+            fh.close()
+        except Exception:
+            pass
+        if isinstance(e, (BlockingIOError, PermissionError)) or getattr(e, 'errno', None) in (11, 13, 35, 36):
+            return None, f'另一支自動下單正在用同一個狀態檔({STATE_PATH})'
+        return None, ''
+    return fh, ''
+
+
+def _guard_send(api, sj, st, buy, shares, px, day):
+    """🔐 V83.0.3 真的要送之前的總守門(8 個送單點都經過 _send_j → 這裡):停機(D7 / F3)→ 休市(D1)→ 交割款(D2,真實帳戶買單)。
+    回 (種類, 原因):('', '') = 可以送"""
+    why = _halt_why()
+    if why:
+        return 'halt', why
+    ok, why = _market_open(api, day)
+    if not ok:
+        return 'mkt', why
+    if buy and LIVE and CASH_CHECK:
+        ok, why = _cash_ok(api, sj, st, day, int(shares) * float(px))
+        if not ok:
+            return 'cash', why
+    return '', ''
+
+
 def _send_j(api, sj, st, contract, px, shares, buy, book, sym, day, p=None, tr=0):
     """🧾 V82.0.4 送單一律走這一支(⛔ 直接叫 `_send`):行為同 `_send`,多三件事 ——
     ① 整張 / 零股各記一筆委託紀錄,**先寫「?」存檔才送**,回來填委託編號(送出後、存檔前當掉 → 下次開機查得到這一筆)
     ② 這一段今天出錯過 → 先過 `_send_gate`(問永豐有沒有收到)才決定要不要再送
     ③ 任何一段沒送成 → 丟 SendError(帶已送出的股數,同 `_send`;被守門擋下來的 err 是 GateHold)
     book = 記在狀態檔哪一格(pos / lead / lead2 / park);p = 賣出時原本的部位;tr = 1 → ✂️ 收一半賣的那幾股(見 _ord_add)"""
+    global _SEND_ERR_N, _SEND_HALTED
     lots, odd = divmod(int(shares), 1000)
     side = 'B' if buy else 'S'
-    out, done_sh = [], 0
-    for q, lot in ((lots * 1000, 'C'), (odd, 'O')):
-        if q <= 0:
-            continue
+    out, done_sh, guarded = [], 0, False
+    segs = [(q, lot) for q, lot in ((lots * 1000, 'C'), (odd, 'O')) if q > 0]
+    for i, (q, lot) in enumerate(segs):
+        pre = [(x, x.get('st')) for x in _ord_today(st, day) if x.get('book') == book and x.get('sym') == str(sym)
+               and x.get('side') == side and x.get('lot') == lot]
         g, why = _send_gate(api, sj, st, sym, side, lot, q, px, book, day)
         if g == 'sent':
             done_sh += q
@@ -601,20 +882,40 @@ def _send_j(api, sj, st, contract, px, shares, buy, book, sym, day, p=None, tr=0
                 _log_once(('gate', day, book, str(sym), side, lot, why), f"   🧾 🚨 {sym} {'買' if buy else '賣'}單先不送:{why}")
             save_state(st)
             raise SendError(done_sh, GateHold(g, why))
+        if not guarded:
+            # 🔐 V83.0.3 停機 / 休市 / 交割款 —— 排在「先問永豐有沒有收到」之後(已經收到的單照樣認回來)、真的送之前
+            kind, gw = _guard_send(api, sj, st, buy, sum(x[0] for x in segs[i:]), px, day)
+            if gw:
+                for x, s0 in pre:   # ⛔ 讓守門吃掉「查過永豐、可以重送一次」那一次(送單守門把它標成 gone 了 → 還原)
+                    if x.get('st') == 'gone' and s0 != 'gone':
+                        x['st'] = s0
+                _log_once(('guard', day, str(sym), side, kind), f"   🔐 🚨 {sym} {'買' if buy else '賣'}單先不送:{gw}")
+                save_state(st)
+                raise SendError(done_sh, GateHold('stop', gw))
+            guarded = True
         if why:
             log(f"   🧾 {sym} {why}")
         e = _ord_add(st, day, sym, side, lot, q, px, book, p, tr)
         save_state(st)   # ⚠️ 先存「?」再送
         if _SAVE_BROKEN:   # 🔒 V83.0.2 「?」存不進去 → ⛔ 送(送了也記不住,重開就會再送一次)
             e['st'], e['err'] = 'err', '狀態檔寫不進去,沒送'
-            raise SendError(done_sh, RuntimeError('狀態檔寫不進去 → 為了不重複下單,這一次執行起不再送單(請檢查磁碟 / 權限後重開)'))
+            hw = _halt_why()
+            _log_once(('guard', day, str(sym), side, 'halt'), f"   🔐 🚨 {sym} {'買' if buy else '賣'}單先不送:{hw}")
+            raise SendError(done_sh, GateHold('stop', hw))
         try:
             sent = _send(api, sj, contract, px, q, buy)
         except Exception as err:
             orig = getattr(err, 'err', None) or err
             e['st'], e['err'] = 'err', f'{type(orig).__name__}: {orig}'[:160]
             save_state(st)
+            if LIVE:   # 🛑 V83.0.3 D7 真實帳戶連續出錯 → 這一次執行不再送(API 掛了 / 登入失效時 ⛔ 每分鐘一直送)
+                _SEND_ERR_N += 1
+                if _SEND_ERR_N >= _ERR_STREAK_MAX and not _SEND_HALTED:
+                    _SEND_HALTED = (f'連續 {_SEND_ERR_N} 次送單出錯(最後一次:{type(orig).__name__})→ 這一次執行不再送單;'
+                                    '請檢查永豐連線 / 憑證後重開')
+                    log(f"🛑 🚨 {_SEND_HALTED}")
             raise SendError(done_sh, orig)
+        _SEND_ERR_N = 0
         e['st'] = 'ok'
         e['oid'] = _oid_of(sent[0]) if sent else ''
         out += sent
@@ -702,6 +1003,10 @@ def _trim_one(api, sj, st, held, sym, pos, contract, px, tsh, book, today):
     tsh = min(int(tsh), sh)
     if tsh <= 0:
         return 0
+    _q, _qw = _live_sell_qty(api, sj, st, sym, tsh, sh)   # 📦 V83.0.3 D4 真實帳戶:庫存對不上 → 這一次先不收(整檔賣那條路會處理)
+    if _q is None or _q < tsh:
+        _log_once(('d4t', today, sym, _q is None), f"   👑 ✂️ 📦 🚨 {sym} 收一半先不做:{_qw}")
+        return tsh
     log(f"   👑 ✂️ {sym} 收一半:賣 {tsh} 股 @ {px}(留 {sh - tsh} 股;帳面 {(px - float(pos.get('e') or px)) * tsh:+,.0f} 元)")
     if DRY_RUN:
         log("      🧪 DRY_RUN:不送單"); return 0
@@ -806,6 +1111,12 @@ def leader_step(api, sj, st, meta, today):
                 defer['sell'].append(sym)
                 log(f"   👑 ⏱️ {sym} 掉出前 {R['N'] * R['hyst']} 名,但開盤跌 {g * 100:.1f}% → 等到 09:30~10:00 再賣(回測平均多拿約 1.5%)"); continue
         sh = int(pos.get('sh') or 0)
+        _q, _qw = _live_sell_qty(api, sj, st, sym, sh, sh)   # 📦 V83.0.3 D4 真實帳戶賣之前對永豐庫存
+        if _q is None or _q <= 0:
+            defer['sell'].append(sym)   # 今天稍後再試(查不到 → 下一輪再查;沒有 → 🚨 已經講了)
+            _log_once(('d4', today, sym, _q is None), f"   👑 📦 🚨 {sym} {_qw}"); continue
+        if _q < sh:
+            log(f"   👑 📦 🚨 {sym} {_qw}"); sh = _q
         log(f"   👑 🚪 {sym} 掉出前 {R['N'] * R['hyst']} 名 → 賣 {sh} 股 @ {px}(帳面 {(px - float(pos.get('e') or px)) * sh:+,.0f} 元)")
         if DRY_RUN:
             log("      🧪 DRY_RUN:不送單"); continue
@@ -1016,6 +1327,11 @@ def leader_defer_step(api, sj, st, today, phase):
             if px <= 0:
                 continue
             sh = int(pos.get('sh') or 0)
+            _q, _qw = _live_sell_qty(api, sj, st, sym, sh, sh)   # 📦 V83.0.3 D4
+            if _q is None or _q <= 0:
+                _log_once(('d4', today, sym, _q is None), f"   👑 📦 🚨 {sym} {_qw}"); continue
+            if _q < sh:
+                log(f"   👑 📦 🚨 {sym} {_qw}"); sh = _q
             log(f"   👑 🚪 {sym}(延後要賣的那筆)→ 賣 {sh} 股 @ {px}")
             if DRY_RUN:
                 log("      🧪 DRY_RUN:不送單"); df['sell'].remove(sym); continue
@@ -1127,6 +1443,12 @@ def leader_open_window(api, sj, st, now_fn=None, sleep_fn=None, picks_fn=None):
             return False
         if mins < LEADER_OPEN_FROM:
             sleep_fn(min(POLL_SEC, max(10, (LEADER_OPEN_FROM - mins) * 60))); continue
+        _mo, _mw = _market_open(api, day)   # 🗓️ V83.0.3 D1 真實帳戶先確認今天有開盤(颱風假 ⛔ 拿昨天的報價換倉)
+        if not _mo:
+            if _MKT_CLOSED.get(day):
+                log(f"👑 🗓️ {_mw} → 今天不交易"); return False
+            _log_once(('mkt-open', day), f"👑 🗓️ 🚨 {_mw} → 開盤這一次先不做,每 {POLL_SEC} 秒再看一次(到 09:10 為止;真的休市 / 颱風假就整天不做)")
+            sleep_fn(POLL_SEC); continue
         try:
             meta, _ = picks_fn()
         except Exception:
@@ -1444,6 +1766,11 @@ def exit_step(api, sj, st):
                         f"・停損 {pos.get('sl')}・已抱 {held} 天)")
                     continue
             sh = int(pos.get('sh') or 0)
+            _q, _qw = _live_sell_qty(api, sj, st, sym, sh, sh)   # 📦 V83.0.3 D4 真實帳戶賣之前對永豐庫存
+            if _q is None or _q <= 0:
+                _log_once(('d4', _day_of(st), sym, _q is None), f"📦 🚨 {sym} {_qw}"); continue
+            if _q < sh:
+                log(f"📦 🚨 {sym} {_qw}"); sh = _q
             pl = (px - float(pos.get('e') or px)) * sh
             log(f"🚪 {sym} 出場!{why} ・賣 {sh} 股 ・帳面 {pl:+,.0f} 元")
             if DRY_RUN:
@@ -1489,7 +1816,14 @@ def hot_step(api, sj, st, meta, picks, day):
             log("🅿️ 今天的 0050 已經處理過 → ⛔ 不再買 🔥(再買就沒有人湊交割款)")
             st['hot_after_park_logged'] = 1
         return
+    ok, why = _hot_list_fresh(meta, day)   # 📅 V83.0.3 D6 名單要是前一個交易日收盤算的(同 👑)
+    if not ok:
+        _log_once(('hotfresh', day, why), f"🔥 ⏭️ {why} → 這一份名單 ⛔ 拿來下單(下一輪再看)")
+        return
     for p in picks[:MAX_PICKS]:
+        if int(st.get('hot_n') or 0) >= MAX_PICKS:   # 🔢 V83.0.3 D5 一天最多 MAX_PICKS 檔(名單中途重新發布也一樣)
+            _log_once(('hotn', day), f"🔥 今天已經買了 {int(st.get('hot_n') or 0)} 檔(一天最多 {MAX_PICKS} 檔)→ 今天不再買 🔥(名單中途換了也一樣)")
+            break
         sym, trig, stop = str(p.get('s')), p.get('trig'), p.get('stop')
         if sym in st['done']:
             continue
@@ -1542,7 +1876,8 @@ def hot_step(api, sj, st, meta, picks, day):
         if risk_pct is not None and risk_pct > 2:
             log(f"   ⚠️ 這檔停損很寬,一次會虧本金 {risk_pct:.1f}% —— 超過 2%,考慮手動減量")
         if DRY_RUN:
-            log(f"   🧪 DRY_RUN:不送單"); st['done'].append(sym); save_state(st); continue
+            log(f"   🧪 DRY_RUN:不送單"); st['done'].append(sym)
+            st['hot_n'] = int(st.get('hot_n') or 0) + 1; save_state(st); continue
         # 🧩 零股與整張是**不同的委託類別**,⛔ 不可混:整張 → 張 + StockOrderLot.Common;零股 → 股 + IntradayOdd(盤中零股)
         #    ⚠️ 有零股尾數時拆兩筆送(`_send`);🐛 V79.4.9 整張送出、零股出錯 → 只記已送出的那段、⛔ 不再送(以前下一輪會把整張再送一次)
         try:
@@ -1563,6 +1898,7 @@ def hot_step(api, sj, st, meta, picks, day):
                                          'sh': got, 'k': EXIT_RULE, 'mh': max_hold(EXIT_RULE), 'm': _mode(),
                                          'hr': HOT_RULE, 'dd': str((meta or {}).get('data_date') or ''), 'gr': GENE_RANK, 'bg': int(BEAR_GATE)}
         st['hot_buy_amt'] = float(st.get('hot_buy_amt') or 0) + got * px   # 🅿️ 今天要付的錢(收盤前賣 0050 湊交割款)
+        st['hot_n'] = int(st.get('hot_n') or 0) + 1   # 🔢 V83.0.3 D5 今天買了幾檔(真的送出才算)
         save_state(st)
 
 
@@ -2457,6 +2793,14 @@ def reconcile_day(api, sj, st, today, now_fn=None, sleep_fn=None):
 
 
 def main():
+    global _LOCK_FH, _HALT_SEEN
+    if not DRY_RUN:   # 🔒 V83.0.3 D3 同一個狀態檔同時只准一支在跑(預覽 DRY_RUN 不下單、不寫狀態檔 → 不用鎖)
+        _LOCK_FH, _lw = _acquire_lock(STATE_PATH + '.lock')
+        if _LOCK_FH is None and _lw:
+            log(f"🔒 🚨 {_lw} → 這一支直接結束(⛔ 兩支同時下單:兩邊都買、狀態檔互相蓋掉)。真的沒有別支在跑的話,等它完全關掉再開")
+            return 1
+        if _LOCK_FH is None:
+            log("🔒 ⚠️ 這台電腦的檔案鎖用不了 → 請自己確認同一時間只開一支自動下單")
     if not LIVE:
         log("🧪 模擬模式(simulation=True)—— ⛔ 不會有真的成交。要真下單請設 LIVE=1")
     else:
@@ -2492,6 +2836,16 @@ def main():
         log("🅿️ 沒用到的錢停 0050:關(PARK=0)")
     # 🧾 V82.0.4 安全機制(只「少做事、多檢查」,⛔ 改上限 / 賣價 / 規則)
     log("🧾 送單安全:每一筆先記委託紀錄再送;送單出錯 → 先問永豐有沒有收到才決定要不要重送(只重送一次)")
+    # 🔐 V83.0.3 安全守門 D1~D7(docs/AUDIT_auto_trade.md)
+    log(f"🛑 手動停機:打 python auto_trade.py stop(或建一個空檔 {HALT_FILE})就不再送任何單,"
+        "打 python auto_trade.py resume(或刪掉那個檔)就恢復;停機時也不會賣 0050 湊交割款,會跳 🚨 告訴你"
+        + ("・真實帳戶連續 3 次送單出錯也會自動停送" if LIVE else ""))
+    log("🗓️ 休市 / 颱風假:官方休市表有今天 → 不交易" + ("・0050 最新報價不是今天的 → 先不送單(每一輪再看)" if LIVE else "・模擬帳戶報價不是今天的只警告"))
+    log(f"🔥 名單要是前一個交易日收盤算的(同 👑);一天最多 {MAX_PICKS} 檔(名單中途換了也一樣)"
+        + ("・📦 賣之前對永豐庫存" if LIVE else ""))
+    if LIVE:
+        log("💰 買之前看交割戶餘額(扣掉還沒交割的):" + ("開(預設;關掉 CASH_CHECK=0,⚠️ 那就要你自己確保錢夠)" if CASH_CHECK
+                                                       else "⚠️ 關(CASH_CHECK=0)→ 請自己確保交割戶的錢夠"))
     log(f"🧾 收工對帳:{RECON_FROM // 60}:{RECON_FROM % 60:02d} 以後跟永豐成交回報 + 庫存對一次(電腦請開到 13:40)"
         + ("・真實帳戶兩邊對得上才改紀錄(買不滿改股數、賣不掉收回來隔天補賣)" if LIVE and RECON_APPLY else
            "・只報告、⛔ 改紀錄(RECON_APPLY=0)" if LIVE else "・模擬帳戶只報告"))
@@ -2529,6 +2883,16 @@ def main():
             log("❌ 憑證啟用失敗")
             return 1
         log("🔐 憑證已啟用")
+        if CASH_CHECK:   # 💰 V83.0.3 D2 先查一次:永豐只支援永豐銀行 / 分戶帳 / LINE Bank 的交割戶 → 別家查不到就整天不買,先講清楚
+            try:
+                _b0 = api.account_balance()
+                if getattr(_b0, 'errmsg', ''):
+                    raise RuntimeError(str(getattr(_b0, 'errmsg', '')))
+                log(f"💰 交割戶餘額 {float(getattr(_b0, 'acc_balance')):,.0f} 元(之後每一筆買單送出前都會再看一次)")
+            except Exception as e:
+                log(f"💰 🚨 查不到交割戶餘額({type(e).__name__}: {e})→ 今天真實帳戶 ⛔ 買任何股票(賣照常)。"
+                    "永豐的餘額查詢只支援永豐銀行 / 分戶帳 / LINE Bank 的交割戶;你的交割銀行如果是別家,"
+                    "請告訴 Claude,或設 CASH_CHECK=0 關掉這道檢查(⚠️ 那就要你自己確保錢夠)")
 
     st = load_state()
     if st is None:      # 🩺 狀態檔讀不出來 → ⛔ 今天不下單(原因與修法 load_state 已經印了)
@@ -2539,6 +2903,8 @@ def main():
     _legacy_check(st)   # 🔐 真實帳戶第一次跑新版:沒標模式的舊部位一律當成模擬留下的(⛔ 不自動賣)
     _sent_ids_restore(st, today)   # 🧾 V82.0.4 重開機:今天稍早送過的委託編號補回來(收工時才認得出哪幾筆是程式送的)
     _recon_prev_days(st, today)    # 🧾 V82.0.4 以前那幾天沒對到帳的單(電腦提早關機)→ 先列出來(⛔ 只報告)
+    _mo, _mw = _market_open(api, today, fetch=True)   # 🗓️ V83.0.3 D1 讀一次官方休市表
+    _prev_days(today)                                 # 📅 D2 / D6 前兩個交易日(讀不到 🔥 那步會再讀)
     crash = None
     # 🧾 V82.0.4 外層 try:沒預料到的錯 → 🚨 + 錯誤訊息進 log、⛔ 不再送新單,但照樣收工記成交 + 對帳 + 登出、回傳 1
     #   (以前一出錯整支停下來 → 收工的成交紀錄沒寫、永豐沒登出,你也不知道它停在哪裡)
@@ -2548,14 +2914,18 @@ def main():
         if _m0 >= 13 * 60 + 30 and st.get('park_day') != today and _today_buy(st) > 0 and _park_has_own(st):
             _park_manual_alert(st)   # 🅿️ 程式太晚啟動(或中途掛掉):今天買的還沒賣 0050 湊交割款 → 🚨 講清楚
 
-        # 👑 開盤時段(LEADER_WINDOW=open / split):09:01~09:10 做一次,之後照常等尾盤
-        if LEADER and LEADER_WINDOW in ('open', 'split'):
-            leader_open_window(api, sj, st)
-        # ⏱️ split:開盤跌 ≥3% 延後要賣的 → 09:30~10:00 賣(過了 10:00 還沒賣成 → 尾盤那段補賣)
-        if LEADER and LEADER_WINDOW == 'split':
-            leader_defer_sell_window(api, sj, st)
+        _closed = bool(_MKT_CLOSED.get(today))   # 🗓️ V83.0.3 D1 官方休市日 → 整天不交易(收工記成交 / 對帳 / 登出照舊)
+        if _closed:
+            log(f"🗓️ {_mw} → 今天不交易")
+        else:
+            # 👑 開盤時段(LEADER_WINDOW=open / split):09:01~09:10 做一次,之後照常等尾盤
+            if LEADER and LEADER_WINDOW in ('open', 'split'):
+                leader_open_window(api, sj, st)
+            # ⏱️ split:開盤跌 ≥3% 延後要賣的 → 09:30~10:00 賣(過了 10:00 還沒賣成 → 尾盤那段補賣)
+            if LEADER and LEADER_WINDOW == 'split':
+                leader_defer_sell_window(api, sj, st)
 
-        while True:
+        while not _closed:
             now, mins, day = tpe_now()
             if now.weekday() >= 5:
                 log("週末不開盤,結束"); break
@@ -2572,6 +2942,24 @@ def main():
                 time.sleep(min(POLL_SEC * 5, max(30, (EOD_FROM - mins) * 60)))
                 continue
 
+            # 🔐 V83.0.3 這一輪先看:停機(D7)/ 開盤(D1)—— 不行就整輪跳過(⛔ 讓各步驟跑到一半才被擋)
+            _hw = _halt_why()
+            if _hw:
+                _log_once(('halt-loop', day, _hw), f"🛑 {_hw} → 這一輪不交易(每一輪再看一次)")
+                if _park_has_own(st) and st.get('park_day') != day and _today_buy(st) > 0:
+                    _log_once(('halt-park', day), f"🛑 🅿️ 🚨 停機中:今天自動下單買了約 {_today_buy(st):,.0f} 元的股票,還沒賣 0050 湊交割款 → 程式不會替你賣;"
+                              "請確認交割戶 T+2 早上 9 點前有這筆錢,不夠的話自己賣它買的 0050"
+                              f"(最多 {int((st.get('park') or {}).get('sh') or 0)} 股;盤後定價 14:00~14:30 也可以)")
+                _HALT_SEEN = _hw
+                time.sleep(POLL_SEC); continue
+            if _HALT_SEEN:
+                log(f"✅ 停機解除了(原本:{_HALT_SEEN})→ 從這一輪起恢復送單"); _HALT_SEEN = ''
+            _mo, _mw = _market_open(api, day)
+            if not _mo:
+                if _MKT_CLOSED.get(day):
+                    log(f"🗓️ {_mw} → 今天不交易,結束"); break
+                _log_once(('mkt-wait', day), f"🗓️ 🚨 {_mw} → 這一輪先不交易(每一輪再看一次;真的休市 / 颱風假就整天不送)")
+                time.sleep(POLL_SEC); continue
             try:
                 meta, picks = fetch_picks()
             except Exception as e:
@@ -2634,6 +3022,23 @@ def main():
     return 1 if crash is not None else 0
 
 
+def halt_cmd(cmd):
+    """🛑 V83.0.3 D7 `python auto_trade.py stop` 建停機檔、`resume` 刪掉(⛔ 登入、⛔ 送單、⛔ 碰狀態檔;這一行也寫進記錄檔)"""
+    if cmd == 'stop':
+        with open(HALT_FILE, 'w', encoding='utf-8') as f:
+            f.write(f"建立時間 {datetime.now(TW).strftime('%Y-%m-%d %H:%M:%S')}(台北)\n")
+        log(f"🛑 已建立停機檔 {HALT_FILE} → 正在跑的自動下單下一輪(最多約 1 分鐘)起不再送任何單;恢復:python auto_trade.py resume")
+        return 0
+    if os.path.exists(HALT_FILE):
+        os.remove(HALT_FILE)
+        log(f"✅ 已刪掉停機檔 {HALT_FILE} → 正在跑的自動下單下一輪起恢復送單")
+    else:
+        log(f"✅ 本來就沒有停機檔({HALT_FILE})")
+    return 0
+
+
 # ⚠️ 進入點一律放檔案最後面(陷阱 #9:放中段會讓後面定義的名字還不存在)
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] in ('stop', 'resume'):
+        sys.exit(halt_cmd(sys.argv[1]))
     sys.exit(main())

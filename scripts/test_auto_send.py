@@ -41,6 +41,7 @@ class FakeApi:
             def __getitem__(s, k): return k
         self.Contracts = types.SimpleNamespace(Stocks=Stocks())
     def snapshots(self, cs): return [Snap(self.px.get(cs[0], 100.0))]
+    def account_balance(self): return types.SimpleNamespace(acc_balance=10**10, errmsg='')   # 💰 V83.0.3 D2 真實帳戶買之前看餘額(假:錢夠)
     def Order(self, **kw): return kw
     def list_positions(self, acc, unit=None):
         if self.inv is None: raise RuntimeError('查不到庫存(假)')
@@ -77,6 +78,7 @@ def setv(**kw):
 def shares(api, act):
     return sum(o['quantity'] * (1000 if o['order_lot'] == 'C' else 1) for c, o in api.orders if o['action'] == act)
 D = '2026-10-22'
+A._TD[D] = ['2026-10-21', '2026-10-20']   # 📅 V83.0.3 D6 今天之前最近的交易日(⛔ 連網去讀加權指數)
 
 # ① _send
 setv()
@@ -96,7 +98,7 @@ ok('①c 全部成功 → 回兩筆委託', len(A._send(FakeApi(), sj, '2330', 1
 
 # ② 🔥 hot_step:零股出錯
 PICKS = [{'s': '2330', 'trig': 100.0, 'stop': 95.0}]
-BULL = {'mkt': {'bear60': False}}
+BULL = {'mkt': {'bear60': False}, 'data_date': '2026-10-21'}
 setv()
 api = FakeApi({'2330': 101.0}, fail_lot='O'); st = {'done': [], 'pos': {}}
 LOGS.clear(); A.hot_step(api, sj, st, BULL, PICKS, D)

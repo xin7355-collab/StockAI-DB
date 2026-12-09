@@ -28,6 +28,7 @@ class FakeApi:
             def __getitem__(s, k): return k
         self.Contracts = types.SimpleNamespace(Stocks=Stocks())
     def snapshots(self, cs): return [Snap(self.px.get(cs[0], 100.0))]
+    def account_balance(self): return types.SimpleNamespace(acc_balance=10**10, errmsg='')   # 💰 V83.0.3 D2 真實帳戶買之前看餘額(假:錢夠)
     def Order(self, **kw): return kw
     def place_order(self, contract, order): self.orders.append((contract, order)); return f'#{len(self.orders)}'
 C = types.SimpleNamespace(Action=types.SimpleNamespace(Buy='B', Sell='S'), StockPriceType=types.SimpleNamespace(LMT='LMT'),
@@ -40,7 +41,8 @@ def setv(**kw):
         setattr(A, k, v)
 bought = lambda api: sorted({c for c, o in api.orders if o['action'] == 'B'})
 PICKS = [{'s': '2330', 'trig': 100.0, 'stop': 95.0}, {'s': '2454', 'trig': 100.0, 'stop': 95.0}, {'s': '3008', 'trig': 100.0, 'stop': 95.0}]
-BULL = {'mkt': {'bear60': False}}; BEAR = {'mkt': {'bear60': True, 'd': '2026-10-21', 'c': 1, 'ma20': 2, 'ma60': 3}}
+BULL = {'mkt': {'bear60': False}, 'data_date': '2026-10-21'}; BEAR = {'mkt': {'bear60': True, 'd': '2026-10-21', 'c': 1, 'ma20': 2, 'ma60': 3}, 'data_date': '2026-10-21'}
+A._TD['2026-10-22'] = ['2026-10-21', '2026-10-20']   # 📅 V83.0.3 D6 今天之前最近的交易日(⛔ 連網去讀加權指數)
 
 ok('⓪ 預設:🔥 空頭守門關(BEAR_GATE=0)', A.BEAR_GATE is False)
 # ① 持有中不再買

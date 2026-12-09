@@ -339,6 +339,7 @@ python3 scripts/test_yf_official.py
 python3 scripts/pick_ledger.py --selftest
 python3 scripts/test_no_trade_ci.py
 python3 scripts/test_auto_audit.py
+python3 scripts/test_auto_guard.py
 python3 scripts/check_div16.py --selftest
 node scripts/block_trade_probe.mjs --selftest
 node scripts/test_mktattr.mjs
