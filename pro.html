@@ -4736,7 +4736,11 @@ const PRO = {
    *  ⛔ 只拿來畫,不顯示它是怎麼挑的。 */
   _fpvSwimFrom(D, rows) {
     const S = this._fpv; if (!S) return;
-    rows = (rows || (S.Q ? S.Q.fish.slice(S.Q.i) : [])).slice(0, this._FPV_MAX);
+    // 🐟 V83.0.5 海裡有幾條就畫幾條:海(`_fpvTen`)= 前 10 名 + 排第 10 名以後的 ⭐(今天要買的,V78.0.5「超過 10 條也要放進海裡」)
+    //   → 最多 10 + ⭐ 條。以前這裡又切成 10 條,而佇列是洗過牌的 → 海裡 11 條時隨機一條(可能就是 ⭐)不在水裡游。
+    //   上限跟海同一條規則(⛔ 再寫死 10 條)。測試 test_fishapp ⓛ4 / 🌊e。
+    const all = rows || (S.Q ? S.Q.fish.slice(S.Q.i) : []);
+    rows = all.slice(0, this._FPV_MAX + all.filter(r => r && r.star).length);
     const old = {}; for (const s0 of (S.swim || [])) old[s0.F.sym] = s0;
     S.swim = rows.map((r, i) => { const F = r.pal && r.len ? r : this._fpvFishOf(r);
       return old[F.sym] || { F, d: 0.25 + 0.7 * ((i * 0.37) % 1), x: Math.random(), v: (0.018 + Math.random() * 0.03) * (Math.random() < 0.5 ? -1 : 1) }; });

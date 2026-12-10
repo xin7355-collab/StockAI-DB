@@ -104,6 +104,25 @@ const C = await pg.evaluate(async () => {
   // 🚫 不補魚:排行只剩 3 條 → 只有 3 條(⛔ 不拿魚池後段補)
   // 🧪 2026-12-08 合成情境自洽:「今天要買的」放在這 3 條裡(以前沿用真資料的買單 → 12/08 👑 要買的不在前 3 → 照規則空手 0 條 = 假紅)
   const saveL = D.LD; const r3 = saveL.ranked.slice(0, 3), r3n = r3.length; D.LD = { ...saveL, ranked: r3, buy: r3.slice(0, 2).map((y, i) => ({ sym: y.sym, rank: i + 1 })) }; const three = PRO._fpvTen(D, PRO._castPick(D)).length; D.LD = saveL;
+  // 🐟 V83.0.5 ⓛ4 決定性對照(⛔ 靠當天資料):今天要買的排第 11 名 → 海 11 條、⭐ 在最後,而且佇列把 ⭐ 洗到最後一條也要在水裡游;
+  //   要買的在前 10 名 → 剛好 10 條。(12/10 真資料就是第一種:2412 排第 10 名以後 → 舊程式水裡只游 10 條)
+  //   ⚠️ 排行名單本來就只有前 10 名(`_LEAD` N × hyst),「排第 11 名以後的要買」是名單外補進來的(= 真資料的形狀)→ 照這個合成
+  const fix11 = (() => {
+    const rk = (saveL.ranked || []).slice(0, 10); if (rk.length < 10) return null;
+    const inRk = new Set(rk.map(x => String(x.sym)));
+    const far = ((D.rows || []).find(r => r && r.sym && !inRk.has(String(r.sym))) || {}).sym; if (!far) return null;
+    const S0 = PRO._fpv, keepSwim = S0.swim, out = {};
+    for (const [tag, sym, rank] of [['far', String(far), 11], ['near', String(rk[0].sym), 1]]) {
+      D.LD = { ...saveL, ranked: rk, buy: [{ sym, rank }] };
+      const R = PRO._castPick(D), tenR = PRO._fpvTen(D, R);
+      const q = PRO._fpvQueue(tenR.filter(x => !x.star).concat(tenR.filter(x => x.star))).fish;   // ⭐ 排到佇列最後(舊程式切 10 條就切掉牠)
+      PRO._fpvSwimFrom(D, q);
+      out[tag] = { picked: R.picked.map(x => x.sym), n: tenR.length, last: tenR.length ? tenR[tenR.length - 1].sym : '', lastStar: !!(tenR.length && tenR[tenR.length - 1].star),
+                   want: sym, swim: S0.swim.length, swimStar: S0.swim.some(x => x.F.sym === sym) };
+    }
+    D.LD = saveL; S0.swim = keepSwim;
+    return out;
+  })();
   // 🎣 手動釣第 1 條:等咬鉤 → 按住收線(魚衝或張力高就放手)→ 破水 → 出卡
   const S = PRO._fpv, seen = [];
   for (let k = 0; k < 400 && S.G; k++) {
@@ -118,16 +137,24 @@ const C = await pg.evaluate(async () => {
   const sea2 = JSON.parse(localStorage.getItem('fpvSea_v1') || '{}');
   const again = await PRO.fpvCast();
   return { expect, isLead, lead: R0.lead === true, lead10, stub, tenInj, seaDate: document.getElementById('fpvSeaDate').innerText, real, calls, ms: performance.now() - t0, seq: S.Q ? S.Q.seq : [], seen, cards1, i1, sub1, sea1, sea2, netR,
-           cards: document.querySelectorAll('#fpvCards .fpvcard').length, rows: S.lastRows.slice(), ten, three, r3n, ranks, again, gAfter: !!S.G,
+           cards: document.querySelectorAll('#fpvCards .fpvcard').length, rows: S.lastRows.slice(), ten, three, r3n, ranks, again, gAfter: !!S.G, fix11,
            hint: document.getElementById('fpvHint').innerText, netHidden: document.getElementById('fpvNet').classList.contains('hidden') };
 });
 ok(C.lead && !C.isLead, 'ⓒ ⭐ App 模式沒有任何設定也一律 👑(主畫面 App 讀不到作戰室的設定)', JSON.stringify([C.lead, C.isLead]));
 ok(C.calls === 1 && JSON.stringify(C.stub) === JSON.stringify(C.expect) && JSON.stringify(C.real) === JSON.stringify(C.expect),
   'ⓒ2 ⭐ 名單 == _castPick;動畫 stub 掉前後名單一樣', JSON.stringify([C.stub, C.real, C.expect, C.calls]));
 const exSet = new Set(C.expect);
-ok(C.lead10.length > 0 && JSON.stringify(C.rows) === JSON.stringify(C.lead10) && JSON.stringify(C.ten) === JSON.stringify(C.lead10) && C.r3n >= 1 && C.three === C.r3n,   // 🧪 V82.0.8 大跌時排行可能不到 3 條 → 釘用意(切到幾條就幾條,⛔ 補魚)
-  'ⓛ 🐟 V78.6.2 海裡的魚 == 今天排行前 10 條(照名次)、⛔ 不補魚(排行只剩 3 條 → 3 條)', JSON.stringify([C.lead10, C.rows, C.three]));
-ok(JSON.stringify(C.tenInj) === JSON.stringify(C.lead10), 'ⓛ1 決定性對照:就算傳入「那一批」,名單也⛔ 不扣(每天換回今天前 10)', JSON.stringify([C.tenInj, C.lead10]));
+// 🐟 海 = 今天前 10 名 + 排第 10 名以後的 ⭐(今天要買的,照要買的順序;V78.0.5 設計)。
+//   🧪 V83.0.5 以前這兩條寫死「剛好前 10 條」= 釘到當天的資料(12/10 要買的 2412 排第 10 名以後 → 假紅)→ 改釘設計
+const sea10 = C.lead10.concat(C.expect.filter(s => !C.lead10.includes(s)));
+ok(C.lead10.length > 0 && JSON.stringify(C.rows) === JSON.stringify(sea10) && JSON.stringify(C.ten) === JSON.stringify(sea10) && C.r3n >= 1 && C.three === C.r3n,   // 🧪 V82.0.8 大跌時排行可能不到 3 條 → 釘用意(切到幾條就幾條,⛔ 補魚)
+  'ⓛ 🐟 V78.6.2 海裡的魚 == 今天排行前 10 條(照名次)+ 排第 10 名以後的 ⭐、⛔ 不補魚(排行只剩 3 條 → 3 條)', JSON.stringify([sea10, C.rows, C.three]));
+ok(JSON.stringify(C.tenInj) === JSON.stringify(sea10), 'ⓛ1 決定性對照:就算傳入「那一批」,名單也⛔ 不扣(每天換回今天前 10 + 排第 10 名以後的 ⭐)', JSON.stringify([C.tenInj, sea10]));
+const F11 = C.fix11;
+ok(!!F11 && F11.far.picked.join() === F11.far.want && F11.far.n === 11 && F11.far.last === F11.far.want && F11.far.lastStar && F11.far.swim === 11 && F11.far.swimStar,
+  'ⓛ4 要買的排第 11 名:海 11 條、⭐ 在最後,佇列把牠洗到最後一條也在水裡游(⛔ 只畫 10 條)', JSON.stringify(F11 && F11.far));
+ok(!!F11 && F11.near.picked.join() === F11.near.want && F11.near.n === 10 && F11.near.swim === 10 && F11.near.swimStar,
+  'ⓛ4 對照組:要買的在前 10 名 → 剛好 10 條、水裡游 10 條(⛔ 多畫)', JSON.stringify(F11 && F11.near));
 ok(C.ranks.length === C.rows.length && C.ranks.every(([s, r], i) => r.endsWith('#' + (i + 1)) && (/⭐/.test(r) === exSet.has(s))),
   'ⓛ2 每張卡有名次 #1~#N(預設照名次排)、只有今天會買的那幾條掛 ⭐', JSON.stringify(C.ranks));
 ok(/\d\d\/\d\d 收盤的名單/.test(C.seaDate) && /每個交易日收盤後換/.test(C.seaDate) && !/新魚|那一批/.test(C.seaDate), 'ⓛ3 說明寫「MM/DD 收盤的名單・每個交易日收盤後換」⛔ 不再寫新魚/那一批', C.seaDate);
