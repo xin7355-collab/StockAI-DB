@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V83.0.4 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V83.0.5 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -416,6 +416,30 @@
         /* 📱 V45.5 — 個股頁隱藏全域頂部列(🔍🤖版本大盤📖⚙️🔔)+ 跑馬燈,個股報價頭改當頂部列(靠 sticky-sub 補瀏海安全區) */
         body.diag-fullscreen .header-fixed { display: none !important; }
         body.diag-fullscreen #tabContentDiag .sticky-sub { padding-top: env(safe-area-inset-top, 0px); }
+        /* 📱 V83.0.5 使用者:「散戶 App 很多頁下面沒有到滿版,產業作戰室比較正常」——
+           外框原本鎖成 JS 量到的視窗高(上面 body 的 --real-vh),底部分頁列貼「系統回報」的視窗底;
+           iOS 主畫面模式回報的高度會比實際畫面短(home bar 那條 / 收鍵盤後 / 兩指放大彈回後)→ 下面那截空著。
+           作戰室是整頁自己往下長、⛔ 不靠量,所以沒事。
+           ⭐ 主畫面模式(手機・平板直立)改兩件:① 外框至少「整頁高 100vh」(CSS 自己算,⛔ 只信 JS 量的)
+              ② 底部分頁列貼外框底邊(⛔ 貼系統回報的視窗底)。
+           ⚠️ 外框用 fixed ⛔ relative:外框比系統視窗高時,relative 會讓程式裡的 scrollIntoView 把整頁推上去
+              (頂端列跑到狀態列底下);fixed 整頁推不動(實測 34px → 0)。
+           ⛔ 一般瀏覽器不套(瀏覽器的 100vh 會被網址列蓋住 —— 當初改用 JS 量的原因);⛔ 桌機(≥1024)不套。
+           🛟 外框比整個螢幕還高 → app._shellSelfCheck() 加 .shell-legacy 退回舊做法。測試 scripts/test_shellfill.mjs。 */
+        @media (max-width: 1023px) {
+            html.ios-standalone:not(.shell-legacy) body {
+                position: fixed; top: 0; left: 0; right: 0;
+                height: max(100vh, calc(var(--real-vh, 1vh) * 100));
+            }
+            html.ios-standalone:not(.shell-legacy) .nav-fixed { position: absolute; }
+        }
+        @media (max-width: 1023px) and (display-mode: standalone) {
+            html:not(.shell-legacy) body {
+                position: fixed; top: 0; left: 0; right: 0;
+                height: max(100vh, calc(var(--real-vh, 1vh) * 100));
+            }
+            html:not(.shell-legacy) .nav-fixed { position: absolute; }
+        }
         /* #7 — 個股報價頭「即時/最新報價(Yahoo)」來源小標隱藏(使用者:太雜) */
         #dataSourceBadge { display: none !important; }
         .sticky-sub { position: sticky; top: 0; z-index: 40; background-color: #0d1117; }
@@ -1166,7 +1190,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.4</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.5</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -4886,6 +4910,7 @@ const app = {
             if (!(h > 0)) return;
             _vhLast = h;
             document.documentElement.style.setProperty('--real-vh', `${h * 0.01}px`);
+            try { requestAnimationFrame(() => this._shellSelfCheck()); } catch (_) {}   // 📱 V83.0.5 主畫面模式外框安全網
         };
         const setRealVh = (opts) => {
             const h = _measureVh();
@@ -4907,6 +4932,10 @@ const app = {
         try {                                                                    // ① 鍵盤/網址列(iOS 只走這條)
             window.visualViewport?.addEventListener('resize', () => setRealVh());
         } catch (_) {}
+        // 📱 V83.0.5 ④ 收鍵盤:iOS 主畫面模式收完鍵盤,系統回報的視窗高常常還是短的(要等輸入框失焦之後才對)→ 失焦後再量一次
+        document.addEventListener('focusout', (e) => { const t = e && e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '')) setRealVhSoon(); });
+        // 📱 V83.0.5 ⑤ 給「兩指放大彈回」用(檔尾那段):換回原本的 viewport 之後 iOS 不一定發 resize → 自己再量一次
+        this._vhResync = setRealVhSoon;
         // V24.6 — V24.5 init 強塞段已刪(改用 HTML 寫死救援頭,5 個 tab 開頭直接 hardcoded)
         this._initOnboard();
         try { this._initSubChartSel(); } catch (_) {}   // 🎛️ V61.9 還原雙副圖選擇
@@ -4934,6 +4963,7 @@ const app = {
         queueMicrotask(() => { const cb = document.getElementById('togglePatterns'); if (cb) cb.checked = this.showPatterns; });
         // Detect iOS PWA standalone mode (navigator.standalone is more reliable than CSS media query on some iOS versions)
         if (window.navigator.standalone === true) document.documentElement.classList.add('ios-standalone');
+        try { requestAnimationFrame(() => this._shellSelfCheck()); } catch (_) {}   // 📱 V83.0.5 加上 class 之後新外框才生效 → 再看一次
 
         let saved; try { saved = JSON.parse(localStorage.getItem('proTerminalSettings')); } catch (_) { saved = null; }   // 🐛 V41.28 修:設定壞掉不該讓 init 整個炸掉
         if (saved) {
@@ -8947,6 +8977,67 @@ ${this._pgBlock(list, '財經新聞')}
 
     /** 👆 V80.0.5 App 真正在捲的是 #appMainArea(body 固定高 overflow:hidden),⛔ 不是 window */
     _scrollEl() { return document.getElementById('appMainArea') || document.scrollingElement || document.documentElement; },
+    /** 📱 V83.0.5 畫面「可以放內容」的底邊 —— 全 App 只有這一支(⛔ 各處自己讀 innerHeight:主畫面模式它可能比畫面短)。
+     *  底部分頁列浮在內容上(手機 fixed / 主畫面模式 absolute)→ 它的上緣;分頁列是靜態的(桌機在頂端)或藏起來 → 外框(body)底邊。 */
+    _shellBottom() {
+        let y = 0;
+        try { y = Math.round(document.body.getBoundingClientRect().bottom) || 0; } catch (_) {}
+        if (!(y > 0)) y = window.innerHeight || document.documentElement.clientHeight || 800;
+        try {
+            const nav = document.querySelector('.nav-fixed');
+            if (nav) {
+                const s = getComputedStyle(nav);
+                if (s.display !== 'none' && s.position !== 'static') {
+                    const r = nav.getBoundingClientRect();
+                    if (r.height > 0) y = Math.min(y, Math.round(r.top));
+                }
+            }
+        } catch (_) {}
+        return y;
+    },
+    /** 🛟 V83.0.5 主畫面模式外框安全網:新外框是「至少整頁高(100vh)」—— 萬一整頁高比螢幕還大、底部分頁列被推出螢幕
+     *  → 加 .shell-legacy 退回舊做法(只信 JS 量的 + 分頁列 fixed)。加了就不拿掉(⛔ 來回切)。
+     *  螢幕高用 screen 的長寬判(iOS 轉橫不會對調 → 橫直自己分)。 */
+    _shellSelfCheck() {
+        try {
+            const root = document.documentElement;
+            if (root.classList.contains('shell-legacy')) return;
+            const sa = root.classList.contains('ios-standalone') || !!window.matchMedia?.('(display-mode: standalone)')?.matches;
+            if (!sa || (window.innerWidth || 0) >= 1024) return;
+            const nav = document.querySelector('.nav-fixed');
+            if (!nav) return;
+            const r = nav.getBoundingClientRect();
+            if (!(r.height > 0)) return;                                  // 個股頁藏起來的時候量不到 → 下次再看
+            const sw = +screen.width || 0, sh = +screen.height || 0;
+            if (!(sw > 0 && sh > 0)) return;
+            const land = (window.innerWidth || 0) > (window.innerHeight || 0);
+            const scrH = land ? Math.min(sw, sh) : Math.max(sw, sh);
+            if (r.bottom > scrH + 2) {
+                root.classList.add('shell-legacy');
+                this._shellLegacyWhy = `底部列底邊 ${Math.round(r.bottom)} > 螢幕 ${scrH}`;
+            }
+        } catch (_) {}
+    },
+    /** 📐 V83.0.5 畫面尺寸讀數(設定 → 點「📱 PWA」那個說明框最後一段)—— 下面沒鋪到底時,截這段就知道差在哪(⛔ 用猜的)。 */
+    _screenDiag() {
+        const R = v => Math.round(+v || 0), out = {};
+        const probe = css => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;' + css; document.body.appendChild(d); return d; };
+        try {
+            const root = document.documentElement;
+            out.mode = (root.classList.contains('ios-standalone') || !!window.matchMedia?.('(display-mode: standalone)')?.matches) ? 'standalone' : 'browser';
+            out.sw = R(screen.width); out.sh = R(screen.height);
+            out.iw = R(window.innerWidth); out.ih = R(window.innerHeight);
+            out.vv = R(window.visualViewport ? window.visualViewport.height : 0); out.ch = R(root.clientHeight);
+            const p1 = probe('height:100vh'); out.lvh = R(p1.getBoundingClientRect().height); p1.remove();
+            const p2 = probe('padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)');
+            const cs = getComputedStyle(p2); out.st = R(parseFloat(cs.paddingTop)); out.sb = R(parseFloat(cs.paddingBottom)); p2.remove();
+            out.shell = R(document.body.getBoundingClientRect().bottom);
+            const nav = document.querySelector('.nav-fixed'), nr = nav ? nav.getBoundingClientRect() : null;
+            out.nav = nr && nr.height > 0 ? R(nr.bottom) : 0;
+            out.legacy = root.classList.contains('shell-legacy');
+        } catch (_) {}
+        return out;
+    },
     _TAB_IDS: ['desk', 'diag', 'market', 'fav', 'inv', 'radar', 'hunt', 'potential'],
     /** 👆 V80.0.5 返回時捲回這一頁上次的位置。頁面還在畫(決策台 async)→ 畫完再捲一次;使用者自己已經捲動了就不搶。 */
     _tabScrollRestore(tabId, pending) {
@@ -9329,10 +9420,14 @@ ${this._pgBlock(list, '財經新聞')}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V83.0.4',
+    _APP_VERSION: 'V83.0.5',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V83.0.5', d: [
+            '📱 加到主畫面的 App:每一頁下面不會再空一截,改成跟產業作戰室一樣鋪到螢幕最底(個股頁最明顯);兩指放大放開後也不會再變短',
+            '📐 設定中心點版本號旁邊的「📱 PWA」,最下面多一段「畫面尺寸」—— 下面如果還是沒到底,把那段截圖給我',
+        ], dt: '2026-12-10' },
         { v: 'V83.0.4', d: [
             '📏 產業作戰室:成績單下面那張「推薦之後真的」對照卡改成時間走完才算、以每一天為單位算,不再被剛停損的幾筆拉得太壞;另外分開列大盤空頭那幾天買的',
             '⛔ 選股、買賣規則、自動下單一個都沒改',
@@ -9631,10 +9726,6 @@ ${this._pgBlock(list, '財經新聞')}
         { v: 'V82.0.4', d: [
             '🤖 自動下單(你電腦上跑的那支)多三道保護:送單時連線出錯,先問永豐有沒有收到才決定要不要重送(只重送一次);收工 13:36 跟永豐的成交回報和庫存對一次 —— 沒買滿就改成實際股數、跌停沒賣掉就收回來下一個交易日再賣;程式中途出錯也照樣收工對帳',
             '🔒 自動下單多一個「虧損安全鎖」(預設關):本月已實現虧損到你設的比例就不再買新的(賣出照常);要在電腦上 git pull 才會生效',
-        ], dt: '2026-11-07' },
-        { v: 'V82.0.3', d: [
-            '📲 關掉 App 時的手機推播修好了:庫存跌破成本 −5% / −10%、你自己設的到價,以前因為讀錯報價欄位一則都沒送出去;ETF 和「大跌撿便宜」買的那幾檔不會收到停損推播(它們各有自己的賣法)',
-            '📚 產業作戰室多一頁「🩺 App 體檢」:整理這個 App 怎麼選股、怎麼買賣、風控和提醒,可以複製或下載給別的 AI 幫忙檢查(散戶 App 的用法不變)'
         ], dt: '2026-11-07' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
@@ -50264,7 +50355,7 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
     //   看不到的列照樣有全市場快照的價(_patchFavPrices 免網路),只是不打即時報價 → 自選 50 檔也不會把金鑰額度吃光
     //   ⛔ 庫存頁不這樣做:最上面的總損益要每一檔的現價
     _favVisibleSyms(list, container) {
-        const H = window.innerHeight || document.documentElement.clientHeight || 800, out = [];
+        const H = this._shellBottom() || window.innerHeight || 800, out = [];   // 📱 V83.0.5 底邊只讀 _shellBottom(⛔ innerHeight)
         for (const sym of list) {
             const row = container.querySelector(`[data-fav-row="${CSS.escape(String(sym))}"]`);
             if (!row) continue;
@@ -51249,14 +51340,12 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
     _invFitHeight() {
         const sc = document.getElementById('invScroller');
         if (!sc || sc.offsetParent === null) return;
-        const nav = document.querySelector('.nav-fixed');
-        let reserve = 12;
-        try {
-            if (nav && getComputedStyle(nav).position === 'fixed') reserve += Math.round(nav.getBoundingClientRect().height);
-        } catch (_) {}
         const top = sc.getBoundingClientRect().top;
+        // 📱 V83.0.5 底邊改讀 `_shellBottom()`(浮著的底部分頁列 → 它的上緣;否則外框底):
+        //   以前是「innerHeight − 只在 fixed 時扣分頁列」→ 主畫面模式外框比 innerHeight 高、分頁列改 absolute 之後,
+        //   清單下面會空一截,而且分頁列沒被扣到。⛔ 別再自己讀 innerHeight。
         // 🚧 下限 180px:算出負數或極小值時(頁面還沒排好 / 被捲走)⛔ 不可把清單壓成 0 高
-        const avail = Math.max(180, Math.round(window.innerHeight - top - reserve));
+        const avail = Math.max(180, Math.round(this._shellBottom() - top - 12));
         sc.style.maxHeight = avail + 'px';
     },
     renderInventory() {
@@ -57644,7 +57733,19 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
 
 【想換版本?】
 ・裝 PWA:瀏覽器選單 → 加入主畫面
-・做 APK:看專案文件 docs/APK_BUILD.md(用 PWABuilder,免寫程式)`);
+・做 APK:看專案文件 docs/APK_BUILD.md(用 PWABuilder,免寫程式)` + this._screenDiagTxt());
+    },
+    /** 📐 V83.0.5 說明框最後那段「畫面尺寸」(數字全來自 `_screenDiag()`,⛔ 這裡自己量) */
+    _screenDiagTxt() {
+        const d = this._screenDiag() || {};
+        if (!d.mode) return '';
+        return `
+
+【📐 畫面尺寸】(下面沒有鋪到底時,截這段給我)
+・${d.mode === 'standalone' ? '主畫面 App' : '瀏覽器'} ・螢幕 ${d.sw}×${d.sh}
+・系統回報 ${d.ih}(可視 ${d.vv}・版面 ${d.ch})・整頁高 ${d.lvh}
+・App 外框到 ${d.shell} ・底部列到 ${d.nav || '(藏起來)'}
+・安全區 上 ${d.st} / 下 ${d.sb}${d.legacy ? ' ・已退回舊做法' : ''}`;
     },
 
     async registerServiceWorker() {
@@ -61379,14 +61480,17 @@ else app.init();
 </script>
 <script>
 // === 兩指放大後自動彈回原比例 (Snap-back Zoom) ===
+// 📱 V83.0.5 暫時那串 ⛔ 可以拿掉 `viewport-fit=cover`:拿掉的那 0.5 秒 iOS 會把安全區變 0、畫面縮小約一成,
+//   外框量到短的就照用(小於 12% 縮水守門);換回來時 iOS 不一定發 resize → 卡在短的,下面空一截(使用者:「下方都沒有到滿版」)。
+//   → 暫時那串保留 cover,換回之後再自己量一次(app._vhResync)。測試 test_shellfill ⑨。
 document.addEventListener('touchend', (e) => {
     if (e.touches.length === 0) {
         if (window.visualViewport && window.visualViewport.scale > 1.01) {
             const viewportMeta = document.querySelector('meta[name="viewport"]');
             if (viewportMeta) {
-                const originalContent = viewportMeta.getAttribute('content') || 'width=device-width, initial-scale=1.0, maximum-scale=5.0';
-                viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
-                setTimeout(() => { viewportMeta.setAttribute('content', originalContent); }, 500);
+                const originalContent = viewportMeta.getAttribute('content') || 'width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0';
+                viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no');
+                setTimeout(() => { viewportMeta.setAttribute('content', originalContent); try { app._vhResync?.(); } catch (_) {} }, 500);
             }
         }
     }

@@ -223,6 +223,7 @@ node scripts/test_dispohold.mjs
 node scripts/test_forceexit.mjs
 node scripts/test_noframe.mjs
 node scripts/test_theme.mjs
+node scripts/test_shellfill.mjs
 python3 scripts/test_promptguard.py
 node scripts/test_promptguard_ui.mjs
 node scripts/test_fishapp.mjs
