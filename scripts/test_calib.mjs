@@ -2,9 +2,13 @@
 /**
  * 📏 V82.2.5 回測說的 vs 推薦之後真的(pro.html `_calibAgg` / `_recoAllPicks` / `_recoCalibRender`)
  *
- *  ① 統計(純函式):只拿「那天推薦的每一筆都出場了」的日子下結論(⛔ 只算已出場的 —— 先停損的會先算進來);
+ *  ⓪ 📏 V83.0.4 看時間不看結果:推薦日之後過了「最長抱幾天 + 1」個交易日才算(邊界釘住);沒有日曆 → 一天都不算;
+ *     決定性對照:最近一天整天碰停損、還沒走完 → ⛔ 算(看結果的舊規則會把它算進來、平均被拉低);
+ *     區間以推薦日為單位:同一天報酬一模一樣 → 區間比當成獨立的寬、結論從「不是運氣」變成「分不出」;命中率同理;
+ *     推薦那天大盤嚴格空頭 vs 其他日子分開列
+ *  ① 統計(純函式;日曆一律給「每天都走完了」):時間走完了卻還有一筆在抱(K 線缺資料)→ 那天先不算;
  *     還在抱的另外算帳面(mtm,⛔ 下結論);沒有回測數字的另外計數;
- *     差距 = 實際 − 回測、95% 區間 = 平均 ± 1.96×標準差/√n;未滿 10 筆 → few;整段 < 0 → worse;整段 > 0 → better;含 0 → same;
+ *     差距 = 實際 − 回測、95% 區間 = 平均 ± t × 標準誤(以推薦日為單位);未滿 10 筆或只有 1 天 → few;整段 < 0 → worse;整段 > 0 → better;含 0 → same;
  *     打幾折 = 實際平均 ÷ 回測平均;每一招分開、筆數多的在前
  *     決定性對照:每一筆實際報酬都減 3 → 差距平均剛好少 3、區間整段平移
  *  ② 整份名單:那天每一檔都算(含 🧬 不夠的、空頭那天的)、同一檔只留排最前面那一招;
@@ -24,12 +28,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'pro.html'), 'utf8');
 
 const INJ = {
-    cohort: ["const done = new Set([...byDay.entries()].filter(([, a]) => a.every(t => !t.st.open)).map(([d]) => d));", "const done = new Set([...byDay.keys()]);"],
+    cohort: ["const done = new Set([...byDay.entries()].filter(([d, a]) => ripe(d) && a.every(t => !t.st.open)).map(([d]) => d));", "const done = new Set([...byDay.keys()]);"],
+    outcome: ["const done = new Set([...byDay.entries()].filter(([d, a]) => ripe(d) && a.every(t => !t.st.open)).map(([d]) => d));", "const done = new Set([...byDay.entries()].filter(([d, a]) => a.every(t => !t.st.open)).map(([d]) => d));"],
+    cluster: ["se = Math.max(sd / Math.sqrt(n), Math.sqrt(ss * G / (G - 1)) / n); tq = this._tq(G - 1);", "se = sd / Math.sqrt(n); tq = 1.96;"],
+    hitCluster: ["const v = Math.max(vi, vc), zq0 = this._tq(HG - 1);", "const v = vi, zq0 = 1.96;"],
     noMin: ["(n < MIN || se == null) ? 'few'", "(se == null) ? 'few'"],
     top2: ["if (src === 'pball') return this._recoAllPicks(day.pb, day.rule);", "if (src === 'pball') return this._recoPicks(day.pb, day.rule);"],
     noExp: ["kk: x.k || '', exp: Number.isFinite(+x.exp) && x.exp !== null && x.exp !== '' ? +x.exp : null, hq: +x.hq || 0,", "kk: x.k || '', exp: null, hq: +x.hq || 0,"],
     noW: ["w: Number.isFinite(+x.w) && x.w !== null && x.w !== '' ? +x.w : null };", "w: null };"],
-    netHit: ["hw = WA.filter(t => +t.st.ret > 0).length", "hw = WA.filter(t => +t.st.net > 0).length"],
+    netHit: ["ys = WA.map(t => +t.st.ret > 0)", "ys = WA.map(t => +t.st.net > 0)"],
     autoAll: ["    if (!A) all = `<div class=\"labbar\"", "    if (!A) { setTimeout(() => this._calibStart(), 0); } if (!A) all = `<div class=\"labbar\""],
 };
 
@@ -51,28 +58,58 @@ async function run(html) {
         const A = await page.evaluate(() => {
             const P = PRO;
             let seq = 0;
+            const ALL = { ripe: () => true };   // 📏 V83.0.4 這一段只驗統計:日曆給「每一天都走完了」(看時間那條在 ⓪ 驗)
             const mk = (ret, exp, k = '招甲', open = false, ld) => ({ kk: k, exp, ld: ld || ('D' + (++seq)), st: { ret, net: ret - 0.44, open, bench: -1 } });
-            const few = P._calibAgg([mk(1, 5), mk(2, 5), mk(3, 5)]);
+            const few = P._calibAgg([mk(1, 5), mk(2, 5), mk(3, 5)], ALL);
             // 12 筆:實際都比回測少 4 左右(有一點波動)→ worse
             const W = []; for (let i = 0; i < 12; i++) W.push(mk(1 + (i % 3) * 0.5, 5 + (i % 2) * 0.2, i < 8 ? '招甲' : '招乙'));
-            const worse = P._calibAgg([...W, mk(9, 5, '招甲', true), { kk: 'x', exp: null, ld: 'NOEXP', st: { ret: 1, net: 0.56, open: false } }]);
+            const worse = P._calibAgg([...W, mk(9, 5, '招甲', true), { kk: 'x', exp: null, ld: 'NOEXP', st: { ret: 1, net: 0.56, open: false } }], ALL);
             // 同一天一筆停損出場、一筆還在抱 → 那天⛔ 進結論;另一天全部出場 → 進
-            const cohort = P._calibAgg([mk(-5, 5, '招甲', false, 'X'), mk(8, 5, '招甲', true, 'X'), mk(2, 5, '招甲', false, 'Y')]);
-            const shifted = P._calibAgg(W.map(t => ({ ...t, st: { ...t.st, ret: t.st.ret - 3 } })));
+            const cohort = P._calibAgg([mk(-5, 5, '招甲', false, 'X'), mk(8, 5, '招甲', true, 'X'), mk(2, 5, '招甲', false, 'Y')], ALL);
+            const shifted = P._calibAgg(W.map(t => ({ ...t, st: { ...t.st, ret: t.st.ret - 3 } })), ALL);
             const S = []; for (let i = 0; i < 12; i++) S.push(mk(i % 2 ? 9 : 1, 5));                 // 平均 5 = 回測 → same
-            const same = P._calibAgg(S);
+            const same = P._calibAgg(S, ALL);
             const B = []; for (let i = 0; i < 12; i++) B.push(mk(8 + (i % 3) * 0.3, 5));              // 都比回測好 → better
-            const better = P._calibAgg(B);
+            const better = P._calibAgg(B, ALL);
             // 🎯 V82.3.3 命中率:12 筆回測勝率 60%、還沒扣成本賺錢的 6 筆(其中 2 筆 +0.3% 扣成本後是賠的)→ 實際 50% vs 60%、分不出差別;
             //   20 筆回測勝率 80%、只有 4 筆賺 → 比回測低而且不是運氣;沒有 w 的那筆不算進命中率
             const hw = (ret, w, ld) => ({ ...mk(ret, 5, '招甲', false, ld), w });
             const H1 = []; for (let i = 0; i < 12; i++) H1.push(hw(i < 2 ? 0.3 : i < 6 ? 4 : -3, 60));
-            const hit1 = P._calibAgg([...H1, mk(2, 5)]);
+            const hit1 = P._calibAgg([...H1, mk(2, 5)], ALL);
             const H2 = []; for (let i = 0; i < 20; i++) H2.push(hw(i < 4 ? 3 : -2, 80));
-            const hit2 = P._calibAgg(H2);
-            return { few, worse, shifted, same, better, cohort, hit1, hit2, hHtml: P._calibVerdictHtml(hit1.all) + P._calibVerdictHtml(hit2.all), noWHtml: P._calibVerdictHtml(worse.all),
+            const hit2 = P._calibAgg(H2, ALL);
+            // ── ⓪ 📏 V83.0.4 看時間不看結果 / 以推薦日為單位 / 空頭分組 ──
+            const CAL = Array.from({ length: 30 }, (_, i) => '2026-01-' + String(i + 1).padStart(2, '0'));
+            const cal = { days: CAL, hold: 3 };                           // 最長抱 3 天 → 推薦日之後要過 4 個交易日
+            const mkd = (ret, exp, ld, open = false, w) => ({ kk: '招甲', exp, ld, w, st: { ret, net: ret - 0.44, open, bench: -1 } });
+            const edge = [P._calibAgg([mkd(1, 5, CAL[25])], cal).doneDays, P._calibAgg([mkd(1, 5, CAL[26])], cal).doneDays];
+            const old = []; for (let i = 0; i < 12; i++) old.push(mkd(i % 2 ? 9 : 1, 5, CAL[i]));   // 12 天、時間都走完了、平均 = 回測
+            const fresh = [0, 1, 2].map(() => mkd(-20, 5, CAL[28]));                            // 最近一天整天碰停損、時間還沒走完
+            const ripeA = P._calibAgg([...old, ...fresh], cal), outA = P._calibAgg([...old, ...fresh], ALL), noCal = P._calibAgg(old);
+            const cl = []; [-2, -6, -1, -7].forEach((v, j) => { for (let i = 0; i < 5; i++) cl.push(mkd(v, 0, CAL[j])); });
+            const clA = P._calibAgg(cl, ALL), indA = P._calibAgg(cl.map((t, i) => ({ ...t, ld: 'U' + i })), ALL);
+            const hc = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) hc.push(mkd(j === 0 ? 3 : -3, 5, CAL[j], false, 60));
+            const hcA = P._calibAgg(hc, ALL), hiA = P._calibAgg(hc.map((t, i) => ({ ...t, ld: 'V' + i })), ALL);
+            const rg = P._calibAgg([mkd(-6, 5, CAL[0]), mkd(-4, 5, CAL[0]), mkd(3, 5, CAL[1]), mkd(9, 5, CAL[2])],
+                                   { ...ALL, bear: d => d === CAL[0] ? true : d === CAL[1] ? false : null });
+            return { edge, ripeA, outA, noCal, clA, indA, hcA, hiA, rg, rgHtml: P._calibRegHtml(rg.reg), noneHtml: P._calibVerdictHtml(noCal.all),
+                     clHtml: P._calibVerdictHtml(clA.all),
+                     few, worse, shifted, same, better, cohort, hit1, hit2, hHtml: P._calibVerdictHtml(hit1.all) + P._calibVerdictHtml(hit2.all), noWHtml: P._calibVerdictHtml(worse.all),
                      html: P._calibVerdictHtml(worse.all) + P._calibVerdictHtml(few.all) + P._calibKHtml(worse.byK) + P._calibVerdictHtml(cohort.mtm) };
         });
+        ok('⓪ 📏 看時間:最長抱 3 天 → 推薦日之後要過 4 個交易日才算(第 26 天算、第 27 天還不算)', A.edge[0] === 1 && A.edge[1] === 0, JSON.stringify(A.edge));
+        ok('⓪ 沒有日曆 → 一天都不算(⛔ 退回看結果的舊規則)、白話說「時間已經走完」', A.noCal.all === null && A.noCal.doneDays === 0 && /時間已經走完/.test(A.noneHtml), JSON.stringify([A.noCal.doneDays, A.noneHtml.slice(0, 80)]));
+        ok('⓪ 🔬 決定性對照:最近一天整天碰停損、時間還沒走完 → ⛔ 算(12 筆、平均 = 回測);看結果的舊規則會算進來(15 筆、平均被拉低)',
+           A.ripeA.all.n === 12 && A.ripeA.young === 1 && A.ripeA.doneDays === 12 && Math.abs(A.ripeA.all.diff) < 1e-9 && A.outA.all.n === 15 && A.outA.all.live < A.ripeA.all.live,
+           JSON.stringify([A.ripeA.all.n, A.ripeA.young, A.outA.all.n, A.ripeA.all.live, A.outA.all.live]));
+        ok('⓪ 🔬 以推薦日為單位:4 天 × 每天 5 筆報酬一模一樣 → 區間比當成 20 筆獨立的寬、結論「分不出」;當成獨立的會說「不是運氣」',
+           A.clA.all.verdict === 'same' && A.indA.all.verdict === 'worse' && (A.clA.all.hi - A.clA.all.lo) > (A.indA.all.hi - A.indA.all.lo) && Math.abs(A.clA.all.diff - A.indA.all.diff) < 1e-9
+           && A.clA.all.days === 4 && /以 4 個推薦日為單位/.test(A.clHtml), JSON.stringify([A.clA.all, A.indA.all.verdict]));
+        ok('⓪ 🔬 命中率也以推薦日為單位:第 1 天 5 筆全中、後 3 天全沒中(25% vs 回測 60%)→ 分不出;當成 20 筆獨立的會說「比回測低」',
+           A.hcA.all.hit.verdict === 'same' && A.hiA.all.hit.verdict === 'worse' && A.hcA.all.hit.days === 4, JSON.stringify([A.hcA.all.hit, A.hiA.all.hit.verdict]));
+        ok('⓪ 🐻 推薦那天大盤嚴格空頭 vs 其他日子分開(空頭 2 筆平均 −5%、其他 1 筆 +3%、判斷不出來的 1 筆另外數),白話有兩組',
+           A.rg.reg.all.bear.n === 2 && A.rg.reg.all.bear.live === -5 && A.rg.reg.all.other.n === 1 && A.rg.reg.all.other.live === 3 && A.rg.reg.all.unknown === 1
+           && /推薦那天大盤嚴格空頭 <b>2<\/b> 筆/.test(A.rgHtml) && /其他日子 <b>1<\/b> 筆/.test(A.rgHtml), A.rgHtml.slice(0, 300));
         ok('① 未滿 10 筆 → few(⛔ 下結論)', A.few.all.verdict === 'few' && A.few.all.n === 3, JSON.stringify(A.few.all));
         const h1 = A.hit1.all.hit, h2 = A.hit2.all.hit;
         ok('①h 🎯 命中率只算有回測勝率的(12 筆,⛔ 算進沒有 w 的那筆)、用還沒扣成本的報酬(+0.3% 算命中)→ 50% vs 60% 分不出差別',

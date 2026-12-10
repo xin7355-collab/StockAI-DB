@@ -6551,38 +6551,63 @@ const PRO = {
   //  ⛔ 鐵則(測試 scripts/test_calib.mjs 釘住):
   //   ① 買法 / 結算 = 成績單那一份(`_recoLedgerLoad` + `_settleReplay`,⛔ 另寫一份持有迴圈)
   //   ② 兩邊都用「還沒扣成本」的 %(回測那個數字是毛的);扣成本後另外寫
-  //   ③ 只拿「那天推薦的每一筆都出場了」的日子下結論 —— ⛔ 只算已出場的:剛開始那幾週先出場的多半是碰停損的、賺的還抱著,
-  //      只算已出場的一定看起來特別差(V82.2.5 第一次跑真資料就是這樣:19 筆已出場全賠、另有 20 筆還在抱)。
-  //      還在抱的另外用今天收盤算「帳面」(會變,⛔ 下結論);沒有回測數字的 ⛔ 算;筆數 < 10 ⛔ 下結論
-  //   ④ 95% 區間 = 差距平均 ± 1.96 × 標準差 ÷ √筆數;整段區間都在 0 下面,才說「比回測差,而且不是運氣」
+  //   ③ 📏 V83.0.4 只拿「時間已經走完」的推薦日下結論:推薦日之後過了「最長抱幾天 + 1」個交易日(隔天買 + 最長抱 N 天)→ 每一筆一定都出場了。
+  //      ⛔ 只算已出場的:剛開始那幾週先出場的多半是碰停損的、賺的還抱著(V82.2.5 第一次跑真資料:19 筆已出場全賠、另有 20 筆還在抱)。
+  //      ⛔ 也不可用「那天每一筆都出場了」(V82.2.5~V83.0.3 的寫法)—— 那還是看結果:最近幾天能湊到全部出場的,幾乎都是整天碰停損的日子
+  //      (2026-12-08 實測:62 筆裡 29 筆是這種、0 筆賺錢 → 卡片寫「不是運氣」、命中率 0/19 都被拉得太壞)。
+  //      還在抱的另外用今天收盤算「帳面」(會變,⛔ 下結論);沒有回測數字的 ⛔ 算;筆數 < 10 或只有 1 天 ⛔ 下結論
+  //   ④ 📏 V83.0.4 95% 區間以推薦日為單位:同一天買的幾筆一起漲跌(大跌那天常常一起碰停損)→ 標準誤用推薦日分組的
+  //      (×天數/(天數−1)),跟「當成互不相干」的取大的;倍數用 t(自由度 = 天數 − 1)。整段都在 0 下面才說「比回測差,而且不是運氣」
+  //   ⑦ 📏 V83.0.4 分開列「推薦那天大盤嚴格空頭」與其他日子(回測的平均是好壞行情混在一起的;= index `_bear60Of`,沿用 `_leadBearAt`)
   //   ⑤ 整份名單要下載幾百檔 K 線 → 按了才算、一檔一檔排隊抓(⛔ 一次全部打出去)
   //   ⑥ 🎯 V82.3.3 起名單快照多存回測勝率 w(使用者 11/13 同意)→ 也比命中率:兩邊都是「還沒扣成本、每趟賺錢的比例」;
   //      期望命中數 = Σ 每筆的回測勝率、變異 = Σ p(1−p) → z;之前的快照沒有 w → 那些筆只比每趟平均(⛔ 拿別的數字補)
   _CALIB_MIN: 10,
   _CALIB_START: '2026-10-21',   // 名單從這天起才有觸發價(V79.5.3 那段:之前五週都沒有)→ 再早的買不了,⛔ 硬算
   _calibSig: null, _calibTop: null, _calibAll: null, _calibProg: null,
-  /** 純函式:trades = `_recoLedgerLoad` 的 trades(要有 st / exp / kk / ld)
-   *  → { all(只用全部出場的推薦日), mtm(含持有中、今天收盤的帳面), byK, days, doneDays, open, noExp } */
-  _calibAgg(trades) {
+  /** 純函式:trades = `_recoLedgerLoad` 的 trades(要有 st / exp / kk / ld)、cal = 日曆(📏 V83.0.4,`_calibCal` 產生)
+   *    cal.days = 加權交易日(升冪)・cal.hold = 最長抱幾天・cal.bear(d) = 推薦日那天大盤是不是嚴格空頭(true / false / null)
+   *    cal.ripe(d) = 直接給「這一天算不算數」(測試用);⛔ 沒有日曆 → 一天都不算(⛔ 退回看結果的舊規則)
+   *  → { all(只用時間已經走完的推薦日), mtm(含持有中、今天收盤的帳面), byK, days, doneDays, young, open, noExp, reg } */
+  _calibAgg(trades, cal) {
     const L = Array.isArray(trades) ? trades : [];
+    const Cl = cal || {}, cd = Array.isArray(Cl.days) ? Cl.days : [];
+    const hold = Math.max(1, Math.round(+Cl.hold) || this._STL_MAXD);
+    const ripe = typeof Cl.ripe === 'function' ? Cl.ripe : (d => {
+      if (!cd.length || !d) return false;
+      let lo = 0, hi = cd.length; while (lo < hi) { const m = (lo + hi) >> 1; if (cd[m] <= d) lo = m + 1; else hi = m; }
+      const i = lo - 1;                                     // 推薦日(或它之前最近的交易日)在日曆上的位置
+      return i >= 0 && (cd.length - 1) - i >= hold + 1;     // 隔天買 + 最長抱 hold 天 → 最晚第 i + 1 + hold 天出場
+    });
+    const gk = t => String(t.ld || t.d || '');
+    const avg = a => a.reduce((x, v) => x + v, 0) / a.length;
     const hasExp = t => t.exp != null && Number.isFinite(+t.exp);
     const W = L.filter(t => t && t.st && Number.isFinite(+t.st.ret));
     const byDay = new Map();
-    for (const t of W) { const d = String(t.ld || t.d || ''); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(t); }
-    const done = new Set([...byDay.entries()].filter(([, a]) => a.every(t => !t.st.open)).map(([d]) => d));
-    const T = W.filter(t => done.has(String(t.ld || t.d || '')) && hasExp(t));
+    for (const t of W) { const d = gk(t); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(t); }
+    // 📏 V83.0.4 看時間、不看結果(時間走完了卻還有一筆在抱 = 那一檔 K 線缺資料 → 那天也先不算)
+    const done = new Set([...byDay.entries()].filter(([d, a]) => ripe(d) && a.every(t => !t.st.open)).map(([d]) => d));
+    const young = [...byDay.keys()].filter(d => !ripe(d)).length;
+    const T = W.filter(t => done.has(gk(t)) && hasExp(t));
     const M = W.filter(hasExp);
     const open = W.filter(t => t.st.open).length;
     const noExp = W.filter(t => !hasExp(t)).length;
     const MIN = this._CALIB_MIN;
     const one = (arr, mtm) => {
       const n = arr.length; if (!n) return null;
-      const mean = a => a.reduce((x, v) => x + v, 0) / a.length;
+      const mean = avg;
       const live = arr.map(t => +t.st.ret), ex = arr.map(t => +t.exp), d = live.map((v, i) => v - ex[i]);
       const lm = mean(live), em = mean(ex), dm = mean(d);
       const sd = n > 1 ? Math.sqrt(d.reduce((x, v) => x + (v - dm) ** 2, 0) / (n - 1)) : null;
-      const se = sd != null ? sd / Math.sqrt(n) : null;
-      const lo = se != null ? dm - 1.96 * se : null, hi = se != null ? dm + 1.96 * se : null;
+      // 📏 V83.0.4 以推薦日為單位:標準誤 = 推薦日分組(×G/(G−1))跟「當成互不相干」取大的、倍數 = t(自由度 G − 1);只有 1 天 → ⛔ 算區間
+      const G = new Set(arr.map(gk)).size;
+      let se = null, tq = null;
+      if (sd != null && G > 1) {
+        const sum = new Map(); arr.forEach((t, i) => sum.set(gk(t), (sum.get(gk(t)) || 0) + (d[i] - dm)));
+        const ss = [...sum.values()].reduce((x, v) => x + v * v, 0);
+        se = Math.max(sd / Math.sqrt(n), Math.sqrt(ss * G / (G - 1)) / n); tq = this._tq(G - 1);
+      }
+      const lo = se != null ? dm - tq * se : null, hi = se != null ? dm + tq * se : null;
       const win = live.filter(v => v > 0).length;
       const verdict = mtm ? 'mtm' : (n < MIN || se == null) ? 'few' : hi < 0 ? 'worse' : lo > 0 ? 'better' : 'same';
       const bs = arr.map(t => t.st.bench).filter(v => v != null && Number.isFinite(+v)).map(Number);   // 同一段持有期間的加權(`_stlEnrich`)
@@ -6591,17 +6616,57 @@ const PRO = {
       let hit = null;
       if (WA.length) {
         const hn = WA.length, ys = WA.map(t => +t.st.ret > 0), hw = ys.filter(Boolean).length, ps = WA.map(t => Math.min(100, Math.max(0, +t.w)) / 100);
-        const Zc = this._calibZ(ys, ps), ep = Zc.exp, z = Zc.z;   // 🧊 V82.7.0 式子抽成 _calibZ(早上那份對答案共用,⛔ 兩份)
-        hit = { n: hn, win: hw, live: hw / hn * 100, exp: ep / hn * 100, z,
-                verdict: mtm ? 'mtm' : (hn < MIN || z == null) ? 'few' : z < -1.96 ? 'worse' : z > 1.96 ? 'better' : 'same' };
+        const Zc = this._calibZ(ys, ps), ep = Zc.exp;   // 🧊 V82.7.0 式子抽成 _calibZ(早上那份對答案共用,⛔ 兩份;⛔ 改它)
+        // 📏 V83.0.4 命中率也以推薦日為單位:分母取「當成互不相干」(Σp(1−p))與「同一天一起算」比較大的那個、門檻用 t(自由度 天數 − 1)
+        const HG = new Set(WA.map(gk)).size;
+        let z = null, zq = null;
+        if (Zc.z != null && HG > 1) {
+          const r = ys.map((y, i) => (y ? 1 : 0) - ps[i]), rm = avg(r);
+          const sum = new Map(); WA.forEach((t, i) => sum.set(gk(t), (sum.get(gk(t)) || 0) + (r[i] - rm)));
+          const vi = ps.reduce((x, q) => x + q * (1 - q), 0), vc = [...sum.values()].reduce((x, v) => x + v * v, 0) * HG / (HG - 1);
+          const v = Math.max(vi, vc), zq0 = this._tq(HG - 1);
+          z = v > 0 ? (hw - ep) / Math.sqrt(v) : null; zq = zq0;
+        }
+        hit = { n: hn, win: hw, live: hw / hn * 100, exp: ep / hn * 100, z, days: HG,
+                verdict: mtm ? 'mtm' : (hn < MIN || z == null) ? 'few' : z < -zq ? 'worse' : z > zq ? 'better' : 'same' };
       }
-      return { n, live: lm, exp: em, diff: dm, lo, hi, win, wr: win / n * 100, ratio: em > 0 ? lm / em : null,
+      return { n, days: G, live: lm, exp: em, diff: dm, lo, hi, win, wr: win / n * 100, ratio: em > 0 ? lm / em : null,
                net: mean(arr.map(t => +t.st.net)), bench: bs.length ? mean(bs) : null, verdict, hit };
+    };
+    // 📏 V83.0.4 推薦那天大盤嚴格空頭 vs 其他日子(判斷不出來的另外數)
+    const split = arr => {
+      if (typeof Cl.bear !== 'function' || !arr.length) return null;
+      const B = [], O = []; let u = 0;
+      for (const t of arr) { const b = Cl.bear(gk(t)); if (b === true) B.push(t); else if (b === false) O.push(t); else u++; }
+      const s1 = a => a.length ? { n: a.length, live: avg(a.map(t => +t.st.ret)), exp: avg(a.map(t => +t.exp)) } : null;
+      return { bear: s1(B), other: s1(O), unknown: u };
     };
     const grp = (arr, mtm) => { const by = new Map(); for (const t of arr) { const k = String(t.kk || '—'); if (!by.has(k)) by.set(k, []); by.get(k).push(t); }
       return [...by.entries()].map(([k, a]) => ({ k, ...one(a, mtm) })).sort((a, b) => b.n - a.n || a.k.localeCompare(b.k)); };
-    return { all: one(T), mtm: one(M, true), open, noExp, days: byDay.size, doneDays: done.size,
-             byK: grp(T), byKm: grp(M, true) };
+    return { all: one(T), mtm: one(M, true), open, noExp, days: byDay.size, doneDays: done.size, young, hold,
+             byK: grp(T), byKm: grp(M, true), reg: { all: split(T), mtm: split(M) } };
+  },
+  /** 📏 V83.0.4 t 分配雙尾 95% 的倍數(自由度 df;天數少的時候比 1.96 寬)*/
+  _tq(df) {
+    const T = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.16, 2.145, 2.131,
+               2.12, 2.11, 2.101, 2.093, 2.086, 2.08, 2.074, 2.069, 2.064, 2.06, 2.056, 2.052, 2.048, 2.045, 2.042];
+    if (!(df >= 1)) return null;
+    return df <= 30 ? T[Math.floor(df) - 1] : df <= 40 ? 2.021 : df <= 60 ? 2.0 : df <= 120 ? 1.98 : 1.96;
+  },
+  /** 📏 V83.0.4 對照卡的日曆:加權交易日 + 最長抱幾天(`_stlMaxd`,跟結算同一份)+ 推薦日那天大盤是不是嚴格空頭(`_leadBearAt`)*/
+  _calibCal(rule) {
+    const T = this._twii, memo = new Map();
+    return { days: T && Array.isArray(T.days) ? T.days : [], hold: this._stlMaxd(rule),
+             bear: d => { if (!memo.has(d)) memo.set(d, this._leadBearAt(d)); return memo.get(d); } };
+  },
+  /** 📏 V83.0.4 推薦那天大盤嚴格空頭 vs 其他日子(回測說的平均是好壞行情混在一起的 → 分開看是不是被空頭拖下去)*/
+  _calibRegHtml(R) {
+    if (!R) return '';
+    const p = v => this._calibPct(v);
+    const one = (x, nm) => x ? `${nm} <b>${x.n}</b> 筆・實際平均 <span class="mono ${this.cls(x.live)}">${p(x.live)}</span>(推薦當時回測說 <span class="mono">${p(x.exp)}</span>)` : `${nm} 0 筆`;
+    const row = (S, k) => (!S || !(S.bear || S.other)) ? '' :
+      `<div class="note" data-calibreg="${k}">🐻 ${k === 'mtm' ? '連還在抱的一起算(帳面,會變)' : '時間走完的那幾天'}:${one(S.bear, '推薦那天大盤嚴格空頭')} ・${one(S.other, '其他日子')}</div>`;
+    return row(R.all, 'all') + row(R.mtm, 'mtm');
   },
   _calibPct(v) { return v == null || !Number.isFinite(v) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%'; },
   /** 🧊 V82.7.0 一組「說會發生的機率 p」對「真的有沒有發生 y」→ { n, obs 實際次數, exp 預期次數, z = (Σy − Σp) / √Σp(1−p) }
@@ -6621,7 +6686,8 @@ const PRO = {
   /** 一段的白話結論(⛔ 用紅綠講好壞 —— 燈號鐵則:紅綠只講漲跌) */
   _calibVerdictHtml(A) {
     const p = v => this._calibPct(v), MIN = this._CALIB_MIN;
-    if (!A) return '<div class="note">還沒有「那天推薦的每一筆都出場了」的日子 —— 先出場的多半是碰停損的,只算它們會看起來特別差,所以等整天都出場才下結論。</div>';
+    const hd = this._stlMaxd(this._exitRule());
+    if (!A) return `<div class="note" data-calibverdict="none">還沒有「時間已經走完」的推薦日(推薦日之後要過 ${hd + 1} 個交易日 = 隔天買 + 最長抱 ${hd} 天)—— 先出場的多半是碰停損的,只看它們會特別差,所以不管賺賠、時間到了才下結論。</div>`;
     const bt = A.bench != null ? ` ・同一段期間大盤 <span class="mono ${this.cls(A.bench)}">${p(A.bench)}</span>` : '';   // 回測的平均是好壞行情混在一起的 → 這段大盤怎麼走一起寫
     const H = A.hit;
     const hitTxt = H ? `<br><span data-calibhit="${H.verdict}">🎯 命中率(有回測勝率的 ${H.n} 筆${H.verdict === 'mtm' ? ',帳面會變' : ''}):實際 <b class="mono">${H.live.toFixed(0)}%</b>(${H.win}/${H.n})・推薦當時回測說 <b class="mono">${H.exp.toFixed(0)}%</b>`
@@ -6630,8 +6696,8 @@ const PRO = {
     const nums = `實際每趟平均 <b class="mono ${this.cls(A.live)}">${p(A.live)}</b>(扣成本後 <span class="mono ${this.cls(A.net)}">${p(A.net)}</span>)・推薦當時回測說 <b class="mono">${p(A.exp)}</b>`
       + ` ・賺錢的 ${A.win}/${A.n} 筆${bt}${hitTxt}`;
     if (A.verdict === 'mtm') return `<div class="note" data-calibverdict="mtm">📌 <b>連還在抱的一起算(今天收盤的帳面,會變,⛔ 不能當結論)</b>:${A.n} 筆・平均 <b class="mono ${this.cls(A.live)}">${p(A.live)}</b>・推薦當時回測說 <b class="mono">${p(A.exp)}</b>・目前賺錢的 ${A.win}/${A.n} 筆${A.bench != null ? ` ・同一段期間大盤 <span class="mono ${this.cls(A.bench)}">${p(A.bench)}</span>` : ''}${H ? hitTxt : ''}</div>`;
-    if (A.verdict === 'few') return `<div class="note" data-calibverdict="few">⏳ 全部出場的推薦日裡只有 <b>${A.n}</b> 筆,還太少(至少 ${MIN} 筆才判斷)。<br>${nums}</div>`;
-    const ci = `差 <b class="mono">${p(A.diff)}</b>(95% 區間 <span class="mono">${p(A.lo)} ~ ${p(A.hi)}</span>)`;
+    if (A.verdict === 'few') return `<div class="note" data-calibverdict="few">⏳ 時間走完的推薦日裡只有 <b>${A.n}</b> 筆(${A.days} 天),還太少(至少 ${MIN} 筆、2 天才判斷)。<br>${nums}</div>`;
+    const ci = `差 <b class="mono">${p(A.diff)}</b>(95% 區間 <span class="mono">${p(A.lo)} ~ ${p(A.hi)}</span>,以 ${A.days} 個推薦日為單位)`;
     const cut = A.exp > 0 ? (A.live <= 0 ? ' → 回測說每趟賺,實際平均是賠的' : ` → 大約只剩回測說的 <b>${Math.round(A.ratio * 100)}%</b>`) : '';
     const head = A.verdict === 'worse' ? '⚠️ <b>比回測差,而且不是運氣</b>' : A.verdict === 'better' ? '👍 <b>比回測好</b>(區間整段在 0 上面)' : '🤷 <b>跟回測說的分不出差別</b>(區間含 0)';
     return `<div class="${A.verdict === 'worse' ? 'warnbox' : 'note'}" data-calibverdict="${A.verdict}">${head}:${A.n} 筆,${ci}${cut}。<br>${nums}</div>`;
@@ -6648,7 +6714,7 @@ const PRO = {
   },
   _calibCountsHtml(R, C) {
     if (!R || !C) return '';
-    return `<div style="font-size:10.5px;color:var(--dim2);margin:4px 0" data-calibcounts="1">📅 ${this._CALIB_START} 起名單・買到 ${C.mtm ? C.mtm.n + C.noExp : C.noExp} 筆(還在抱 ${C.open})・推薦日 ${C.days} 天裡全部出場的 ${C.doneDays} 天・沒有回測數字 ${C.noExp} 筆不算・收盤沒到觸發價 ${(R.miss || []).length} 次(沒買)</div>`;
+    return `<div style="font-size:10.5px;color:var(--dim2);margin:4px 0" data-calibcounts="1">📅 ${this._CALIB_START} 起名單・買到 ${C.mtm ? C.mtm.n + C.noExp : C.noExp} 筆(還在抱 ${C.open})・推薦日 ${C.days} 天裡時間走完的 ${C.doneDays} 天(還沒走完 ${C.young} 天)・沒有回測數字 ${C.noExp} 筆不算・收盤沒到觸發價 ${(R.miss || []).length} 次(沒買)</div>`;
   },
   _calibStart() {
     if (this.buzz) this.buzz(10);
@@ -6672,8 +6738,9 @@ const PRO = {
         決策台每一檔寫的「這一招每趟 +x%」,是拿<b>這一檔自己的歷史</b>、從 22 招裡<b>挑最好那一招</b>算的平均(還沒扣成本)。挑冠軍本來就會偏高 ——
         這裡拿<b>推薦之後真的發生的</b>(跟成績單同一套買法:隔天收盤到觸發價才買、出場用你這頁設定的「${this._esc(this._exitRuleName() || rule)}」)來對,看要打幾折。<br>
         ・兩邊都是<b>還沒扣成本</b>的 %(扣成本後另外寫)・未滿 ${this._CALIB_MIN} 筆不下結論。<br>
-        ・只拿「那天推薦的每一筆都出場了」的日子下結論 —— 剛開始那幾週先出場的多半是碰到停損的、賺的還抱著,只算已出場的會看起來特別差。還在抱的另外用今天收盤算帳面(會變)。<br>
-        ・「不是運氣」= 差距的 95% 區間整段在 0 下面。<br>
+        ・只拿<b>時間已經走完</b>的推薦日下結論:推薦日之後過了 ${this._stlMaxd(rule) + 1} 個交易日(隔天買 + 最長抱 ${this._stlMaxd(rule)} 天),那天每一筆一定都出場了。⛔ 不看「那天的都出場了沒」—— 最近幾天能湊到全部出場的,幾乎都是整天碰停損的日子,只算它們會看起來特別差。還沒走完的另外用今天收盤算帳面(會變)。<br>
+        ・「不是運氣」= 差距的 95% 區間整段在 0 下面。區間<b>以推薦日為單位</b>算:同一天買的幾筆會一起漲跌(大跌那天常常一起碰停損),當成互不相干會把區間算得太窄。<br>
+        ・🐻 另外分開列「推薦那天大盤嚴格空頭(收盤在季線下、月線也在季線下)」與其他日子:回測說的平均是好壞行情混在一起的。<br>
         ・🎯 <b>命中率</b>:推薦當時名單上寫的回測勝率(還沒扣成本、每趟賺錢的比例)對實際(同一把尺);名單從 V82.3.3 起才存這欄,之前的推薦只比每趟平均。</div></details>`;
     if (!this._calibTop) {
       this._calibTop = { busy: true };
@@ -6686,13 +6753,13 @@ const PRO = {
     let top;
     if (T.busy) top = `<div class="note">⏳ 正在對每天的推薦…</div>`;
     else if (T.err) top = `<div class="note">⚠️ 讀不到推薦快照(${this._esc(T.err)})—— 稍後再開一次;⛔ 這不是成績為零。</div>`;
-    else { const C = this._calibAgg(T.trades); top = this._calibCountsHtml(T, C) + this._calibVerdictHtml(C.all) + (C.mtm ? this._calibVerdictHtml(C.mtm) : '') + this._calibKHtml(C.byK.length ? C.byK : C.byKm, !C.byK.length); }
+    else { const C = this._calibAgg(T.trades, this._calibCal(rule)); top = this._calibCountsHtml(T, C) + this._calibVerdictHtml(C.all) + (C.mtm ? this._calibVerdictHtml(C.mtm) : '') + this._calibRegHtml(C.reg) + this._calibKHtml(C.byK.length ? C.byK : C.byKm, !C.byK.length); }
     let all;
     if (!A) all = `<div class="labbar" style="margin:4px 0"><span class="labbtn" data-calibgo="1" onclick="PRO._calibStart()">📏 算整份名單(每天名單上每一檔都算)</span></div>
         <div class="note">要下載幾百檔 K 線、一檔一檔排隊抓,手機大約一兩分鐘;筆數比上面多很多,打幾折會比較準。</div>`;
     else if (A.busy) all = `<div class="note" data-calibprog="1">⏳ 算到第 ${(this._calibProg || [0])[0]} / ${(this._calibProg || [0, 0])[1] || '…'} 天(一檔一檔抓 K 線,手機大約一兩分鐘)…</div>`;
     else if (A.err) all = `<div class="note">⚠️ 整份名單算不出來(${this._esc(A.err)})—— 稍後再按一次。</div>`;
-    else { const C = this._calibAgg(A.trades); all = this._calibCountsHtml(A, C) + this._calibVerdictHtml(C.all) + (C.mtm ? this._calibVerdictHtml(C.mtm) : '') + this._calibKHtml(C.byK.length ? C.byK : C.byKm, !C.byK.length); }
+    else { const C = this._calibAgg(A.trades, this._calibCal(rule)); all = this._calibCountsHtml(A, C) + this._calibVerdictHtml(C.all) + (C.mtm ? this._calibVerdictHtml(C.mtm) : '') + this._calibRegHtml(C.reg) + this._calibKHtml(C.byK.length ? C.byK : C.byKm, !C.byK.length); }
     el.innerHTML = `<div class="fishcard" style="margin-top:10px" data-calib="1">${head}
       <div style="font-size:11.5px;font-weight:700;margin-top:6px">🔥 實際推薦(每天前 ${this._RECO_PICKS} 名)</div>${top}
       <div style="font-size:11.5px;font-weight:700;margin-top:10px">📋 整份名單(校準:名單上每一檔)</div>${all}${why}</div>`;
@@ -10249,7 +10316,7 @@ const PRO = {
       { col: {"s": "破解迷思", "q": "連休前買、開市後賣,賺得到嗎?", "a": "賺不到。真的不一樣的只有「開市第一天比較顛」,往上往下都有,而且休市那幾天你想賣也賣不掉。", "num": "加權指數 2000 年起,連休 3~4 天 124 次:前一天收盤買、開市第一天收盤賣,平均一次 +0.07%(同星期幾的平常日子 +0.01%),扣掉一買一賣的成本是負的,最差一次 −9.7%;連休 5 天以上 30 次平均 +0.31%、最差 −5.75%,次數少,也可能只是碰巧。開市第一天一天漲跌超過 1.5% 的機率 35.5%(連休 5 天以上 46.7%),平常約 19%。", "mean": "⛔ 不用為了連休特別先買、等開市再賣;手上的照原本的出場規則走。", "do": ["連休前不用特別先買或先賣", "開市第一天比較晃,停損別設太近", "手上的照原本的出場規則走"], "warn": "比較顛 ≠ 會漲或會跌;休市那幾天賣不掉,碰到壞消息只能開市才處理。", "how": "把 2000 年起每一次連休前的最後一天收盤買、開市第一天收盤賣,跟同一個星期幾、不是連休的日子比;再把日期隨機打亂幾千次,看這種差距碰巧出現的機會有多大。", "range": "2000-01-04 ~ 2026-11-16・加權指數 6,637 個交易日", "trig": ["holiday_pre"], "u": "2026-11-17", "fig": {"pct": 0.07, "what": "連休 3~4 天:前一天收盤買、開市第一天收盤賣,平均一次(還沒扣成本)"}}, k: 'cal-daytype', x: 'EXP-20261117-01', u: '2026-11-17', r: 66, tries: 52, t: '📅 <b>日子 / 事件看漲跌(連休前後、結算、四巫、聯準會、CPI、非農)—— 加權 26 年方向 20 格 0 格過關;顛不顛 12 格只過 2 格(連休後第一個交易日 1.39 / 1.75 倍)</b>', w: '⛔ 看日子猜漲跌・只講「那種日子測過是怎樣」(App 財經行事曆「這種日子」那一句)', how: 'EXP-20261117-01 事先登記:加權價格指數 2000-01-04 ~ 2026-11-16(6,637 天),收盤對收盤;每一格 = 一種日子 × 一種量法,對照 = <b>同一個星期幾、不是那種日子</b>的交易日(星期一本來就比較顛,不這樣比會把連休後 / 非農後的星期一算成比較顛);p 值 = 照星期幾分層的隨機置換 4,000 次(雙尾),方向 20 格、顛不顛 12 格各自做多重比較校正(BH)。方向過關:次數 ≥ 30、校正後 ≤ 0.05、前後半同向、差距 ≥ 0.27%(0050 一買一賣成本;結算見轉折看比例差 ≥ 5 個百分點)。比較顛:次數 ≥ 30、校正後 ≤ 0.05、倍數 ≥ 1.10、前後半都 > 1。美國的日子(四巫 / 每月選擇權結算 / 聯準會 / CPI / 非農)官方歷史日期來自 research/us_cal.json,台北當天 = 還沒公布,公布後 = 之後第一個交易日(隔超過 4 天不算)。⚠️ <b>定義</b>:探針裡的「休市 N 天」= 跟上一個交易日差 N 個日曆天(= 連續 N−1 天沒開盤)→「4~5」是連休 3~4 天、「6 以上」是連休 5 天以上;App 一律寫實際沒開盤的天數。選舉(各 6~7 次)只描述、不進過關判定。', n: '方向 20 格 0 格過關(最接近:連休 5 天以上那 30 次的前一天 +0.44 個百分點、30 次 26 次收紅,但校正後 0.47、後半只剩 +0.04)・顛不顛 12 格過 2 格:連休 3~4 天後第一個交易日 <b>1.39 倍</b>(漲跌超過 1.5% 的日子 35.5% vs 19.0%,124 次,校正後 0.002)、連休 5 天以上後 <b>1.75 倍</b>(46.7% vs 19.9%,30 次,校正後 0.004)・聯準會公布後第一個交易日 1.17 倍、校正後 0.066(前後半都 1.19)= 差一點、還不算確定・結算日 1.01 倍 / 隔天 1.03 倍、結算見轉折 42.1% vs 48.3%(反而少)・四巫後 1.11、每月選擇權結算後 0.92、CPI 後 1.09、非農後 1.11、月營收公布期 0.98 倍(都不顯著)', d: '由來:使用者 11/17「我想做一個反彈或易跌機率日期告警系統(結算見轉折、固定利多時間、星期幾、選舉…)」→ 加權層級、長歷史一次量完。結論:<b>沒有任何一種日子的方向站得住</b>,只有連休後第一天比較顛(往上往下都有)。→ App 財經行事曆每一列下面一句「這種日子:…」(數字只讀 research/daytype_20261117/out.json,scripts/embed_day_facts.mjs 抄成 data/day_facts.json 與 index.html _DAY_FACTS)、決策台「下一個交易日」那一列與日子提醒;⛔ 做「看日子猜漲跌的機率告警」。<br>🗳️ 選舉只描述(次數太少):美國期中選舉之後 20 天 6/6 漲(碰巧的機會 0.037,但只有 6 次;2026 這次頭 5 天 −1.4%)・美國總統大選之後 20 天 4/7・台灣總統大選之後 20 天 6/7・台灣縣市長選舉前 20 天 6/6、之後 5 天 6/6(都在年底)。<br>⚠️ 限制:價格指數不含息;結算日一律用第三個星期三(2008-12 以前最後結算其實是隔天開盤的特別報價);聯準會只算排定的會議。<br>📅 結算見轉折:321 次台指期結算,前 5 天的方向在結算後 5 天反過來 42.1%,平常 48.3%(反而少;p 0.055、校正後 0.47、前後半 −10.0 / −2.5 個百分點);當天 / 隔天 / 之後 5 天的漲跌與波動都跟平常一樣(1.01 / 1.03 倍)。', s: 'daytype_probe.mjs・research/daytype_20261117・EXP-20261117-01' },
     ],
     method: [
-      { k: 'calib-live', u: '2026-11-13', s: 'pro.html _calibAgg / _recoCalibRender(scripts/test_calib.mjs)・index.html _pbGrade(test_verified ④d)・playbook_scan.mjs cost_note・V82.2.5', t: '📏 <b>決策台每一檔寫的「這一招每趟 +x%」是從 22 招裡挑冠軍、還沒扣成本的平均 → 推薦之後真的發生的一定要打折;而且「只算已經出場的」會看起來特別差(先出場的多半是碰停損的)</b>', n: '① 毛的不是淨的:playbook_edge 的 exp / lb 都是還沒扣成本的(rowOf 直接存平均),但檔案說明寫「已扣成本」、A 級那關也直接拿毛的 lb > 0 比 → V82.2.5 A 級改成扣掉 0.44% 再比、說明改正。② 第一次拿真資料對(10/21~11/11 名單,出場用吊燈 ATR):整份名單只算已出場的 19 筆全賠、平均 −9.4%(回測說 +8.3%)—— 但同一批還有 20 筆在抱;改成「那天推薦的每一筆都出場了才算」後只剩 1 天 1 筆 → 還不能下結論。③ 連還在抱的一起看帳面(會變):整份名單 38 筆平均 −2.6%(回測說 +8.1%、同一段大盤 −2.3%);實際推薦前 2 名 4 筆 +6.4%(回測說 +12.6%、大盤 +1.1%)。④ 判準:差距的 95% 區間整段在 0 下面才說「比回測差,而且不是運氣」;未滿 10 筆不下結論。⑤ 回測的勝率沒存在每天的名單快照 → 現在只能比每趟平均(要比勝率得讓採礦多存一欄,改採礦要先問使用者)。' },
+      { k: 'calib-live', u: '2026-12-10', s: 'pro.html _calibAgg / _calibCal / _calibRegHtml / _recoCalibRender(scripts/test_calib.mjs)・index.html _pbGrade(test_verified ④d)・playbook_scan.mjs cost_note・V82.2.5・V83.0.4', t: '📏 <b>決策台每一檔寫的「這一招每趟 +x%」是從 22 招裡挑冠軍、還沒扣成本的平均 → 推薦之後真的發生的一定要打折;而且對答案要「看時間、不看結果」、以推薦日為單位,不然會說得太滿</b>', n: '① 毛的不是淨的:playbook_edge 的 exp / lb 都是還沒扣成本的(rowOf 直接存平均),但檔案說明寫「已扣成本」、A 級那關也直接拿毛的 lb > 0 比 → V82.2.5 A 級改成扣掉 0.44% 再比、說明改正。② 📏 V83.0.4 看時間不看結果:推薦日之後過了 21 個交易日(隔天買 + 最長抱 20 天)才算。V82.2.5~V83.0.3 的「那天每一筆都出場了才算」還是看結果 —— 最近幾天能湊到全部出場的,幾乎都是整天碰停損的日子;2026-12-08 的資料:舊規則整份名單 62 筆(16 天)平均 −8.51% vs 回測說 +7.56%、命中率 0/19 都判「不是運氣」,而 11/19~11/27 底部附近買、帳面大多在賺的那幾天因為還在抱被排除。③ 新規則(只用時間走完的 7 個推薦日,10/22~11/09):33 筆平均 −7.95% vs 回測說 +8.64%、差 −16.59%(95% 區間 −19.60 ~ −13.59,以推薦日為單位)→ 仍是「比回測差」,但只有 7 天;同一段持有期間大盤 −5.73% → 大部分是大盤跌下來拖的,選股再差約 2 個百分點;命中率那 19 筆都還沒走完 → 先不判斷;含還在抱的 46 筆 37% vs 42%(z −0.44)分不出。實際推薦前 2 名時間走完的只有 6 筆(3 天)→ 還太少。④ 🐻 分空頭(推薦那天收盤):時間走完的 33 筆裡,嚴格空頭還沒亮的 21 筆(10/22~11/03,加權 46,041 → 43,308)平均 −8.99%、已經亮了的 12 筆(11/06、11/09)−6.13%;含還在抱:空頭日 68 筆 −1.79%、其他日子 21 筆 −8.99% → 這次虧最多的是嚴格空頭訊號亮之前的大跌途中(11/06 收盤才亮,那時加權已經從 10/06 的 49,823 跌了 20%)→「空頭不開新倉」擋不到這一段。⑤ 區間以推薦日為單位:同一天的幾筆一起漲跌(大跌那天一起碰停損),標準誤取「推薦日分組」與「當成互不相干」較大的、倍數用 t(自由度 = 天數 − 1);命中率同理;只有 1 天 ⛔ 下結論。<br>📜 歷次:V82.2.5(11/13)第一次對(10/21~11/11 名單,出場用吊燈 ATR):整份名單只算已出場的 19 筆全賠、平均 −9.4%(回測說 +8.3%),同一批還有 20 筆在抱 → 改成「那天都出場了才算」後只剩 1 天 1 筆;帳面 38 筆 −2.6%(回測說 +8.1%、同一段大盤 −2.3%)、前 2 名 4 筆 +6.4%(回測說 +12.6%、大盤 +1.1%)。回測勝率原本沒存在名單快照 → V82.3.3 起多存 w。' },
       { k: 'lead-oos-2004', x: 'EXP-20261111-05', u: '2026-11-11', s: 'leader_probe.mjs・tw04_merge.py + research_pack.mjs TW04=1(d04 雜湊 862fa2dcd99d485d)・事先登記 EXP-20261111-05・V82.1.4', t: '🇹🇼 <b>👑 拿「從來沒用來定規則」的 2004~2010(含 2008)再跑一次:現行 100 萬中位 +51.5%,同期 0050 含息 +84.7%,17 個起跑日只有 5 個贏 —— 照事先寫好的規則判「分不出來」(差一條就算輸),2008 年 −49.3%(0050 −43.2%)</b>', n: '資料:證交所 2004~2009 全市場日 K + 除權息 + 每天的加權指數(tw_deep04 分支,6 輪抓完 71 個月),接在 16 年資料包前面(只有<b>上市</b>股:734 檔接上、76 檔 2010 年前就下市,上櫃那幾年沒有)。規則一行不改(成交額前 100・10 日動能前 5・每 10 天換・一年位置 ≥85%・大盤嚴格空頭不買・閒錢停 0050),2004-06-01 起 17 個起跑日(間距 3)、跑到 2010-12-31、100 萬含股利。<br><b>現行</b>:總報酬中位 +51.5%(年化 6.5%)vs 0050 含息 +84.7%・17 條贏 5 條・中途最多賠 −67.7%(0050 −55.7%)・Sharpe 0.36(0050 0.51)・逐年(👑 / 0050):2004 −0.5 / +12.0・2005 +48.4 / +10.0・2006 +28.0 / +21.1・2007 +10.7 / +10.3・<b>2008 −49.3 / −43.2</b>・2009 +35.8 / +75.0・2010 +11.4 / +13.0;2008 年內最多賠 −58.6%(0050 −55.1%);最高點都在 2007-07-25,最低點都在 2008-11-20。<br><b>錢放現金</b>(自動下單的做法):+23.3%・贏 2 條・中途最多賠 −60.5%・2008 只 −15.0%(年內最多賠 −24.7%),但 2009 只 +2.1%(0050 +75.0%)、2007 −2.4%。', d: '⭐ 讀法:① 事先寫死的判定(EXP-20261111-05):中位贏 0050 且 ≥13/17 = 樣本外也贏;中位輸 且 ≤4/17 = 輸;其他 = 分不出來 → 這次 5/17,⛔ 不改判定 ② 跟 16 年(2011~2026)看板的大幅領先比,這段沒看到優勢:2005~2007 多頭贏、2008 跟著大盤一起跌(停 0050 的錢也一起跌)、2009 V 型反彈追不上 —— 跟 wf-inflation「看板數字要打折」同一個方向 ③ 錢放現金那版 2008 少賠很多,但反彈年也沒賺到,整段反而更差 ④ ⚠️ 只有上市股(池子比 2011 以後小)、17 條實際只有 10 種換倉排法、2004 年頭幾個月一年位置是用現有天數算。⛔ 不換任何預設(規則照舊);這段資料以後只拿來「驗」。' },
       { k: 'dip-oos-2004', x: 'EXP-20261111-06', u: '2026-11-11', s: 'dipleader_probe.mjs DL_MONEY=1・d04(雜湊 862fa2dcd99d485d)・事先登記 EXP-20261111-06・V82.1.4', t: '🇹🇼 <b>📉 大跌撿便宜拿 2004~2010(含 2008 一整年空頭)再驗:事先講好的資金版主判準 ⛔ 沒過 —— 跌 ≥3% 那天隔天買、抱 20 天、一次一批,比一直放 0050 少 7.0%;2008 年 9 月那批 20 天少 14.3%</b>', n: '同一支探針、同一個判準(moneyGate:熱門股跌最多 10 檔・隔天開盤買・抱 20 天・一次只抱一批,門檻 2.5 / 3 / 3.5% 都要贏一直放 0050 + 逐年 ≥6 成),只換資料到 2004-08~2010-12(只有上市股):2.5% +1.8% ✓・<b>3% −7.0%(做了 18 次)✗</b>・3.5% −6.7% ✗・逐年 2/6 ✗・成本 ×2 −11.1%。2008 那幾次(20 天比 0050 超額):1 月 −1.9%・9 月 <b>−14.3%</b>・12 月 +4.0%;2009 年那幾次大多是正的。<br>App 實際用的那組(抱 40 天、每次都買,最多 3 批)這段 +3.4%、6 年裡 4 年贏(只描述,⛔ 不是事先講好的判準)。', d: '⭐ 讀法:① 16 年(2011~2026)那次勉強過關,換到沒挑過的年份就沒過 → 「大跌撿便宜」的優勢很可能有一部分是挑出來的 ② 最怕的就是 2008 那種一路跌:9 月那批接在半山腰 ③ ⛔ 不換預設、決策台「📉 大跌撿便宜」照舊(每批 1 成、最多 3 批本來就是為了這種情況),dip-hot-3pct 那條補了這段。⚠️ 只有上市股、跌 ≥3% 的日子這段有 56 天(2008 佔很多)。' },
       { k: 'park-oos-2004', x: 'EXP-20261206-01', u: '2026-12-06', s: 'regime_wf.yml d04(portfolio_backtest.mjs NOLOCK=1 PARK=idle LIST_TRIG,同看板 🅿️ 設定)・d04(雜湊 41e07229a4e17328,截到 2010-12-31 共 1,551 檔)・事先登記 EXP-20261206-01 的 G3・V82.8.2', t: '🇹🇼 <b>🅿️ 高檔飆股 + 停車 0050 換到規則沒看過的 2004~2010 再跑一次:100 萬中位只剩 21 萬(少了約 79 萬、−79%),同期 0050 含息變 170 萬,17 個起跑日 0 個贏 —— 16 年看板的優勢在沒挑過的年份沒有重現</b>', n: '同一套買法一行不改(前一晚名單前 2 檔・收盤站上觸發價才買・訊號那天收盤鎖漲停 = 買不到・吊燈 ATR 2 倍・最長 20 天・閒錢停 0050・每筆 15 萬・收盤成交・含股利),2004 起第 240 個交易日(2005-01)開始 17 個起跑日(間距 3 天)、跑到 2010-12-31:<b>現行 21 萬(最差一條 20 萬)・中途最多賠 −83.8%(最差一條 −85.2%)・單筆勝率 21.7%・每筆 −2.39%・220 筆・贏 0050 0/17</b>;0050 含息 170 萬。<br>空頭不買 + 0050 換現金:32 萬(中途最多賠 −72.5%,最差一條 −76.0%)・勝率 20.1%・171 筆;再加大跌撿便宜:52 萬(−65.0% / −74.5%;撿便宜買了 20 批、賺約 6 萬)。三種都 0/17 贏 0050。<br>逐年交易損益(本機重跑一條,起點 2005-01-10,跟 17 條中位對得上:222 筆・勝率 21.6%・最後 207,587 元):2005 −119,263・2006 −23,194・<b>2007 −432,795(55 筆只贏 11%)</b>・2008 +8,432・2009 −143,196・2010 −106,469 元;停 0050 +23,793 元。', d: '⭐ 讀法:① 先排除資料錯:漏算股利 —— 實際成交的 222 筆 0 筆碰到引擎排除的除權息跳空;成交量單位 —— 2009 / 2010 接縫兩邊都是「股」② 冷門股讓它更差,但不是全部原因:20 日均成交額 < 3 千萬的 55 筆每筆 −3.79%(勝率 16%)、≥ 1 億的 115 筆也還是 −1.82%(勝率 24%);最慘的幾筆是跌停連發中的長紅、一天只成交幾千股的低價股 —— 跌停賣不掉,引擎用收盤成交還偏樂觀 ③ 👑 同一段只小輸 0050(lead-oos-2004:+51.5% vs +84.7%),差別在 👑 只挑成交金額前 100 名,🅿️ 沒有這道門 ④ ⛔ 不換任何預設(B9 鐵則:這段只拿來「驗」、⛔ 拿來回頭調規則);但讀看板 🅿️ 16 年 1,503 萬時要記得:同一套規則換到 2004~2010 是大賠。⚠️ 2004~2009 只有上市股(2010 起才有上櫃)。' },
@@ -11837,7 +11904,7 @@ const PRO = {
   //   ⛔ 兩邊是**兩個獨立檔案**,沒辦法互相 import → 只能各存一份,
   //     所以 `scripts/test_prohtml.mjs` ㊳ 直接比對 index.html 的 `_APP_VERSION`,
   //     忘了改就會被擋下來(⛔ 不可拿掉那條測試,否則這個號碼遲早對不上 = 比沒有更糟)。
-  VER: 'V83.0.3',
+  VER: 'V83.0.4',
   _ROT: {
     win: 20, spread: 1.95, top: 1.06, bot: -0.88,
     q1: 2.48, q2: 1.42, exBest: 1.83,
