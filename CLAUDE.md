@@ -114,7 +114,7 @@
 | 資料體檢 / 「某個檔怪怪的」 | `.claude/rules/data-audit.md`;Skill `/audit` |
 | 改 GitHub workflow / 排程配額 / Worker / Telegram 叫醒 | `.claude/rules/workflows.md` |
 | 部署 / 版本號 / 分支 / SW 快取 | `.claude/rules/deploy.md`;Skill `/ship` |
-| 寫測試 / 修 bug / 巡邏工具 | `.claude/rules/testing.md`;陷阱清單 `docs/TRAPS.md`(71 條,grep 編號) |
+| 寫測試 / 修 bug / 巡邏工具 | `.claude/rules/testing.md`;陷阱清單 `docs/TRAPS.md`(72 條,grep 編號) |
 | 四驗證清單與每條的用意 | `scripts/fourcheck.txt`、`docs/FOURCHECK.md` |
 | Skill / 代理清單 | `.claude/rules/skills.md`、`.claude/skills/README.md` |
 | 「以前測過 / 為什麼這樣決定」 | `docs/INDEX.md` → `docs/DECISIONS.md`、`docs/EXTERNAL_REVIEWS.md`;舊盤點 `docs/CLAUDE_HISTORY.md` |

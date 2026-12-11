@@ -5,7 +5,10 @@
  * 真因:外框(body)鎖成 JS 量到的視窗高(`--real-vh`),底部分頁列 `fixed` 貼「系統回報」的視窗底;
  *   iOS 主畫面模式回報的高度會比實際畫面短(home bar / 收鍵盤後 / 兩指放大彈回後)→ 下面那截空著。
  *   作戰室是整頁自己往下長(⛔ 不靠量),所以沒事。
- * 修法(只在「主畫面模式 + 寬 < 1024」):外框至少整頁高 `max(100vh, 量到的)`、`position:fixed`;底部分頁列 `absolute` 貼外框底。
+ * 修法(只在「主畫面模式 + 寬 < 1024」):外框至少整頁高 `max(100vh, 量到的)`;底部分頁列 `absolute` 貼外框底。
+ * 🚨 V83.0.6 外框 ⛔ position:fixed —— 12/11 實機截圖(螢幕 874・系統回報 812)812~874 點一點都沒畫出來:
+ *   iPhone 主畫面模式 fixed 的東西只畫到 812,一般排版畫得到最底(作戰室 12/10 截圖同一段有字)。Chromium 重現不了 → ① 只能釘原始碼。
+ *   → 外框 `position: relative` + `transform: translateZ(0)`(跳出視窗改以外框為準)+ 整頁捲動鎖(外框比系統視窗高,程式捲動會把整頁推上去)。
  *
  * ⭐ 沙箱沒有 iPhone → 這支用「把量到的高度改短 / 改長」模擬系統回報錯,釘的是**用意**:
  *   ① 原始碼:兩條 CSS 在 1023 範圍裡、含 max(100vh;彈回字串保留 viewport-fit=cover;收鍵盤重量;兩處底邊走 _shellBottom
@@ -18,8 +21,9 @@
  *   ⑧ 庫存清單在 ④ 的情況下:清單底剛好在底部列上緣 − 12(⛔ 壓到分頁列、⛔ 下面空一截)
  *   ⑨ 兩指放大彈回:暫時的 viewport 字串保留 cover、0.5 秒後換回原字串並重量一次
  *   ⑩ 畫面尺寸讀數:每個數字都有、說明框有「📐 畫面尺寸」
- *   ⑪ ④ 的情況下叫 scrollIntoView:整頁捲動量仍是 0、頂端列仍在 0(外框用 relative 會被推上去)
- * 注入(INJECT=):novh / navfixed / noscope / nocover / invinner / relative —— 每一種都要紅。
+ *   ⑪ ④ 的情況下叫 scrollIntoView:整頁拉回 0、頂端列在 0;輸入框有焦點時⛔ 拉(讓 iOS 把輸入框捲到鍵盤上面)、失焦後才拉
+ *   ⑫ 跳出視窗(說明框 / 設定)跟著外框到底(主畫面模式外框比視窗高 34 → 跳出視窗也到 878;一般模式 = 視窗底)
+ * 注入(INJECT=):novh / navfixed / noscope / nocover / invinner / fixedbody / notransform / nolock —— 每一種都要紅。
  */
 import fs from 'fs';
 import path from 'path';
@@ -38,7 +42,9 @@ if (INJ === 'navfixed') { inj('html.ios-standalone:not(.shell-legacy) .nav-fixed
 if (INJ === 'noscope') inj('@media (max-width: 1023px) {\n            html.ios-standalone:not(.shell-legacy) body {', '@media all {\n            html.ios-standalone:not(.shell-legacy) body {');
 if (INJ === 'nocover') inj(SNAP_TMP, "'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'");
 if (INJ === 'invinner') inj('const avail = Math.max(180, Math.round(this._shellBottom() - top - 12));', 'const avail = Math.max(180, Math.round(window.innerHeight - top - 12));');
-if (INJ === 'relative') inj('position: fixed; top: 0; left: 0; right: 0;\n                ' + SHELL_H, 'position: relative;\n                ' + SHELL_H);
+if (INJ === 'fixedbody') inj('position: relative; transform: translateZ(0);\n                ' + SHELL_H, 'position: fixed; top: 0; left: 0; right: 0;\n                ' + SHELL_H);
+if (INJ === 'notransform') inj('position: relative; transform: translateZ(0);\n                ' + SHELL_H, 'position: relative;\n                ' + SHELL_H);
+if (INJ === 'nolock') inj("window.addEventListener('scroll', () => this._rootLock(), { passive: true });", "/* 注入:沒有整頁捲動鎖 */");
 if (INJ && SRC === ORIG) { console.log('❌ 注入沒有注進去'); process.exit(1); }
 
 const fails = [];
@@ -50,10 +56,13 @@ const ok = (n, c, e = '') => { console.log(`${c ? '✅' : '❌'} ${n}${c ? '' : 
     const css = a > 0 ? SRC.slice(a, a + 2600) : '';
     ok('① 主畫面模式外框那段 CSS 在', css.length > 0);
     const m1 = css.match(/@media \(max-width: 1023px\) \{\s*html\.ios-standalone:not\(\.shell-legacy\) body \{([^}]*)\}\s*html\.ios-standalone:not\(\.shell-legacy\) \.nav-fixed \{([^}]*)\}/);
-    ok('① iOS 那條:在 max-width:1023px 裡、外框 max(100vh, 量到的) + fixed、分頁列 absolute',
-        !!m1 && /max\(100vh, calc\(var\(--real-vh/.test(m1[1]) && /position: fixed; top: 0; left: 0; right: 0;/.test(m1[1]) && /position: absolute/.test(m1[2]), m1 ? m1[0].slice(0, 300) : '(沒找到)');
+    ok('① iOS 那條:在 max-width:1023px 裡、外框 max(100vh, 量到的) + 一般排版(relative + transform)、分頁列 absolute',
+        !!m1 && /max\(100vh, calc\(var\(--real-vh/.test(m1[1]) && /position: relative; transform: translateZ\(0\);/.test(m1[1]) && /position: absolute/.test(m1[2]), m1 ? m1[0].slice(0, 300) : '(沒找到)');
     const m2 = css.match(/@media \(max-width: 1023px\) and \(display-mode: standalone\) \{\s*html:not\(\.shell-legacy\) body \{([^}]*)\}\s*html:not\(\.shell-legacy\) \.nav-fixed \{([^}]*)\}/);
-    ok('① display-mode 那條:同一組規則', !!m2 && /max\(100vh, calc\(var\(--real-vh/.test(m2[1]) && /position: fixed; top: 0; left: 0; right: 0;/.test(m2[1]) && /position: absolute/.test(m2[2]), m2 ? m2[0].slice(0, 300) : '(沒找到)');
+    ok('① display-mode 那條:同一組規則', !!m2 && /max\(100vh, calc\(var\(--real-vh/.test(m2[1]) && /position: relative; transform: translateZ\(0\);/.test(m2[1]) && /position: absolute/.test(m2[2]), m2 ? m2[0].slice(0, 300) : '(沒找到)');
+    // 🚨 V83.0.6 12/11 實機:fixed 外框在 iPhone 上只畫到系統回報的高度(812)→ Chromium 量不出來,只能釘原始碼
+    ok('① 主畫面模式外框 ⛔ position:fixed(iPhone 只畫到系統回報的高度,下面那截空著)', !!m1 && !!m2 && !/position:\s*fixed/.test(m1[1]) && !/position:\s*fixed/.test(m2[1]), (m1 ? m1[1] : '') + ' | ' + (m2 ? m2[1] : ''));
+    ok('① 有整頁捲動鎖(打字時不拉)', /this\._rootLock = \(\) => \{ try \{ if \(_typing\(\)\) return;/.test(SRC) && /window\.addEventListener\('scroll', \(\) => this\._rootLock\(\)/.test(SRC));
     const snap = SRC.slice(SRC.indexOf('// === 兩指放大後自動彈回原比例'), SRC.indexOf('// === 兩指放大後自動彈回原比例') + 1800);
     const tmpSet = (snap.match(/viewportMeta\.setAttribute\('content', ('[^']*')\);/) || [])[1] || '';
     ok('① 兩指放大彈回:暫時那串保留 viewport-fit=cover', /viewport-fit=cover/.test(tmpSet), tmpSet);
@@ -115,7 +124,7 @@ for (const [w, h] of [[390, 844], [844, 390]]) {
     const ctl = await G(page, { sa: false, f: 0.9 });
     ok(`③ ${tag} 對照組:一般模式量到的短 10% → 外框真的短(⛔ 這條沒有鑑別力就不算數)`, ctl.body < ctl.ih - 20, JSON.stringify(ctl));
     g = await G(page, { sa: true, f: 0.9 });
-    ok(`③ ${tag} 主畫面模式量到的短 10%:外框 / 主內容 / 底部列都到視窗底`, g.body === g.ih && g.main === g.ih && g.nav === g.ih && g.bodyPos === 'fixed' && g.navPos === 'absolute', JSON.stringify(g));
+    ok(`③ ${tag} 主畫面模式量到的短 10%:外框 / 主內容 / 底部列都到視窗底`, g.body === g.ih && g.main === g.ih && g.nav === g.ih && g.bodyPos === 'relative' && g.navPos === 'absolute', JSON.stringify(g));
     // ④ 主畫面 + 外框比系統視窗高 34px(螢幕其實比較高)
     g = await G(page, { sa: true, tall: 34 });
     ok(`④ ${tag} 外框比系統視窗高 34px:底部列跟著外框走(⛔ 跟視窗走)`, g.body === g.ih + 34 && g.nav === g.body && g.main === g.body, JSON.stringify(g));
@@ -135,7 +144,45 @@ for (const [w, h] of [[390, 844], [844, 390]]) {
         document.scrollingElement.scrollTop = 0; main.scrollTop = 0;
         return out;
     });
-    ok(`⑪ ${tag} 外框比視窗高時 scrollIntoView:整頁捲動 0、頂端列仍在 0`, !!sc && sc.root === 0 && sc.hdr === 0, JSON.stringify(sc));
+    ok(`⑪ ${tag} 外框比視窗高時 scrollIntoView:整頁拉回 0、頂端列在 0`, !!sc && sc.root === 0 && sc.hdr === 0, JSON.stringify(sc));
+    // ⑪b 決定性對照:輸入框有焦點(鍵盤開著)→ ⛔ 拉回(讓 iOS 把輸入框捲到鍵盤上面);失焦之後才拉回
+    const ty = await page.evaluate(async () => {
+        const se = document.scrollingElement, inp = document.createElement('input');
+        inp.style.cssText = 'position:absolute;left:0;top:0;width:10px;height:10px;opacity:0'; document.getElementById('appMainArea').appendChild(inp);
+        inp.focus(); se.scrollTop = 20; await new Promise(r => setTimeout(r, 200));
+        const typing = se.scrollTop;
+        inp.blur(); await new Promise(r => setTimeout(r, 1100));      // 失焦會觸發重量(120/400/900ms)→ 等它們跑完,⛔ 蓋到下面 ⑫ 的模擬
+        const after = se.scrollTop; inp.remove(); se.scrollTop = 0;
+        return { typing, after };
+    });
+    ok(`⑪b ${tag} 打字時整頁捲動⛔ 被拉回、失焦後拉回 0`, ty.typing > 0 && ty.after === 0, JSON.stringify(ty));
+    // ⑫ 跳出視窗跟著外框到底(transform 讓 fixed 改以外框為準;⛔ 停在系統回報的視窗底)
+    const ov = await page.evaluate(async () => {
+        window.__set({ sa: true, tall: 34 }); await new Promise(r => setTimeout(r, 120));
+        app._helpBox('測試\n跳出視窗到底');
+        await new Promise(r => setTimeout(r, 150));
+        const hm = document.getElementById('richHelpModal'), sh = hm.firstElementChild;
+        // 🧩 沙箱沒有 Tailwind 的 fixed / inset-0 / items-end(rwdShim 只補版面幾何)→ 先確認說明框真的掛著這幾個 class,再補同樣的樣式來量
+        const cls = hm.className; if (!/\bfixed\b/.test(cls) || !/\binset-0\b/.test(cls) || !/\bitems-end\b/.test(cls)) return { err: 'class 變了:' + cls };
+        hm.style.position = 'fixed'; hm.style.inset = '0'; hm.style.alignItems = innerWidth >= 640 ? 'center' : 'flex-end';
+        const help = Math.round(hm.getBoundingClientRect().bottom), sheet = Math.round(sh.getBoundingClientRect().bottom);
+        hm.classList.add('hidden');
+        const sm = document.getElementById('settingsModal'); sm.classList.remove('hidden'); sm.style.display = 'flex';
+        await new Promise(r => setTimeout(r, 100));
+        const set = Math.round(sm.getBoundingClientRect().bottom); sm.classList.add('hidden'); sm.style.display = 'none';
+        return { help, sheet, set, body: Math.round(document.body.getBoundingClientRect().bottom), ih: innerHeight };
+    });
+    ok(`⑫ ${tag} 外框比視窗高 34:說明框(底片)與設定的跳出視窗都到外框底(⛔ 停在視窗底)`, !ov.err && ov.help === ov.body && (w >= 640 || ov.sheet === ov.body) && ov.set === ov.body && ov.body === ov.ih + 34, JSON.stringify(ov));   // 橫的(≥640)說明框是置中卡片,⛔ 是底片
+    {
+        const ovN = await page.evaluate(async () => {
+            const r = document.documentElement; r.classList.remove('ios-standalone'); r.style.setProperty('--real-vh', `${innerHeight * 0.01}px`);
+            app._helpBox('測試\n一般模式'); await new Promise(r => setTimeout(r, 150));
+            const hm = document.getElementById('richHelpModal'); hm.style.position = 'fixed'; hm.style.inset = '0';   // 同上:補 Tailwind 的 fixed inset-0
+            const b = Math.round(hm.getBoundingClientRect().bottom); hm.classList.add('hidden');
+            return { help: b, ih: innerHeight, pos: getComputedStyle(document.body).position };
+        });
+        ok(`⑫ ${tag} 一般模式:說明框到視窗底、外框⛔ 被改(舊行為不變)`, ovN.help === ovN.ih && ovN.pos === 'static', JSON.stringify(ovN));
+    }
     // ⑤ 個股頁(底部列藏起來)+ 短
     g = await G(page, { sa: true, f: 0.9, diag: true });
     ok(`⑤ ${tag} 個股頁主畫面模式量到的短:主內容到視窗底`, g.main === g.ih && g.body === g.ih, JSON.stringify(g));
@@ -186,9 +233,9 @@ for (const [w, h] of [[390, 844], [844, 390]]) {
             try { app._showEnvInfo(); } finally { app._helpBox = keep; }
             return { d, txt };
         });
-        const keys = ['sw', 'sh', 'iw', 'ih', 'vv', 'ch', 'lvh', 'st', 'sb', 'shell', 'nav'];
-        ok('⑩ _screenDiag 每個數字都有', keys.every(k => Number.isFinite(dg.d[k])) && dg.d.mode === 'standalone' && dg.d.lvh === dg.d.ih && dg.d.shell === dg.d.ih, JSON.stringify(dg.d));
-        ok('⑩ 說明框最後有「📐 畫面尺寸」與螢幕長寬', dg.txt.includes('📐 畫面尺寸') && dg.txt.includes(`螢幕 ${dg.d.sw}×${dg.d.sh}`) && dg.txt.includes(`App 外框到 ${dg.d.shell}`), dg.txt.slice(-260));
+        const keys = ['sw', 'sh', 'iw', 'ih', 'vv', 'ch', 'lvh', 'st', 'sb', 'shell', 'nav', 'fx'];
+        ok('⑩ _screenDiag 每個數字都有(含跳出視窗到哪、外框排版)', keys.every(k => Number.isFinite(dg.d[k])) && dg.d.mode === 'standalone' && dg.d.lvh === dg.d.ih && dg.d.shell === dg.d.ih && dg.d.fx === dg.d.shell && dg.d.pos === 'relative', JSON.stringify(dg.d));
+        ok('⑩ 說明框最後有「📐 畫面尺寸」與螢幕長寬', dg.txt.includes('📐 畫面尺寸') && dg.txt.includes(`螢幕 ${dg.d.sw}×${dg.d.sh}`) && dg.txt.includes(`App 外框到 ${dg.d.shell}`) && dg.txt.includes(`跳出視窗到 ${dg.d.fx}`) && dg.txt.includes('一般排版'), dg.txt.slice(-300));
     }
     await ctx.close();
 }

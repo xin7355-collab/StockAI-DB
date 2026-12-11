@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V83.0.5 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V83.0.6 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -422,20 +422,25 @@
            作戰室是整頁自己往下長、⛔ 不靠量,所以沒事。
            ⭐ 主畫面模式(手機・平板直立)改兩件:① 外框至少「整頁高 100vh」(CSS 自己算,⛔ 只信 JS 量的)
               ② 底部分頁列貼外框底邊(⛔ 貼系統回報的視窗底)。
-           ⚠️ 外框用 fixed ⛔ relative:外框比系統視窗高時,relative 會讓程式裡的 scrollIntoView 把整頁推上去
-              (頂端列跑到狀態列底下);fixed 整頁推不動(實測 34px → 0)。
+           🚨 V83.0.6 外框 ⛔ position:fixed —— 12/11 實機截圖(螢幕 874・系統回報 812・上方安全區 62)逐點量:
+              812~874 點每一點都是底色,量起來在 775~874 的底部分頁列一點都沒畫出來;作戰室 12/10 截圖同一段有字。
+              → iPhone 主畫面模式「一般排版」畫得到螢幕最底,「fixed 的東西」只畫到 812(V83.0.5 的 fixed 外框整個被切在 812)。
+              Chromium 重現不了 → 只能靠實機截圖,⛔ 憑量到的位置(_screenDiag)就說「到底了」。
+           ⭐ 所以外框用一般排版(relative)+ transform:transform 讓所有 position:fixed 的跳出視窗(設定 / 說明 / 庫存編輯 /
+              AI 視窗 / 提示泡泡)改以外框為準 → 一起畫到最底,⛔ 停在 812。
+           ⚠️ 外框比系統視窗高 → 整頁可以被程式捲動(scrollIntoView 會把頂端列推到狀態列底下)→ init 的整頁捲動鎖拉回 0。
            ⛔ 一般瀏覽器不套(瀏覽器的 100vh 會被網址列蓋住 —— 當初改用 JS 量的原因);⛔ 桌機(≥1024)不套。
            🛟 外框比整個螢幕還高 → app._shellSelfCheck() 加 .shell-legacy 退回舊做法。測試 scripts/test_shellfill.mjs。 */
         @media (max-width: 1023px) {
             html.ios-standalone:not(.shell-legacy) body {
-                position: fixed; top: 0; left: 0; right: 0;
+                position: relative; transform: translateZ(0);
                 height: max(100vh, calc(var(--real-vh, 1vh) * 100));
             }
             html.ios-standalone:not(.shell-legacy) .nav-fixed { position: absolute; }
         }
         @media (max-width: 1023px) and (display-mode: standalone) {
             html:not(.shell-legacy) body {
-                position: fixed; top: 0; left: 0; right: 0;
+                position: relative; transform: translateZ(0);
                 height: max(100vh, calc(var(--real-vh, 1vh) * 100));
             }
             html:not(.shell-legacy) .nav-fixed { position: absolute; }
@@ -1007,7 +1012,7 @@
 
     <!-- V17.21 — 到價監控 modal(籌碼 App 風格,2 sub-tab) -->
     <div id="priceAlertModal" class="hidden fixed inset-0 z-[300] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-[#161b22] w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-amber-700/40 shadow-2xl flex flex-col h-[92vh] sm:h-auto sm:max-h-[92vh]" onclick="event.stopPropagation()">
+        <div class="bg-[#161b22] w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-amber-700/40 shadow-2xl flex flex-col h-[92vh] sm:h-auto sm:max-h-[92vh]" style="padding-bottom: env(safe-area-inset-bottom, 0px)" onclick="event.stopPropagation()">
             <!-- 🐛 V68.9.6 header 加 safe-area 上緣 padding,避免頂到 iOS 瀏海/狀態列(sm 以上維持一般 py-3) -->
             <div class="flex items-center justify-between px-4 pb-3 border-b border-[#30363d]" style="padding-top: max(env(safe-area-inset-top, 0px), 0.75rem)">
                 <button onclick="app.closePriceAlertModal()" class="flex items-center gap-0.5 text-gray-200 hover:text-white -ml-1" title="返回上一頁"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><span class="text-sm font-bold">返回</span></button>
@@ -1190,7 +1195,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.5</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.6</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -4933,9 +4938,15 @@ const app = {
             window.visualViewport?.addEventListener('resize', () => setRealVh());
         } catch (_) {}
         // 📱 V83.0.5 ④ 收鍵盤:iOS 主畫面模式收完鍵盤,系統回報的視窗高常常還是短的(要等輸入框失焦之後才對)→ 失焦後再量一次
-        document.addEventListener('focusout', (e) => { const t = e && e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '')) setRealVhSoon(); });
+        document.addEventListener('focusout', (e) => { const t = e && e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '')) { setRealVhSoon(); setTimeout(() => this._rootLock(), 80); } });
         // 📱 V83.0.5 ⑤ 給「兩指放大彈回」用(檔尾那段):換回原本的 viewport 之後 iOS 不一定發 resize → 自己再量一次
         this._vhResync = setRealVhSoon;
+        // 📱 V83.0.6 ⑥ 整頁捲動鎖:主畫面模式外框(整頁高)比系統回報的視窗高 → 程式的 scrollIntoView 會把整頁往上推
+        //   (頂端列跑到狀態列底下,而且 overflow:hidden 使用者自己捲不回來)→ 整頁一被捲動就拉回 0。
+        //   ⛔ 正在打字時不拉(iOS 要把輸入框捲到鍵盤上面);失焦之後(上面那條 focusout)再拉。測試 test_shellfill ⑪。
+        const _typing = () => { const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName || '')); };
+        this._rootLock = () => { try { if (_typing()) return; const se = document.scrollingElement || document.documentElement; if ((se && se.scrollTop) || window.scrollY) window.scrollTo(0, 0); } catch (_) {} };
+        window.addEventListener('scroll', () => this._rootLock(), { passive: true });
         // V24.6 — V24.5 init 強塞段已刪(改用 HTML 寫死救援頭,5 個 tab 開頭直接 hardcoded)
         this._initOnboard();
         try { this._initSubChartSel(); } catch (_) {}   // 🎛️ V61.9 還原雙副圖選擇
@@ -9032,6 +9043,8 @@ ${this._pgBlock(list, '財經新聞')}
             const p2 = probe('padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)');
             const cs = getComputedStyle(p2); out.st = R(parseFloat(cs.paddingTop)); out.sb = R(parseFloat(cs.paddingBottom)); p2.remove();
             out.shell = R(document.body.getBoundingClientRect().bottom);
+            out.pos = getComputedStyle(document.body).position;            // 📱 V83.0.6 外框排版(主畫面模式應該是 relative;fixed 在 iPhone 上只畫到系統回報的高度)
+            const p3 = probe('bottom:0;height:auto'); out.fx = R(p3.getBoundingClientRect().bottom); p3.remove();   // 📱 V83.0.6 跳出視窗(fixed 上下貼齊)會到哪
             const nav = document.querySelector('.nav-fixed'), nr = nav ? nav.getBoundingClientRect() : null;
             out.nav = nr && nr.height > 0 ? R(nr.bottom) : 0;
             out.legacy = root.classList.contains('shell-legacy');
@@ -9420,10 +9433,14 @@ ${this._pgBlock(list, '財經新聞')}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V83.0.5',
+    _APP_VERSION: 'V83.0.6',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V83.0.6', d: [
+            '📱 加到主畫面的 App:上一版在 iPhone 上最下面那一截還是沒畫出來(底部分頁的字可能被切到)→ 這次改好;設定、說明這類跳出來的視窗也一起鋪到螢幕最底',
+            '📐 設定中心點版本號旁的「📱 PWA」→「畫面尺寸」多一行「跳出視窗到」;下面如果還是沒到底,請截整個畫面給我',
+        ], dt: '2026-12-11' },
         { v: 'V83.0.5', d: [
             '📱 加到主畫面的 App:每一頁下面不會再空一截,改成跟產業作戰室一樣鋪到螢幕最底(個股頁最明顯);兩指放大放開後也不會再變短',
             '📐 設定中心點版本號旁邊的「📱 PWA」,最下面多一段「畫面尺寸」—— 下面如果還是沒到底,把那段截圖給我',
@@ -9722,10 +9739,6 @@ ${this._pgBlock(list, '財經新聞')}
             '📨 Telegram 的「今天的作戰清單」改成每天早上 08:00 準時送、「尾盤買點」13:15 送(以前常常晚好幾個小時才到,收盤前一次都沒送到);休市不送;作戰清單裡的股票也有中文名了',
             '👑 選領頭羊時,Telegram 不會再送 🔥 的作戰清單和尾盤買點(只講你選的那一套)',
             '🧯 決策台「你的風控」多一行:⚡ 盤中即時警報關著時,寫出哪些 App 通知不會跳(⚙️ 一鍵帶你到那個開關,不會替你打開)',
-        ], dt: '2026-11-07' },
-        { v: 'V82.0.4', d: [
-            '🤖 自動下單(你電腦上跑的那支)多三道保護:送單時連線出錯,先問永豐有沒有收到才決定要不要重送(只重送一次);收工 13:36 跟永豐的成交回報和庫存對一次 —— 沒買滿就改成實際股數、跌停沒賣掉就收回來下一個交易日再賣;程式中途出錯也照樣收工對帳',
-            '🔒 自動下單多一個「虧損安全鎖」(預設關):本月已實現虧損到你設的比例就不再買新的(賣出照常);要在電腦上 git pull 才會生效',
         ], dt: '2026-11-07' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
@@ -49110,7 +49123,8 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
             m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); });
             document.body.appendChild(m);
         }
-        m.innerHTML = `<div class="bg-[#161b22] border border-[#30363d] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[85vh] overflow-y-auto shadow-2xl">
+        // 📱 V83.0.6 底片貼到螢幕最底(主畫面模式跳出視窗跟外框走)→ 最後一行要讓開 home bar(⛔ 被那條橫線壓住)
+        m.innerHTML = `<div class="bg-[#161b22] border border-[#30363d] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[85vh] overflow-y-auto shadow-2xl" style="padding-bottom:env(safe-area-inset-bottom)">
             <div class="sticky top-0 bg-[#161b22] border-b border-[#30363d] px-4 py-3 flex items-center justify-between z-10">
                 <h3 class="text-base font-black text-amber-300">${title}</h3>
                 <button onclick="document.getElementById('richHelpModal').classList.add('hidden')" class="text-gray-400 hover:text-white text-xl font-bold leading-none px-1">✕</button>
@@ -50707,7 +50721,7 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
         // 暫存表單狀態
         this._manualAddState = { symbol: '', shares: 0, cost: 0 };
         modal.innerHTML = `
-            <div class="keepbox bg-[#161b22] border border-[#30363d] rounded-t-2xl md:rounded-2xl w-full max-w-md p-4 max-h-[85vh] overflow-y-auto" style="overflow-x:hidden;background:#161b22" onclick="event.stopPropagation()">
+            <div class="keepbox bg-[#161b22] border border-[#30363d] rounded-t-2xl md:rounded-2xl w-full max-w-md p-4 max-h-[85vh] overflow-y-auto" style="overflow-x:hidden;background:#161b22;padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px))" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between mb-4 pb-2 border-b border-[#30363d]">
                     <h3 class="text-white text-base font-bold">手動新增</h3>
                     <button onclick="app._closeManualAddModal()" class="text-gray-400 hover:text-white text-2xl leading-none">×</button>
@@ -51547,7 +51561,7 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
             document.body.appendChild(modal);
         }
         modal.innerHTML = `
-            <div class="bg-[#161b22] border border-[#30363d] rounded-t-2xl md:rounded-2xl w-full max-w-md p-4 pb-6" onclick="event.stopPropagation()">
+            <div class="bg-[#161b22] border border-[#30363d] rounded-t-2xl md:rounded-2xl w-full max-w-md p-4 pb-6" style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px))" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
                         <span class="text-[9px] font-bold bg-yellow-700/40 text-yellow-200 border border-yellow-700/60 rounded px-1 py-0">現股</span>
@@ -57744,7 +57758,7 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
 【📐 畫面尺寸】(下面沒有鋪到底時,截這段給我)
 ・${d.mode === 'standalone' ? '主畫面 App' : '瀏覽器'} ・螢幕 ${d.sw}×${d.sh}
 ・系統回報 ${d.ih}(可視 ${d.vv}・版面 ${d.ch})・整頁高 ${d.lvh}
-・App 外框到 ${d.shell} ・底部列到 ${d.nav || '(藏起來)'}
+・App 外框到 ${d.shell}(${d.pos === 'fixed' ? '固定' : '一般排版'})・底部列到 ${d.nav || '(藏起來)'}・跳出視窗到 ${d.fx}
 ・安全區 上 ${d.st} / 下 ${d.sb}${d.legacy ? ' ・已退回舊做法' : ''}`;
     },
 
@@ -58591,7 +58605,7 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
             </div>`;
         }).join('');
         modal.innerHTML = `
-            <div class="bg-[#161b22] border border-[#30363d] rounded-t-2xl md:rounded-2xl w-full max-w-md p-4 pb-6 max-h-[80vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="bg-[#161b22] border border-[#30363d] rounded-t-2xl md:rounded-2xl w-full max-w-md p-4 pb-6 max-h-[80vh] overflow-y-auto" style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px))" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-[13px] font-black text-gray-100">🔬 今天量比昨天大 <span class="text-[9px] text-gray-500 font-normal">實驗室 · ${list.length} 檔</span></span>
                     <button onclick="app._helpBox('【盤中爆量清單(實驗室)】\\n\\n是什麼:永豐盤中快照的「昨量比」= 今天到現在的成交量 ÷ 昨天整天的成交量 ≥ 2.5 倍,而且今天漲 1.5~6%(ETF 不算)。早上的「今天到現在」只有一小段,昨天量很少的冷門股幾十張就會上榜。\\n\\n不是什麼:不是台股全部爆量的股票 —— 跌的、漲超過 6% 的、漲不到 1.5% 的都不在裡面;也看不出是誰在買。\\n\\n為什麼只在實驗室:回測(2010 起逐日、比同一天全部股票)照著買 1 / 5 / 20 天都比較差,門檻越嚴越差,大盤大跌那天更差。⛔ 不當買進理由。')" class="text-[10px] text-gray-500 hover:text-orange-300">📖 這是什麼</button>
