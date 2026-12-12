@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 02:05 UTC",
+  "updated": "2026-12-12 03:12 UTC",
   "count": 15,
   "data": [
     {
@@ -26,7 +26,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "利空",
-      "ai_reason": "油價大跌反映美國經濟放緩疑慮",
+      "ai_reason": "油價重挫反映經濟放緩疑慮，利空台股",
       "important": true
     },
     {
@@ -38,8 +38,8 @@
         "季報"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "中立",
-      "ai_reason": "電子業獲利高但非電業普遍虧損",
+      "ai_sentiment": "利空",
+      "ai_reason": "非電十業虧損，西進效益集中電子業",
       "important": true
     },
     {
@@ -52,7 +52,7 @@
       ],
       "cat": "💱 匯率成本",
       "ai_sentiment": "利多",
-      "ai_reason": "費半勁揚，台積電ADR上漲",
+      "ai_reason": "費半勁揚4.24%，台積電ADR漲2.07%",
       "important": true
     },
     {
@@ -80,7 +80,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利多",
-      "ai_reason": "浩鼎股價3個月飆漲3.2倍，創新高",
+      "ai_reason": "浩鼎股價3個月飆漲3.2倍，12月大漲61%",
       "important": true
     },
     {
@@ -93,7 +93,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "AI資本支出疑慮重挫市場信心",
+      "ai_reason": "AI資本支出疑慮及升息預期重挫台股",
       "important": true
     },
     {
@@ -122,7 +122,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "算力商缺錢停建，衝擊AI硬體需求",
+      "ai_reason": "算力融資受阻，衝擊AI硬體需求",
       "important": true
     },
     {
@@ -136,7 +136,7 @@
       ],
       "cat": "💱 匯率成本",
       "ai_sentiment": "利多",
-      "ai_reason": "運價指數上漲，陽明海運看好明年長約價",
+      "ai_reason": "運價指數連漲，陽明看好明年長約價",
       "important": true
     },
     {
@@ -163,49 +163,48 @@
         "出口管制"
       ],
       "cat": "🌍 地緣管制",
-      "ai_sentiment": "利多",
-      "ai_reason": "中國算力荒凸顯輝達晶片需求強勁",
+      "ai_sentiment": "利空",
+      "ai_reason": "中國算力荒顯示AI晶片需求受阻，不利台系供應鏈",
       "important": true
     },
     {
       "source_name": "Yahoo 即時財經",
-      "title": "不是晶片股！崛起的科技新貴　跌勢中領漲20強",
-      "link": "https://tw.news.yahoo.com/%E4%B8%8D%E6%98%AF%E6%99%B6%E7%89%87%E8%82%A1-%E5%B4%9B%E8%B5%B7%E7%9A%84%E7%A7%91%E6%8A%80%E6%96%B0%E8%B2%B4-%E8%B7%8C%E5%8B%A2%E4%B8%AD%E9%A0%98%E6%BC%B220%E5%BC%B7-010500379.html",
-      "published_time": "Sat, 12 Dec 2026 01:05:00 +0800",
+      "title": "11月營收創同期新高！自營商入手「電腦品牌大廠」由連2賣轉買　和碩陷80元保衛戰獲小幅加碼",
+      "link": "https://tw.stock.yahoo.com/news/11%E6%9C%88%E7%87%9F%E6%94%B6%E5%89%B5%E5%90%8C%E6%9C%9F%E6%96%B0%E9%AB%98-%E8%87%AA%E7%87%9F%E5%95%86%E5%85%A5%E6%89%8B-%E9%9B%BB%E8%85%A6%E5%93%81%E7%89%8C%E5%A4%A7%E5%BB%A0-%E7%94%B1%E9%80%A32%E8%B3%A3%E8%BD%89%E8%B2%B7-%E5%92%8C%E7%A2%A9%E9%99%B780%E5%85%83%E4%BF%9D%E8%A1%9B%E6%88%B0%E7%8D%B2%E5%B0%8F%E5%B9%85%E5%8A%A0%E7%A2%BC-025000204.html",
+      "published_time": "Sat, 12 Dec 2026 02:50:00 +0800",
       "matched_keywords": [
-        "量子",
-        "EPS"
+        "營收",
+        "新高"
       ],
-      "cat": "🧪 技術突破",
+      "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "資安需求提前爆發，帶動相關概念股商機",
+      "ai_reason": "營收創新高且自營商轉買",
       "important": true
     },
     {
       "source_name": "Yahoo 即時財經",
-      "title": "科技股空頭止血？　美股反彈、台積電ADR上漲2.07%",
-      "link": "https://tw.news.yahoo.com/%E7%A7%91%E6%8A%80%E8%82%A1%E7%A9%BA%E9%A0%AD%E6%AD%A2%E8%A1%80-%E7%BE%8E%E8%82%A1%E5%8F%8D%E5%BD%88-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E4%B8%8A%E6%BC%B22-07-010034297.html",
-      "published_time": "Sat, 12 Dec 2026 01:00:34 +0800",
+      "title": "股市受災戶／電商雙11營收表現退步　續蹲全年最後大檔雙12",
+      "link": "https://tw.news.yahoo.com/%E8%82%A1%E5%B8%82%E5%8F%97%E7%81%BD%E6%88%B6-%E9%9B%BB%E5%95%86%E9%9B%9911%E7%87%9F%E6%94%B6%E8%A1%A8%E7%8F%BE%E9%80%80%E6%AD%A5-%E7%BA%8C%E8%B9%B2%E5%85%A8%E5%B9%B4%E6%9C%80%E5%BE%8C%E5%A4%A7%E6%AA%94%E9%9B%9912-023200970.html",
+      "published_time": "Sat, 12 Dec 2026 02:32:00 +0800",
       "matched_keywords": [
-        "油價"
-      ],
-      "cat": "💱 匯率成本",
-      "ai_sentiment": "利多",
-      "ai_reason": "台積電ADR上漲，帶動半導體板塊",
-      "important": true
-    },
-    {
-      "source_name": "Yahoo 即時財經",
-      "title": "Low CTE玻纖布明年出貨拚持續放量！「玻璃大廠」11月營收年增近6成　八大公股砸約2億元大買逾3千張",
-      "link": "https://tw.stock.yahoo.com/news/low-cte%E7%8E%BB%E7%BA%96%E5%B8%83%E6%98%8E%E5%B9%B4%E5%87%BA%E8%B2%A8%E6%8B%9A%E6%8C%81%E7%BA%8C%E6%94%BE%E9%87%8F-%E7%8E%BB%E7%92%83%E5%A4%A7%E5%BB%A0-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E%E8%BF%916%E6%88%90-%E5%85%AB%E5%A4%A7%E5%85%AC%E8%82%A1%E7%A0%B8%E7%B4%842%E5%84%84%E5%85%83%E5%A4%A7%E8%B2%B7%E9%80%BE3%E5%8D%83%E5%BC%B5-004000285.html",
-      "published_time": "Sat, 12 Dec 2026 00:40:00 +0800",
-      "matched_keywords": [
-        "出貨",
         "營收"
       ],
-      "cat": "⚡ 供需價格",
-      "ai_sentiment": "利多",
-      "ai_reason": "營收年增近6成，八大公股大買",
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "電商營收下滑，供應商買氣轉弱",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "美股重要指標 富蘭克林投顧：2027聯準會恐升息2碼影響看這裡",
+      "link": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E9%87%8D%E8%A6%81%E6%8C%87%E6%A8%99-%E5%AF%8C%E8%98%AD%E5%85%8B%E6%9E%97%E6%8A%95%E9%A1%A7-2027%E8%81%AF%E6%BA%96%E6%9C%83%E6%81%90%E5%8D%87%E6%81%AF2%E7%A2%BC%E5%BD%B1%E9%9F%BF%E7%9C%8B%E9%80%99%E8%A3%A1-022642167.html",
+      "published_time": "Sat, 12 Dec 2026 02:26:42 +0800",
+      "matched_keywords": [
+        "展望"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "預期聯準會升息，壓抑全球估值",
       "important": true
     }
   ],
