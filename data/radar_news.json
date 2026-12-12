@@ -1,0 +1,213 @@
+{
+  "updated": "2026-12-12 02:05 UTC",
+  "count": 15,
+  "data": [
+    {
+      "source_name": "科技新報",
+      "title": "台灣無人機出口首破百億元！「非紅」供應鏈缺口成搶單關鍵",
+      "link": "https://technews.tw/2026/12/12/can-the-non-chinese-supply-chain-drive-further-growth-in-taiwan-drone-exports/",
+      "published_time": "Sat, 12 Dec 2026 01:00:56 +0000",
+      "matched_keywords": [
+        "戰爭"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利多",
+      "ai_reason": "無人機出口破百億，供應鏈搶單",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "國際油價一夜急殺！單日重挫6％直墜4個月新低 原因揭曉",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5670565",
+      "published_time": "Sat, 12 Dec 2026 08:52:27 +0800",
+      "matched_keywords": [
+        "庫存",
+        "油價"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利空",
+      "ai_reason": "油價大跌反映美國經濟放緩疑慮",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "西進M型化》電子業包辦獲利8成7 非電10行業陷虧損",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5666148",
+      "published_time": "Sat, 12 Dec 2026 07:30:00 +0800",
+      "matched_keywords": [
+        "季報"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "電子業獲利高但非電業普遍虧損",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "美股收盤》晶片股反彈！費半勁揚4.24％、道瓊收黑 台積電ADR漲2.07％",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5670520",
+      "published_time": "Sat, 12 Dec 2026 06:33:45 +0800",
+      "matched_keywords": [
+        "油價"
+      ],
+      "cat": "💱 匯率成本",
+      "ai_sentiment": "利多",
+      "ai_reason": "費半勁揚，台積電ADR上漲",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "科技股跌深反彈　美股多數收紅",
+      "link": "https://www.cna.com.tw/news/afe/202612120010.aspx",
+      "published_time": "Sat, 12 Dec 2026 06:23:08 +0800",
+      "matched_keywords": [
+        "油價"
+      ],
+      "cat": "💱 匯率成本",
+      "ai_sentiment": "利多",
+      "ai_reason": "美股科技股跌深反彈，提振台股情緒",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "飆股幕後》投信拉抬 王者回歸 浩鼎12月大漲6成",
+      "link": "https://ec.ltn.com.tw/article/paper/1781937",
+      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "matched_keywords": [
+        "突破",
+        "減資",
+        "漲停"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "利多",
+      "ai_reason": "浩鼎股價3個月飆漲3.2倍，創新高",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "AI疑慮再起、Fed升息預期 台股1天暴跌2065點",
+      "link": "https://ec.ltn.com.tw/article/paper/1781932",
+      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "matched_keywords": [
+        "資本支出"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "AI資本支出疑慮重挫市場信心",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "CPO產品明年下半年放量 訊芯獲利更上層樓",
+      "link": "https://ec.ltn.com.tw/article/paper/1781934",
+      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "matched_keywords": [
+        "共同封裝光學",
+        "CPO",
+        "法說",
+        "營收"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "利多",
+      "ai_reason": "CPO產品明年下半年放量，營收獲利看漲",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "算力商Nscale缺錢停建 輝達季報示警",
+      "link": "https://ec.ltn.com.tw/article/paper/1781903",
+      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "matched_keywords": [
+        "季報"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "算力商缺錢停建，衝擊AI硬體需求",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "農曆年前貨運需求強 明年長約價 陽明也看好",
+      "link": "https://ec.ltn.com.tw/article/paper/1781935",
+      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "matched_keywords": [
+        "運價",
+        "法說"
+      ],
+      "cat": "💱 匯率成本",
+      "ai_sentiment": "利多",
+      "ai_reason": "運價指數上漲，陽明海運看好明年長約價",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "飆股幕後》資安事件頻傳 中華資安近月大漲9成",
+      "link": "https://ec.ltn.com.tw/article/paper/1781936",
+      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "matched_keywords": [
+        "營收",
+        "資安事件",
+        "新高"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "資安事件頻傳帶動營收創新高",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "中國算力荒 被迫直接在美租機房",
+      "link": "https://ec.ltn.com.tw/article/paper/1781902",
+      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "matched_keywords": [
+        "出口管制"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利多",
+      "ai_reason": "中國算力荒凸顯輝達晶片需求強勁",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "不是晶片股！崛起的科技新貴　跌勢中領漲20強",
+      "link": "https://tw.news.yahoo.com/%E4%B8%8D%E6%98%AF%E6%99%B6%E7%89%87%E8%82%A1-%E5%B4%9B%E8%B5%B7%E7%9A%84%E7%A7%91%E6%8A%80%E6%96%B0%E8%B2%B4-%E8%B7%8C%E5%8B%A2%E4%B8%AD%E9%A0%98%E6%BC%B220%E5%BC%B7-010500379.html",
+      "published_time": "Sat, 12 Dec 2026 01:05:00 +0800",
+      "matched_keywords": [
+        "量子",
+        "EPS"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "利多",
+      "ai_reason": "資安需求提前爆發，帶動相關概念股商機",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "科技股空頭止血？　美股反彈、台積電ADR上漲2.07%",
+      "link": "https://tw.news.yahoo.com/%E7%A7%91%E6%8A%80%E8%82%A1%E7%A9%BA%E9%A0%AD%E6%AD%A2%E8%A1%80-%E7%BE%8E%E8%82%A1%E5%8F%8D%E5%BD%88-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E4%B8%8A%E6%BC%B22-07-010034297.html",
+      "published_time": "Sat, 12 Dec 2026 01:00:34 +0800",
+      "matched_keywords": [
+        "油價"
+      ],
+      "cat": "💱 匯率成本",
+      "ai_sentiment": "利多",
+      "ai_reason": "台積電ADR上漲，帶動半導體板塊",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "Low CTE玻纖布明年出貨拚持續放量！「玻璃大廠」11月營收年增近6成　八大公股砸約2億元大買逾3千張",
+      "link": "https://tw.stock.yahoo.com/news/low-cte%E7%8E%BB%E7%BA%96%E5%B8%83%E6%98%8E%E5%B9%B4%E5%87%BA%E8%B2%A8%E6%8B%9A%E6%8C%81%E7%BA%8C%E6%94%BE%E9%87%8F-%E7%8E%BB%E7%92%83%E5%A4%A7%E5%BB%A0-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E%E8%BF%916%E6%88%90-%E5%85%AB%E5%A4%A7%E5%85%AC%E8%82%A1%E7%A0%B8%E7%B4%842%E5%84%84%E5%85%83%E5%A4%A7%E8%B2%B7%E9%80%BE3%E5%8D%83%E5%BC%B5-004000285.html",
+      "published_time": "Sat, 12 Dec 2026 00:40:00 +0800",
+      "matched_keywords": [
+        "出貨",
+        "營收"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利多",
+      "ai_reason": "營收年增近6成，八大公股大買",
+      "important": true
+    }
+  ],
+  "guard_skipped": 0
+}
