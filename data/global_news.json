@@ -1,22 +1,76 @@
 {
-  "updated": "2026-12-12 03:12 UTC",
+  "updated": "2026-12-12 04:47 UTC",
   "items": [
     {
-      "source": "⚡ 缺貨漲價",
-      "title": "New Chip Shortage Looms Over Automakers - WSJ",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNU2xkdTF1WUNFam85UzJVLUdHSmNoQl9mNlZRUWdSUHk5NUt1ZHlsWkZkaVZXVnN5V2loUHpuVXRORkExUXQ1eDQyMnRuTFQxMmJSOFFJb1NiVS0zMDJKd1IxNE5Ucjd0U0xUZy10alRtdmdEa1dnQUl5ekFzRlpMaWxKZlFTekFjbkFwbk9R?oc=5",
-      "published": "Sat, 12 Dec 2026 03:00:41 GMT",
-      "title_zh": "晶片缺貨陰影籠罩車廠",
-      "impact": "汽車供應鏈受阻恐拖累相關電子零組件股表現",
-      "impact_level": "bearish"
+      "source": "🌍 油價航運",
+      "title": "Last Hawaiʻi Jail Inmates Removed From Shipping Containers - Honolulu Civil Beat",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPalI4TWZaV2ctQTNJanAzZzdNNGJ4SDNySE5UalZmTldqSE10VkFyNDBHdGtiVDF3Z0x4djdfOU8xbHY3UnI2X3VyQUlWdXdUOHBWRzVYUDJvX0lyZXdyNE0wNFJkTWZNMGJrb3dGbGIzbFd5c1BpcHdkZGc2U3Iyc3VnSDlMekFjWUpYTXZvR1owTmFSdS1R?oc=5",
+      "published": "Sat, 12 Dec 2026 04:17:01 GMT",
+      "title_zh": "夏威夷最後一批囚犯移出貨櫃",
+      "impact": "此為地方社會新聞，與台股無直接關聯。",
+      "impact_level": "neutral"
     },
     {
-      "source": "🧪 技術突破",
-      "title": "Robot hired to clean business reporter’s house makes it ‘messier’ - NewsNation",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE44NXdGeVdEWk4tUGw2VDNabExLbjZzZExwVGtrS2JYa0VSLWxTQVpEeVJJS2VrTURxd1MyLWtnb0o1Zy1ucnFSX2dwbHAtN3ZsUVNXeTBxdEZFQUtha0l2THBRTnRHcWVQUGNWdjc5YlF5a29nYTRoNtIBfkFVX3lxTE50LURreUM0b1lxSm9pLUJGTl9Ubkg3QkpWZm5icHZFRE5kX1lXTVRXSHNJblVFYkhWeXkwRlY3al9wcFZaVExHRlRmc1psUmtfVjdTMXhCRXVtOWFuYTh0VncwajdCdEllcnhNRjhmejkyRTRGZUJUVENyMjhCUQ?oc=5",
-      "published": "Sat, 12 Dec 2026 02:03:35 GMT",
-      "title_zh": "機器人清潔服務反讓房屋更髒亂",
-      "impact": "凸顯家用機器人技術尚未成熟，短期內對相關硬體供應鏈缺乏實質正",
+      "source": "🔥 停產事故",
+      "title": "Blasts heard near Belgrade in possible factory explosion - Breakingthenews.net",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdG5MZDlOd2ltSG5UZXkxWW5oVTJicTJNdWVGMy1FSks3WUV0bWduMWg0MjBQa2M5MTYwbWZkcXUyZ1hrbGxRbXU2VXJtTHd1aFNmZF9uVmZGNEd2NTJTNkdpdFlGbUlzMVV0YzlaYWtNcG9BaVc2dGxNNzJGazV6THRNeV9QRDQtUUZzM0RibHVHMnlBNmlLMVNRVXlGbjRVV093?oc=5",
+      "published": "Sat, 12 Dec 2026 03:44:00 GMT",
+      "title_zh": "貝爾格勒附近傳出爆炸聲",
+      "impact": "地緣政治風險升溫，可能引發市場避險情緒，對台股影響有限。",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "📊 巨頭財報",
+      "title": "Ugly Week Despite Friday's Tech Bounce; 7 Stocks To Watch - Investor's Business Daily",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcUFMVVZWRWMzc2FHdk96NDV3cFFETUVrM0tQbGlucVdYbFdVWjNlTktXak1ib3Z5S3dFbUt6UnNydTQtd2ZzWF9mZ2V4RHJLalhjNDBYMGZpQVFtUjB0cXlLdEFUbUJ3eGw4X1ZoVHJBRGkwNHl0Zk5wOWxpX25aUS1yTVc3OFhZQ0lQQmVsMDlXUjVSVXFENE04VG1kb3FUT0NaaU5SVk5wMmlTS2NuZ29zYzU?oc=5",
+      "published": "Sat, 12 Dec 2026 03:41:00 GMT",
+      "title_zh": "週五科技股反彈，但全週表現疲弱",
+      "impact": "週五科技股反彈顯示市場情緒有所修復，但全週疲弱表現暗示整體風",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🏢 雲端巨頭",
+      "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX - Microsoft",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPX0xBSVMtN2NfZzh1MWNnTTVlUkxNLW0tb1c4SXYycWt2YVR0NFk4bzRGSWo1MkRfc3JMSEpnOExaVGNQUmJjUXhNUXRwUlB6bTAxX1lBTHFMd3Z4SFVhemV3YWRpN1d4R041MjNPQVVGQ1c4ZGdhcmlTNXNUMVpoUmxMNmpnanA5ZmtyY2tVeUMtVTFhbXZXNy1BQ25LeE5pRkdodTlOUThiM1pPazQxZVVsdi1sREluY3RKalFBTV9pTmp4eDAtUl9TNnhsc3lxTXc?oc=5",
+      "published": "Sat, 12 Dec 2026 03:20:24 GMT",
+      "title_zh": "微軟：防範AI驅動攻擊",
+      "impact": "強化資安需求利好微軟及相關供應鏈，對台股影響中性偏多。",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "Musk Tesla",
+      "title": "Elon Musk Broke His Silence on the Failed Tesla-SpaceX Merger With a 9-Word Joke. Shareholders of Both Stocks Shouldn't Laugh It Off. - The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNUFBnRVB6QU9UWUhoeXRxdjVjc2JIMTJlTVNQbEFFZkdkSnk1OFBKNDRUWkJYYXViMGhvakp6aV9vTTdEN2tXNUQ0dmZWOXppX3dudzJ3S3R0d2F3cDZ6Q1AzalIwTkdZWkwtX1RFeS1ZN2hDY0FaNEdGZGVqdFpia1Z1azA5d3o0RkgzTVZwNVk4RXAyQmV3THEyNlQ4QmVvME9zMGM5RTJmZkYtSVAteEljZjJXaU9OUVhjaUw4bjFjOWJuOVh3Tk41VndkQVd5TzdSUkdmdDFGblMtQlN2U0t4alVTZmRxM1liUFplWXVVSXBPdW5iMFU4VjFOUHhUeFIxVA?oc=5",
+      "published": "Sat, 12 Dec 2026 03:15:00 GMT",
+      "title_zh": "馬斯克開玩笑稱特斯拉SpaceX合併失敗",
+      "impact": "馬斯克以幽默方式淡化合併失敗，顯示無實質併購意圖，對台股供應",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🌍 地緣突發",
+      "title": "Ukraine war briefing: Putin agrees to holiday ceasefire and prisoner swap in ‘constructive’ Trump call - The Guardian",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQdUpoeV9CaHFMbV9TUFJCM0V6T0c1QnJNUXZTSDA0elpJWUVqbFNINXk4czB4dDZLcmVBZ0NpYmdMc2t6U2l2bFRWYm1PSVgzaG5lSWVWMlZ6bEcteFhCOVh3bXphdnpPaS1LSHluMTV4QTB6MmFYdzZxNUEzbmNPY2tkRHY0Wk1SLU14bWtxMkJiN2paVjhYV3U3MzJ2bjVGUGlNN1RSSnluUTk4OFR0TkNZUXQ4Mi00SC1jR1piVkQtTUtzQmxEc2dmQWllZWp0LWVrMEtHS0NSZnVBbXc?oc=5",
+      "published": "Sat, 12 Dec 2026 02:56:00 GMT",
+      "title_zh": "普特通話達成停火換俘",
+      "impact": "地緣政治緊張緩解，有利全球風險資產回升。",
+      "impact_level": "bullish"
+    },
+    {
+      "source": "🏢 雲端巨頭",
+      "title": "What’s New in Oracle AI? December 2026 Edition - Oracle Blogs",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBMZGNIVExsbUgwWWFCZnRUUlRfZk5YTHEtVHZra2RmajFNMTZobUZqWjhhb09yRFRabUdHaHl4Q09wSEVmOFZsY29NYl9fWXhXUG1sOWdqTmcwejhrb0ZmaC1QbzZpTVNHVVF4anVJRF9iWFFBeTZ2TjgtVFRkQQ?oc=5",
+      "published": "Sat, 12 Dec 2026 02:47:58 GMT",
+      "title_zh": "Oracle AI 2026年12月更新",
+      "impact": "雲端巨頭持續推進AI技術，有利於相關供應鏈及市場情緒。",
+      "impact_level": "bullish"
+    },
+    {
+      "source": "🌍 油價航運",
+      "title": "Brooks just announced its Christmas shipping deadlines — here’s when to order - Cleveland.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdFZtdFV2ZEs0UmlHUnpwaDFQekFXZk81XzRJSlBYWlBWR2FFTzRvNWNHc3ZGMGNrX19LRG5WTUdEeXh6MHNuSXVrcHoxUHVzMVFrNTlpMi0weGl2ejM4Szk0N3U4UnMxVVIyYVBIZUFGcHhRZm9Lb0ZmR2NRMllobmpwOGNIQ3JlVFJzWUhBZ1ppQW9lclc1MDZXSDBHUEx3NXk3ZllXQWFGS0lCcDQ1Y0NlbnB0SU5BSUtSSkZjQQ?oc=5",
+      "published": "Sat, 12 Dec 2026 02:38:00 GMT",
+      "title_zh": "Brooks公布聖誕節出貨截止日",
+      "impact": "屬單一零售商物流資訊，對台股整體無實質影響。",
       "impact_level": "neutral"
     },
     {
@@ -24,8 +78,8 @@
       "title": "Senate Passes Bill to Avert Shutdown, Delaying Fight on Iran War - Bloomberg Government News",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUERIYW1tZGlXSHlvTjlhc3VZWWRRLW9qSmFVa1loV2FGYWk3UXVOb3lmQnhTazVWUGtYNXhIYjUtRkdpNEhPUmhlTlJqckt5RnhoSWFjZWlJZE1ZNi1jWFk5aDJKdUd1QTZwOHV6S1FKaUktajEzWEJWNTQzNVF0T21TY0pISjBzVVN5M3hFQ0hoYzZJb3QyM2o3ZUJwZGFSZGp1eVBZNXhvVUgxRmpXbg?oc=5",
       "published": "Sat, 12 Dec 2026 01:58:00 GMT",
-      "title_zh": "美參院通過法案避免關門延後伊朗戰事",
-      "impact": "消除政府關門風險並延緩地緣衝突，有利市場風險偏好回升。",
+      "title_zh": "美參院通過法案避免關門",
+      "impact": "消除政府停擺風險，降低市場不確定性，利好台股。",
       "impact_level": "bullish"
     },
     {
@@ -34,62 +88,8 @@
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNGJLQXZPX3ZJWExqLThzOU9lenQ0d05UYV9zbGxHdXJES0R6TTEzdlR6d1pERF92cTBSUGwtT2FzZGUwUG5PSHlyZS1vMmRJQm9Ud3pGaWQ3SkJqR2QwTUt6VldlS1FVaWdVeXk5b21HTmJ4VlEtTU9GTzRkTk9GZDZSQXR1YVk?oc=5",
       "published": "Sat, 12 Dec 2026 00:54:00 GMT",
       "title_zh": "黃仁勳影響力延緩對中出口管制調查",
-      "impact": "延緩出口管制調查緩解了市場對AI晶片供應中斷的擔憂，利好台積",
+      "impact": "Nvidia監管風險暫緩，有利台積電及相關供應鏈股價穩定。",
       "impact_level": "bullish"
-    },
-    {
-      "source": "🔥 停產事故",
-      "title": "Russian chemical, power plants under fire in mass Ukrainian drone attack across country, locals say - The Kyiv Independent",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaS1CWjdJYVVrQnNXMzI3cU5EcTJqdjhFZUI5M1dqNmxmX1lqVjJwajBuT0ttSXM2aTZOQ3c1YWlwaGUxdFNZLUQ2aEFXUkR3RUJDZlBJc1dObVh4S0RSbThFa3h6VXE2SlhNMmRSS3YzNUsyTnRPTGFxbGtfZzI5V19ZTy1DLW53SUxKeDNwbmZNdFFseVNGRXlZTVlzTVg2MGdmcnVtQlMweERORlJkUklsRmJjWkhjRHZIN05ZZw?oc=5",
-      "published": "Sat, 12 Dec 2026 00:51:28 GMT",
-      "title_zh": "烏軍無人機大規模襲擊俄化學及電廠",
-      "impact": "地緣政治風險升溫推高油價與通膨預期，利空全球股市。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "BBC Business",
-      "title": "Ryanair reports data breach, affecting half a million passengers",
-      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 12 Dec 2026 00:28:04 GMT",
-      "title_zh": "瑞安航空洩露50萬乘客資料",
-      "impact": "航空股因資安風險與潛在賠償成本面臨短期承壓。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "📊 巨頭財報",
-      "title": "Brad Gerstner Says Nvidia Is Trading at Under 10 Times Earnings After Its Latest Selloff - Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNY2JFb1RoTldvYktwUnpnMWFRM1BjSXpma3VlM18zamprNjhoMjM5WFplU2lCM1FZZElVS3lXSXNJWWloRkxkU3BPd1ZEanpUenRkMC1EOF9FSC11dEdWQUZYaFpvTjN5TWloWjVhWG4zSnRCQU1WemFIU3dBeUh1STVqclZYV0JoTjVpcXF5dUNyX2k0OUNpMmdqdEtxNWM?oc=5",
-      "published": "Sat, 12 Dec 2026 00:07:00 GMT",
-      "title_zh": "Nvidia跌後估值低於10倍盈",
-      "impact": "Nvidia估值偏低可能提振半導體板塊情緒，利好台積電等供應",
-      "impact_level": "bullish"
-    },
-    {
-      "source": "📊 巨頭財報",
-      "title": "Brad Gerstner Says Nvidia Is Trading at Under 10 Times Earnings After Its Latest Selloff - 24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOTTVGdHRXd3A2NGlhMVlkbE0xYmRQSi1QUk9rSC1mODJPZG5uN2VRS2MxTmVhOFNYSHZfZktZVy1BZnBxX3FrLUotZm11WHRmcHJmOWJ4bXpfRlhYQ3RpSFlfMm1NWG81NEtVZWUzVmtVb0pEWG93UTRJMUJSSkpDWWkwTmdpSlJ0Z1NqU2FVaS10Nll6UU53clZaV0R3cWJYM29IcHFDTTJLRGNuUnNrUDh3S25hbWtOQ0VBXzVpN2phdkFwY0s0Tk1CdXE?oc=5",
-      "published": "Sat, 12 Dec 2026 00:07:00 GMT",
-      "title_zh": "Nvidia最新跌後估值低於10倍盈",
-      "impact": "Nvidia估值顯著偏低，有利於台系供應鏈股價修復。",
-      "impact_level": "bullish"
-    },
-    {
-      "source": "🌍 地緣突發",
-      "title": "Eisenkot’s election could shift US-Israel alliance, Iran war - NewsNation",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYnNCSTg2VTRuYXdOVDlaLVdWeVNtS1dES1Y0WmtGbmxWWk5NYkdjMG9tWThtdjV1NDBLWEJydmpuWTBmaVBsUUZ4ZDh6Ri01aE5tTU5EZEhPdDlwU3F3OFBIcy1WbHBTc093QlBpS2xFQ2t5cFVIZ21PdHE0VmlZdXQtOUFoUFZsYUtBNTE0VVZCeFBXNXfSAZsBQVVfeXFMTnJkQjFTbHFHWVR6S1I1SFh4bEVLMmZ0anR4X1MzUFUxdWVVMFVyMlJnWVFGZ3hYblU1YS1nNjZMa1Z6SEJqNGZyOGF4WWFIUXAyZWRmcUVsclVhOTctOGJ4ZS1LR2RDeDljTGN6NnJrR3BLU0RIVnNqQlVsSUJIVWhtSk1nRV9DR2VvWVdPUmhhUHZrWUU5cEpxVGs?oc=5",
-      "published": "Sat, 12 Dec 2026 00:05:46 GMT",
-      "title_zh": "艾森科特當選或重塑美以聯盟",
-      "impact": "中東地緣政治風險上升，可能引發市場避險情緒，對台股構成壓力。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "📊 巨頭財報",
-      "title": "Ugly Week Despite Friday's Tech Bounce; 7 Stocks To Watch - Investor's Business Daily",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcUFMVVZWRWMzc2FHdk96NDV3cFFETUVrM0tQbGlucVdYbFdVWjNlTktXak1ib3Z5S3dFbUt6UnNydTQtd2ZzWF9mZ2V4RHJLalhjNDBYMGZpQVFtUjB0cXlLdEFUbUJ3eGw4X1ZoVHJBRGkwNHl0Zk5wOWxpX25aUS1yTVc3OFhZQ0lQQmVsMDlXUjVSVXFENE04VG1kb3FUT0NaaU5SVk5wMmlTS2NuZ29zYzU?oc=5",
-      "published": "Fri, 11 Dec 2026 23:52:00 GMT",
-      "title_zh": "科技股反彈難掩全週疲弱，關注7檔股票",
-      "impact": "市場情緒偏空，儘管週五科技股反彈，但整體週線表現不佳，可能導",
-      "impact_level": "bearish"
     }
   ],
   "guard_skipped": 0

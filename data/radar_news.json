@@ -1,7 +1,46 @@
 {
-  "updated": "2026-12-12 03:12 UTC",
+  "updated": "2026-12-12 04:47 UTC",
   "count": 15,
   "data": [
+    {
+      "source_name": "中央社財經",
+      "title": "OpenAI上月營收幾乎全線落後目標　寄望新模型救火",
+      "link": "https://www.cna.com.tw/news/aopl/202612120053.aspx",
+      "published_time": "Sat, 12 Dec 2026 11:14:46 +0800",
+      "matched_keywords": [
+        "營收"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "OpenAI營收落後，AI需求恐降溫",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "美加強管制輝達晶片　專家籲台灣AI供應鏈正視地緣政治風險",
+      "link": "https://www.cna.com.tw/news/afe/202612120035.aspx",
+      "published_time": "Sat, 12 Dec 2026 10:51:08 +0800",
+      "matched_keywords": [
+        "出口管制"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利空",
+      "ai_reason": "美加強管制，AI供應鏈面臨地緣政治風險",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "中芯可成「中國版台積電」？矢板明夫點關鍵：現在說還太早",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5670529",
+      "published_time": "Sat, 12 Dec 2026 10:26:45 +0800",
+      "matched_keywords": [
+        "毛利率"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "分析中芯國際毛利率壓力，屬產業觀察",
+      "important": true
+    },
     {
       "source_name": "科技新報",
       "title": "台灣無人機出口首破百億元！「非紅」供應鏈缺口成搶單關鍵",
@@ -26,7 +65,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "利空",
-      "ai_reason": "油價重挫反映經濟放緩疑慮，利空台股",
+      "ai_reason": "油價重挫反映全球經濟放緩疑慮",
       "important": true
     },
     {
@@ -39,7 +78,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "非電十業虧損，西進效益集中電子業",
+      "ai_reason": "非電十行業陷虧損，獲利高度集中電子業",
       "important": true
     },
     {
@@ -52,7 +91,7 @@
       ],
       "cat": "💱 匯率成本",
       "ai_sentiment": "利多",
-      "ai_reason": "費半勁揚4.24%，台積電ADR漲2.07%",
+      "ai_reason": "費半勁揚，台積電ADR上漲",
       "important": true
     },
     {
@@ -65,7 +104,7 @@
       ],
       "cat": "💱 匯率成本",
       "ai_sentiment": "利多",
-      "ai_reason": "美股科技股跌深反彈，提振台股情緒",
+      "ai_reason": "美股科技股跌深反彈，提振台股半導體情緒",
       "important": true
     },
     {
@@ -80,7 +119,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利多",
-      "ai_reason": "浩鼎股價3個月飆漲3.2倍，12月大漲61%",
+      "ai_reason": "投信拉抬，股價短線大幅飆漲",
       "important": true
     },
     {
@@ -93,7 +132,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "AI資本支出疑慮及升息預期重挫台股",
+      "ai_reason": "AI資本支出疑慮重挫台股大盤",
       "important": true
     },
     {
@@ -109,7 +148,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利多",
-      "ai_reason": "CPO產品明年下半年放量，營收獲利看漲",
+      "ai_reason": "CPO產品明年下半年放量，營收獲利看增",
       "important": true
     },
     {
@@ -122,7 +161,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "算力融資受阻，衝擊AI硬體需求",
+      "ai_reason": "輝達承認融資受阻，AI算力需求疑慮",
       "important": true
     },
     {
@@ -136,7 +175,7 @@
       ],
       "cat": "💱 匯率成本",
       "ai_sentiment": "利多",
-      "ai_reason": "運價指數連漲，陽明看好明年長約價",
+      "ai_reason": "運價指數連漲，陽明海運看好明年長約價",
       "important": true
     },
     {
@@ -155,56 +194,16 @@
       "important": true
     },
     {
-      "source_name": "自由財經",
-      "title": "中國算力荒 被迫直接在美租機房",
-      "link": "https://ec.ltn.com.tw/article/paper/1781902",
-      "published_time": "Sat, 12 Dec 2026 05:30:00 +0800",
+      "source_name": "Yahoo 即時財經",
+      "title": "晶片出口管制爆內鬥！盧特尼克作證前急撇清責任　矛頭指向貝森特",
+      "link": "https://tw.stock.yahoo.com/news/%E6%99%B6%E7%89%87%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E7%88%86%E5%85%A7%E9%AC%A5-%E7%9B%A7%E7%89%B9%E5%B0%BC%E5%85%8B%E4%BD%9C%E8%AD%89%E5%89%8D%E6%80%A5%E6%92%87%E6%B8%85%E8%B2%AC%E4%BB%BB-%E7%9F%9B%E9%A0%AD%E6%8C%87%E5%90%91%E8%B2%9D%E6%A3%AE%E7%89%B9-031600596.html",
+      "published_time": "Sat, 12 Dec 2026 03:16:00 +0800",
       "matched_keywords": [
         "出口管制"
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "利空",
-      "ai_reason": "中國算力荒顯示AI晶片需求受阻，不利台系供應鏈",
-      "important": true
-    },
-    {
-      "source_name": "Yahoo 即時財經",
-      "title": "11月營收創同期新高！自營商入手「電腦品牌大廠」由連2賣轉買　和碩陷80元保衛戰獲小幅加碼",
-      "link": "https://tw.stock.yahoo.com/news/11%E6%9C%88%E7%87%9F%E6%94%B6%E5%89%B5%E5%90%8C%E6%9C%9F%E6%96%B0%E9%AB%98-%E8%87%AA%E7%87%9F%E5%95%86%E5%85%A5%E6%89%8B-%E9%9B%BB%E8%85%A6%E5%93%81%E7%89%8C%E5%A4%A7%E5%BB%A0-%E7%94%B1%E9%80%A32%E8%B3%A3%E8%BD%89%E8%B2%B7-%E5%92%8C%E7%A2%A9%E9%99%B780%E5%85%83%E4%BF%9D%E8%A1%9B%E6%88%B0%E7%8D%B2%E5%B0%8F%E5%B9%85%E5%8A%A0%E7%A2%BC-025000204.html",
-      "published_time": "Sat, 12 Dec 2026 02:50:00 +0800",
-      "matched_keywords": [
-        "營收",
-        "新高"
-      ],
-      "cat": "📊 財務事件",
-      "ai_sentiment": "利多",
-      "ai_reason": "營收創新高且自營商轉買",
-      "important": true
-    },
-    {
-      "source_name": "Yahoo 即時財經",
-      "title": "股市受災戶／電商雙11營收表現退步　續蹲全年最後大檔雙12",
-      "link": "https://tw.news.yahoo.com/%E8%82%A1%E5%B8%82%E5%8F%97%E7%81%BD%E6%88%B6-%E9%9B%BB%E5%95%86%E9%9B%9911%E7%87%9F%E6%94%B6%E8%A1%A8%E7%8F%BE%E9%80%80%E6%AD%A5-%E7%BA%8C%E8%B9%B2%E5%85%A8%E5%B9%B4%E6%9C%80%E5%BE%8C%E5%A4%A7%E6%AA%94%E9%9B%9912-023200970.html",
-      "published_time": "Sat, 12 Dec 2026 02:32:00 +0800",
-      "matched_keywords": [
-        "營收"
-      ],
-      "cat": "📊 財務事件",
-      "ai_sentiment": "利空",
-      "ai_reason": "電商營收下滑，供應商買氣轉弱",
-      "important": true
-    },
-    {
-      "source_name": "Yahoo 即時財經",
-      "title": "美股重要指標 富蘭克林投顧：2027聯準會恐升息2碼影響看這裡",
-      "link": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E9%87%8D%E8%A6%81%E6%8C%87%E6%A8%99-%E5%AF%8C%E8%98%AD%E5%85%8B%E6%9E%97%E6%8A%95%E9%A1%A7-2027%E8%81%AF%E6%BA%96%E6%9C%83%E6%81%90%E5%8D%87%E6%81%AF2%E7%A2%BC%E5%BD%B1%E9%9F%BF%E7%9C%8B%E9%80%99%E8%A3%A1-022642167.html",
-      "published_time": "Sat, 12 Dec 2026 02:26:42 +0800",
-      "matched_keywords": [
-        "展望"
-      ],
-      "cat": "📊 財務事件",
-      "ai_sentiment": "利空",
-      "ai_reason": "預期聯準會升息，壓抑全球估值",
+      "ai_reason": "出口管制內鬥恐延宕政策，增加半導體不確定性",
       "important": true
     }
   ],
