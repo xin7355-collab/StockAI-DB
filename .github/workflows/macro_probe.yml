@@ -27,6 +27,7 @@ on:
           - yf2_cboe # 🔎 2026-11-15 同上:Cboe 延遲報價有沒有 ADR / 美股 / ETF / 其他指數(~1 分,只讀、只印 log)
           - us_cal # 🗓️ 2026-11-17 聯準會開會日 / CPI / 非農 的歷史日期(官方網站;日子 / 事件補測要用,~2 分,只讀、只印 log)
           - tariff_src # 🏛️ 2026-11-25 川普新 301 關稅追蹤:聯邦公報 API / 美國貿易代表署新聞稿的真實格式 + 2018 起關稅總統文件 / 301 公告清單(EXP-A 事件名單;~3 分,只讀、只印 log)
+          - yahoo_chart # 🔎 2026-12-18 Yahoo chart API 的 chartPreviousClose 是哪一天(App 美股那排 range=2d 是不是算成兩天)+ 美東 20:00~24:00 最後一根是不是 NaN(~20 秒,只讀、只印 log)
 
 permissions:
   contents: read
@@ -73,6 +74,14 @@ jobs:
         run: |
           python3 scripts/yf2_src_probe.py --selftest
           python3 scripts/yf2_src_probe.py
+
+      # 🔎 2026-12-18 美股 23 小時交易之後:App 自己抓美股的那條(index.html fetchMassiveUSMarket,range=2d)漲跌算的是不是「兩天」,
+      #   順便看美東 20:00~24:00 Yahoo 最後一根是不是 NaN。⛔ 只讀、只印、⛔ 金鑰;沙箱連不到 Yahoo → 只能在這裡跑。
+      - name: 🔎 Yahoo chart 前一個收盤是哪一天
+        if: ${{ inputs.which == 'yahoo_chart' }}
+        run: |
+          python3 scripts/yahoo_chart_probe.py --selftest
+          python3 scripts/yahoo_chart_probe.py
 
       # 🏛️ 2026-11-25 川普新 301 關稅追蹤(使用者選「App 每天自動收官方公告 + 有新的推 Telegram」):
       #   沙箱連不到 federalregister.gov / ustr.gov → 只能在這裡量格式;⛔ 只讀、只印、⛔ 金鑰(走 lib_http.Gate,UA 寫明身分)
