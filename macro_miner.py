@@ -2020,6 +2020,9 @@ def _fetch_yf_close(ticker, name):
             _ia = _LQ.us_cash_intraday(_YF_LAST_DATE.get(ticker)) if ticker in _US_CASH_YF else ''
             if _ia:
                 _INTRADAY[ticker] = _ia
+                # 🇺🇸 V83.0.7 夜盤 / 盤前那種(美東 09:30 前、或日期已經算下一個交易日)說清楚是哪一種
+                if _LQ.us_phase_word(_ia) == '夜盤':
+                    return round(last, 2), chg_pct, f"{name}:美東 {_ia} 抓的,是夜盤 / 盤前成交、還不是收盤(方向待確認)"
                 return round(last, 2), chg_pct, f"{name}:美東 {_ia} 抓的,美股還沒收盤(盤中價,方向待確認)"
             return round(last, 2), chg_pct, None
         except Exception as e:
@@ -2607,24 +2610,23 @@ SECTOR_ETF_MAP = {
 }
 
 
-def fetch_sector_etfs():
+def fetch_sector_etfs(prev=None, ref_date=None):
     """🏭 V23.1 黃金比例混合對標:每板塊主對標(ETF)+ 副對標(個股)加權平均。
     回傳 dict: {sector_key: {etf, name, desc, price, chg_pct, components, primary_only_chg}}
     - `etf/price` 維持向下相容(主對標 ticker / 主對標 price)
     - `chg_pct` 改為加權平均(成功抓到的 weight 等比例放大重分配)
-    - `components[]` 列每個 ticker 的 price/chg/weight/ok/err 細項(前端 tooltip / AI prompt 用)
+    - `components[]` 列每個 ticker 的 price/chg/weight/ok/err/date 細項(前端 tooltip / AI prompt 用)
     - `primary_only_chg` 純主對標 chg(對比/debug 用)
-    V21.7 原 fallback 機制保留:全部 ticker 都失敗才走 stale prev_cache
-    """
+    V21.7 原 fallback 機制保留:全部 ticker 都失敗才走 stale 上一份
+    🛡️ 2026-12-18 兩件事(美股 23 小時交易那次一起查到的):
+      ① `ref_date` = 這一輪美股指數(標普)那天:美國掛牌的成分日期比它舊 = Yahoo 美東 20:00~24:00 那幾小時回了前一天
+         (12/10 台北 09:55 那輪輝達 / 台積電 ADR 用 12/08 那根、方向翻掉;12/16 兩輪用 12/14)→ 這一輪不算(⛔ 拿舊的跟新的平均)。
+         指數不受那個毛病影響、跟著美國假日走 → 拿它當基準;韓股(.KS)不比。
+      ② 上一份改由呼叫端傳 `prev`(上一份 macro_risk 的 sector_etfs)—— 以前讀 macro_cache.json,那份根本沒有 sector_etfs
+         → 「全部失敗用上一份」從來沒作用過。"""
     print("🏭 採集美股對標 9 細分板塊(V23.1 黃金比例混合對標,主+副個股加權)…")
-    prev_cache = {}
-    try:
-        cache_path = Path('macro_cache.json')
-        if cache_path.exists():
-            prev = json.loads(cache_path.read_text(encoding='utf-8'))
-            prev_cache = prev.get('sector_etfs') or {}
-    except Exception:
-        pass
+    prev_cache = prev if isinstance(prev, dict) else {}
+    ref = str(ref_date or '')[:10]
 
     out = {}
     for key, meta in SECTOR_ETF_MAP.items():
@@ -2635,13 +2637,19 @@ def fetch_sector_etfs():
         for t in all_targets:
             try:
                 # 💱 美國上市的走 Cboe;⏸ 韓股兩檔(.KS)還在 yfinance(沒有免費合規來源,等使用者決定)
-                price, chg, err = (_fetch_cboe_close if _is_us_listed(t['ticker']) else _fetch_yf_close)(t['ticker'], t['name'])
+                _us = _is_us_listed(t['ticker'])
+                price, chg, err = (_fetch_cboe_close if _us else _fetch_yf_close)(t['ticker'], t['name'])
                 ok = (price is not None) and (chg is not None)
+                d = str(_YF_LAST_DATE.get(t['ticker']) or '')[:10] if ok else ''
+                if ok and _us and ref and d and d < ref:
+                    # 🛡️ ① 比美股指數那天舊 = 來源回了前一天 → 這一輪不算(⛔ 拿舊的跟新的平均)
+                    ok, err = False, f"來源回舊資料({d}),比美股指數那天({ref})舊 → 這一輪不算"
                 components.append({
                     'ticker': t['ticker'], 'name': t['name'],
-                    'price': price, 'chg': chg,
+                    'price': price if ok else None, 'chg': chg if ok else None,
                     'weight': t['weight'], 'ok': ok,
                     'err': (err or '')[:60] if not ok else None,
+                    'date': d or None,
                 })
                 if ok:
                     print(f"   · [{key:9s}] {t['ticker']:10s} {t['name']:20s} ${price} ({chg:+.2f}%) w={t['weight']}")
@@ -2675,7 +2683,8 @@ def fetch_sector_etfs():
             # 全部 ticker 失敗 → fallback stale prev_cache,或 error
             prev_etf = prev_cache.get(key) or {}
             if prev_etf.get('price') is not None:
-                out[key] = {**prev_etf, 'stale': True, 'last_error': '全部 ticker 抓取失敗'}
+                _why = next((c['err'] for c in components if c.get('err')), None) or '全部 ticker 抓取失敗'
+                out[key] = {**prev_etf, 'stale': True, 'last_error': _why}
             else:
                 out[key] = {
                     'etf': primary['ticker'], 'name': primary['name'], 'desc': meta['desc'],
@@ -4041,7 +4050,9 @@ def main():
 
     # ── 🏭 美股產業 ETF 板塊對應(Q3 板塊輪動配 ETF)──
     print("─" * 50)
-    out["sector_etfs"] = fetch_sector_etfs()
+    # 🛡️ 2026-12-18 傳上一份(macro_risk 的 sector_etfs)與這一輪美股指數那天(成分比它舊 = 來源回前一天 → 不算)
+    out["sector_etfs"] = fetch_sector_etfs((_prev_json or {}).get('sector_etfs'),
+                                           out.get('sp500_date') or out.get('nasdaq_date'))
 
     # ── 🌃 V23.3 — 台指期實時點(給前端頂部 3 指數區顯示) ──
     print("─" * 50)

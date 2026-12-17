@@ -161,6 +161,18 @@ def sh(*a):
 ROOT_LEVEL = {'macro_cache.json', 'futures_cache.json', 'margin_cache_stock.json'}
 
 
+def parse_strict(text):
+    """跟手機的 JSON.parse 一樣嚴格 → (物件, None) 或 (None, 'PARSE_FAIL: …')。純函式(selftest 測得動)。
+    🇺🇸 2026-12-18:Python 的 json.loads 預設收字面 NaN / Infinity,手機收不了 —— 12/16 那份 macro_cache 整排 NaN,
+       體檢照樣說「能解析」(⛔ 用 Python 的寬鬆標準替手機判)。"""
+    def _bad(c):
+        raise ValueError(f'字面 {c}(手機 JSON.parse 讀不了整份)')
+    try:
+        return json.loads(text, parse_constant=_bad), None
+    except Exception as e:
+        return None, f'PARSE_FAIL: {str(e)[:60]}'
+
+
 def read_json(ref, path):
     raw = subprocess.run(['git', 'show', f'{ref}:{path}'], capture_output=True, text=True)
     if raw.returncode != 0 and Path(path).name in ROOT_LEVEL:
@@ -168,10 +180,7 @@ def read_json(ref, path):
         raw = subprocess.run(['git', 'show', f'{ref}:{Path(path).name}'], capture_output=True, text=True)
     if raw.returncode != 0:
         return None, 'MISSING'
-    try:
-        return json.loads(raw.stdout), None
-    except Exception as e:
-        return None, f'PARSE_FAIL: {str(e)[:60]}'
+    return parse_strict(raw.stdout)
 
 
 def payload_size(j):
@@ -899,6 +908,11 @@ def audit(ref, json_out=None):
     return 1 if bad else 0
 
 
+def inspect_src(fn):
+    import inspect
+    return inspect.getsource(fn)
+
+
 def selftest():
     """🧪 C 類的注入驗證(V77.4.5)—— ⛔ 「沒有報錯」不等於「檢查過了」。
 
@@ -917,6 +931,13 @@ def selftest():
 
     def icons(j, f='confcall.json'):
         return [i for i, _m in c_findings(f, j)]
+
+    print('🧪 A —— 跟手機一樣嚴格(2026-12-18)')
+    ok('A① 字面 NaN → PARSE_FAIL(⛔ 用 Python 的寬鬆標準說「能解析」)',
+       parse_strict('{"tsm": {"close": NaN}}')[1].startswith('PARSE_FAIL') and 'NaN' in parse_strict('{"a": NaN}')[1], parse_strict('{"a": NaN}'))
+    ok('A② Infinity / -Infinity 也一樣', all(parse_strict(t)[1] for t in ('{"a": Infinity}', '[-Infinity]')))
+    ok('A③ 決定性對照:null 與一般數字照常解析', parse_strict('{"a": null, "b": 1.5}') == ({'a': None, 'b': 1.5}, None), parse_strict('{"a": null, "b": 1.5}'))
+    ok('A④ read_json 真的走 parse_strict(⛔ 寫了函式沒接上)', 'return parse_strict(raw.stdout)' in inspect_src(read_json))
 
     print('🧪 D2 —— 空的欄位什麼時候算缺(V79.4.5)')
     K = [('bull', '今日訊號榜')]

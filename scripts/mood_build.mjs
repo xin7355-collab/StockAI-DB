@@ -308,8 +308,12 @@ export function build(dir, prevHist = [], now = new Date(), opt = {}) {
     //   (最近一次除息之後兩邊都還沒有還原差)。2330 除息紀錄讀不到 → 不排(⛔ 拿還原過的 ADR 比原始的 2330)
     const k2330 = rdj(dir, '2330.json');
     const r2330 = Array.isArray(k2330.j) ? k2330.j.filter(r => num(r.close) > 0).at(-1) : null;
-    if (num(m.tsm) > 0 && num(m.usdtwd) > 0 && r2330) {
-        const v = (num(m.tsm) * num(m.usdtwd) / 5 / num(r2330.close) - 1) * 100, td = d10(m.tsm_date) || today;
+    // 🇺🇸 2026-12-18 美股還在交易(總經檔標了 tsm_intraday)→ 用前一個收盤 = 價 ÷ (1 + 漲跌%)
+    //   (⛔ 拿盤中價跟收盤歷史比:12/18 01:17 那份用了美東 10:56 的 351.67,說明卻寫「兩邊收盤」)
+    const tsmIn = m.tsm_intraday ? String(m.tsm_intraday) : '', tsmChg = num(m.tsm_chg_pct);
+    const adrPx = tsmIn ? (tsmChg != null && tsmChg > -100 && num(m.tsm) > 0 ? r2(num(m.tsm) / (1 + tsmChg / 100)) : null) : num(m.tsm);
+    if (adrPx > 0 && num(m.usdtwd) > 0 && r2330) {
+        const v = (adrPx * num(m.usdtwd) / 5 / num(r2330.close) - 1) * 100, td = d10(m.tsm_date) || today;
         let vals = [], hfrom = null, hto = null, hwhy = null;
         const ts = us.j && us.j.syms && us.j.syms.TSM, dv = rdj(dir, 'dividends_hist.json'), dh = dv.j && (dv.j.d || dv.j) && (dv.j.d || dv.j)['2330'];
         if (!ts || !Array.isArray(ts.c) || !Array.isArray(us.j.days)) hwhy = us.err || 'us_hist 沒有 TSM';
@@ -323,8 +327,8 @@ export function build(dir, prevHist = [], now = new Date(), opt = {}) {
             if (P.length >= MIN_N) { vals = P.map(x => x.p); hfrom = P[0].t; hto = P.at(-1).t; } else hwhy = `ADR 歷史只對得上 ${P.length} 天`;
         }
         seats.fi.push(gauge('adr', '台積電 ADR 溢價', 'both', v, '%', td, { vals, from: hfrom, to: hto }, 'adr-premium', { hiw: '溢價大(美國那邊比較願意付)', low: '溢價小 / 折價',
-            note: `ADR ${num(m.tsm)} 美元(${d10(m.tsm_date)})× 匯率 ${num(m.usdtwd)} ÷ 5 vs 台股 ${num(r2330.close)}(${d10(r2330.date)});兩邊收盤時間不同。排第幾 = 跟過去一年(美股 250 天)比${hwhy ? `・⏳ ${hwhy}` : '・歷史 = 美股日線那份(手動更新)÷ 2330 同樣還原過股利'}` }));
-    } else M('adr', '台積電 ADR 溢價', mr.err || k2330.err || 'ADR、匯率或 2330 讀不到');
+            note: `ADR ${adrPx} 美元(${tsmIn ? `美東 ${tsmIn} 美股還在交易 → 用前一個收盤,由漲跌 % 回推` : d10(m.tsm_date)})× 匯率 ${num(m.usdtwd)} ÷ 5 vs 台股 ${num(r2330.close)}(${d10(r2330.date)});兩邊收盤時間不同。排第幾 = 跟過去一年(美股 250 天)比${hwhy ? `・⏳ ${hwhy}` : '・歷史 = 美股日線那份(手動更新)÷ 2330 同樣還原過股利'}` }));
+    } else M('adr', '台積電 ADR 溢價', tsmIn && adrPx == null ? `美東 ${tsmIn} 美股還在交易、拿不到前一個收盤(漲跌 % 沒有)` : (mr.err || k2330.err || 'ADR、匯率或 2330 讀不到'));
     // 💱 這一波:用台幣算 vs 用美元算(外資看的是美元)—— 加權 ÷ 美元台幣(FRED,沒有的那幾天用前面最近一筆,最多 7 天;今天用總經風險檔的匯率)
     {
         const tw = fredPts(FH, 'usdtwd');
@@ -381,7 +385,8 @@ export function build(dir, prevHist = [], now = new Date(), opt = {}) {
         note: ex ? `最近一次 ${lastN} 進場、${ex} 宣布退場` : `最近一次 ${lastN} 授權進場,還在執行(第 ${NSF.length} 次)` });
     try {
         const RB = JSON.parse(fs.readFileSync(path.join(opt.root || ROOT, 'research', 'regime_breaks.json'), 'utf8'));
-        for (const b of (RB.breaks || [])) seats.gov.push({ k: 'rb_' + b.date, name: '規則改變', v: null, d: b.date, lab: null, note: `${b.what}(影響:${(b.affects || []).join('、')})` });
+        // 🇺🇸 2026-12-18 `mood: false` = 只給研究切樣本用、⛔ 放進「政府」這格(例:美股 23 小時交易是美國交易所的事)
+        for (const b of (RB.breaks || [])) if (b.mood !== false) seats.gov.push({ k: 'rb_' + b.date, name: '規則改變', v: null, d: b.date, lab: null, note: `${b.what}(影響:${(b.affects || []).join('、')})` });
     } catch (e) { M('rb', '規則改變', '讀不到 research/regime_breaks.json'); }
     // ── 匯率與風向
     const FX = [['usdtwd', '美元 / 台幣', 'usdtwd_chg_pct', 'usdtwd_chg_5d', 'usdtwd_date', '數字變大 = 台幣貶'], ['dxy', '美元指數', 'dxy_chg_pct', null, 'dxy_date', ''],
@@ -691,6 +696,23 @@ function selftest() {
         W('macro_risk.json', MA); W('dividends_hist.json', { d: {} });
         const a18c = adrOf();
         ok('⑱c 2330 除息紀錄讀不到 → ⛔ 排第幾、寫原因(⛔ 拿還原過的 ADR 比原始的 2330)', a18c && a18c.pct == null && /除息紀錄/.test(a18c.note), JSON.stringify(a18c && { pct: a18c.pct, note: a18c.note }));
+        // ⑱d 🇺🇸 2026-12-18 美股還在交易(tsm_intraday)→ 用前一個收盤(價 ÷ (1 + 漲跌%));決定性對照:同一個盤中價直接拿來算 = 32%
+        W('dividends_hist.json', { d: { 2330: { h: [[xD, 20, '息', 1000, 980]] } } });
+        const inPx = 196 * 1.1;
+        W('macro_risk.json', { ...MA, tsm: inPx, tsm_chg_pct: 10, tsm_intraday: '10:56' });
+        const a18d = adrOf();
+        ok('⑱d 美股還在交易(美東 10:56、+10%)→ 用前一個收盤 196 → 溢價 20%、說明寫「前一個收盤」', a18d && Math.abs(a18d.v - 20) < 0.01 && /前一個收盤/.test(a18d.note) && /10:56/.test(a18d.note),
+            JSON.stringify(a18d && { v: a18d.v, note: a18d.note }));
+        W('macro_risk.json', { ...MA, tsm: inPx, tsm_chg_pct: 10 });
+        const a18e = adrOf();
+        ok('⑱d 決定性對照:同一個價格、沒有盤中標記(= 收盤)→ 直接算 = 32%', a18e && Math.abs(a18e.v - 32) < 0.01, JSON.stringify(a18e && { v: a18e.v }));
+        W('macro_risk.json', { ...MA, tsm: inPx, tsm_intraday: '10:56' });
+        const m18f = build(tmp, [], new Date('2026-11-19T12:00:00Z'), { today: '2026-11-19', root: ROOT, conc: { rows: [] } }).mood;
+        ok('⑱e 盤中但沒有漲跌 % → ⛔ 那一條(⛔ 拿盤中價硬算)、進 miss 寫原因', !m18f.seats.fi.some(g => g.k === 'adr') && m18f.miss.some(x => x.k === 'adr' && /還在交易/.test(x.why)),
+            JSON.stringify(m18f.miss.filter(x => x.k === 'adr')));
+        W('macro_risk.json', MA);
+        const gov18 = build(tmp, [], new Date('2026-11-19T12:00:00Z'), { today: '2026-11-19', root: ROOT, conc: { rows: [] } }).mood.seats.gov.map(g => g.k);
+        ok('⑱f 規則斷點:限空令(2026-11-09)照列在「政府」;美股 23 小時交易(mood: false,只給研究切樣本)⛔ 列', gov18.includes('rb_2026-11-09') && !gov18.includes('rb_2026-12-06'), JSON.stringify(gov18));
         // ⑲ 🌎 2026-11-25 標普離一年高點:一年最高 = us_hist ^GSPC 那天之前 365 天 ∪ 今天;帶實測總表 global-crash;歷史不到 100 天 / 沒有 ^GSPC → 不列
         const spD = calD.slice(ai - 299, ai), spC = spD.map((_, k) => k === 120 ? 5000 : 4000);
         W('us_hist.json', { adj: true, days: spD, syms: { '^GSPC': { c: spC } } });

@@ -8,6 +8,15 @@
       "probes": ["short_cover_probe.py", "sbl_bucket_probe.py", "lu_short_probe.mjs"],
       "src": "新聞轉述金管會公告(經理人、今周刊 2026-11-06);⚠️ 5 項措施的逐條內容沒有對到金管會原文,只確定跟放空有關、11/09 起施行",
       "added": "2026-11-12"
+    },
+    {
+      "date": "2026-12-06",
+      "what": "美股那斯達克、NYSE Arca 延長成 23 小時交易:多一段夜盤 美東 21:00~04:00(台北冬天 10:00~17:00、夏天 09:00~16:00),夜盤成交算下一個交易日、只收限價單、量小價差大",
+      "affects": ["美股收盤 → 台股開盤 / 收盤的關係", "台積電 ADR 溢價(台股盤中美股也在交易)", "盤前體檢公式(美股隔夜那幾項)", "美股隔夜異常 → 台股"],
+      "probes": ["adr_premium_probe.mjs", "premkt_probe.py", "overseas_probe.py", "us_tw_lead_probe.mjs", "us_shock_open_probe.mjs", "crash_global_probe.py"],
+      "src": "Nasdaq 23/5 說明頁、聯邦公報 2026-04-15(SEC 核准)、新聞 2026-12-07(Euronews / Finimize);國泰證券 2026-11-11 文章(使用者 12/17 貼的)",
+      "added": "2026-12-18",
+      "mood": false
     }
   ]
 }

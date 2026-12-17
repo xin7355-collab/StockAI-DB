@@ -5215,11 +5215,59 @@ def _cboe_macro(result, qgate, now_utc=None):
               f"{';🕐 標成盤中' if result[key].get('intraday') else ''})")
 
 
+def _json_safe(v):
+    """NaN / inf → None(dict / list 往下走)。🇺🇸 2026-12-18:json.dump 預設 allow_nan=True 會寫出字面 NaN(不合法 JSON),
+    手機 JSON.parse 整份失敗(12/16 那份 macro_cache 就是這樣)。同 macro_miner 寫 macro_risk 那道 `_sanitize_nan`。"""
+    if isinstance(v, float) and not math.isfinite(v):
+        return None
+    if isinstance(v, dict):
+        return {k: _json_safe(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_json_safe(x) for x in v]
+    return v
+
+
+def _yf_valid_rows(hist):
+    """yfinance 日 K → 收盤是有限值的那幾列(由舊到新)。
+    🇺🇸 2026-12-18:美東 20:00~24:00(台北冬天 09:00~13:00)Yahoo 的最後一根偶爾是 NaN —— 12/16 台北 11:49 那輪
+    台積電 / 日月光 / 聯電 / 輝達 / 蘋果 / 微軟整排 nan(11 月夜盤還沒開就有,不是夜盤造成的)。
+    ⛔ 直接拿 iloc[-1]:那根是 NaN 就整格 NaN。只用 iloc + len(測試的假 yfinance 也是這兩個)。"""
+    out = []
+    for i in range(len(hist)):
+        r = hist.iloc[i]
+        try:
+            c = float(r['Close'])
+        except (TypeError, ValueError, KeyError):
+            continue
+        if math.isfinite(c):
+            out.append(r)
+    return out
+
+
 def fetch_us_macro_cache(_gate=None, _get=None, _qgate=None, _now=None):
     """macro_cache.json(美股 / ADR / 13 週美債 / 原油 / 美元指數 / 加權 / 櫃買)+ data/^TWII.json、^TWOII.json。
-    `_gate`(lib_official 的連線)/ `_get`(讀已發佈那份)/ `_qgate`(lib_quotes 的連線)/ `_now`(現在的 UTC 時間)只給測試換成假的。"""
+    `_gate`(lib_official 的連線)/ `_get`(讀已發佈那份)/ `_qgate`(lib_quotes 的連線)/ `_now`(現在的 UTC 時間)只給測試換成假的。
+    🛡️ 2026-12-18 yfinance 那幾格「日期不可倒退」(同 macro_miner V71.5.1):本機那份(工作流程開跑時已從 gh-pages 換回)
+       同一格的日期比這次抓到的新 → 保留舊的那格、error 寫「來源回舊資料…已保留」。"""
     today = date.today()
     result = {}
+    try:
+        _prev_mc = json.loads(Path('macro_cache.json').read_text(encoding='utf-8')) if Path('macro_cache.json').exists() else {}
+        _prev_mc = _prev_mc if isinstance(_prev_mc, dict) else {}
+    except Exception:   # 讀壞了 = 沒有上一份(⛔ 讓整支停)
+        _prev_mc = {}
+
+    def _keep_old(key, new_date):
+        """上一份同一格比這次新、而且是有限值 → 那一格(dict);否則 None。"""
+        old = _prev_mc.get(key)
+        if not (isinstance(old, dict) and old.get('date') and str(old['date'])[:10] > str(new_date)[:10]):
+            return None
+        try:
+            if not (math.isfinite(float(old.get('close'))) and math.isfinite(float(old.get('chg_pct')))):
+                return None
+        except (TypeError, ValueError):
+            return None
+        return dict(old)
     try:
         import yfinance as yf
         yf_why = ''
@@ -5249,10 +5297,23 @@ def fetch_us_macro_cache(_gate=None, _get=None, _qgate=None, _now=None):
                 result[f'{key}_error'] = (f"{_cboe_why[key]};備援 yfinance 回空或逾時" if key in _fb
                                           else f'Yahoo 回空或逾時({ticker};沒有資料或被擋,還沒有官方替代)')
                 continue
-            prev = hist.iloc[-2] if len(hist) >= 2 else hist.iloc[-1]
-            last = hist.iloc[-1]
+            rows = _yf_valid_rows(hist)
+            if len(rows) < 2 or not float(rows[-2]['Close']):
+                result[f'{key}_error'] = (f"{_cboe_why[key]};備援 yfinance 有效收盤不到 2 根" if key in _fb
+                                          else f'Yahoo 有效收盤不到 2 根({ticker};最後幾根是空的,下一輪再試)')
+                continue
+            prev, last = rows[-2], rows[-1]
+            new_date = str(last.name.date())
+            old = _keep_old(key, new_date)
+            if old is not None:
+                # 這次拿到的比上一份還舊(Yahoo 美東晚上那幾小時的老毛病)→ 保留上一份那格,⛔ 倒退
+                result[key] = old
+                result[f'{key}_error'] = ((f"{_cboe_why[key]} → 備援 yfinance " if key in _fb else '')
+                                          + f"來源回舊資料({new_date}),已保留 {str(old['date'])[:10]} 的值")
+                print(f"  ⏭️ {key}: 抓到 {new_date} 的舊資料(已存 {str(old['date'])[:10]})→ 保留上一份,不倒退")
+                continue
             result[key] = {
-                'date':    str(last.name.date()),
+                'date':    new_date,
                 'close':   round(float(last['Close']), 2),
                 'prev':    round(float(prev['Close']), 2),
                 'chg_pct': round((float(last['Close']) - float(prev['Close'])) /
@@ -5287,8 +5348,9 @@ def fetch_us_macro_cache(_gate=None, _get=None, _qgate=None, _now=None):
     if not result:
         return
     result['generated'] = today.strftime('%Y-%m-%d')
+    # 🛡️ 2026-12-18 NaN 最後防線:掃成 None 再用 allow_nan=False 鎖死(⛔ 寫出字面 NaN —— 手機整份讀不了)
     with open('macro_cache.json', 'w', encoding='utf-8') as f:
-        json.dump(result, f, ensure_ascii=False)
+        json.dump(_json_safe(result), f, ensure_ascii=False, allow_nan=False)
     _n = sum(1 for k in result if k != 'generated' and not k.endswith('_error') and not k.endswith('_history'))
     _e = sorted(k[:-6] for k in result if k.endswith('_error'))
     print(f"  ✅ macro_cache.json({_n} 指標" + (f";沒拿到 {len(_e)} 格:{', '.join(_e)}" if _e else '') + ")")

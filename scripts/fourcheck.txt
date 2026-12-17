@@ -335,6 +335,7 @@ python3 scripts/official_extra_probe.py --selftest
 python3 lib_quotes.py --selftest
 python3 scripts/test_yf2.py
 python3 scripts/test_cboe_fallback.py
+python3 scripts/test_us_stale.py
 python3 lib_official.py --selftest
 python3 scripts/test_yf_official.py
 python3 scripts/pick_ledger.py --selftest

@@ -132,9 +132,18 @@ else {
     const cnt = new Map(); for (const t of C) cnt.set(t.sym, (cnt.get(t.sym) || 0) + 1);
     const pick = [...cnt.entries()].filter(([s]) => /^[1-9]\d{3}$/.test(s)).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
     for (const s of pick) fs.copyFileSync(path.join(DATA, `${s}.json`), path.join(DD, `${s}.json`));
-    const TGT = pick[0];
-    const rows = JSON.parse(fs.readFileSync(path.join(DD, `${TGT}.json`), 'utf8'));
-    const cut = Math.floor(rows.length * 0.6);
+    // ⚠️ 2026-12-18 拆股點 ⛔ 寫死在第 60%:測試資料每天換,那一點常常剛好沒有交易跨過
+    //   (12/18 實例:origin/main 原樣、當天資料 → 7402 有 0 筆跨過 = 假紅,跟改動無關)
+    //   → 從成交最多的那幾檔裡,找一筆基準成交(C)「出場比進場晚 2 根以上」,拆股點放在進場的下一根(那筆一定跨過);找不到才退回 60%
+    const dIdx = rs => new Map(rs.map((r, k) => [String(r.date).replace(/\//g, '-').slice(0, 10), k]));
+    let TGT = pick[0], rows = null, cut = null;
+    for (const s of pick) {
+        const rs = JSON.parse(fs.readFileSync(path.join(DD, `${s}.json`), 'utf8')), ix = dIdx(rs);
+        const span = (bySym.get(s) || []).map(t => [ix.get(t.inD), ix.get(t.outD)])
+            .filter(([a, b]) => a != null && b != null && b - a >= 2).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]))[0];
+        if (span) { TGT = s; rows = rs; cut = span[0] + 1; break; }
+    }
+    if (!rows) { rows = JSON.parse(fs.readFileSync(path.join(DD, `${TGT}.json`), 'utf8')); cut = Math.floor(rows.length * 0.6); }
     for (let k = cut; k < rows.length; k++) { for (const f of ['open', 'high', 'low', 'close']) if (rows[k][f] != null) rows[k][f] = +(rows[k][f] / 20).toFixed(2); if (rows[k].volume != null) rows[k].volume = rows[k].volume * 20; }
     fs.writeFileSync(path.join(DD, `${TGT}.json`), JSON.stringify(rows));
     const N0 = run('n0', { SELF: '', FILTER: '' }, DD, '99', 'cd.json');

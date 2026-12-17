@@ -233,6 +233,14 @@ def cboe_quotes(gate, tickers, today=None, max_age_days=5):
             bad[tk] = why
         else:
             got[tk] = q
+    # 🇺🇸 2026-12-18 美股 23 小時交易:成交時間早於美東 09:30 = 夜盤(00:00~04:00)/ 盤前(04:00~09:30)那一筆
+    #   (夜盤算下一個交易日 → 日期比其他格新一天)→ ⛔ 當收盤、⛔ 拿來當基準日(會把其他格判成「停住」又不退備援)
+    #   → 寫原因(⛔ 帶 CBOE_STOPPED_MARK)= 呼叫端照常退 yfinance(日 K 只算正規盤)。VIX 美東清晨那段延長時段同一件事。
+    for tk in list(got):
+        tm = got[tk].get('time')
+        if tm and tm < '09:30:00':
+            bad[tk] = f"Cboe 那一格是美東 {tm[:5]} 的成交(夜盤 / 盤前,⛔ 當收盤)→ 退備援"
+            del got[tk]
     dates = [q['date'] for q in got.values() if q.get('date')]
     if not dates:
         return {}, {**bad, **{tk: 'Cboe 沒有成交日期' for tk in got}}
@@ -272,18 +280,35 @@ US_CASH_OPEN, US_CASH_GRACE_END = '09:30', '16:20'
 
 
 def us_cash_intraday(bar_date, now_utc=None):
-    """美股現貨(指數 / 個股 / ADR)這一格「美股還沒收盤」嗎?→ 美東 'HH:MM'(是;抓的時候美東幾點)或 ''(不是)。純函式(now 可注入)。
-    規則:美東現在是平日、這一格的日期 == 美東今天、而且 09:30 ≤ 美東現在 < 16:20(延遲報價晚 15 分 + 5 分緩衝)。
+    """美股現貨(指數 / 個股 / ADR)這一格「還不是收盤」嗎?→ 美東 'HH:MM'(是;抓的時候美東幾點)或 ''(是收盤)。純函式(now 可注入)。
+    規則(🇺🇸 2026-12-18 美股 23 小時交易之後):
+      ① 這一格的日期比美東今天還新 → 是(夜盤 美東 21:00~04:00 的成交算「下一個交易日」;週日晚上那一盤算週一)
+      ② 日期 == 美東今天、美東平日、而且美東現在 < 16:20 → 是:09:30 前 = 夜盤 / 盤前成交、09:30~16:20 = 盤中
+         (延遲報價晚 15 分 + 5 分緩衝)
+      ③ 其他(日期是以前的、或今天 16:20 之後)→ 收盤
     為什麼:2026-11-16 每日採礦機的排程晚了快 7 小時(台北 02:42 才跑,美股還在交易)→ macro_cache 寫進美東 13:28 的
       盤中價、日期 11/16,App 當成收盤(標普 −1.81%,收盤其實 −1.92%;台積電 ADR −5.70% vs −6.34%)。
+      2026-12-06 起那斯達克 / NYSE Arca 多一段夜盤 → 只認 09:30~16:20 的話,哪天資料來源把夜盤成交記到下一天,
+      量很小的夜盤價就會被當成收盤(而「日期不可倒退」守門看它比較新、照收)。12/07~12/17 的 log 還沒看到(Yahoo 日 K 只算正規盤)。
     ⛔ 只給美股現貨:期貨 / 原油 / 匯率幾乎 24 小時在交易,這條規則不適用(那幾格本來就是「現在」的價)。
     ⚠️ 半天市(感恩節隔天等 13:00 收)收完到 16:20 之間會被當成盤中 → 寧可說「還不是收盤」也 ⛔ 把盤中價說成收盤。"""
+    d = str(bar_date or '')[:10]
+    if not d:
+        return ''
     now = now_utc or datetime.now(timezone.utc)
     et = now + timedelta(hours=_et_offset_hours(now))
-    if et.weekday() >= 5 or str(bar_date or '')[:10] != et.strftime('%Y-%m-%d'):
+    today, hm = et.strftime('%Y-%m-%d'), et.strftime('%H:%M')
+    if d > today:
+        return hm
+    if d < today or et.weekday() >= 5:
         return ''
-    hm = et.strftime('%H:%M')
-    return hm if US_CASH_OPEN <= hm < US_CASH_GRACE_END else ''
+    return hm if hm < US_CASH_GRACE_END else ''
+
+
+def us_phase_word(hm):
+    """us_cash_intraday 回的美東 'HH:MM' → '盤中'(09:30~16:20)或 '夜盤'(其他 = 夜盤 / 盤前)。純函式;App `_usPhaseWord` 同一條。"""
+    hm = str(hm or '')
+    return '夜盤' if (len(hm) == 5 and hm[2] == ':' and (hm < US_CASH_OPEN or hm >= US_CASH_GRACE_END)) else '盤中'
 
 
 def parse_taifex_night(j):
@@ -452,6 +477,18 @@ def selftest():
     g, calls = fake({'_VIX.json': cq('^VIX', 19.3, 3.1, '2026-11-02T16:15:01')})
     got, bad = cboe_quotes(g, ['^VIX'], today=_d(2026, 11, 16))
     ok('⑩g 整批都停在兩週前 → ⛔ 收(⛔ 拿舊的當今天)', not got and '超過' in bad['^VIX'], bad)
+    # 🇺🇸 2026-12-18 夜盤 / 盤前那一筆:台積電美東 12/16 01:30(夜盤,算 12/16)、其他的是 12/15 收盤
+    g, calls = fake({'_SPX.json': cq('^GSPC', 6893.46, -1.3, '2026-12-15T16:00:00'),
+                     '/TSM.json': cq('TSM', 318.0, 0.2, '2026-12-16T01:30:00'),
+                     '/NVDA.json': cq('NVDA', 123.62, -3.07, '2026-12-15T16:00:00')})
+    got, bad = cboe_quotes(g, ['^GSPC', 'TSM', 'NVDA'], today=_d(2026, 12, 16))
+    ok('⑩h 夜盤那一筆(美東 01:30)⛔ 收、原因寫「夜盤 / 盤前」而且 ⛔ 帶停住記號(呼叫端照常退 yfinance)',
+       'TSM' not in got and '夜盤' in bad.get('TSM', '') and CBOE_STOPPED_MARK not in bad.get('TSM', ''), (got.get('TSM'), bad.get('TSM')))
+    ok('⑩i 其他格(12/15 收盤)⛔ 被那一筆的新日期判成「停住」', got.get('^GSPC', {}).get('close') == 6893.46 and 'NVDA' in got and not any(CBOE_STOPPED_MARK in v for v in bad.values()), (sorted(got), bad))
+    g, calls = fake({'_SPX.json': cq('^GSPC', 6893.46, -1.3, '2026-12-15T16:00:00'),
+                     '/TSM.json': cq('TSM', 317.41, -1.79, '2026-12-15T21:45:00')})
+    got, bad = cboe_quotes(g, ['^GSPC', 'TSM'], today=_d(2026, 12, 16))
+    ok('⑩j 決定性對照:同一天晚上 21:45(午夜前的夜盤 = 跟以前的盤後一樣,收盤欄還是當天正式收盤)→ 照收', got.get('TSM', {}).get('close') == 317.41 and 'TSM' not in bad, (got, bad))
     # 期交所行情網夜盤(11/15 探針的真實格式)
     mis = {'RtCode': '0', 'RtData': {'QuoteList': [
         {'SymbolID': 'TXF-P', 'DispCName': '臺指現貨', 'CLastPrice': '', 'CRefPrice': '43675.12', 'CDate': '20261113', 'CTime': ''},
@@ -487,14 +524,28 @@ def selftest():
        us_cash_intraday('2026-11-16', U(2026, 11, 16, 18, 28)) == '13:28', us_cash_intraday('2026-11-16', U(2026, 11, 16, 18, 28)))
     ok('⑫b 收完 + 緩衝:美東 16:10 還算盤中、16:25 就不是(11/17 台北 05:25 那輪 = 收盤)',
        us_cash_intraday('2026-11-16', U(2026, 11, 16, 21, 10)) == '16:10' and us_cash_intraday('2026-11-16', U(2026, 11, 16, 21, 25)) == '')
-    ok('⑫c 美東開盤前(09:00)那格是前一天 → 不是盤中;同一天那格開盤前也不是',
-       us_cash_intraday('2026-11-16', U(2026, 11, 17, 14, 0)) == '' and us_cash_intraday('2026-11-17', U(2026, 11, 17, 14, 0)) == '')
+    ok('⑫c 美東開盤前(09:00)那格是前一天 → 是收盤(正常情況:日 K 最後一根 = 前一個交易日)',
+       us_cash_intraday('2026-11-16', U(2026, 11, 17, 14, 0)) == '')
+    # 🇺🇸 2026-12-18 美股 23 小時交易:夜盤成交算下一個交易日 → 「比今天新」或「今天、但還沒到 16:20」都 ⛔ 是收盤
+    ok('⑫c2 同一天那格出現在開盤前(09:00)= 夜盤 / 盤前成交 → 標起來 09:00(以前寫「不是盤中」= 會被當收盤)',
+       us_cash_intraday('2026-11-17', U(2026, 11, 17, 14, 0)) == '09:00', us_cash_intraday('2026-11-17', U(2026, 11, 17, 14, 0)))
+    ok('⑫h 夜盤:美東 12/15 22:30(台北 12/16 11:30)那格日期已經是 12/16(算下一個交易日)→ 標起來 22:30',
+       us_cash_intraday('2026-12-16', U(2026, 12, 16, 3, 30)) == '22:30', us_cash_intraday('2026-12-16', U(2026, 12, 16, 3, 30)))
+    ok('⑫i 週日晚上的夜盤(美東 12/13 週日 21:30)那格日期是週一 12/14 → 標起來(⛔ 被「週末」那條先放掉)',
+       us_cash_intraday('2026-12-14', U(2026, 12, 14, 2, 30)) == '21:30', us_cash_intraday('2026-12-14', U(2026, 12, 14, 2, 30)))
+    ok('⑫j 決定性對照:同一個時間(美東 12/15 22:30)那格是 12/15(正規盤收盤那根)→ 是收盤',
+       us_cash_intraday('2026-12-15', U(2026, 12, 16, 3, 30)) == '')
+    ok('⑫k 夏令(−4)夜盤:美東 7/15 23:00 那格是 7/16 → 標起來;同時間那格是 7/15 → 收盤',
+       us_cash_intraday('2026-07-16', U(2026, 7, 16, 3, 0)) == '23:00' and us_cash_intraday('2026-07-15', U(2026, 7, 16, 3, 0)) == '')
     ok('⑫d 週末 → 不是盤中(美股沒開)', us_cash_intraday('2026-11-14', U(2026, 11, 14, 18, 0)) == '')
-    ok('⑫e 夏令(−4):7/15 17:28 UTC = 美東 13:28 → 盤中;13:00 UTC = 09:00 → 還沒開',
-       us_cash_intraday('2026-07-15', U(2026, 7, 15, 17, 28)) == '13:28' and us_cash_intraday('2026-07-15', U(2026, 7, 15, 13, 0)) == '')
+    ok('⑫e 夏令(−4):7/15 17:28 UTC = 美東 13:28 → 盤中;13:00 UTC = 09:00 → 同一天那格在開盤前 = 夜盤 / 盤前(同 ⑫c2,2026-12-18 改)',
+       us_cash_intraday('2026-07-15', U(2026, 7, 15, 17, 28)) == '13:28' and us_cash_intraday('2026-07-15', U(2026, 7, 15, 13, 0)) == '09:00')
     ok('⑫f 夏令交界:2026 是 3/8 07:00 UTC 開始、11/1 06:00 UTC 結束(差 1 分鐘就換)',
        _et_offset_hours(U(2026, 3, 8, 6, 59)) == -5 and _et_offset_hours(U(2026, 3, 8, 7, 0)) == -4
        and _et_offset_hours(U(2026, 11, 1, 5, 59)) == -4 and _et_offset_hours(U(2026, 11, 1, 6, 0)) == -5)
+    ok('⑫l 小字:09:30~16:20 寫盤中、之外寫夜盤;認不出時間照舊寫盤中(App _usPhaseWord 同一條)',
+       us_phase_word('10:00') == '盤中' and us_phase_word('16:15') == '盤中' and us_phase_word('22:30') == '夜盤'
+       and us_phase_word('09:00') == '夜盤' and us_phase_word('16:20') == '夜盤' and us_phase_word('—') == '盤中' and us_phase_word(None) == '盤中')
     ok('⑫g 沒有日期 → 不判(⛔ 例外)', us_cash_intraday(None, U(2026, 11, 16, 18, 28)) == '' and us_cash_intraday('', U(2026, 11, 16, 18, 28)) == '')
 
     # 美元指數

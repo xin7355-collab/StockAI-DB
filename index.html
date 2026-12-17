@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V83.0.6 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V83.0.7 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -1195,7 +1195,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.6</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.7</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -1469,8 +1469,8 @@
                         <div id="keyRows_finmind"></div>
                     </div>
                     <div class="flex flex-col gap-1">
-                        <label class="text-xs font-bold text-blue-300">🌐 Massive API Key (美股/VIX/ADR)</label>
-                        <p class="text-[10px] text-gray-500 leading-tight -mt-0.5">massive.com — 用於 S&amp;P500、NASDAQ、VIX、台積電ADR即時快照</p>
+                        <label class="text-xs font-bold text-blue-300">🌐 Massive API Key(目前沒用到)</label>
+                        <p class="text-[10px] text-gray-500 leading-tight -mt-0.5">massive.com — App 的美股、VIX、台積電 ADR 報價現在走公開來源,沒有用這把;填了只會在按「驗證」時用到,不影響任何數字</p>
                         <div class="flex gap-2 items-center">
                             <input type="password" id="set_massiveKey" oninput="app.saveSettings()" class="flex-1 bg-[#010409] text-blue-300 p-2 rounded border border-[#30363d] outline-none font-mono text-sm focus:border-blue-400 transition-colors" placeholder="輸入 Massive API Key...">
                             <button onclick="app.verifyAPI('massive')" class="px-3 py-1.5 bg-gray-800 text-xs font-bold rounded border border-[#30363d] hover:bg-gray-700 transition">驗證</button>
@@ -4395,7 +4395,7 @@ const app = {
         '日經指數': '日股加權指數。日本與台灣高度同步（電子產業鏈相關）。日經跌=台股壓力大、日經漲=台股共振拉抬。',
         '恆生指數': '香港股市。中概股、中國經濟風向球。恆指反彈=中國刺激政策（對台 ETF/原物料利多）、恆指崩=中國經濟硬著陸警報。',
         '韓股KOSPI': '韓國綜合指數。三星/海力士=台積電/聯電/南亞科最直接競爭對手。KOSPI 漲=AI 半導體共振、KOSPI 跌=產業鏈寒風。',
-        '標普500': 'S&P500,美股最寬廣的大盤指數(500 家龍頭企業綜合)。\n\n📊 台股 80% 看美股臉色:\n  ・ SP500 昨夜 > +0.8% → 台股早盤通常開高\n  ・ SP500 昨夜 < -1.0% → 台股早盤恐開低殺\n  ・ SP500 連跌 3 天 → 美股趨勢轉空,台股難獨善\n\n💡 操作:美股收盤後(台灣時間早上 4 點)看走勢,9:00 開盤決策。',
+        '標普500': 'S&P500,美股最寬廣的大盤指數(500 家龍頭企業綜合)。\n\n📊 台股 80% 看美股臉色:\n  ・ SP500 昨夜 > +0.8% → 台股早盤通常開高\n  ・ SP500 昨夜 < -1.0% → 台股早盤恐開低殺\n  ・ SP500 連跌 3 天 → 美股趨勢轉空,台股難獨善\n\n💡 操作:美股收盤後(台灣時間早上 5 點,夏天 4 點)看走勢,9:00 開盤決策。',
         '那斯達克': '那斯達克綜合指數,科技股大本營(蘋果/微軟/NVDA/META/特斯拉等)。\n\n📊 對台積電/聯發科/AI 股影響最大:\n  ・ 那斯達克 > +1.5% → 台股科技類股有望跳空高開\n  ・ 那斯達克 < -1.5% → 台積電/AI 股恐領跌\n  ・ NVDA 單日重挫 → 台積電/廣達/緯穎當天通常綠\n\n💡 操作:看 NDX 是看「AI 概念股是否續強」最直接的領先指標。',
 
         // === 📅 台指期結算(V21.8 新增,顯影響時間點) ===
@@ -7092,7 +7092,7 @@ const app = {
             }
             // also update main market tab IDs directly
             if (elM) { elM.innerText = f.price; elM.className = `text-xl font-black font-mono ${f.color}`; }
-            if (chgM) { chgM.innerText = f.chg + (intra ? '・盤中' : ''); chgM.className = `text-xs font-bold ${f.color} mt-0.5`; }
+            if (chgM) { chgM.innerText = f.chg + (intra ? '・' + this._usPhaseWord(intra) : ''); chgM.className = `text-xs font-bold ${f.color} mt-0.5`; }
         };
         setBar('spx', data.spx); setBar('ndx', data.ndx);
         setBar('vix', data.vix, true); setBar('tsm', data.tsm);
@@ -9433,10 +9433,16 @@ ${this._pgBlock(list, '財經新聞')}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V83.0.6',
+    _APP_VERSION: 'V83.0.7',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V83.0.7', d: [
+            '🇺🇸 美股從 12/6 起多了「夜盤」(台灣白天也有成交,但量很小):App 裡美股的漲跌一律照正規盤收盤算,夜盤、盤前的成交不會被當成收盤;萬一抓到會在旁邊標「夜盤」',
+            '🔧 修正:美股那一排(標普、那斯達克、台積電 ADR…)的漲跌以前算成「兩天」的,現在是跟前一天收盤比',
+            '🔧 修正:台灣早上 9 點到中午之間,美股板塊和台積電 ADR 有時會顯示前一天的漲跌,或整排讀不到',
+            '🌙 盤前體檢週末那句改照美國時間:寫出正規盤週一台灣晚上幾點開(冬天 22:30、夏天 21:30)',
+        ], dt: '2026-12-18' },
         { v: 'V83.0.6', d: [
             '📱 加到主畫面的 App:上一版在 iPhone 上最下面那一截還是沒畫出來(底部分頁的字可能被切到)→ 這次改好;設定、說明這類跳出來的視窗也一起鋪到螢幕最底',
             '📐 設定中心點版本號旁的「📱 PWA」→「畫面尺寸」多一行「跳出視窗到」;下面如果還是沒到底,請截整個畫面給我',
@@ -9734,11 +9740,6 @@ ${this._pgBlock(list, '財經新聞')}
         ], dt: '2026-11-07' },
         { v: 'V82.0.6', d: [
             '🔧 背景整理:產業作戰室「App 體檢」補上新的研究紀錄(這一波跌的幅度以前常不常見、同產業最多買幾檔、跌停那天賣不掉);這個 App 的畫面沒有變',
-        ], dt: '2026-11-07' },
-        { v: 'V82.0.5', d: [
-            '📨 Telegram 的「今天的作戰清單」改成每天早上 08:00 準時送、「尾盤買點」13:15 送(以前常常晚好幾個小時才到,收盤前一次都沒送到);休市不送;作戰清單裡的股票也有中文名了',
-            '👑 選領頭羊時,Telegram 不會再送 🔥 的作戰清單和尾盤買點(只講你選的那一套)',
-            '🧯 決策台「你的風控」多一行:⚡ 盤中即時警報關著時,寫出哪些 App 通知不會跳(⚙️ 一鍵帶你到那個開關,不會替你打開)',
         ], dt: '2026-11-07' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
@@ -12912,7 +12913,7 @@ const todayStr = this.getTodayStr(), now = Date.now(), cacheKey = 'proTerminalMa
             // also write directly to 全球 tab
             const elM = document.getElementById(`${valId}_main`); const ecM = document.getElementById(`${chgId}_main`);
             if (elM) { elM.innerText = d.val; elM.className = `text-xl font-black font-mono ${d.col}`; }
-            if (ecM) { ecM.innerText = d.chg + (intra ? '・盤中' : ''); ecM.className = `text-xs font-bold mt-0.5 ${d.col}`; }
+            if (ecM) { ecM.innerText = d.chg + (intra ? '・' + this._usPhaseWord(intra) : ''); ecM.className = `text-xs font-bold mt-0.5 ${d.col}`; }
         };
         set(null, 'usBar_spx', 'usBar_spx_chg', 'sp500');
         set(null, 'usBar_ndx', 'usBar_ndx_chg', 'nasdaq');
@@ -14307,9 +14308,30 @@ const todayStr = this.getTodayStr(), now = Date.now(), cacheKey = 'proTerminalMa
 
     // Fetch US market snapshot (S&P500, NASDAQ, VIX, TSM ADR) via Massive API
     // Throttle: caller is responsible for not calling more than once per 2 minutes
+    /** 🇺🇸 V83.0.7 Yahoo chart(interval=1d)→「前一個收盤」= 最後成交(regularMarketTime)那天(交易所時間)之前最後一根有效收盤;拿不到 → null。純函式。
+     *  ⛔ 用 range=2d 的 chartPreviousClose:那是「圖的第一根之前那一根」= 前前一天 → 畫面上變成兩天的漲跌
+     *     (2026-12-18 探針 macro_probe yahoo_chart:台積電 ADR 實際 +6.75%、App 顯示 +12.12%;標普 +3.09% vs +4.29%)。
+     *  空的那根(null / NaN;美東 20:00~24:00 Yahoo 最後一根偶爾是空的)跳過。 */
+    _usPrevCloseFromBars(res) {
+        const meta = res && res.meta, ts = res && res.timestamp, cl = res && res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].close;
+        if (!meta || !Array.isArray(ts) || !Array.isArray(cl) || !(meta.regularMarketTime > 0)) return null;
+        const off = Number(meta.gmtoffset) || 0;
+        const day = sec => new Date((sec + off) * 1000).toISOString().slice(0, 10);
+        const last = day(meta.regularMarketTime);
+        let prev = null;
+        for (let i = 0; i < ts.length; i++) {
+            const c = cl[i];
+            if (typeof c === 'number' && isFinite(c) && c > 0 && day(ts[i]) < last) prev = c;
+        }
+        return prev;
+    },
+
     async fetchMassiveUSMarket() {
+        // 🇺🇸 V83.0.7 美股現貨(指數 / 個股 / ADR)拿 5 天日 K、自己找前一個收盤(`_usPrevCloseFromBars`);
+        //   期貨 / 匯率 / 原物料 / 美債照 Yahoo 的 range=1d(那時 chartPreviousClose 就是前一個收盤)。⛔ 回到 range=2d
+        const US_CASH_SYM = new Set(['^GSPC', '^IXIC', '^VIX', 'TSM', '^DJI', '^SOX', 'NVDA', 'AAPL', 'MSFT']);
         const proxyFetch = async (yahooSym) => {
-            const base = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?interval=1d&range=2d`;
+            const base = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?interval=1d&range=${US_CASH_SYM.has(yahooSym) ? '5d' : '1d'}`;
             for (const proxy of [
                 `https://api.allorigins.win/raw?url=${encodeURIComponent(base)}`,
                 `https://corsproxy.io/?${encodeURIComponent(base)}`
@@ -14330,27 +14352,28 @@ const todayStr = this.getTodayStr(), now = Date.now(), cacheKey = 'proTerminalMa
                 yf('^IRX'), yf('BZ=F'), yf('DX-Y.NYB'), yf('GC=F'), yf('JPY=X'),
                 yf('ES=F'), yf('NQ=F')   // V32.7 — 美股期貨夜盤(S&P/Nasdaq,近 24h 交易,反映週末/隔夜地緣消息 → 週一台股跳空風向球)
             ]);
-            const extract = (json, label) => {
-                const meta = json?.chart?.result?.[0]?.meta;
+            const extract = (json, label, cash = false) => {
+                const res = json?.chart?.result?.[0], meta = res?.meta;
                 if (!meta) return null;
                 const price = meta.regularMarketPrice ?? meta.previousClose ?? null;
-                const prev  = meta.chartPreviousClose ?? meta.previousClose ?? price;
+                // 🇺🇸 V83.0.7 美股現貨:前一個收盤從日 K 找(找不到 → 不給漲跌,⛔ 退回 chartPreviousClose = 那是 5 天前)
+                const prev  = cash ? this._usPrevCloseFromBars(res) : (meta.chartPreviousClose ?? meta.previousClose ?? price);
                 const chgPct = (price != null && prev && prev !== 0)
                     ? ((price - prev) / prev * 100)
-                    : (meta.regularMarketChangePercent ?? null);
+                    : (cash ? null : (meta.regularMarketChangePercent ?? null));
                 // 🕐 V82.4.3 time = 最後一筆成交(毫秒)→ refreshUSMarketBar 拿來判斷是不是盤中
                 return { ticker: label, price, changePercent: chgPct, prevClose: prev, time: meta.regularMarketTime ? meta.regularMarketTime * 1000 : null };
             };
             const result = {
-                spx: extract(spxJ, 'SPX'),
-                ndx: extract(ndxJ, 'NASDAQ'),
-                vix: extract(vixJ, 'VIX'),
-                tsm: extract(tsmJ, 'TSM'),
-                dji: extract(djiJ, 'DJI'),
-                sox: extract(soxJ, 'SOX'),
-                nvda: extract(nvdaJ, 'NVDA'),
-                aapl: extract(aaplJ, 'AAPL'),
-                msft: extract(msftJ, 'MSFT'),
+                spx: extract(spxJ, 'SPX', true),
+                ndx: extract(ndxJ, 'NASDAQ', true),
+                vix: extract(vixJ, 'VIX', true),
+                tsm: extract(tsmJ, 'TSM', true),
+                dji: extract(djiJ, 'DJI', true),
+                sox: extract(soxJ, 'SOX', true),
+                nvda: extract(nvdaJ, 'NVDA', true),
+                aapl: extract(aaplJ, 'AAPL', true),
+                msft: extract(msftJ, 'MSFT', true),
                 us02y: extract(us02yJ, 'US02Y'),
                 ukoil: extract(ukoilJ, 'UKOIL'),
                 dxy:   extract(dxyJ,   'DXY'),
@@ -18128,8 +18151,10 @@ const marginByDate = {};
     },
     /** 🕐 V82.4.2 盤中標記 → 美東 'HH:MM'(沒標 → null;標了但格式怪 → '—')。⛔ 原樣塞進畫面(會進 innerHTML / title) */
     _intraAt(v) { if (!v) return null; const m = String(v).match(/\d{1,2}:\d{2}/); return m ? m[0] : '—'; },
-    /** 🕐 V82.4.3 App 自己即時抓到的美股(refreshUSMarketBar 那條)是不是盤中 → 美東 'HH:MM' 或 null。
-     *  規則同採礦端 `lib_quotes.us_cash_intraday`:美東平日、最後一筆成交是美東「今天」、現在 09:30~16:20(收盤後留 20 分鐘緩衝)。
+    /** 🕐 V82.4.3 App 自己即時抓到的美股(refreshUSMarketBar 那條)是不是「還不是收盤」→ 美東 'HH:MM' 或 null。
+     *  規則同採礦端 `lib_quotes.us_cash_intraday`(🇺🇸 V83.0.7 美股 23 小時交易之後一起改):
+     *    最後一筆成交的日期比美東今天新 → 是(夜盤算下一個交易日);是美東今天、平日、現在還不到 16:20 → 是
+     *    (09:30 前 = 夜盤 / 盤前、09:30~16:20 = 盤中,收盤後留 20 分鐘緩衝);其他 → 收盤。
      *  ⛔ 自己推夏令時間 —— 交給 Intl 的 America/New_York;Intl 不能用 → null(寧可不標,⛔ 亂標) */
     _usCashIntradayAt(tradeMs, nowMs = Date.now()) {
         if (!(tradeMs > 0)) return null;
@@ -18138,16 +18163,42 @@ const marginByDate = {};
         catch (_) { return null; }
         const parts = ms => Object.fromEntries(f.formatToParts(new Date(ms)).map(p => [p.type, p.value]));
         const n = parts(nowMs), t = parts(tradeMs);
-        if (n.weekday === 'Sat' || n.weekday === 'Sun') return null;
-        if (`${t.year}-${t.month}-${t.day}` !== `${n.year}-${n.month}-${n.day}`) return null;
         // ⚠️ 不認得 hourCycle 的引擎會退回 12 小時制(多一個 dayPeriod)→ 晚上 9:30 會讀成 '09:30' 被當盤中;有的引擎午夜寫 24
         let h = parseInt(n.hour, 10) % 24;
         if (n.dayPeriod) h = (h % 12) + (/p/i.test(n.dayPeriod) ? 12 : 0);
         const hm = `${String(h).padStart(2, '0')}:${n.minute}`;
-        return (hm >= '09:30' && hm < '16:20') ? hm : null;
+        const td = `${t.year}-${t.month}-${t.day}`, nd = `${n.year}-${n.month}-${n.day}`;
+        if (td > nd) return hm;   // 🇺🇸 V83.0.7 夜盤算下一個交易日(同採礦端)
+        if (td < nd || n.weekday === 'Sat' || n.weekday === 'Sun') return null;
+        return hm < '16:20' ? hm : null;   // 09:30 前 = 夜盤 / 盤前、09:30~16:20 = 盤中
     },
+    /** 🇺🇸 V83.0.7 美股「週末、正規盤還沒開」:美東週五 16:00 之後 ~ 週一 09:30 之前 → { closed: true, openTpe: 週一正規盤開盤的台北時間 };
+     *  其他 → { closed: false }。openTpe:美東夏令 = '21:30'、平常 = '22:30'(⛔ 寫死一個)。
+     *  Intl 不能用 → 退回舊規則(手機時間週六日整天 + 週一 21:30 前),openTpe 空的(句子就不寫幾點)。純函式(now 可注入)。 */
+    _usWeekendNow(nowMs = Date.now()) {
+        let f = null;
+        try { f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' }); }
+        catch (_) { f = null; }
+        if (!f) {
+            const d = new Date(nowMs), wd = d.getDay(), h = d.getHours(), mi = d.getMinutes();
+            return { closed: wd === 6 || wd === 0 || (wd === 1 && (h < 21 || (h === 21 && mi < 30))), openTpe: '' };
+        }
+        const p = Object.fromEntries(f.formatToParts(new Date(nowMs)).map(x => [x.type, x.value]));
+        let h = parseInt(p.hour, 10) % 24;
+        if (p.dayPeriod) h = (h % 12) + (/p/i.test(p.dayPeriod) ? 12 : 0);   // 同 _usCashIntradayAt:不認得 hourCycle 的引擎
+        const hm = `${String(h).padStart(2, '0')}:${p.minute}`, wd = p.weekday;
+        const closed = wd === 'Sat' || wd === 'Sun' || (wd === 'Fri' && hm >= '16:00') || (wd === 'Mon' && hm < '09:30');
+        return { closed, openTpe: /DT/.test(p.timeZoneName || '') ? '21:30' : '22:30' };
+    },
+    /** 🇺🇸 V83.0.7 「還不是收盤」那個美東時間 → 小字寫「盤中」還是「夜盤」(美東 09:30~16:20 = 盤中;其他 = 夜盤 / 盤前)。
+     *  認不出時間(「—」)→ 照舊寫盤中。⛔ 各處自己判(全 App 只有這一支) */
+    _usPhaseWord(at) { return (/^\d\d:\d\d$/.test(at || '') && (at < '09:30' || at >= '16:20')) ? '夜盤' : '盤中'; },
     /** 🕐 V82.4.3 美股那一排的「・盤中」小標(三處共用)。⚠️ at 只能是 _intraAt / _usCashIntradayAt 排出來的時間(會進 innerHTML) */
-    _intraTag(key, at) { return `<span class="text-[8px] text-gray-500" data-intraday="${key}" title="美東 ${at} 抓的盤中價,美股還沒收盤 —— 不是收盤價">・盤中</span>`; },
+    _intraTag(key, at) {
+        const w = this._usPhaseWord(at);
+        const t = w === '盤中' ? `美東 ${at} 抓的盤中價,美股還沒收盤 —— 不是收盤價` : `美東 ${at} 抓的夜盤 / 盤前成交價(量很小),美股正規盤還沒開 —— 不是收盤價`;
+        return `<span class="text-[8px] text-gray-500" data-intraday="${key}" title="${t}">・${w}</span>`;
+    },
     /** 漲跌%(⛔ 呼叫端別自己挑檔案);拿不到回 null
      *  ⚠️ 盤中值照回(風險指數要的是「現在」,本來就混用期貨盤中價);要「收盤」的地方(盤前分數、美股那一排)自己看 `_macroPick().intraday` */
     _macroChg(key) { return this._macroPick(key).chg; },
@@ -18732,8 +18783,9 @@ const marginByDate = {};
         // 🧹 V79.5.2 刪掉只餵給死碼 `summary` 與舊盤中型態的「外資台指期極空」但書(兩者都已拿掉);外資台指期照舊在明細列出來
         // 📊 V77.1.0 存下來給下面的「怎麼算出來的」摺疊區讀(⛔ 顯示端不重算 = 第二份真相)。
         this._preOpenCalc = { s, sPct, raw: _po.raw, clamped: _po.clamped, parts: _po.parts.slice() };
-        // 🌙 V68.8.0 美股週末休市判斷(台灣週六日整天、週一 21:30 前 = 美股停在上週五收盤)
-        const _usClosed = (() => { const d = new Date(), wd = d.getDay(), h = d.getHours(), mi = d.getMinutes(); if (wd === 6 || wd === 0) return true; if (wd === 1 && (h < 21 || (h === 21 && mi < 30))) return true; return false; })();
+        // 🌙 V68.8.0 美股週末休市判斷 → 🇺🇸 V83.0.7 改用美東時間(`_usWeekendNow`):美東週五 16:00 後 ~ 週一 09:30 前
+        //   (以前用手機時間寫死週一 21:30 —— 冬天正規盤台灣 22:30 才開;週六凌晨美股其實還在交易)
+        const _usWk = this._usWeekendNow(), _usClosed = _usWk.closed;
         // 🧪 V79.5.2 以前這裡是「盤中型態」(開高走高 / 開高走低 / 開低走高 / 開低走低 + 順勢做多那類指令)——
         //   ⛔ 那四類**從來沒有回測過**,也沒過 `_mktGate` / 反攻雷達那兩道守門;2026-10-22 預判「開高走高 → 順勢做多」,
         //      0050 開盤 +0.75%(開高對了)、開盤到收盤 −1.88%,同一頁分析師寫「做短不加碼」= 自己打架。
@@ -18748,8 +18800,10 @@ const marginByDate = {};
         if (_usClosed) {
             const _wkPre = this._macroFresh().ok ? this._macroPreUsClose() : null;
             patNote = (_wkPre
-                ? '🌙 美股週末休市(以下美股是上週五<b>盤中</b>抓的、⛔ 不是收盤;平日早上 8 點左右會補抓收盤後那份,今天美股台灣晚間才開)'
-                : '🌙 美股週末休市(以下美股為上週五收盤,今天美股台灣晚間才開)') + '→ 美股那幾項參考度降低。' + patNote;
+                ? '🌙 美股週末休市(以下美股是上週五<b>盤中</b>抓的、⛔ 不是收盤;平日早上 8 點左右會補抓收盤後那份'
+                : '🌙 美股週末休市(以下美股為上週五收盤')
+                + (_usWk.openTpe ? `;正規盤週一台灣晚上 ${_usWk.openTpe} 才開,白天的美股夜盤成交很少、這裡不看)` : ')')
+                + '→ 美股那幾項參考度降低。' + patNote;
         }
         let light, verdict, vColor;
         verdict = this._premktCall(s);   // 🧊 V82.7.0 門檻唯一一份
@@ -19042,7 +19096,7 @@ const marginByDate = {};
                 <div class="flex items-center gap-3">
                     <div class="text-4xl leading-none flex-shrink-0">${light}</div>
                     <div class="flex-1 min-w-0">
-                        <div class="text-[9px] ${_mFresh.ok ? 'text-gray-500' : 'text-orange-300'} font-bold tracking-widest mb-0.5">${_mFresh.ok ? '今日開盤預判' : `⚠️ ${this._dW(_mFresh.date)} 那天的開盤預判(不是今天)`}${_usClosed ? ' <span class="text-yellow-500/80">🌙美股休市</span>' : ''}</div>
+                        <div class="text-[9px] ${_mFresh.ok ? 'text-gray-500' : 'text-orange-300'} font-bold tracking-widest mb-0.5">${_mFresh.ok ? '今日開盤預判' : `⚠️ ${this._dW(_mFresh.date)} 那天的開盤預判(不是今天)`}${_usClosed ? ' <span class="text-yellow-500/80" title="美股週末:正規盤停在上週五收盤(週一白天的美股夜盤成交很少,這裡不看)">🌙美股週末</span>' : ''}</div>
                         <div class="text-xl font-black ${sc} leading-none">${verdict}</div>
                     </div>
                     <div class="text-right flex-shrink-0 pl-2 border-l border-[#30363d]">

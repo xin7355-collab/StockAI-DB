@@ -285,6 +285,9 @@ ok('④b 還沒換掉的那幾格(那斯達克 / 費半 / 原油 / 美元指數)
 ok('④c 💱 yfinance 壞掉不影響 Cboe 那 9 格(美股 / ADR / VIX 照常)', all(k in mc4 for k in M._CBOE_MACRO_SYMBOLS), sorted(mc4))
 print('💱 Cboe 那份停住了(跟其他差一大截)/ 整批都是兩週前')
 gate, calls = make_fake_gate()
+# 🛡️ 2026-12-18 macro_cache 的 yfinance 那幾格有「日期不可倒退」(本機上一份比較新 → 保留)→ 這條要的是「沒有上一份」:
+#   前面幾段在同一個資料夾寫過 macro_cache.json(日期 = 今天)→ 先刪掉(⛔ 讓上一段的產物決定這一段的答案)
+(Path(tmp) / 'macro_cache.json').unlink(missing_ok=True)
 mc6, _, _ = run_macro_cache(tmp, gate, get=no_get, qgate=make_fake_cboe(ltt='2026-01-02T16:00:00')[0])
 # 🛟 V82.6.9 整批過期 = 跟連不到同一類 → 那 9 格退 yfinance 備援(使用者 11/25 選);⛔ 拿 Cboe 舊的當今天這條不變
 ok('④d Cboe 整批停在很久以前 → ⛔ 拿 Cboe 舊的(01/02)當今天;那 9 格退 yfinance 備援(日期是 yfinance 那天、error 寫「超過 … → 備援 yfinance」)',

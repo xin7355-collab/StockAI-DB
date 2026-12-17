@@ -264,7 +264,9 @@ ok('④ ⭐ 風險指數吃得到那個值(⛔ 不是永遠 null)',
             stale: at('2026-11-17T15:00:00Z', '2026-11-16T20:59:00Z'),       // 最後成交是昨天的 = 昨天收盤
             sat: at('2026-11-21T16:00:00Z'),                                  // 週六
             dst: at('2026-07-15T13:45:00Z'),                                  // 夏令 09:45
-            dstPre: at('2026-07-15T13:15:00Z'),                               // 夏令 09:15
+            dstPre: at('2026-07-15T13:15:00Z'),                               // 夏令 09:15(同一天、開盤前 = 盤前那筆)
+            night: at('2026-12-16T06:35:00Z', '2026-12-16T06:30:00Z'),       // 🇺🇸 V83.0.7 美東 01:35、最後成交 01:30 = 夜盤那筆
+            nightPrev: at('2026-12-16T06:35:00Z', '2026-12-15T21:00:00Z'),   // 同一個時間、最後成交是 12/15 收盤 → 收盤
             none: app._usCashIntradayAt(null, Date.parse('2026-11-17T15:00:00Z')),
         };
         // 不認得 hourCycle 的引擎(退回 12 小時制)→ 晚上 9:30 ⛔ 讀成 '09:30';下午 2 點要讀成 14:00
@@ -332,9 +334,11 @@ ok('④ ⭐ 風險指數吃得到那個值(⛔ 不是永遠 null)',
     ok('⑧h 標記內容怪 → 只留美東 HH:MM(⛔ 原樣塞進畫面);認不出時間 → 「—」、沒標 → null',
        P.bad.title === '美東 13:05 抓的盤中價,美股還沒收盤 —— 不是收盤價' && !P.bad.img && P.bad.at === '—' && P.bad.none === null, JSON.stringify(P.bad));
     const TITLE = at => `美東 ${at} 抓的盤中價,美股還沒收盤 —— 不是收盤價`;
-    ok('⑨ 🕐 即時那條的盤中判斷(同採礦端):美東 10:00 是、16:15 緩衝內是、16:20 起不是、09:00 不是、09:30 起算、最後成交是昨天的不是、週六不是、夏令 09:45 是 / 09:15 不是、沒時間不是',
-       Q.t.mid === '10:00' && Q.t.grace === '16:15' && Q.t.after === null && Q.t.pre === null && Q.t.open === '09:30'
-       && Q.t.stale === null && Q.t.sat === null && Q.t.dst === '09:45' && Q.t.dstPre === null && Q.t.none === null, JSON.stringify(Q.t));
+    ok('⑨ 🕐 即時那條「還不是收盤」(同採礦端):美東 10:00 是、16:15 緩衝內是、16:20 起不是、09:30 起算、最後成交是昨天的不是、週六不是、夏令 09:45 是、沒時間不是',
+       Q.t.mid === '10:00' && Q.t.grace === '16:15' && Q.t.after === null && Q.t.open === '09:30'
+       && Q.t.stale === null && Q.t.sat === null && Q.t.dst === '09:45' && Q.t.none === null, JSON.stringify(Q.t));
+    ok('⑨h 🇺🇸 V83.0.7 美股 23 小時交易:同一天開盤前那筆(09:00 / 夏令 09:15)、夜盤那筆(美東 01:30)→ 都「還不是收盤」;決定性對照:同一個時間、最後成交是前一天收盤 → 收盤',
+       Q.t.pre === '09:00' && Q.t.dstPre === '09:15' && Q.t.night === '01:35' && Q.t.nightPrev === null, JSON.stringify(Q.t));
     ok('⑨g 不認得 hourCycle 的引擎(退回 12 小時制):美東晚上 9:30 ⛔ 當成盤中(⛔ 讀成 09:30)、下午 2 點讀成 14:00',
        Q.t12.fmt === true && Q.t12.eve === null && Q.t12.aft === '14:00', JSON.stringify(Q.t12));
     ok('⑨b ⭐ 即時那條沒抓到(代理被擋)→ ⛔ 洗掉採礦檔那份:標普照舊 7,416.59 / −1.92%、備援那份還在;本來就空的格子才寫 --',
@@ -350,6 +354,84 @@ ok('④ ⭐ 風險指數吃得到那個值(⛔ 不是永遠 null)',
        && !!Q.after.snap && !Q.after.snap.intraday, JSON.stringify(Q.after));
     ok('⑨f VIX 那格:macro_risk 的 VIX 是盤中抓的 → 也標(V82.4.2 漏了這格);收盤的 → ⛔ 標',
        Q.vix.chg === '+3.10%・盤中' && !!Q.vix.tag && Q.vix.tag.title === TITLE('10:05') && Q.vix0.chg === '+15.76%' && !Q.vix0.tag, JSON.stringify([Q.vix, Q.vix0]));
+}
+
+// ══ 🇺🇸 V83.0.7 App 自己抓美股那條:前一個收盤從日 K 找(⛔ range=2d 的 chartPreviousClose = 前前一天)══
+//   數字是 2026-12-18 macro_probe yahoo_chart 那一輪的真實回應(台積電 ADR,美東 12/17 15:10):
+//   日 K 12/14 323.20、12/15 317.41、12/16 333.40、12/17 355.855;range=2d 的 chartPreviousClose = 317.41(= 前前一天)
+{
+    const b5 = await chromium.launch({
+        executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+        args: ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files'],
+    });
+    const p5 = await b5.newPage();
+    await p5.addInitScript(() => {
+        const inst = new Proxy({}, { get: (_t, k) => (k === 'getWidth' || k === 'getHeight') ? (() => 300) : (() => inst) });
+        Object.defineProperty(window, 'echarts', {
+            value: new Proxy({}, { get: (_t, k) => k === 'init' ? (() => inst) : (k === 'graphic' ? {} : () => inst) }),
+            writable: true, configurable: true,
+        });
+    });
+    await p5.goto(pathToFileURL(path.join(ROOT, 'index.html')).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await p5.waitForFunction(() => typeof app !== 'undefined' && !!app._usPrevCloseFromBars && !!app.fetchMassiveUSMarket, null, { timeout: 25000 });
+    const R = await p5.evaluate(async () => {
+        const o = {};
+        const T = (d, hm) => Date.parse(`${d}T${hm}:00-05:00`) / 1000;   // 美東冬令
+        const tsmRes = (closes, rmt) => ({ meta: { gmtoffset: -18000, regularMarketPrice: 355.855, regularMarketTime: rmt, chartPreviousClose: 324.26 },
+            timestamp: ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'].map(d => T(d, '09:30')), indicators: { quote: [{ close: closes }] } });
+        o.prev = app._usPrevCloseFromBars(tsmRes([323.2, 317.41, 333.4, 355.855], T('2026-12-17', '15:10')));
+        o.nanTail = app._usPrevCloseFromBars(tsmRes([323.2, 317.41, 333.4, null], T('2026-12-17', '16:00')));
+        o.nanPrev = app._usPrevCloseFromBars(tsmRes([323.2, 317.41, NaN, 355.855], T('2026-12-17', '15:10')));
+        o.after = app._usPrevCloseFromBars(tsmRes([323.2, 317.41, 333.4, 355.855], T('2026-12-17', '16:00')));
+        o.noTime = app._usPrevCloseFromBars({ meta: { gmtoffset: -18000 }, timestamp: [1], indicators: { quote: [{ close: [1] }] } });
+        // 整條跑一次:fetch 換成假的(看問了哪個 range、回同一份真實形狀)
+        const asked = [], realFetch = window.fetch;
+        window.fetch = async (u) => {
+            const url = decodeURIComponent(decodeURIComponent(String(u))); asked.push(url);   // 代理那層又包了一次
+            const sym = (url.match(/chart\/([^?]+)\?/) || [])[1] || '';
+            const body = sym === 'TSM' ? { chart: { result: [tsmRes([323.2, 317.41, 333.4, 355.855], T('2026-12-17', '15:10'))] } }
+                : sym === 'ES=F' ? { chart: { result: [{ meta: { regularMarketPrice: 6900, chartPreviousClose: 6850, regularMarketTime: T('2026-12-17', '15:10') }, timestamp: [], indicators: { quote: [{ close: [] }] } }] } }
+                : { chart: { result: [{ meta: { regularMarketPrice: 100, chartPreviousClose: 50, regularMarketTime: T('2026-12-17', '15:10'), gmtoffset: -18000 }, timestamp: [], indicators: { quote: [{ close: [] }] } }] } };
+            return { ok: true, json: async () => body };
+        };
+        try { o.r = await app.fetchMassiveUSMarket(); } finally { window.fetch = realFetch; }
+        o.rangeTsm = asked.filter(u => /chart\/TSM\?/.test(u)).map(u => (u.match(/range=(\w+)/) || [])[1]);
+        o.rangeEs = asked.filter(u => /chart\/ES=F\?/.test(u)).map(u => (u.match(/range=(\w+)/) || [])[1]);
+        o.any2d = asked.some(u => /range=2d/.test(u));
+        o.word = [app._usPhaseWord('10:00'), app._usPhaseWord('16:15'), app._usPhaseWord('22:30'), app._usPhaseWord('09:00'), app._usPhaseWord('—'), app._usPhaseWord(null)];
+        const tagN = document.createElement('div'); tagN.innerHTML = app._intraTag('tsm', '22:30');
+        const tagD = document.createElement('div'); tagD.innerHTML = app._intraTag('tsm', '10:00');
+        // 🇺🇸 V83.0.7 美股週末(用美東時間判;冬令 −05:00、夏令 −04:00)
+        const W = iso => app._usWeekendNow(Date.parse(iso));
+        o.wk = { fri1559: W('2026-12-18T15:59:00-05:00'), fri1600: W('2026-12-18T16:00:00-05:00'), sat: W('2026-12-19T12:00:00-05:00'),
+                 sunNight: W('2026-12-20T21:30:00-05:00'), mon0929: W('2026-12-21T09:29:00-05:00'), mon0930: W('2026-12-21T09:30:00-05:00'),
+                 tpeSat0100: W('2026-12-18T12:00:00-05:00'), summerMon: W('2026-07-13T09:00:00-04:00') };
+        o.tagN = { txt: tagN.textContent, title: tagN.firstChild.getAttribute('title') };
+        o.tagD = { txt: tagD.textContent, title: tagD.firstChild.getAttribute('title') };
+        return o;
+    });
+    await b5.close();
+    ok('⑩ 前一個收盤 = 最後成交那天(12/17)之前最後一根有效收盤 = 12/16 的 333.40(⛔ chartPreviousClose 324.26 / 317.41)', R.prev === 333.4, JSON.stringify(R));
+    ok('⑩b 最後一根是空的(美東晚上那幾小時)→ 照樣找得到前一個收盤;前一根是 NaN → 跳過、再往前找', R.nanTail === 333.4 && R.nanPrev === 317.41, JSON.stringify([R.nanTail, R.nanPrev]));
+    ok('⑩c 收盤後(16:00)同一個答案;沒有成交時間 → null(⛔ 亂猜)', R.after === 333.4 && R.noTime === null, JSON.stringify([R.after, R.noTime]));
+    const tsm = R.r && R.r.tsm;
+    ok('⑩d ⭐ 整條跑一次:台積電 ADR 漲跌 = 355.855 ÷ 333.40 = +6.74%(以前 range=2d 那樣算 = +12.11%)',
+       tsm && Math.abs(tsm.changePercent - (355.855 / 333.4 - 1) * 100) < 1e-9 && Math.abs(tsm.changePercent - 6.735) < 0.01 && tsm.prevClose === 333.4, JSON.stringify(tsm));
+    ok('⑩e 美股現貨問 range=5d、期貨照 range=1d(chartPreviousClose 就是前一個收盤)、⛔ 再出現 range=2d',
+       R.rangeTsm.length && R.rangeTsm.every(x => x === '5d') && R.rangeEs.length && R.rangeEs.every(x => x === '1d') && !R.any2d, JSON.stringify([R.rangeTsm, R.rangeEs, R.any2d]));
+    ok('⑩f 期貨那格照 chartPreviousClose 算(6900 ÷ 6850 = +0.73%)', R.r && R.r.esf && Math.abs(R.r.esf.changePercent - (6900 / 6850 - 1) * 100) < 1e-9, JSON.stringify(R.r && R.r.esf));
+    ok('⑩g 美股現貨日 K 是空的 → ⛔ 退回 chartPreviousClose 硬算(那是 5 天前)→ 不給漲跌', R.r && R.r.spx && R.r.spx.changePercent === null && R.r.spx.price === 100, JSON.stringify(R.r && R.r.spx));
+    ok('⑩h 小字:09:30~16:20 寫盤中、夜盤 / 盤前寫夜盤、認不出時間照舊寫盤中', JSON.stringify(R.word) === JSON.stringify(['盤中', '盤中', '夜盤', '夜盤', '盤中', '盤中']), JSON.stringify(R.word));
+    const wk = R.wk || {};
+    ok('⑩j 美股週末(美東):週五 15:59 還沒、16:00 起是;週六是;週日晚上(夜盤在跑)照樣是;週一 09:29 是、09:30 起不是',
+       !wk.fri1559.closed && wk.fri1600.closed && wk.sat.closed && wk.sunNight.closed && wk.mon0929.closed && !wk.mon0930.closed, JSON.stringify(wk));
+    ok('⑩k 正規盤開盤的台北時間:冬天 22:30、夏天 21:30(⛔ 寫死 21:30)', wk.fri1600.openTpe === '22:30' && wk.summerMon.closed && wk.summerMon.openTpe === '21:30', JSON.stringify([wk.fri1600, wk.summerMon]));
+    ok('⑩l 決定性對照:台北週六凌晨 1 點 = 美東週五中午、美股還在交易 → ⛔ 算週末(舊規則用手機時間會算)', !wk.tpeSat0100.closed, JSON.stringify(wk.tpeSat0100));
+    ok('⑩m 盤前卡那句寫正規盤幾點開、白天的美股夜盤不看;🌙 小標改「美股週末」(⛔「美股休市」:週一白天有夜盤)',
+       SRC.includes('正規盤週一台灣晚上 ${_usWk.openTpe} 才開,白天的美股夜盤成交很少、這裡不看') && SRC.includes('>🌙美股週末</span>') && !SRC.includes('>🌙美股休市</span>')
+       && !SRC.includes('今天美股台灣晚間才開'));
+    ok('⑩i 夜盤那種的小標寫「・夜盤」、提示寫「夜盤 / 盤前成交價」;盤中那種一個字沒變',
+       R.tagN.txt === '・夜盤' && /夜盤 \/ 盤前成交價/.test(R.tagN.title) && R.tagD.txt === '・盤中' && R.tagD.title === '美東 10:00 抓的盤中價,美股還沒收盤 —— 不是收盤價', JSON.stringify([R.tagN, R.tagD]));
 }
 
 console.log(fails ? `❌ ${fails} 條失敗` : '✅ VIXSRC_PASS(全部通過)');
