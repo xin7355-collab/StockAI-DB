@@ -1,7 +1,33 @@
 {
-  "updated": "2026-12-18 15:50 UTC",
+  "updated": "2026-12-18 16:28 UTC",
   "count": 15,
   "data": [
+    {
+      "source_name": "自由財經",
+      "title": "美光財測未滿足市場期待　早盤重挫逾10%",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5677447",
+      "published_time": "Sat, 19 Dec 2026 00:15:04 +0800",
+      "matched_keywords": [
+        "財測"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "美光財測不及預期，股價大跌",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "美光財測未滿足市場期待　早盤重挫逾10%",
+      "link": "https://www.cna.com.tw/news/afe/202612190002.aspx",
+      "published_time": "Sat, 19 Dec 2026 00:00:35 +0800",
+      "matched_keywords": [
+        "財測"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "美光財測不及預期，股價下跌逾10%",
+      "important": true
+    },
     {
       "source_name": "自由財經",
       "title": "開盤跳水10％！美光示警記憶體需求降溫   晶片類股遭波及台積電ADR跌逾2％",
@@ -11,8 +37,8 @@
         "財報"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "利空",
-      "ai_reason": "美光示警NAND降溫，衝擊晶片類股",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
       "important": true
     },
     {
@@ -24,8 +50,8 @@
         "出貨"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "利空",
-      "ai_reason": "晶片出貨恐延宕，影響供應鏈",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
       "important": true
     },
     {
@@ -37,8 +63,8 @@
         "收購"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "利空",
-      "ai_reason": "高通裁員反映手機晶片需求疲弱",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
       "important": true
     },
     {
@@ -51,8 +77,8 @@
         "出貨"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "利空",
-      "ai_reason": "中國顯卡出貨量大跌，衝擊相關供應鏈",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
       "important": true
     },
     {
@@ -64,8 +90,8 @@
         "資本支出"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "利多",
-      "ai_reason": "緯創擴產新竹廠，佈局次世代AI產品",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
       "important": true
     },
     {
@@ -77,8 +103,8 @@
         "出口管制"
       ],
       "cat": "🌍 地緣管制",
-      "ai_sentiment": "利多",
-      "ai_reason": "逾300家會員組建機器人供應鏈樞紐",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
       "important": true
     },
     {
@@ -90,8 +116,8 @@
         "資本支出"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "利多",
-      "ai_reason": "緯創擴產能，帶動供應鏈",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
       "important": true
     },
     {
@@ -104,8 +130,21 @@
         "營收"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "利多",
-      "ai_reason": "看好明年營收成長，AI與半導體驅動",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "瞄準模型合併與效能退化診斷，Appier 三篇論文獲學術會議 ICLR 肯定",
+      "link": "https://technews.tw/2026/12/18/three-appier-papers-accepted-to-iclr/",
+      "published_time": "Fri, 18 Dec 2026 10:24:20 +0000",
+      "matched_keywords": [
+        "合併"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
       "important": true
     },
     {
@@ -120,8 +159,8 @@
         "展望"
       ],
       "cat": "🧪 技術突破",
-      "ai_sentiment": "利多",
-      "ai_reason": "生醫營收大增，新事業占比提升",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 38 秒後恢復)",
       "important": true
     },
     {
@@ -134,7 +173,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 35 秒後恢復)",
       "important": true
     },
     {
@@ -149,7 +188,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 33 秒後恢復)",
       "important": true
     },
     {
@@ -162,47 +201,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
-      "important": true
-    },
-    {
-      "source_name": "科技新報",
-      "title": "SSD 降價訊號浮現？日本 Buffalo 最高調降六成",
-      "link": "https://ccc.technews.tw/2026/12/18/buffalo-ssd/",
-      "published_time": "Fri, 18 Dec 2026 07:31:37 +0000",
-      "matched_keywords": [
-        "漲價",
-        "降價"
-      ],
-      "cat": "⚡ 供需價格",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
-      "important": true
-    },
-    {
-      "source_name": "Yahoo 即時財經",
-      "title": "光通訊產業迎爆發期！大咖法人首選「3台廠」、聯亞在內　最新目標價全曝光",
-      "link": "https://tw.stock.yahoo.com/news/%E5%85%89%E9%80%9A%E8%A8%8A%E7%94%A2%E6%A5%AD%E8%BF%8E%E7%88%86%E7%99%BC%E6%9C%9F-%E5%A4%A7%E5%92%96%E6%B3%95%E4%BA%BA%E9%A6%96%E9%81%B8-3%E5%8F%B0%E5%BB%A0-%E8%81%AF%E4%BA%9E%E5%9C%A8%E5%85%A7-%E6%9C%80%E6%96%B0%E7%9B%AE%E6%A8%99%E5%83%B9%E5%85%A8%E6%9B%9D%E5%85%89-153000408.html",
-      "published_time": "Fri, 18 Dec 2026 15:30:00 +0800",
-      "matched_keywords": [
-        "出貨"
-      ],
-      "cat": "⚡ 供需價格",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
-      "important": true
-    },
-    {
-      "source_name": "科技新報",
-      "title": "假面試成資安破口，1Password 揭露遭駭始末",
-      "link": "https://infosecu.technews.tw/2026/12/18/1password/",
-      "published_time": "Fri, 18 Dec 2026 07:16:35 +0000",
-      "matched_keywords": [
-        "資安事件"
-      ],
-      "cat": "🛡️ 資安法律",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 30 秒後恢復)",
       "important": true
     }
   ],
