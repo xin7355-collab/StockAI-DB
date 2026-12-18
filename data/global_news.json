@@ -1,14 +1,77 @@
 {
-  "updated": "2026-12-18 16:29 UTC",
+  "updated": "2026-12-18 17:05 UTC",
   "items": [
+    {
+      "source": "韓股記憶體",
+      "title": "Micron, Samsung make multibillion-dollar US semiconductor investments - Manufacturing Dive",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVnBZSkFjZzgzTnZMNHFjRFR4MkV4dWRpY1A2cnhNb0J5SFhnbGpDMENqOUE5LVlCaE1EUzFZbDNLeTAxWElFT2NIdHFIb05lR3o0NkI1RjE1a0J4QWg5YVh3cGpRd2VTR2JOMk9NMW9jR0psRFRDLTk4ajJvdElIbUU4dm5PZFR5SGQzTlQtY0RMNVBIcGtCQW5vTGRmY0NzeHR0UV9kMTYxLXY4aWFz?oc=5",
+      "published": "Fri, 18 Dec 2026 16:58:10 GMT",
+      "title_zh": "",
+      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 6 秒後恢復)",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🌍 油價航運",
+      "title": "Adafruit Holiday Shipping 2026 – It’s GO Time. UPS Next Day - Adafruit",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQkNfby1IaGx3ZzRzMjVua1JuYzZMcHdISFFlZnJSWVRjejc5d0Zoa2g1MGt0QzZ0SkM4bndoZ3N5Z0VncFAtZ0FpeVBBSWRSWHBoZkFNX1pKajFydTNhNjkxTk1yby1VVE9US0RGS3lvejhxUkIzQ0FuVGFfZzlwNTZqb1JKcXFDOXNZMFAtdjljNGc2UmRSUw?oc=5",
+      "published": "Fri, 18 Dec 2026 16:44:15 GMT",
+      "title_zh": "",
+      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 4 秒後恢復)",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🏢 雲端巨頭",
+      "title": "Co-designing the next Olmo model on Google Cloud TPUs - Google Cloud",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYklkbmw0Ui1zbURsTnV5UFI5OW0tbHNaQ0Fhdk83Rko1RGxXM3Q1NUxaWmRWeEoyVWVJcHpZREo2UXdKek51bXdqSDVzUjZMaGtHNkE0Qng0TjUzMVhZbjN5RWNnMHVFUVVwSGl0QXZzM3AxYXVTMUJuMDczTjFOSmZjWWhiSVNnMjVoMkN6SUhXNU1mdmZpMVJjNElsSUNhVUYtS0VvU3hEWXZXbk0tdEln?oc=5",
+      "published": "Fri, 18 Dec 2026 16:42:55 GMT",
+      "title_zh": "",
+      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 1 秒後恢復)",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🌍 油價航運",
+      "title": "Gulf Shipping Attacks Reach Wartime High - gCaptain",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9jZFVYQUREYXZFbDYyQndsT1J3SU4xUjR2WmFHTEZaWkd3bzRXdXMyclY4MmhZWUdpWGpJTk9BWk9lN1ZPaE41S3gydklRNU1yVjRfSzc3Z0ZaOHhjQVlVWUg4MTVkVEp5SXpoRjZWMA?oc=5",
+      "published": "Fri, 18 Dec 2026 16:37:20 GMT",
+      "title_zh": "海灣航運襲擊升至戰時高點",
+      "impact": "航運與能源相關股可能受惠，整體台股受正面刺激。",
+      "impact_level": "bullish"
+    },
+    {
+      "source": "Musk Tesla",
+      "title": "Elon Musk Says “Not True” on SpaceX AI Chip Deal With Broadcom. Wall Street Has Good Reason to Think Otherwise. - 24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOLU0xNVpOTmoxNmFMX3pXcUNsS3QzdEN3TXVFM09kdnZaemZqekNTUEhaamRqSVhYVkFLYmx3NFBuY3ZGY1F0ME5teWJtbDYtVV9seFY3QUlZQ0ZNTlN5OTUwNGx0ak9JV1NtZ0hqRXhZT0YyYWc2ZUlHOV9SVWhCT0dfWEhJU1lFdFhyUEtOWjBnWkJRM05ma0kzdHRVUG9zV0FXbjFrM29YSncwQTdDcVBobGgwT3dob0xnaTRXTFgzNG14QWJkQmtiYkltS3hZdUFsT1k2X2F6ejNSTXZ1Z25qbWtaUQ?oc=5",
+      "published": "Fri, 18 Dec 2026 16:37:00 GMT",
+      "title_zh": "馬斯克否認SpaceX與博通AI晶片交易",
+      "impact": "此訊息增加市場對SpaceX與博通合作前景的不確定性，可能壓",
+      "impact_level": "bearish"
+    },
+    {
+      "source": "日股半導體",
+      "title": "Japan's Renesas to buy US chip software developer Aras in $2.25bn deal - Nikkei Asia",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbGYwY2J0alRfREotNF9xTTlRUERSNXlpR19Jd3I3TFlqR2c5T0FzTVFGLUU2MHNKQVc4ZHQ4ZjhPckxqYlBPbnItVG96NnNMTUJac1J4MnJoSzZLdGVObVdkN1J0TUlNYVhwMmRkbV9ETDhuYTBvYnpVQklOaFBWb0hMdVZvN3R1YVF6VHJMdGNaWkpvc1FSNy01M2xITlk2b1FjdHlMby1uWTRmbGNyZThxc2ZJS25z?oc=5",
+      "published": "Fri, 18 Dec 2026 16:35:00 GMT",
+      "title_zh": "日本瑞薩斥資22.5億收購Aras",
+      "impact": "提升半導體供應鏈合作，利好台積電等相關股",
+      "impact_level": "bullish"
+    },
+    {
+      "source": "📊 巨頭財報",
+      "title": "Why Micron’s stock is sliding after earnings — and weighing down the broader AI trade - MarketWatch",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZW1qaWdxLWFDa2gyQ3FDZXpWeFVvMVFjUlJBY04wc1lVZEozSGJxYmJWd1BXeFF2SFh0d1p2Q0g4S1I0QzZVcjRaVWhNclVqLU5mWVQ0NVRZVWFCSVhMYUZBR19VRlNsX1pyeE9QekE4UHo5dWI2ZjBITjktS1d3MVJqaUdLUnlVZFdoTi12UTRxWWdqOS1pS1VTVmVEOXg5UXVXSTRqcTN4TUxFSTdTV3pyRUNEeURDUFpfNnZGTTF5VWdR?oc=5",
+      "published": "Fri, 18 Dec 2026 15:51:00 GMT",
+      "title_zh": "微米股價因財報下滑，拖累AI板塊",
+      "impact": "微米財報不佳拉低AI相關股，對台股尤其半導體與AI概念股形成",
+      "impact_level": "bearish"
+    },
     {
       "source": "🚫 出口管制",
       "title": "Nvidia asks neocloud providers to report export control violations - Cryptonews.net",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9oTFkzbzFoWHdHSjlUTHJSMzNicHNnZE5YTkxUQ3QydWFUUTB3QnV4QXB6MDZfVlc0NEtHaXJiSGJWaUNKdk5iN3h6TXRHVE5BV0JXaWE1dXg?oc=5",
       "published": "Fri, 18 Dec 2026 15:48:08 GMT",
-      "title_zh": "英偉達要求新雲服務商報告出口管制違規",
-      "impact": "此舉可能對台股雲端及半導體相關公司產生輕微負面壓力，因出口管",
-      "impact_level": "neutral"
+      "title_zh": "Nvidia 要求雲端供應商報告出口管制違規",
+      "impact": "此舉顯示美國加強出口管制，可能衝擊與 Nvidia 供應鏈相",
+      "impact_level": "bearish"
     },
     {
       "source": "🧪 技術突破",
@@ -16,7 +79,7 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTXRPVnZWMU10WVZvbjB0aHVVTkI0bEFvSm93N3JsclM1aTB2Y0RWUlZlLV9DR2d5M3o2YjBLT1BjU18weGVvOE1FR3RrQ1lKUDBiNHlrV1ZJQnc4eHpqcVBtc1RsMVZ4NEppRHdDMUJPazVTYjZkRzYtN3dSS0lYY3F5LUxvangxV0NiSng2X3lXZ1kxWjBv?oc=5",
       "published": "Fri, 18 Dec 2026 15:40:23 GMT",
       "title_zh": "類人機器人馬達潛入水中",
-      "impact": "提升海洋與機器人相關產業前景，利好台灣相關供應鏈股票。",
+      "impact": "此技術突破可能提升海洋機器人與相關零組件產業需求，對台灣相關",
       "impact_level": "bullish"
     },
     {
@@ -26,69 +89,6 @@
       "published": "Fri, 18 Dec 2026 15:26:53 GMT",
       "title_zh": "Oracle 合規資源實用指南",
       "impact": "此篇指南屬於技術性內容，對台股整體影響有限。",
-      "impact_level": "neutral"
-    },
-    {
-      "source": "📊 巨頭財報",
-      "title": "Micron Stock Falls. Even Big Buybacks Aren’t Reassuring Wall Street. - Barron's",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQM1RrRWZlaThLQ0w4RTJFWWF6NWh0aEV6VEkyR3JuOTcyZlNXUzd2Vnd5dFpKMFU1WWJvV3JyZnY2TUluRl9mWWp6dzNmUktraU5RZlhxVnVLNkFLSEVuY1RkWmFvd1hlWnZtekU3OEhjVkhNdWNSSTJxRERid0EtR0dtRVM3cDA?oc=5",
-      "published": "Fri, 18 Dec 2026 15:17:00 GMT",
-      "title_zh": "美光股跌大規模回購仍未安撫華爾街",
-      "impact": "美光股價下跌顯示半導體需求疲弱，可能拖累台股相關晶片類股表現",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "AMD Amazon",
-      "title": "Amazon knocks $40 off AMD’s Ryzen 9 7900X, bringing the 12-core AM5 processor down to $319 - MIXED News",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9PdTBiOU1qOFZyN2ZIS29EWDh1cHRyWlhLVHBuRHNKNVpyaFZEamJHcVZ0SFNjUkpaNksyUzUxbHdJSGV5Mjk5ajZMN3BQRzhqSzlEUklNMzJodnV5ckFteTJaT1NFNmdDV3Q2NXh3ZzFGMWRobmlUenFZaw?oc=5",
-      "published": "Fri, 18 Dec 2026 15:15:18 GMT",
-      "title_zh": "Amazon 降價40美元 Ryzen 9 7900X至319",
-      "impact": "AMD 處理器降價提升需求，對台灣半導體相關股構成利好。",
-      "impact_level": "bullish"
-    },
-    {
-      "source": "韓股記憶體",
-      "title": "SK hynix Q3 Earnings Surge as AI Memory Demand Exceeds Supply Ahead - Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLVJvbVNSRDVZNnRIcFJ1Uy1HTVRGaE5TVlNEQndqclVpbmVRTjAxSng1aV8tNjVEWEktc0x5WWZJazkyZ29zN3lHaHN4WFA4MVprbmplNXBtU3FfSDh5UTNvRUo3S01RWm94QkVYcEZYLVVRbGZ4STlYZE01dVM3QVZ2UTBuWEUtWGozNFMzWktxZldp?oc=5",
-      "published": "Fri, 18 Dec 2026 14:58:00 GMT",
-      "title_zh": "SK海力士季盈激增，AI記憶體供不應求",
-      "impact": "AI記憶體需求強勁提升，利好台積電等半導體股，提升市場情緒。",
-      "impact_level": "bullish"
-    },
-    {
-      "source": "🏢 雲端巨頭",
-      "title": "Rogue agents: what California v OpenAI means for agentic AI - Ashurst Perkins Coie",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSVk1bFYyTEVWT2lPenlvU1BaYzJmNDVtcmFTUVRoTXdod2FNTkh1Um85ZnFhellqaEhUM3NrR2hlQzZzUFAwMXR6MmFxVktXcXZUeEF3U0ZpYUkyTXJ0NFhNd21yQkF5UDJ1blEzR0pucGJUMC16ZXFpZGVoWG9RZDlhYXhQRHlkVTRKdVUtbml1RVIzN282VjFhTWtJZHlQdXdWLUIyZDNKdw?oc=5",
-      "published": "Fri, 18 Dec 2026 14:57:38 GMT",
-      "title_zh": "惡意代理人：加州訴OpenAI對代理式AI的意涵",
-      "impact": "此訴訟顯示AI法規風險上升，可能拖累台灣AI相關股價",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "📊 巨頭財報",
-      "title": "S&P 500, Nasdaq open subdued as Micron results halt AI rally - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5",
-      "published": "Fri, 18 Dec 2026 14:36:05 GMT",
-      "title_zh": "標普納指開低迷，微米止AI熱潮",
-      "impact": "美股開盤走弱，AI熱潮受阻，對台股尤其科技股形成壓力。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "📊 巨頭財報",
-      "title": "Micron Earnings: (MU) Outlook Underwhelms Investors After AI-Fueled Stock Rally - Bloomberg.com",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbTVGSXNERTVZNDJTRnk1S2o1bnlBQWNUYWNMMDdEbjhLZVBhRDhEMVZvR2YtZWMteGVTMUh0MEd2VUF5TzVtbW9KaVgtQWJpd2Qza09EblBRUk1ydEJxbG1iQk1sYThQOUhGV3JvVEZSMVNuNFpDUXFZdUZBU2JFQ3lLQkdsTnhHTmpEZXlyOTBkdUNqTUwyWUVfaFVtS200Ny1iZ3AyUGhiSFZhVWtDbVpra2kzZw?oc=5",
-      "published": "Fri, 18 Dec 2026 14:35:51 GMT",
-      "title_zh": "美光財報：AI熱潮後前景令人失望",
-      "impact": "美光前景不佳可能拖累記憶體相關台股，投資者情緒轉弱。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "🔥 停產事故",
-      "title": "Thousands of Texas residents were forced from their homes when a chemical plant exploded in 2019; seven y - The Times of India",
-      "url": "https://news.google.com/rss/articles/CBMilANBVV95cUxNRGZyc3VYWGg4VE5vamNfdFpaT2RXNWNiejBKNXdzeEhIQ092aWRtMWtFZHhuZUNMWmVpd1pLaGhfSXNlU2FZRkVEVjNWZ3ljaFo3WFZZeHYyMk94WlB3ZUprckcwZ0JmaEdldVhHRjhpX25zVDE1eUs0VTlmSk95allTV1EtZVpra0dSU1Z5ZUhXRVRHSEFKbE9WZ3dsREIxZ3dWanpSS1Y3QjV2V2Fjd3NjQWd3eFZjUVNYdzFBWHBXSnJTTUIxUmRHSEtqMnhvd1JGZWdNakJReHp6eUYyUDlYT2dOT0Fhbk5nMjZGSllOZGRxV1dsaVNpcEl6RXNmaXNteEVJandFSmlrNGVKbnlQODV4eVNXa3Bfb0x0YjJqMmNRRUhaeXBoOGFXbmRrblBma3c1RWxqMzhITFF3cm5JQW5LUlp3dTlPX0kyQnlTX2hEaDRKLUFFSE1Lc1BXWFd0Nkg4TDl1UUlxa1ZkR1BWOUNscGdiSWVrN2xBdzEwaERVc3MtS3Nfa2JkRi1zUUxhVdIBmgNBVV95cUxOd1dBUUV0WEo4YXg4X3ZZWm5qM1M0aXhEb1lPSjNYOHlRdWtwVkItenJnYmEyczFnRFFlenNTQVEtNmJRSVB3WnRJTXBndVRheGJCNWFKeEMtbFkzTVI2YS1rblZ1dlFDLUlmVlFJRlBqOFFUbU9sMHdqRS0tbjFISEJ2SGpvOVo2dTdNT3MxUWY5cWhaUmxCSVQ4SGVidE00UlpvM0JBUnJ0OEgxOS01RGNXTldkWmtDc0EwTnFQbnkxSHFnMmduVXB6aHVKQ3ZxSVZMbkJlcEdtNi1PUThwejFYUFphNUdFNjJLRGZEbDBkWEd3OUJmZEc5VkVNbl9mcjlFektfMXVIZW9EOUtrcjJxeG9lTjBzNFoyWmZRNnFhWC11R2s3Zl80VnVFdUFrVEJhNVRKa1BKSnYtY3duTXRyWGlacy1uNTEzblVrejJXSVplbF9ZajE2UVRnTTUxRU9zX2dDOU5FaHEybTN3bjlONlQxb3AzSHVLdDdYSlNHcjh0N3Fud0tTcFJxcXFZRGp2Mk9penpKUQ?oc=5",
-      "published": "Fri, 18 Dec 2026 14:25:00 GMT",
-      "title_zh": "德州化工廠爆炸致千戶居民撤離",
-      "impact": "此事件屬於美國地方災害，對台股整體走勢影響有限。",
       "impact_level": "neutral"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 16:28 UTC",
+  "updated": "2026-12-18 17:05 UTC",
   "count": 15,
   "data": [
     {
@@ -12,7 +12,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "美光財測不及預期，股價大跌",
+      "ai_reason": "美光財測不佳致股價大跌",
       "important": true
     },
     {
@@ -25,7 +25,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "美光財測不及預期，股價下跌逾10%",
+      "ai_reason": "美光財測不及預期，股價大跌",
       "important": true
     },
     {
@@ -37,8 +37,8 @@
         "財報"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
+      "ai_sentiment": "利空",
+      "ai_reason": "記憶體需求降溫衝擊半導體股",
       "important": true
     },
     {
@@ -50,8 +50,8 @@
         "出貨"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
+      "ai_sentiment": "利空",
+      "ai_reason": "可能導致晶片出貨延遲，衝擊台灣半導體供應鏈",
       "important": true
     },
     {
@@ -63,8 +63,8 @@
         "收購"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
+      "ai_sentiment": "利空",
+      "ai_reason": "高通裁員顯示手機晶片需求疲弱",
       "important": true
     },
     {
@@ -77,8 +77,8 @@
         "出貨"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
+      "ai_sentiment": "利空",
+      "ai_reason": "中國顯卡出貨大跌，需求低迷",
       "important": true
     },
     {
@@ -90,8 +90,8 @@
         "資本支出"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
+      "ai_sentiment": "利多",
+      "ai_reason": "擴大AI產能提升營收",
       "important": true
     },
     {
@@ -103,8 +103,8 @@
         "出口管制"
       ],
       "cat": "🌍 地緣管制",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
+      "ai_sentiment": "利多",
+      "ai_reason": "提升機器人供應鏈地位",
       "important": true
     },
     {
@@ -116,8 +116,8 @@
         "資本支出"
       ],
       "cat": "📊 財務事件",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
+      "ai_sentiment": "利多",
+      "ai_reason": "擴大AI產能、提升營收前景",
       "important": true
     },
     {
@@ -130,8 +130,8 @@
         "營收"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
+      "ai_sentiment": "利多",
+      "ai_reason": "新產品與AI需求推升營收",
       "important": true
     },
     {
@@ -144,7 +144,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
       "important": true
     },
     {
@@ -160,7 +160,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 38 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
       "important": true
     },
     {
@@ -173,7 +173,21 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 35 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "快訊／道瓊飆逾700點！台指期夜盤大漲756點衝39485　美光慘崩近10%",
+      "link": "https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E9%81%93%E7%93%8A%E9%A3%86%E9%80%BE700%E9%BB%9E-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E5%A4%A7%E6%BC%B2756%E9%BB%9E%E8%A1%9D39485-%E7%BE%8E%E5%85%89%E6%85%98%E5%B4%A9%E8%BF%9110-162800241.html",
+      "published_time": "Fri, 18 Dec 2026 16:28:00 +0800",
+      "matched_keywords": [
+        "財報",
+        "展望"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
       "important": true
     },
     {
@@ -188,20 +202,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 33 秒後恢復)",
-      "important": true
-    },
-    {
-      "source_name": "科技新報",
-      "title": "三星今年可望重返全球 DRAM 營收龍頭，市占率估達 38%",
-      "link": "https://technews.tw/2026/12/18/samsung-forecast-to-reclaim-no-1-spot-in-global-dram-market-in-2026/",
-      "published_time": "Fri, 18 Dec 2026 08:20:36 +0000",
-      "matched_keywords": [
-        "營收"
-      ],
-      "cat": "📊 財務事件",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 30 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
       "important": true
     }
   ],
