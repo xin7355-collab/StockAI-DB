@@ -1,0 +1,210 @@
+{
+  "updated": "2026-12-18 15:50 UTC",
+  "count": 15,
+  "data": [
+    {
+      "source_name": "自由財經",
+      "title": "開盤跳水10％！美光示警記憶體需求降溫   晶片類股遭波及台積電ADR跌逾2％",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5677436",
+      "published_time": "Fri, 18 Dec 2026 23:11:32 +0800",
+      "matched_keywords": [
+        "財報"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "美光示警NAND降溫，衝擊晶片類股",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "台灣注意！輝達防堵中國偷租算力祭1狠招  晶片出貨恐延宕",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5677415",
+      "published_time": "Fri, 18 Dec 2026 22:22:33 +0800",
+      "matched_keywords": [
+        "出貨"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利空",
+      "ai_reason": "晶片出貨恐延宕，影響供應鏈",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "高通證實正在全球裁員　反映手機晶片業績差衝擊",
+      "link": "https://www.cna.com.tw/news/aopl/202612180332.aspx",
+      "published_time": "Fri, 18 Dec 2026 21:34:54 +0800",
+      "matched_keywords": [
+        "收購"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利空",
+      "ai_reason": "高通裁員反映手機晶片需求疲弱",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "漲價反噬？中國市場顯卡出貨暴跌56％  經銷商慘了",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5677320",
+      "published_time": "Fri, 18 Dec 2026 19:59:35 +0800",
+      "matched_keywords": [
+        "漲價",
+        "出貨"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利空",
+      "ai_reason": "中國顯卡出貨量大跌，衝擊相關供應鏈",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "緯創迎接次世代AI產品 砸107億元擴新竹廠",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5677288",
+      "published_time": "Fri, 18 Dec 2026 19:32:34 +0800",
+      "matched_keywords": [
+        "資本支出"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "緯創擴產新竹廠，佈局次世代AI產品",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "台灣機器人聯盟啟動　胡書賓：逾300家會員打造供應鏈樞紐",
+      "link": "https://www.cna.com.tw/news/afe/202612180302.aspx",
+      "published_time": "Fri, 18 Dec 2026 19:27:47 +0800",
+      "matched_keywords": [
+        "出口管制"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利多",
+      "ai_reason": "逾300家會員組建機器人供應鏈樞紐",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "緯創砸逾百億擴建新竹廠　布局美墨越產能",
+      "link": "https://www.cna.com.tw/news/afe/202612180291.aspx",
+      "published_time": "Fri, 18 Dec 2026 18:55:23 +0800",
+      "matched_keywords": [
+        "資本支出"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "緯創擴產能，帶動供應鏈",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "德律看好明年良好成長　新產品、半導體和AI基建驅動",
+      "link": "https://www.cna.com.tw/news/afe/202612180286.aspx",
+      "published_time": "Fri, 18 Dec 2026 18:29:12 +0800",
+      "matched_keywords": [
+        "出貨",
+        "營收"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利多",
+      "ai_reason": "看好明年營收成長，AI與半導體驅動",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "英濟泰國新廠完工 新事業貢獻突破16％",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5677185",
+      "published_time": "Fri, 18 Dec 2026 18:07:49 +0800",
+      "matched_keywords": [
+        "突破",
+        "法說",
+        "營收",
+        "展望"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "利多",
+      "ai_reason": "生醫營收大增，新事業占比提升",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "新日興擬買回庫藏股5000張　維護公司信用及股東權益",
+      "link": "https://www.cna.com.tw/news/afe/202612180246.aspx",
+      "published_time": "Fri, 18 Dec 2026 17:19:47 +0800",
+      "matched_keywords": [
+        "庫藏股"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "華電網看好 AI 基建、後量子資安帶動 2027 年營收成長",
+      "link": "https://finance.technews.tw/2026/12/18/hwacom-ai-pqc/",
+      "published_time": "Fri, 18 Dec 2026 08:21:01 +0000",
+      "matched_keywords": [
+        "量子",
+        "合併",
+        "營收"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "三星今年可望重返全球 DRAM 營收龍頭，市占率估達 38%",
+      "link": "https://technews.tw/2026/12/18/samsung-forecast-to-reclaim-no-1-spot-in-global-dram-market-in-2026/",
+      "published_time": "Fri, 18 Dec 2026 08:20:36 +0000",
+      "matched_keywords": [
+        "營收"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "SSD 降價訊號浮現？日本 Buffalo 最高調降六成",
+      "link": "https://ccc.technews.tw/2026/12/18/buffalo-ssd/",
+      "published_time": "Fri, 18 Dec 2026 07:31:37 +0000",
+      "matched_keywords": [
+        "漲價",
+        "降價"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "光通訊產業迎爆發期！大咖法人首選「3台廠」、聯亞在內　最新目標價全曝光",
+      "link": "https://tw.stock.yahoo.com/news/%E5%85%89%E9%80%9A%E8%A8%8A%E7%94%A2%E6%A5%AD%E8%BF%8E%E7%88%86%E7%99%BC%E6%9C%9F-%E5%A4%A7%E5%92%96%E6%B3%95%E4%BA%BA%E9%A6%96%E9%81%B8-3%E5%8F%B0%E5%BB%A0-%E8%81%AF%E4%BA%9E%E5%9C%A8%E5%85%A7-%E6%9C%80%E6%96%B0%E7%9B%AE%E6%A8%99%E5%83%B9%E5%85%A8%E6%9B%9D%E5%85%89-153000408.html",
+      "published_time": "Fri, 18 Dec 2026 15:30:00 +0800",
+      "matched_keywords": [
+        "出貨"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "假面試成資安破口，1Password 揭露遭駭始末",
+      "link": "https://infosecu.technews.tw/2026/12/18/1password/",
+      "published_time": "Fri, 18 Dec 2026 07:16:35 +0000",
+      "matched_keywords": [
+        "資安事件"
+      ],
+      "cat": "🛡️ 資安法律",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
+      "important": true
+    }
+  ],
+  "guard_skipped": 0
+}
