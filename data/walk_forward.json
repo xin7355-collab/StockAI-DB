@@ -1,0 +1,201 @@
+{
+  "updated": "2026-12-18 15:53",
+  "train_ratio": 0.8,
+  "test_ratio": 0.2,
+  "fwd_window": 10,
+  "scanned_stocks": 1425,
+  "cost_pct": 0.785,
+  "signals": {
+    "🌅 KD黃金交叉": {
+      "train_wr": 42.8,
+      "train_samples": 46515,
+      "test_wr": 34.8,
+      "test_samples": 12685,
+      "gap": -8.0,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "🌇 KD死亡交叉": {
+      "train_wr": 43.9,
+      "train_samples": 18680,
+      "test_wr": 36.4,
+      "test_samples": 3711,
+      "gap": -7.5,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "🚀 爆量長紅": {
+      "train_wr": 43.3,
+      "train_samples": 23116,
+      "test_wr": 36.7,
+      "test_samples": 4591,
+      "gap": -6.6,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "🏔️ 創60日新高": {
+      "train_wr": 48.7,
+      "train_samples": 22121,
+      "test_wr": 35.5,
+      "test_samples": 2546,
+      "gap": -13.2,
+      "verdict": "⛔ 疑似 overfit",
+      "color": "#f87171",
+      "low_confidence": false
+    },
+    "⛏️ 跌破前20日低": {
+      "train_wr": 45.7,
+      "train_samples": 30911,
+      "test_wr": 40.4,
+      "test_samples": 12801,
+      "gap": -5.3,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "📉 跌破季線60MA": {
+      "train_wr": 39.2,
+      "train_samples": 6945,
+      "test_wr": 35.4,
+      "test_samples": 1608,
+      "gap": -3.8,
+      "verdict": "✅ 穩健",
+      "color": "#34d399",
+      "low_confidence": false
+    },
+    "✨ 5MA黃金交叉": {
+      "train_wr": 42.3,
+      "train_samples": 33047,
+      "test_wr": 34.2,
+      "test_samples": 7551,
+      "gap": -8.1,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "🌡️ 乖離過大+12%": {
+      "train_wr": 48.4,
+      "train_samples": 32072,
+      "test_wr": 37.1,
+      "test_samples": 6185,
+      "gap": -11.3,
+      "verdict": "⛔ 疑似 overfit",
+      "color": "#f87171",
+      "low_confidence": false
+    },
+    "😴 量縮窒息": {
+      "train_wr": 43.2,
+      "train_samples": 91569,
+      "test_wr": 36.0,
+      "test_samples": 23400,
+      "gap": -7.2,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "⚠️ 價漲量縮背離": {
+      "train_wr": 44.1,
+      "train_samples": 85667,
+      "test_wr": 34.3,
+      "test_samples": 22270,
+      "gap": -9.8,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "💀 大黑K摜壓": {
+      "train_wr": 47.6,
+      "train_samples": 27408,
+      "test_wr": 38.8,
+      "test_samples": 11545,
+      "gap": -8.8,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "🌋 島狀反轉": {
+      "train_wr": 45.1,
+      "train_samples": 51781,
+      "test_wr": 37.7,
+      "test_samples": 18344,
+      "gap": -7.4,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "🟢 法人連3日買": {
+      "train_wr": 45.0,
+      "train_samples": 90476,
+      "test_wr": 36.1,
+      "test_samples": 25147,
+      "gap": -8.9,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "🔴 法人連3日賣": {
+      "train_wr": 41.8,
+      "train_samples": 84207,
+      "test_wr": 35.2,
+      "test_samples": 19161,
+      "gap": -6.6,
+      "verdict": "🟡 中性",
+      "color": "#facc15",
+      "low_confidence": false
+    },
+    "📈 多頭排列": {
+      "train_wr": 44.7,
+      "train_samples": 157915,
+      "test_wr": 34.3,
+      "test_samples": 25532,
+      "gap": -10.4,
+      "verdict": "⛔ 疑似 overfit",
+      "color": "#f87171",
+      "low_confidence": false
+    },
+    "🍀 朱家泓六六大順": {
+      "train_wr": 47.3,
+      "train_samples": 13050,
+      "test_wr": 35.7,
+      "test_samples": 2027,
+      "gap": -11.6,
+      "verdict": "⛔ 疑似 overfit",
+      "color": "#f87171",
+      "low_confidence": false
+    },
+    "🔥 朱家泓特別報價": {
+      "train_wr": 47.3,
+      "train_samples": 26848,
+      "test_wr": 36.1,
+      "test_samples": 7092,
+      "gap": -11.2,
+      "verdict": "⛔ 疑似 overfit",
+      "color": "#f87171",
+      "low_confidence": false
+    },
+    "🥣 朱家泓底部轉折": {
+      "train_wr": 47.1,
+      "train_samples": 518,
+      "test_wr": 32.2,
+      "test_samples": 121,
+      "gap": -14.9,
+      "verdict": "⛔ 疑似 overfit",
+      "color": "#f87171",
+      "low_confidence": false
+    },
+    "🚀 朱家泓5MA飆股": {
+      "train_wr": 46.9,
+      "train_samples": 8249,
+      "test_wr": 31.6,
+      "test_samples": 2253,
+      "gap": -15.3,
+      "verdict": "⛔ 疑似 overfit",
+      "color": "#f87171",
+      "low_confidence": false
+    }
+  },
+  "_note": "訓練/驗證 80%/20% 切資料,gap = 驗證勝率 - 訓練勝率;|gap| > 10pp 疑似 overfit。驗證樣本 < 30 統計顯著性不足。"
+}
