@@ -259,6 +259,19 @@ function* readDir(dir, divs) {
 
 const s2 = x => (Number.isFinite(x) ? (x >= 0 ? '+' : '') + x.toFixed(2) : '—');
 
+/** 結果檔:只寫摘要數字。⛔ 每一格的逐筆事件 —— 第一版高原那段用 `...x.cell` 展開,把每格的 ev 陣列全寫進去(16 年 272 MB;selftest ⑭) */
+const slimG = g => ({ d: g.d, n: g.n, nDays: g.nDays, p: g.p, H: g.H, YR: g.YR, dropBest: g.dropBest, nPass: g.nPass, pass: g.pass });
+export function outJson(R, O, accIn, accOos, meta = {}) {
+    const M = R.M, c = M.cell, D = R.desc;
+    return {
+        meta: { exp: 'EXP-20261219-01', dir: meta.dir, syms: accIn.nSym, from: meta.from, to: meta.to, seal: SEAL_LAST, main: MAIN, holds: HOLDS, dedup: DEDUP, cost: COST, secs: meta.secs },
+        main: { cnt: c.cnt, skip: c.skip, C: slimG(M.gC), U: slimG(M.gU), Uavoid: slimG(M.gUa), U0: slimG(D.U0), U1: slimG(D.U1), diff: M.diff, p: M.p, halves: D.halves, years: D.years, perC: D.perC, perU: D.perU, C20: slimG(D.C20), U20: slimG(D.U20) },
+        plateau: { ...R.plateau, cells: R.cells.map(x => ({ k: x.cell.k, m: x.cell.m, W: x.cell.W, nC: x.incC.n, nU: x.incU.n, dC: x.gC.d, passC: x.gC.nPass, dU: x.gU.d, diff: x.diff, p: x.p })) },
+        oos: { from: OOS_FROM, ev: accOos.cells[0].cnt.ev, C: slimG(O.gC), U: slimG(O.gU) },
+        placebo: R.plc, claims: R.claims,
+    };
+}
+
 function main() {
     const DIR = process.env.DATA_DIR || 'data', DIVF = process.env.DIV || path.join(DIR, '_div16.json');
     const divs = fs.existsSync(DIVF) ? JSON.parse(fs.readFileSync(DIVF, 'utf8')) : {};
@@ -293,14 +306,7 @@ function main() {
     console.log(`成本 ${COST}% ・${((Date.now() - t0) / 1000).toFixed(0)} 秒`);
     const f = process.argv.slice(2).find(a => a.endsWith('.json'));
     if (f) {
-        const slim = g => ({ d: g.d, n: g.n, nDays: g.nDays, p: g.p, H: g.H, YR: g.YR, dropBest: g.dropBest, nPass: g.nPass, pass: g.pass });
-        fs.writeFileSync(f, JSON.stringify({
-            meta: { exp: 'EXP-20261219-01', dir: DIR, syms: accIn.nSym, from: days[0], to: days.at(-1), seal: SEAL_LAST, main: MAIN, holds: HOLDS, dedup: DEDUP, cost: COST, secs: Math.round((Date.now() - t0) / 1000) },
-            main: { cnt: c.cnt, skip: c.skip, C: slim(M.gC), U: slim(M.gU), Uavoid: slim(M.gUa), U0: slim(R.desc.U0), U1: slim(R.desc.U1), diff: M.diff, p: M.p, halves: R.desc.halves, years: R.desc.years, perC: R.desc.perC, perU: R.desc.perU, C20: slim(R.desc.C20), U20: slim(R.desc.U20) },
-            plateau: { ...P, cells: R.cells.map(x => ({ ...x.cell, nC: x.incC.n, nU: x.incU.n, dC: x.gC.d, passC: x.gC.nPass, dU: x.gU.d, diff: x.diff, p: x.p })) },
-            oos: { from: OOS_FROM, ev: accOos.cells[0].cnt.ev, C: slim(O.gC), U: slim(O.gU) },
-            placebo: R.plc, claims: R.claims,
-        }, null, 1));
+        fs.writeFileSync(f, JSON.stringify(outJson(R, O, accIn, accOos, { dir: DIR, from: days[0], to: days.at(-1), secs: Math.round((Date.now() - t0) / 1000) }), null, 1));
         console.log(`💾 ${f}`);
     }
 }
@@ -415,6 +421,11 @@ function selftest() {
     placeboStock(S12, S12.n, ev12, acc12, rngFor(3), { reps: 400 });
     const got = acc12.plc.rep.flatMap(P => P.d.map(x => DAYS.indexOf(acc12.dStr[x])));
     ok('⑫b 替身只避開「之前」10 天內有事件的日子(之後有事件照樣可以抽 → ⛔ 偷看結果)', got.some(x => x >= 190 && x < 200) && !got.some(x => x > 202 && x <= 212) && !got.some(x => x >= 100 && x <= 112), `之後有事件 ${got.filter(x => x >= 190 && x < 200).length} 次・之前有事件 ${got.filter(x => (x > 202 && x <= 212) || (x >= 100 && x <= 112)).length} 次`);
+    // ⑭ 結果檔只寫摘要(⛔ 每一格的逐筆事件;第一版 16 年寫出 272 MB)
+    const A14 = runAll(mkU(150, 11), one(CELLS.slice(0, 3)));
+    const J14 = outJson(evaluate(A14.accIn), evaluate(A14.accOos).M, A14.accIn, A14.accOos);
+    const s14 = JSON.stringify(J14);
+    ok('⑭ 結果檔每一格只有 10 個數字欄(⛔ 逐筆事件)、整份 < 50 KB', J14.plateau.cells.length === 3 && J14.plateau.cells.every(x => !('ev' in x) && Object.keys(x).length === 10) && s14.length < 50000, `${s14.length} bytes`);
     // ⑬ 高原 45 格、主格寫死
     ok('⑬ 高原 45 格、主格 k1.0 m1.5 W3 在裡面', CELLS.length === 45 && CELLS.filter(isMainCell).length === 1);
     console.log(bad ? `\n❌ ${bad} 條失敗` : '\n✅ SELFTEST_PASS');
