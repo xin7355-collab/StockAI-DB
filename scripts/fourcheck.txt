@@ -345,6 +345,7 @@ python3 scripts/test_auto_guard.py
 python3 scripts/check_div16.py --selftest
 node scripts/block_trade_probe.mjs --selftest
 node scripts/volfollow_probe.mjs --selftest
+node scripts/dtr_extreme_probe.mjs --selftest
 node scripts/test_mktattr.mjs
 node scripts/test_minfee.mjs
 node scripts/test_aicite.mjs

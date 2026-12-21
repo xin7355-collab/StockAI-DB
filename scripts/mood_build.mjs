@@ -466,7 +466,8 @@ export function build(dir, prevHist = [], now = new Date(), opt = {}) {
     const dtAmt = r => Array.isArray(r) && num(r[1]) != null && num(r[2]) != null ? (num(r[1]) + num(r[2])) / 2 : null;
     if (DT && Object.keys(DT).length) {
         const ks = Object.keys(DT).sort(), lk = ks.at(-1), x = DT[lk], hk = ks.slice(0, -1).slice(-DTR_WIN);
-        crowd.push(gauge('dtr', '當沖成交金額占比(上市)', 'greed', dtAmt(x), '%', lk, { vals: hk.map(k => dtAmt(DT[k])), from: hk[0] || lk, to: lk }, null,
+        // 📊 EXP-20261222-01(第 ⑧ 題)⛔:到極端之後大盤沒有比較差 / 比較好 → 只描述;結論只轉述實測總表 dtr-extreme(⛔ 另寫一句)
+        crowd.push(gauge('dtr', '當沖成交金額占比(上市)', 'greed', dtAmt(x), '%', lk, { vals: hk.map(k => dtAmt(DT[k])), from: hk[0] || lk, to: lk }, 'dtr-extreme',
             { hiw: '貪(短線進出多)', note: `證交所當日沖銷交易統計:買進 ${x[1]}%、賣出 ${x[2]}%(成交金額占市場比重,取平均);成交股數占 ${x[0]}%。排第幾只跟近 3 年比(2014 年初占比不到 1%,制度跟現在不同);收到的歷史 ${ks[0]} 起(每晚往前補,補到 2014 年初),滿 ${MIN_N} 天才排得出第幾` }));
         todayRow.dtr = r2(dtAmt(x)); todayRow.dtd = lk;
     } else M('dtr', '當沖占比', dt.err || 'dtr_hist.json 還沒有資料');
@@ -651,6 +652,7 @@ function selftest() {
         const g16 = build(tmp, [], new Date('2026-11-19T12:00:00Z'), { today: '2026-11-19', root: ROOT }).mood.crowd.find(g => g.k === 'dtr');
         ok('⑯ 當沖占比 = 買進 41.29 / 賣出 41.35 平均 41.32、資料日 = 那天、歷史到前一天(25 天 → 排得出第幾、今天最高)', g16 && g16.v === 41.32 && g16.d === asof && g16.to === asof
             && g16.n === 25 && g16.hi === 0 && g16.pct != null && /買進 41\.29%、賣出 41\.35%/.test(g16.note), JSON.stringify(g16 && { v: g16.v, n: g16.n, hi: g16.hi, pct: g16.pct }));
+        ok('⑯ 當沖占比那條帶實測總表 dtr-extreme(EXP-20261222-01 ⛔:結論只轉述那一條)', g16 && g16.lab === 'dtr-extreme', g16 && g16.lab);
         W('dtr_hist.json', mkDT(dtD.slice(-5)));
         const g16b = build(tmp, [], new Date('2026-11-19T12:00:00Z'), { today: '2026-11-19', root: ROOT }).mood.crowd.find(g => g.k === 'dtr');
         ok('⑯ 只有 5 天 → 還在累積(pct null、⛔ 硬排)', g16b && g16b.pct == null && g16b.n === 5, JSON.stringify(g16b && { n: g16b.n, pct: g16b.pct }));
