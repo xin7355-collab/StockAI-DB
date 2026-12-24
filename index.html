@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V83.0.9 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V83.1.0 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -388,6 +388,13 @@
         /* 盤前體檢等密集兩欄格:標籤/數字不換行,避免「外資現/貨」「期現/基差」斷字 */
         #marketBriefing .grid > div > span,
         #marketBriefing .grid > div > div > span { white-space: nowrap; }
+        /* 📱 V83.1.0 值後面的長說明(台指期那格的夜盤 / 日盤盤中)自己換一行 —— 以前整句不換行,手機上大盤頁可以左右滑 255px
+           (⛔ 只放行換行不夠:數值與說明中間那個空格屬於外層的 nowrap,斷不開) */
+        #marketBriefing .mb-note { display: block; white-space: normal; }
+        /* 大字級時「名稱 + 數值」一格放不下(美元指數、匯率…)→ 數值掉到下一行靠右,⛔ 超出卡片;放得下時跟原本一樣(台指期那格是整列,不動) */
+        #marketBriefing .grid div.flex:not(.col-span-2) { flex-wrap: wrap; }
+        #marketBriefing .grid div.flex:not(.col-span-2) > span:last-child { margin-left: auto; white-space: normal; text-align: right; }
+        #marketBriefing .grid div.flex:not(.col-span-2) > span:last-child > span { white-space: nowrap; }
         /* V49.8 — 摺疊卡:隱藏 <summary> 原生三角標記(iOS Safari 也吃),用自訂 ▾ */
         summary { list-style: none; }
         summary::-webkit-details-marker { display: none; }
@@ -752,6 +759,14 @@
         #settingsModal details > summary::after { content: ''; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
     }
     /* ═══ /V83.0.0 ═══ */
+    /* 📱 V83.1.0 手機點輸入框 / 下拉會自己放大:iOS 只要欄位的字 < 16px,一聚焦就整頁放大。
+       max(16px, 100%) = 至少 16px、本來跟著外層比較大的照舊;自己寫了大字級(text-base 以上)的不碰。:not(#_) 只是拉高權重,蓋過字級設定那幾條 */
+    @media (pointer: coarse) {
+        input:not(#_):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([class*="text-base"]):not([class*="text-lg"]):not([class*="text-xl"]):not([class*="text-2xl"]),
+        select:not(#_), textarea:not(#_) { font-size: max(16px, 100%) !important; }
+        /* K 線副圖的兩顆下拉浮在圖上:字照樣 16px(不放大畫面),外觀縮到 3/4 才不會蓋住圖 */
+        #subSel1, #subSel2 { transform: scale(.75); transform-origin: left top; }
+    }
     </style>
     <!-- 🛡️ V83.0.1 提示注入防護(JS 版):新聞標題 / 發文 / 事件名送進 App 內 AI 之前先檢查、用亂數標記包起來。
          ⭐ 下面這段照抄 .claude/skills/untrusted-content-guard/assets/content_guard.js(規則 = lib_promptguard.py),
@@ -1195,7 +1210,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.0.9</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.1.0</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -1472,7 +1487,7 @@
                         <label class="text-xs font-bold text-blue-300">🌐 Massive API Key(目前沒用到)</label>
                         <p class="text-[10px] text-gray-500 leading-tight -mt-0.5">massive.com — App 的美股、VIX、台積電 ADR 報價現在走公開來源,沒有用這把;填了只會在按「驗證」時用到,不影響任何數字</p>
                         <div class="flex gap-2 items-center">
-                            <input type="password" id="set_massiveKey" oninput="app.saveSettings()" class="flex-1 bg-[#010409] text-blue-300 p-2 rounded border border-[#30363d] outline-none font-mono text-sm focus:border-blue-400 transition-colors" placeholder="輸入 Massive API Key...">
+                            <input type="password" id="set_massiveKey" oninput="app.saveSettings()" class="flex-1 min-w-0 bg-[#010409] text-blue-300 p-2 rounded border border-[#30363d] outline-none font-mono text-sm focus:border-blue-400 transition-colors" placeholder="輸入 Massive API Key...">
                             <button onclick="app.verifyAPI('massive')" class="px-3 py-1.5 bg-gray-800 text-xs font-bold rounded border border-[#30363d] hover:bg-gray-700 transition">驗證</button>
                             <div class="w-3 h-3 rounded-full bg-gray-600 flex-shrink-0 ml-auto ring-1 ring-inset ring-gray-400" id="led_massive"></div>
                         </div>
@@ -1967,7 +1982,7 @@
             <!-- 🤖 V46.1 底部快捷 chip 已移除(與上方「你可能還想問」重複);保留輸入框自由問 -->
             <div id="aiGodChips" class="hidden"></div>
             <div class="flex items-center gap-2">
-                <input id="aiGodInput" type="text" placeholder="輸入你想了解的股市資訊…" class="flex-1 bg-[#161b22] border border-[#30363d] rounded-full px-4 py-2.5 text-sm text-gray-100 outline-none focus:border-cyan-500 transition-colors" onkeydown="if(event.key==='Enter')app.aiGodAsk();">
+                <input id="aiGodInput" type="text" placeholder="輸入你想了解的股市資訊…" class="flex-1 min-w-0 bg-[#161b22] border border-[#30363d] rounded-full px-4 py-2.5 text-sm text-gray-100 outline-none focus:border-cyan-500 transition-colors" onkeydown="if(event.key==='Enter')app.aiGodAsk();">
                 <button onclick="app.aiGodAsk()" class="w-10 h-10 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white flex items-center justify-center flex-shrink-0 text-lg font-black" title="送出到免費 AI">➤</button>
             </div>
         </div>
@@ -9433,10 +9448,14 @@ ${this._pgBlock(list, '財經新聞')}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V83.0.9',
+    _APP_VERSION: 'V83.1.0',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V83.1.0', d: [
+            '📱 修正:手機上大盤頁有一段太長的說明,會讓畫面左右亂滑;字調大時有幾個數字被擠到看不見',
+            '📱 修正:點輸入框或下拉選單時,畫面不會再自己放大',
+        ], dt: '2026-12-24' },
         { v: 'V83.0.9', d: [
             '🔬 產業作戰室的研究紀錄更新(當沖占比);這個 App 的規則沒有變',
         ], dt: '2026-12-22' },
@@ -9734,11 +9753,6 @@ ${this._pgBlock(list, '財經新聞')}
             '🐛 大盤 › 行情:盤中「大盤 vs 你手上那檔」以前會拿上一個交易日的加權漲跌去比今天的個股(11/09 早上寫成「今天指數被權值股拖累」,其實正好相反);現在只拿今天的比,今天的還沒拿到就先不比',
             '📈 行情頁的加權、櫃買方塊:盤中會跟著動,下面一行灰字寫這是「盤中幾點」還是「哪一天的收盤」',
             '🧯 決策台「你的風控」:「全部碰到停損會賠多少」只算有停損線的持股;沒有停損線的(大跌撿便宜那一批、ETF 等)另外寫一行,照它們自己的規則賣',
-        ], dt: '2026-11-09' },
-        { v: 'V82.0.8', d: [
-            '🌅 平日早上 5 點到 9 點第一次打開 App,直接停在「大盤 › 盤前」;最上面一行告訴你決策台今天有幾件事要做(點了就過去)。不想要可以在 ⚙️ 設定 › 🛠️ 進階與工具 關掉',
-            '⚠️ 盤前體檢:週末到週一早上看到的美股,如果是上週五美股還沒收盤時抓的,會寫清楚是「盤中」的數字(以前寫成上週五收盤);停在盤前頁,早上 8 點過後會自己補抓收盤後那份',
-            '🎙️ 分析師盤勢解讀、📊 市場廣度:不再寫「站回季線才有轉多空間」「順勢做多」「回檔可找買點」這類說法,只描述位置和今天漲跌家數(⛔ 不是買賣訊號);要不要買照決策台',
         ], dt: '2026-11-09' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
@@ -18845,11 +18859,11 @@ const marginByDate = {};
         const txNightLine = (() => {
             if (!(txNight && txNight.price)) return `<span class="text-gray-500">採集中</span>`;
             const px = `<span class="font-mono ${txNight.chg > 0 ? 'text-red-300' : txNight.chg < 0 ? 'text-green-300' : 'text-gray-300'}">${(+txNight.price).toFixed(0)}${txNight.chg != null ? ` (${txNight.chg > 0 ? '+' : ''}${txNight.chg}%)` : '(估)'}</span>`;
-            if (txNight.sess === 'night') return `${px} <span class="text-gray-500 text-[10px]" data-txsess="night">夜盤${txNight.date ? ' ' + this._dW(String(txNight.date).slice(0, 10)) : ''}${_nt.why ? `(${_nt.why},只列出來、不算分)` : ''}</span>`;
-            if (txNight.sess === 'live') return `${px} <span class="text-gray-500 text-[10px]" data-txsess="live">日盤盤中(開盤後的盤前分數只看開盤前那一刻)</span>`;
+            if (txNight.sess === 'night') return `${px} <span class="mb-note text-gray-500 text-[10px]" data-txsess="night">夜盤${txNight.date ? ' ' + this._dW(String(txNight.date).slice(0, 10)) : ''}${_nt.why ? `(${_nt.why},只列出來、不算分)` : ''}</span>`;
+            if (txNight.sess === 'live') return `${px} <span class="mb-note text-gray-500 text-[10px]" data-txsess="live">日盤盤中(開盤後的盤前分數只看開盤前那一刻)</span>`;
             const dTxt = txNight.date ? this._dW(String(txNight.date).slice(0, 10)) + ' ' : '';
-            if (txNight.sess === 'day') return `<span class="text-gray-500 text-[10px]" data-txsess="day">${dTxt}日盤</span> ${px} <span class="text-gray-500 text-[10px]">(那天收盤已反映,只列出來)</span>`;
-            return `${px} <span class="text-gray-500 text-[10px]" data-txsess="na">(不知道是哪一盤,只列出來)</span>`;
+            if (txNight.sess === 'day') return `<span class="mb-note text-gray-500 text-[10px]" data-txsess="day">${dTxt}日盤</span> ${px} <span class="mb-note text-gray-500 text-[10px]">(那天收盤已反映,只列出來)</span>`;
+            return `${px} <span class="mb-note text-gray-500 text-[10px]" data-txsess="na">(不知道是哪一盤,只列出來)</span>`;
         })();
 
         // 🐛 V40.1 期現基差(taifex_backwardation = 期-現:>0 順價差/<0 逆價差)→ 判讀外資大空單是「避險套利」還是「真看空」
@@ -18907,7 +18921,7 @@ const marginByDate = {};
             const right = (vv || p)
                 ? `<span class="font-mono font-bold text-gray-200">${vv || '--'}</span>${p
                     ? ` <span class="font-mono text-[9px] ${+chg >= 0 ? 'text-red-300' : 'text-green-300'}">${p}</span>`
-                    : (vv ? ` <span class="text-[8px] text-gray-500" title="盤中價可信,但拿不到「上一個結算」當基準,所以不給漲跌方向 —— 寧可不給,也不給反的">・方向待確認</span>` : '')}`
+                    : (vv ? ` <span class="mb-note text-[8px] text-gray-500" title="盤中價可信,但拿不到「上一個結算」當基準,所以不給漲跌方向 —— 寧可不給,也不給反的">・方向待確認</span>` : '')}`
                 : '<span class="text-gray-500 text-[9px]">採集中</span>';
             return `<div class="flex items-baseline justify-between gap-1"><span class="text-gray-400">${label}</span><span class="text-right">${right}</span></div>`;
         };
@@ -19120,9 +19134,9 @@ const marginByDate = {};
                     const C = this._preOpenCalc;
                     if (!C || !Array.isArray(C.parts) || !C.parts.length) return '';
                     const dn = C.parts.filter(x => x.d < 0).length, up = C.parts.filter(x => x.d > 0).length;
-                    const row = x => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px" class="py-0.5 border-b border-[#21262d] last:border-0" data-ppf="${this._escHtml(x.nm)}">
+                    const row = x => `<div style="display:grid;grid-template-columns:minmax(0,1fr) fit-content(62%) auto;column-gap:8px" class="py-0.5 border-b border-[#21262d] last:border-0" data-ppf="${this._escHtml(x.nm)}">
                         <div class="text-[10px] text-gray-300" style="overflow-wrap:anywhere">${x.nm}</div>
-                        <div class="text-[10px] font-mono text-gray-500 text-right" style="white-space:nowrap">${this._escHtml(String(x.note))}</div>
+                        <div class="text-[10px] font-mono text-gray-500 text-right" style="overflow-wrap:anywhere" data-ppnote="1">${this._escHtml(String(x.note))}</div>
                         <div class="text-[10px] font-mono font-bold text-right" style="width:34px;${x.d < 0 ? 'color:#4ade80' : x.d > 0 ? 'color:#f87171' : 'color:#8b949e'}">${x.d > 0 ? '+' : ''}${x.d}</div></div>`;
                     // ⚠️ 夾到上下限時**一定要說出來** —— 否則「剛好到底」跟「遠遠超過下限」在畫面上長得一模一樣
                     const clampNote = C.clamped
@@ -19174,7 +19188,7 @@ const marginByDate = {};
                         ${idxCell('📦 日月光ADR', 'asx', pctStr(asxChg) || '')}
                         ${idxCell('🔧 聯電ADR', 'umc', pctStr(umcChg) || '')}
                         <div class="flex items-baseline justify-between gap-1"><span class="text-gray-400">😱 VIX</span><span class="text-right">${vix ? `<span class="font-mono font-bold text-gray-200">${vix}</span>` : '<span class="text-gray-500 text-[9px]">採集中</span>'}</span></div>
-                        <div class="flex items-baseline justify-between gap-1"><span class="text-gray-400">🌃 台指期</span><span class="text-right">${txNightLine}</span></div>
+                        <div class="col-span-2 flex items-baseline justify-between gap-1"><span class="text-gray-400">🌃 台指期</span><span class="text-right">${txNightLine}</span></div>
                     </div>
                     <div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-1.5 pt-1.5 border-t border-[#21262d]/40">
                         ${gCell('🔮 標普期', mr.es_fut, mr.es_fut_chg_pct)}
@@ -30327,7 +30341,7 @@ TWSE(證交所)監視標的之一,當股價/量能/籌碼異常時公告為「�
             const v = this._chipVerdict(row);
             if (v) whys.push(`<div class="py-0.5"><b class="${v.cls}">${v.tag}</b> <span class="text-gray-400">${this._escHtml(title.replace(/<[^>]+>/g, ''))}</span>:${this._escHtml(v.txt)}</div>`);
             return `<div class="py-1 border-b border-[#21262d] last:border-0" data-chiprow="${row}" data-chipv="${v ? v.st : 'na'}">
-                <div class="flex items-baseline justify-between gap-2"><span class="text-[10px] text-gray-400 flex-shrink-0">${title}</span><span class="text-[11px] font-mono text-gray-100 text-right">${valueHtml}</span></div>
+                <div class="flex items-baseline justify-between gap-2"><span class="text-[10px] text-gray-400 min-w-0">${title}</span><span class="text-[11px] font-mono text-gray-100 text-right min-w-0">${valueHtml}</span></div>
 </div>`;   // 🧹 V78.3.4 ⛔ 不再印每一列的實測判定(在產業作戰室)
         };
         const instV = k => ['s1', 's5', 's20'].map((p, i) => { const x = C[p]; return (x && x.hasInst) ? `<span class="${this._rpDir(x[k])}">${lots(x[k])}</span>` : this._rpNa('—'); }).join(' <span class="text-gray-600">/</span> ');
@@ -50814,7 +50828,7 @@ K線圖才是你唯一能掌握的東西。基本面再好、消息再多、籌�
                     <div class="grid items-center gap-2" style="grid-template-columns:80px minmax(0,1fr)">
                         <label class="text-sm text-gray-300 font-bold">成本均價</label>
                         <div class="flex items-center gap-1">
-                            <input type="number" id="manualAddCostInput" placeholder="填入成本均價" min="0" step="0.01" oninput="app._manualAddState.cost = +this.value || 0; app._invPreTradeRender();" class="flex-1 bg-[#0d1117] text-white px-3 py-2 rounded border border-[#30363d] outline-none focus:border-blue-500 font-mono text-base text-right">
+                            <input type="number" id="manualAddCostInput" placeholder="填入成本均價" min="0" step="0.01" oninput="app._manualAddState.cost = +this.value || 0; app._invPreTradeRender();" class="flex-1 min-w-0 bg-[#0d1117] text-white px-3 py-2 rounded border border-[#30363d] outline-none focus:border-blue-500 font-mono text-base text-right">
                             <span class="text-gray-400 text-sm font-bold ml-1">元</span>
                         </div>
                     </div>
@@ -60393,7 +60407,7 @@ ${topPicksLine ? `\n【AI 戰略選股 Top5(三位一體篩選)】\n${topPicksLi
                     <div class="text-[11px] text-gray-400 mb-1.5 font-bold">觸發價</div>
                     <div class="flex items-center gap-2">
                         <button onclick="app._paAdjust(-1)" class="w-12 h-12 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-2xl text-white font-bold flex items-center justify-center transition">−</button>
-                        <input id="paPriceInput" type="number" inputmode="decimal" step="0.01" value="${price}" oninput="app._paPrice=+this.value" class="flex-1 bg-[#0d1117] border border-amber-700/60 rounded-lg px-3 py-3 text-center text-2xl font-black text-amber-200 outline-none focus:border-amber-400">
+                        <input id="paPriceInput" type="number" inputmode="decimal" step="0.01" value="${price}" oninput="app._paPrice=+this.value" class="flex-1 min-w-0 bg-[#0d1117] border border-amber-700/60 rounded-lg px-3 py-3 text-center text-2xl font-black text-amber-200 outline-none focus:border-amber-400">
                         <button onclick="app._paAdjust(1)" class="w-12 h-12 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-2xl text-white font-bold flex items-center justify-center transition">+</button>
                     </div>
                     <div class="text-[10px] text-gray-500 mt-1 text-center">每按一下 ±${this._paPriceStep(price)} 元</div>

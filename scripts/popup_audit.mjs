@@ -93,6 +93,9 @@ async function main() {
             return oFire(title, body, sym);
         };
         A.showToast = function (msg, type, ms) { L.toast.push(String(msg || '')); return oToast(msg, type, ms); };
+        // 🔔 V77.2.2 起一般提醒改走通知橫幅 `_alertToast`(⛔ 只掛 showToast 會自檢失敗 = 整支沒在查;V83.1.0 修)
+        const oAT = A._alertToast && A._alertToast.bind(A);
+        if (oAT) A._alertToast = function (title, body, sym) { const r = oAT(title, body, sym); if (r) L.toast.push(String(title || '')); return r; };
         A._alertPopup = function (title, body, sym) {
             const before = document.getElementById('alertPopModal')?.classList.contains('hidden');
             const r = oPop(title, body, sym);

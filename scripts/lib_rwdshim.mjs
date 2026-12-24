@@ -73,6 +73,9 @@ export function rwdShim() {
     new Set((H0.match(/grid-cols-(\d+)/g) || [])).forEach(m => {
         const n = m.match(/\d+/)[0]; R.push(`.grid-cols-${n}{grid-template-columns:repeat(${n},minmax(0,1fr))}`);
     });
+    new Set((H0.match(/col-span-(\d+)/g) || [])).forEach(m => {   // 🆕 V83.1.0 跨欄(大盤盤前「台指期」那格佔整列)
+        const n = m.match(/\d+/)[0]; R.push(`.col-span-${n}{grid-column:span ${n} / span ${n}}`);
+    });
     const ESC = raw => raw.replace(/[.[\]()%,#/]/g, c => '\\' + c);
     new Set((H0.match(/grid-cols-\[[^\]"' ]+\]/g) || [])).forEach(m => {
         const raw = m.slice(11, -1);

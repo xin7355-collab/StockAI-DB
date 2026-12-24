@@ -1087,6 +1087,10 @@ body::before{display:none}                                    /* 背景的藍青
 ::selection{background:rgb(242 181 68 / .35);color:var(--t1)}
 @media (hover:none){button:active:not(:disabled){filter:brightness(1.18)}}
 /* ═══ /V83.0.0 ═══ */
+/* 📱 V83.1.0 手機點輸入框 / 下拉不自己放大(iOS:欄位字 < 16px 一聚焦就整頁放大) */
+@media (pointer: coarse) {
+  input:not(#_):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select:not(#_), textarea:not(#_) { font-size: max(16px, 100%) !important; }
+}
 </style>
 </head>
 <body>
@@ -11910,7 +11914,7 @@ const PRO = {
   //   ⛔ 兩邊是**兩個獨立檔案**,沒辦法互相 import → 只能各存一份,
   //     所以 `scripts/test_prohtml.mjs` ㊳ 直接比對 index.html 的 `_APP_VERSION`,
   //     忘了改就會被擋下來(⛔ 不可拿掉那條測試,否則這個號碼遲早對不上 = 比沒有更糟)。
-  VER: 'V83.0.9',
+  VER: 'V83.1.0',
   _ROT: {
     win: 20, spread: 1.95, top: 1.06, bot: -0.88,
     q1: 2.48, q2: 1.42, exBest: 1.83,

@@ -44,7 +44,11 @@ if (!K || K.length < 100) { console.log(`🚨 拿不到 ${SYM} 的 K 線(git sho
 
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files'] });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-await page.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded' });
+// 🚧 V83.1.0 庫存空的、回測分頁只在研究模式出現 → 那兩頁以前永遠「切不過去」= 沒掃到
+await page.addInitScript(() => { try {
+    localStorage.setItem('proTerminalInv', JSON.stringify(['2330', '2317', '2454'].map(s => ({ symbol: s, cost: 100, shares: 1 }))));
+} catch (_) { } });
+await page.goto('file://' + path.join(ROOT, 'index.html') + '?lab=1', { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => typeof app !== 'undefined' && !!app.analyze, null, { timeout: 30000 });
 await page.waitForTimeout(4000);
 
