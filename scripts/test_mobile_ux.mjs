@@ -21,7 +21,7 @@ if (!fs.existsSync(path.join(ROOT, 'data', '2330.json'))) { console.log('❌ 沒
 const CUT = {
     noinput: ['@media (pointer: coarse) {\n        input:not(#_)', '@media (pointer: nonexistent) {\n        input:not(#_)'],
     nonote: ['#marketBriefing .mb-note { display: block; white-space: normal; }', '#marketBriefing .mb-note-off { display: block; white-space: normal; }'],
-    nobreak: ['style="overflow-wrap:anywhere" data-ppnote="1"', 'style="white-space:nowrap" data-ppnote="1"'],
+    nobreak: ['style="overflow-wrap:anywhere" data-ppfnote="1"', 'style="white-space:nowrap" data-ppfnote="1"'],
     nochip: ['<span class="text-[10px] text-gray-400 min-w-0">${title}</span>', '<span class="text-[10px] text-gray-400 flex-shrink-0">${title}</span>'],
 };
 const temps = [];
@@ -119,7 +119,7 @@ try {
         const r = await page.evaluate(font => {
             document.documentElement.setAttribute('data-font', font);
             document.querySelectorAll('#tabContentMarket details').forEach(d => d.open = true);
-            const notes = [...document.querySelectorAll('#marketBriefing [data-ppnote]')];
+            const notes = [...document.querySelectorAll('#marketBriefing [data-ppfnote]')];
             notes.forEach(n => { n.textContent = '+0.47%・美股盤中(美東 15:35),還不是收盤 ・不計分・再加一段很長很長的說明看會不會擠爆版面'; });
             const rows = notes.map(n => n.closest('[data-ppf]')).filter(Boolean);
             const bad = rows.map(row => { const rr = row.getBoundingClientRect(), nm = row.children[0].getBoundingClientRect(), note = row.children[1].getBoundingClientRect(), pts = row.children[2].getBoundingClientRect();

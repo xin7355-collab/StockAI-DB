@@ -19136,7 +19136,7 @@ const marginByDate = {};
                     const dn = C.parts.filter(x => x.d < 0).length, up = C.parts.filter(x => x.d > 0).length;
                     const row = x => `<div style="display:grid;grid-template-columns:minmax(0,1fr) fit-content(62%) auto;column-gap:8px" class="py-0.5 border-b border-[#21262d] last:border-0" data-ppf="${this._escHtml(x.nm)}">
                         <div class="text-[10px] text-gray-300" style="overflow-wrap:anywhere">${x.nm}</div>
-                        <div class="text-[10px] font-mono text-gray-500 text-right" style="overflow-wrap:anywhere" data-ppnote="1">${this._escHtml(String(x.note))}</div>
+                        <div class="text-[10px] font-mono text-gray-500 text-right" style="overflow-wrap:anywhere" data-ppfnote="1">${this._escHtml(String(x.note))}</div>
                         <div class="text-[10px] font-mono font-bold text-right" style="width:34px;${x.d < 0 ? 'color:#4ade80' : x.d > 0 ? 'color:#f87171' : 'color:#8b949e'}">${x.d > 0 ? '+' : ''}${x.d}</div></div>`;
                     // ⚠️ 夾到上下限時**一定要說出來** —— 否則「剛好到底」跟「遠遠超過下限」在畫面上長得一模一樣
                     const clampNote = C.clamped
