@@ -1,0 +1,6140 @@
+{
+  "updated": "2026-12-25 16:49",
+  "replay_days": 480,
+  "scanned_stocks": 2741,
+  "skipped_zombie": 1255,
+  "skipped_attention": 45,
+  "fwd_windows": [
+    5,
+    10,
+    20,
+    60
+  ],
+  "round_trip_cost_pct": 0.785,
+  "by_signal": {
+    "🟢送分題": {
+      "samples": 122612,
+      "win_rate_5d": 46.8,
+      "win_rate_10d": 47.7,
+      "avg_return_5d": 0.43,
+      "avg_return_10d": 0.92
+    },
+    "🟡偏多": {
+      "samples": 133709,
+      "win_rate_5d": 43.4,
+      "win_rate_10d": 43.6,
+      "avg_return_5d": 0.36,
+      "avg_return_10d": 0.84
+    }
+  },
+  "by_signal_extended": {
+    "🌅 KD黃金交叉": {
+      "5d": {
+        "gross": {
+          "samples": 58094,
+          "win_rate": 47.7,
+          "avg_return": 0.41,
+          "median_return": 0.0,
+          "std": 7.3,
+          "sharpe": 0.06,
+          "sortino": 0.1,
+          "profit_factor": 1.2,
+          "mdd_pct": null,
+          "best": 261.33,
+          "worst": -56.9
+        },
+        "net": {
+          "samples": 58094,
+          "win_rate": 39.9,
+          "avg_return": -0.38,
+          "median_return": -0.78,
+          "std": 7.3,
+          "sharpe": -0.05,
+          "sortino": -0.08,
+          "profit_factor": 0.85,
+          "mdd_pct": null,
+          "best": 260.55,
+          "worst": -57.69
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 58094,
+          "win_rate": 47.8,
+          "avg_return": 0.94,
+          "median_return": -0.17,
+          "std": 10.41,
+          "sharpe": 0.09,
+          "sortino": 0.18,
+          "profit_factor": 1.35,
+          "mdd_pct": null,
+          "best": 414.08,
+          "worst": -59.62
+        },
+        "net": {
+          "samples": 58094,
+          "win_rate": 42.1,
+          "avg_return": 0.16,
+          "median_return": -0.95,
+          "std": 10.41,
+          "sharpe": 0.02,
+          "sortino": 0.03,
+          "profit_factor": 1.05,
+          "mdd_pct": null,
+          "best": 413.3,
+          "worst": -60.41
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 58094,
+          "win_rate": 47.1,
+          "avg_return": 1.47,
+          "median_return": -0.4,
+          "std": 15.25,
+          "sharpe": 0.1,
+          "sortino": 0.2,
+          "profit_factor": 1.38,
+          "mdd_pct": null,
+          "best": 401.04,
+          "worst": -95.78
+        },
+        "net": {
+          "samples": 58094,
+          "win_rate": 43.1,
+          "avg_return": 0.69,
+          "median_return": -1.18,
+          "std": 15.25,
+          "sharpe": 0.04,
+          "sortino": 0.09,
+          "profit_factor": 1.16,
+          "mdd_pct": null,
+          "best": 400.26,
+          "worst": -96.56
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 58094,
+          "win_rate": 45.8,
+          "avg_return": 4.21,
+          "median_return": -1.17,
+          "std": 31.64,
+          "sharpe": 0.13,
+          "sortino": 0.35,
+          "profit_factor": 1.63,
+          "mdd_pct": null,
+          "best": 681.71,
+          "worst": -96.3
+        },
+        "net": {
+          "samples": 58094,
+          "win_rate": 43.6,
+          "avg_return": 3.42,
+          "median_return": -1.96,
+          "std": 31.64,
+          "sharpe": 0.11,
+          "sortino": 0.28,
+          "profit_factor": 1.48,
+          "mdd_pct": null,
+          "best": 680.93,
+          "worst": -97.08
+        }
+      }
+    },
+    "🌇 KD死亡交叉": {
+      "5d": {
+        "gross": {
+          "samples": 22147,
+          "win_rate": 47.4,
+          "avg_return": 0.29,
+          "median_return": -0.13,
+          "std": 7.35,
+          "sharpe": 0.04,
+          "sortino": 0.07,
+          "profit_factor": 1.14,
+          "mdd_pct": null,
+          "best": 116.22,
+          "worst": -95.01
+        },
+        "net": {
+          "samples": 22147,
+          "win_rate": 38.7,
+          "avg_return": -0.49,
+          "median_return": -0.91,
+          "std": 7.35,
+          "sharpe": -0.07,
+          "sortino": -0.1,
+          "profit_factor": 0.81,
+          "mdd_pct": null,
+          "best": 115.43,
+          "worst": -95.8
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 22147,
+          "win_rate": 49.4,
+          "avg_return": 0.93,
+          "median_return": 0.0,
+          "std": 10.55,
+          "sharpe": 0.09,
+          "sortino": 0.17,
+          "profit_factor": 1.34,
+          "mdd_pct": null,
+          "best": 121.19,
+          "worst": -96.16
+        },
+        "net": {
+          "samples": 22147,
+          "win_rate": 43.0,
+          "avg_return": 0.15,
+          "median_return": -0.78,
+          "std": 10.55,
+          "sharpe": 0.01,
+          "sortino": 0.02,
+          "profit_factor": 1.05,
+          "mdd_pct": null,
+          "best": 120.41,
+          "worst": -96.95
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 22147,
+          "win_rate": 50.9,
+          "avg_return": 2.39,
+          "median_return": 0.24,
+          "std": 16.16,
+          "sharpe": 0.15,
+          "sortino": 0.33,
+          "profit_factor": 1.66,
+          "mdd_pct": null,
+          "best": 256.0,
+          "worst": -96.43
+        },
+        "net": {
+          "samples": 22147,
+          "win_rate": 46.8,
+          "avg_return": 1.61,
+          "median_return": -0.54,
+          "std": 16.16,
+          "sharpe": 0.1,
+          "sortino": 0.21,
+          "profit_factor": 1.4,
+          "mdd_pct": null,
+          "best": 255.21,
+          "worst": -97.21
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 22147,
+          "win_rate": 48.0,
+          "avg_return": 4.86,
+          "median_return": -0.6,
+          "std": 32.39,
+          "sharpe": 0.15,
+          "sortino": 0.39,
+          "profit_factor": 1.71,
+          "mdd_pct": null,
+          "best": 652.94,
+          "worst": -96.45
+        },
+        "net": {
+          "samples": 22147,
+          "win_rate": 46.1,
+          "avg_return": 4.07,
+          "median_return": -1.38,
+          "std": 32.39,
+          "sharpe": 0.13,
+          "sortino": 0.31,
+          "profit_factor": 1.56,
+          "mdd_pct": null,
+          "best": 652.16,
+          "worst": -97.23
+        }
+      }
+    },
+    "🚀 爆量長紅": {
+      "5d": {
+        "gross": {
+          "samples": 27761,
+          "win_rate": 43.5,
+          "avg_return": 0.87,
+          "median_return": -0.87,
+          "std": 10.7,
+          "sharpe": 0.08,
+          "sortino": 0.17,
+          "profit_factor": 1.29,
+          "mdd_pct": null,
+          "best": 298.67,
+          "worst": -94.5
+        },
+        "net": {
+          "samples": 27761,
+          "win_rate": 39.6,
+          "avg_return": 0.08,
+          "median_return": -1.66,
+          "std": 10.7,
+          "sharpe": 0.01,
+          "sortino": 0.01,
+          "profit_factor": 1.02,
+          "mdd_pct": null,
+          "best": 297.89,
+          "worst": -95.29
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 27761,
+          "win_rate": 45.2,
+          "avg_return": 1.69,
+          "median_return": -0.88,
+          "std": 14.46,
+          "sharpe": 0.12,
+          "sortino": 0.25,
+          "profit_factor": 1.44,
+          "mdd_pct": null,
+          "best": 294.52,
+          "worst": -95.54
+        },
+        "net": {
+          "samples": 27761,
+          "win_rate": 42.3,
+          "avg_return": 0.91,
+          "median_return": -1.66,
+          "std": 14.46,
+          "sharpe": 0.06,
+          "sortino": 0.12,
+          "profit_factor": 1.21,
+          "mdd_pct": null,
+          "best": 293.74,
+          "worst": -96.33
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 27761,
+          "win_rate": 45.8,
+          "avg_return": 3.23,
+          "median_return": -1.16,
+          "std": 21.5,
+          "sharpe": 0.15,
+          "sortino": 0.36,
+          "profit_factor": 1.64,
+          "mdd_pct": null,
+          "best": 398.86,
+          "worst": -96.25
+        },
+        "net": {
+          "samples": 27761,
+          "win_rate": 43.8,
+          "avg_return": 2.45,
+          "median_return": -1.95,
+          "std": 21.5,
+          "sharpe": 0.11,
+          "sortino": 0.26,
+          "profit_factor": 1.45,
+          "mdd_pct": null,
+          "best": 398.07,
+          "worst": -97.04
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 27761,
+          "win_rate": 44.2,
+          "avg_return": 7.07,
+          "median_return": -3.0,
+          "std": 44.11,
+          "sharpe": 0.16,
+          "sortino": 0.48,
+          "profit_factor": 1.8,
+          "mdd_pct": null,
+          "best": 695.53,
+          "worst": -97.01
+        },
+        "net": {
+          "samples": 27761,
+          "win_rate": 43.0,
+          "avg_return": 6.29,
+          "median_return": -3.78,
+          "std": 44.11,
+          "sharpe": 0.14,
+          "sortino": 0.41,
+          "profit_factor": 1.68,
+          "mdd_pct": null,
+          "best": 694.75,
+          "worst": -97.79
+        }
+      }
+    },
+    "🏔️ 創60日新高": {
+      "5d": {
+        "gross": {
+          "samples": 24423,
+          "win_rate": 50.8,
+          "avg_return": 1.26,
+          "median_return": 0.13,
+          "std": 10.72,
+          "sharpe": 0.12,
+          "sortino": 0.23,
+          "profit_factor": 1.48,
+          "mdd_pct": null,
+          "best": 298.67,
+          "worst": -95.5
+        },
+        "net": {
+          "samples": 24423,
+          "win_rate": 43.6,
+          "avg_return": 0.47,
+          "median_return": -0.66,
+          "std": 10.72,
+          "sharpe": 0.04,
+          "sortino": 0.08,
+          "profit_factor": 1.16,
+          "mdd_pct": null,
+          "best": 297.89,
+          "worst": -96.28
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 24423,
+          "win_rate": 52.6,
+          "avg_return": 2.29,
+          "median_return": 0.42,
+          "std": 14.17,
+          "sharpe": 0.16,
+          "sortino": 0.33,
+          "profit_factor": 1.71,
+          "mdd_pct": null,
+          "best": 239.52,
+          "worst": -96.44
+        },
+        "net": {
+          "samples": 24423,
+          "win_rate": 47.4,
+          "avg_return": 1.5,
+          "median_return": -0.37,
+          "std": 14.17,
+          "sharpe": 0.11,
+          "sortino": 0.21,
+          "profit_factor": 1.42,
+          "mdd_pct": null,
+          "best": 238.73,
+          "worst": -97.23
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 24423,
+          "win_rate": 54.5,
+          "avg_return": 4.29,
+          "median_return": 1.04,
+          "std": 20.94,
+          "sharpe": 0.2,
+          "sortino": 0.48,
+          "profit_factor": 1.99,
+          "mdd_pct": null,
+          "best": 398.86,
+          "worst": -96.7
+        },
+        "net": {
+          "samples": 24423,
+          "win_rate": 51.2,
+          "avg_return": 3.51,
+          "median_return": 0.26,
+          "std": 20.94,
+          "sharpe": 0.17,
+          "sortino": 0.37,
+          "profit_factor": 1.74,
+          "mdd_pct": null,
+          "best": 398.07,
+          "worst": -97.48
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 24423,
+          "win_rate": 55.1,
+          "avg_return": 8.71,
+          "median_return": 2.01,
+          "std": 39.43,
+          "sharpe": 0.22,
+          "sortino": 0.63,
+          "profit_factor": 2.26,
+          "mdd_pct": null,
+          "best": 602.66,
+          "worst": -97.83
+        },
+        "net": {
+          "samples": 24423,
+          "win_rate": 53.2,
+          "avg_return": 7.92,
+          "median_return": 1.22,
+          "std": 39.43,
+          "sharpe": 0.2,
+          "sortino": 0.56,
+          "profit_factor": 2.09,
+          "mdd_pct": null,
+          "best": 601.88,
+          "worst": -98.61
+        }
+      }
+    },
+    "⛏️ 跌破前20日低": {
+      "5d": {
+        "gross": {
+          "samples": 39464,
+          "win_rate": 54.2,
+          "avg_return": 0.78,
+          "median_return": 0.45,
+          "std": 8.12,
+          "sharpe": 0.1,
+          "sortino": 0.15,
+          "profit_factor": 1.35,
+          "mdd_pct": null,
+          "best": 157.47,
+          "worst": -40.68
+        },
+        "net": {
+          "samples": 39464,
+          "win_rate": 46.4,
+          "avg_return": -0.01,
+          "median_return": -0.34,
+          "std": 8.12,
+          "sharpe": -0.0,
+          "sortino": -0.0,
+          "profit_factor": 1.0,
+          "mdd_pct": null,
+          "best": 156.69,
+          "worst": -41.47
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 39464,
+          "win_rate": 51.2,
+          "avg_return": 1.05,
+          "median_return": 0.23,
+          "std": 9.77,
+          "sharpe": 0.11,
+          "sortino": 0.19,
+          "profit_factor": 1.4,
+          "mdd_pct": null,
+          "best": 141.05,
+          "worst": -55.35
+        },
+        "net": {
+          "samples": 39464,
+          "win_rate": 45.6,
+          "avg_return": 0.27,
+          "median_return": -0.56,
+          "std": 9.77,
+          "sharpe": 0.03,
+          "sortino": 0.05,
+          "profit_factor": 1.09,
+          "mdd_pct": null,
+          "best": 140.27,
+          "worst": -56.14
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 39464,
+          "win_rate": 52.4,
+          "avg_return": 2.2,
+          "median_return": 0.53,
+          "std": 13.48,
+          "sharpe": 0.16,
+          "sortino": 0.34,
+          "profit_factor": 1.67,
+          "mdd_pct": null,
+          "best": 268.57,
+          "worst": -70.69
+        },
+        "net": {
+          "samples": 39464,
+          "win_rate": 48.8,
+          "avg_return": 1.42,
+          "median_return": -0.25,
+          "std": 13.48,
+          "sharpe": 0.11,
+          "sortino": 0.2,
+          "profit_factor": 1.39,
+          "mdd_pct": null,
+          "best": 267.79,
+          "worst": -71.48
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 39464,
+          "win_rate": 50.7,
+          "avg_return": 5.18,
+          "median_return": 0.29,
+          "std": 27.37,
+          "sharpe": 0.19,
+          "sortino": 0.5,
+          "profit_factor": 1.94,
+          "mdd_pct": null,
+          "best": 585.99,
+          "worst": -95.06
+        },
+        "net": {
+          "samples": 39464,
+          "win_rate": 48.4,
+          "avg_return": 4.39,
+          "median_return": -0.49,
+          "std": 27.37,
+          "sharpe": 0.16,
+          "sortino": 0.41,
+          "profit_factor": 1.74,
+          "mdd_pct": null,
+          "best": 585.21,
+          "worst": -95.84
+        }
+      }
+    },
+    "📉 跌破季線60MA": {
+      "5d": {
+        "gross": {
+          "samples": 8788,
+          "win_rate": 47.5,
+          "avg_return": 0.29,
+          "median_return": 0.0,
+          "std": 5.68,
+          "sharpe": 0.05,
+          "sortino": 0.08,
+          "profit_factor": 1.18,
+          "mdd_pct": null,
+          "best": 105.21,
+          "worst": -39.42
+        },
+        "net": {
+          "samples": 8788,
+          "win_rate": 38.5,
+          "avg_return": -0.5,
+          "median_return": -0.78,
+          "std": 5.68,
+          "sharpe": -0.09,
+          "sortino": -0.13,
+          "profit_factor": 0.76,
+          "mdd_pct": null,
+          "best": 104.43,
+          "worst": -40.21
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 8788,
+          "win_rate": 45.5,
+          "avg_return": 0.55,
+          "median_return": -0.33,
+          "std": 9.28,
+          "sharpe": 0.06,
+          "sortino": 0.12,
+          "profit_factor": 1.24,
+          "mdd_pct": null,
+          "best": 343.0,
+          "worst": -44.82
+        },
+        "net": {
+          "samples": 8788,
+          "win_rate": 39.1,
+          "avg_return": -0.23,
+          "median_return": -1.11,
+          "std": 9.28,
+          "sharpe": -0.03,
+          "sortino": -0.05,
+          "profit_factor": 0.92,
+          "mdd_pct": null,
+          "best": 342.22,
+          "worst": -45.6
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 8788,
+          "win_rate": 45.2,
+          "avg_return": 0.8,
+          "median_return": -0.6,
+          "std": 14.04,
+          "sharpe": 0.06,
+          "sortino": 0.12,
+          "profit_factor": 1.22,
+          "mdd_pct": null,
+          "best": 338.24,
+          "worst": -45.89
+        },
+        "net": {
+          "samples": 8788,
+          "win_rate": 40.7,
+          "avg_return": 0.02,
+          "median_return": -1.38,
+          "std": 14.04,
+          "sharpe": 0.0,
+          "sortino": 0.0,
+          "profit_factor": 1.0,
+          "mdd_pct": null,
+          "best": 337.46,
+          "worst": -46.67
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 8788,
+          "win_rate": 40.3,
+          "avg_return": 2.06,
+          "median_return": -2.53,
+          "std": 29.19,
+          "sharpe": 0.07,
+          "sortino": 0.17,
+          "profit_factor": 1.29,
+          "mdd_pct": null,
+          "best": 506.47,
+          "worst": -61.61
+        },
+        "net": {
+          "samples": 8788,
+          "win_rate": 37.9,
+          "avg_return": 1.27,
+          "median_return": -3.31,
+          "std": 29.19,
+          "sharpe": 0.04,
+          "sortino": 0.1,
+          "profit_factor": 1.17,
+          "mdd_pct": null,
+          "best": 505.69,
+          "worst": -62.4
+        }
+      }
+    },
+    "✨ 5MA黃金交叉": {
+      "5d": {
+        "gross": {
+          "samples": 40308,
+          "win_rate": 45.2,
+          "avg_return": 0.55,
+          "median_return": -0.33,
+          "std": 7.44,
+          "sharpe": 0.07,
+          "sortino": 0.14,
+          "profit_factor": 1.27,
+          "mdd_pct": null,
+          "best": 159.96,
+          "worst": -39.0
+        },
+        "net": {
+          "samples": 40308,
+          "win_rate": 37.7,
+          "avg_return": -0.24,
+          "median_return": -1.12,
+          "std": 7.44,
+          "sharpe": -0.03,
+          "sortino": -0.06,
+          "profit_factor": 0.9,
+          "mdd_pct": null,
+          "best": 159.17,
+          "worst": -39.78
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 40308,
+          "win_rate": 46.3,
+          "avg_return": 0.94,
+          "median_return": -0.37,
+          "std": 11.04,
+          "sharpe": 0.09,
+          "sortino": 0.17,
+          "profit_factor": 1.33,
+          "mdd_pct": null,
+          "best": 357.02,
+          "worst": -95.98
+        },
+        "net": {
+          "samples": 40308,
+          "win_rate": 41.1,
+          "avg_return": 0.15,
+          "median_return": -1.15,
+          "std": 11.04,
+          "sharpe": 0.01,
+          "sortino": 0.03,
+          "profit_factor": 1.05,
+          "mdd_pct": null,
+          "best": 356.24,
+          "worst": -96.77
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 40308,
+          "win_rate": 47.3,
+          "avg_return": 1.88,
+          "median_return": -0.41,
+          "std": 16.39,
+          "sharpe": 0.11,
+          "sortino": 0.25,
+          "profit_factor": 1.48,
+          "mdd_pct": null,
+          "best": 413.63,
+          "worst": -95.12
+        },
+        "net": {
+          "samples": 40308,
+          "win_rate": 43.4,
+          "avg_return": 1.1,
+          "median_return": -1.19,
+          "std": 16.39,
+          "sharpe": 0.07,
+          "sortino": 0.14,
+          "profit_factor": 1.25,
+          "mdd_pct": null,
+          "best": 412.84,
+          "worst": -95.9
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 40308,
+          "win_rate": 45.5,
+          "avg_return": 4.47,
+          "median_return": -1.41,
+          "std": 33.38,
+          "sharpe": 0.13,
+          "sortino": 0.36,
+          "profit_factor": 1.63,
+          "mdd_pct": null,
+          "best": 596.73,
+          "worst": -96.21
+        },
+        "net": {
+          "samples": 40308,
+          "win_rate": 43.4,
+          "avg_return": 3.68,
+          "median_return": -2.19,
+          "std": 33.38,
+          "sharpe": 0.11,
+          "sortino": 0.29,
+          "profit_factor": 1.49,
+          "mdd_pct": null,
+          "best": 595.94,
+          "worst": -97.0
+        }
+      }
+    },
+    "🌡️ 乖離過大+12%": {
+      "5d": {
+        "gross": {
+          "samples": 36959,
+          "win_rate": 48.0,
+          "avg_return": 1.58,
+          "median_return": -0.37,
+          "std": 13.12,
+          "sharpe": 0.12,
+          "sortino": 0.23,
+          "profit_factor": 1.42,
+          "mdd_pct": null,
+          "best": 298.67,
+          "worst": -95.5
+        },
+        "net": {
+          "samples": 36959,
+          "win_rate": 45.2,
+          "avg_return": 0.8,
+          "median_return": -1.15,
+          "std": 13.12,
+          "sharpe": 0.06,
+          "sortino": 0.11,
+          "profit_factor": 1.19,
+          "mdd_pct": null,
+          "best": 297.89,
+          "worst": -96.28
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 36959,
+          "win_rate": 49.4,
+          "avg_return": 3.18,
+          "median_return": 0.0,
+          "std": 18.61,
+          "sharpe": 0.17,
+          "sortino": 0.37,
+          "profit_factor": 1.67,
+          "mdd_pct": null,
+          "best": 617.39,
+          "worst": -96.44
+        },
+        "net": {
+          "samples": 36959,
+          "win_rate": 47.2,
+          "avg_return": 2.39,
+          "median_return": -0.78,
+          "std": 18.61,
+          "sharpe": 0.13,
+          "sortino": 0.26,
+          "profit_factor": 1.47,
+          "mdd_pct": null,
+          "best": 616.61,
+          "worst": -97.23
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 36959,
+          "win_rate": 49.6,
+          "avg_return": 5.86,
+          "median_return": 0.0,
+          "std": 27.59,
+          "sharpe": 0.21,
+          "sortino": 0.52,
+          "profit_factor": 1.93,
+          "mdd_pct": null,
+          "best": 476.09,
+          "worst": -96.7
+        },
+        "net": {
+          "samples": 36959,
+          "win_rate": 48.2,
+          "avg_return": 5.08,
+          "median_return": -0.78,
+          "std": 27.59,
+          "sharpe": 0.18,
+          "sortino": 0.43,
+          "profit_factor": 1.76,
+          "mdd_pct": null,
+          "best": 475.3,
+          "worst": -97.48
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 36959,
+          "win_rate": 44.3,
+          "avg_return": 8.72,
+          "median_return": -4.36,
+          "std": 51.1,
+          "sharpe": 0.17,
+          "sortino": 0.47,
+          "profit_factor": 1.77,
+          "mdd_pct": null,
+          "best": 716.67,
+          "worst": -97.83
+        },
+        "net": {
+          "samples": 36959,
+          "win_rate": 43.5,
+          "avg_return": 7.93,
+          "median_return": -5.14,
+          "std": 51.1,
+          "sharpe": 0.16,
+          "sortino": 0.42,
+          "profit_factor": 1.67,
+          "mdd_pct": null,
+          "best": 715.88,
+          "worst": -98.61
+        }
+      }
+    },
+    "😴 量縮窒息": {
+      "5d": {
+        "gross": {
+          "samples": 113258,
+          "win_rate": 46.8,
+          "avg_return": 0.31,
+          "median_return": -0.18,
+          "std": 7.06,
+          "sharpe": 0.04,
+          "sortino": 0.07,
+          "profit_factor": 1.15,
+          "mdd_pct": null,
+          "best": 105.21,
+          "worst": -95.5
+        },
+        "net": {
+          "samples": 113258,
+          "win_rate": 39.2,
+          "avg_return": -0.47,
+          "median_return": -0.96,
+          "std": 7.06,
+          "sharpe": -0.07,
+          "sortino": -0.1,
+          "profit_factor": 0.81,
+          "mdd_pct": null,
+          "best": 104.43,
+          "worst": -96.28
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 113258,
+          "win_rate": 47.5,
+          "avg_return": 0.76,
+          "median_return": -0.22,
+          "std": 10.61,
+          "sharpe": 0.07,
+          "sortino": 0.13,
+          "profit_factor": 1.27,
+          "mdd_pct": null,
+          "best": 414.08,
+          "worst": -96.44
+        },
+        "net": {
+          "samples": 113258,
+          "win_rate": 42.1,
+          "avg_return": -0.02,
+          "median_return": -1.0,
+          "std": 10.61,
+          "sharpe": -0.0,
+          "sortino": -0.0,
+          "profit_factor": 0.99,
+          "mdd_pct": null,
+          "best": 413.3,
+          "worst": -97.23
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 113258,
+          "win_rate": 47.5,
+          "avg_return": 1.64,
+          "median_return": -0.38,
+          "std": 15.84,
+          "sharpe": 0.1,
+          "sortino": 0.22,
+          "profit_factor": 1.41,
+          "mdd_pct": null,
+          "best": 410.68,
+          "worst": -96.7
+        },
+        "net": {
+          "samples": 113258,
+          "win_rate": 43.9,
+          "avg_return": 0.86,
+          "median_return": -1.16,
+          "std": 15.84,
+          "sharpe": 0.05,
+          "sortino": 0.11,
+          "profit_factor": 1.19,
+          "mdd_pct": null,
+          "best": 409.9,
+          "worst": -97.48
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 113258,
+          "win_rate": 45.0,
+          "avg_return": 3.97,
+          "median_return": -1.57,
+          "std": 32.87,
+          "sharpe": 0.12,
+          "sortino": 0.32,
+          "profit_factor": 1.55,
+          "mdd_pct": null,
+          "best": 814.36,
+          "worst": -97.83
+        },
+        "net": {
+          "samples": 113258,
+          "win_rate": 43.0,
+          "avg_return": 3.19,
+          "median_return": -2.36,
+          "std": 32.87,
+          "sharpe": 0.1,
+          "sortino": 0.24,
+          "profit_factor": 1.42,
+          "mdd_pct": null,
+          "best": 813.58,
+          "worst": -98.61
+        }
+      }
+    },
+    "⚠️ 價漲量縮背離": {
+      "5d": {
+        "gross": {
+          "samples": 105285,
+          "win_rate": 47.6,
+          "avg_return": 0.42,
+          "median_return": -0.1,
+          "std": 6.99,
+          "sharpe": 0.06,
+          "sortino": 0.1,
+          "profit_factor": 1.22,
+          "mdd_pct": null,
+          "best": 327.4,
+          "worst": -95.82
+        },
+        "net": {
+          "samples": 105285,
+          "win_rate": 39.5,
+          "avg_return": -0.37,
+          "median_return": -0.89,
+          "std": 6.99,
+          "sharpe": -0.05,
+          "sortino": -0.08,
+          "profit_factor": 0.85,
+          "mdd_pct": null,
+          "best": 326.62,
+          "worst": -96.61
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 105285,
+          "win_rate": 48.7,
+          "avg_return": 0.97,
+          "median_return": 0.0,
+          "std": 10.4,
+          "sharpe": 0.09,
+          "sortino": 0.18,
+          "profit_factor": 1.37,
+          "mdd_pct": null,
+          "best": 414.08,
+          "worst": -96.04
+        },
+        "net": {
+          "samples": 105285,
+          "win_rate": 43.0,
+          "avg_return": 0.18,
+          "median_return": -0.78,
+          "std": 10.4,
+          "sharpe": 0.02,
+          "sortino": 0.03,
+          "profit_factor": 1.06,
+          "mdd_pct": null,
+          "best": 413.3,
+          "worst": -96.82
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 105285,
+          "win_rate": 48.6,
+          "avg_return": 1.75,
+          "median_return": -0.16,
+          "std": 15.45,
+          "sharpe": 0.11,
+          "sortino": 0.24,
+          "profit_factor": 1.46,
+          "mdd_pct": null,
+          "best": 413.63,
+          "worst": -96.56
+        },
+        "net": {
+          "samples": 105285,
+          "win_rate": 44.7,
+          "avg_return": 0.96,
+          "median_return": -0.94,
+          "std": 15.45,
+          "sharpe": 0.06,
+          "sortino": 0.12,
+          "profit_factor": 1.23,
+          "mdd_pct": null,
+          "best": 412.84,
+          "worst": -97.34
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 105285,
+          "win_rate": 46.2,
+          "avg_return": 4.38,
+          "median_return": -1.13,
+          "std": 32.17,
+          "sharpe": 0.14,
+          "sortino": 0.36,
+          "profit_factor": 1.65,
+          "mdd_pct": null,
+          "best": 819.54,
+          "worst": -96.45
+        },
+        "net": {
+          "samples": 105285,
+          "win_rate": 44.2,
+          "avg_return": 3.59,
+          "median_return": -1.91,
+          "std": 32.17,
+          "sharpe": 0.11,
+          "sortino": 0.29,
+          "profit_factor": 1.5,
+          "mdd_pct": null,
+          "best": 818.76,
+          "worst": -97.23
+        }
+      }
+    },
+    "💀 大黑K摜壓": {
+      "5d": {
+        "gross": {
+          "samples": 33797,
+          "win_rate": 51.4,
+          "avg_return": 1.26,
+          "median_return": 0.34,
+          "std": 10.09,
+          "sharpe": 0.12,
+          "sortino": 0.22,
+          "profit_factor": 1.44,
+          "mdd_pct": null,
+          "best": 237.45,
+          "worst": -95.45
+        },
+        "net": {
+          "samples": 33797,
+          "win_rate": 47.3,
+          "avg_return": 0.47,
+          "median_return": -0.45,
+          "std": 10.09,
+          "sharpe": 0.05,
+          "sortino": 0.08,
+          "profit_factor": 1.14,
+          "mdd_pct": null,
+          "best": 236.66,
+          "worst": -96.24
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 33797,
+          "win_rate": 50.1,
+          "avg_return": 2.02,
+          "median_return": 0.13,
+          "std": 14.39,
+          "sharpe": 0.14,
+          "sortino": 0.28,
+          "profit_factor": 1.53,
+          "mdd_pct": null,
+          "best": 617.39,
+          "worst": -96.16
+        },
+        "net": {
+          "samples": 33797,
+          "win_rate": 47.1,
+          "avg_return": 1.23,
+          "median_return": -0.66,
+          "std": 14.39,
+          "sharpe": 0.09,
+          "sortino": 0.16,
+          "profit_factor": 1.3,
+          "mdd_pct": null,
+          "best": 616.61,
+          "worst": -96.95
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 33797,
+          "win_rate": 48.6,
+          "avg_return": 3.19,
+          "median_return": -0.35,
+          "std": 20.47,
+          "sharpe": 0.16,
+          "sortino": 0.34,
+          "profit_factor": 1.61,
+          "mdd_pct": null,
+          "best": 476.09,
+          "worst": -96.43
+        },
+        "net": {
+          "samples": 33797,
+          "win_rate": 46.8,
+          "avg_return": 2.41,
+          "median_return": -1.14,
+          "std": 20.47,
+          "sharpe": 0.12,
+          "sortino": 0.24,
+          "profit_factor": 1.43,
+          "mdd_pct": null,
+          "best": 475.3,
+          "worst": -97.21
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 33797,
+          "win_rate": 47.1,
+          "avg_return": 7.26,
+          "median_return": -1.52,
+          "std": 39.97,
+          "sharpe": 0.18,
+          "sortino": 0.49,
+          "profit_factor": 1.84,
+          "mdd_pct": null,
+          "best": 751.06,
+          "worst": -96.32
+        },
+        "net": {
+          "samples": 33797,
+          "win_rate": 45.9,
+          "avg_return": 6.47,
+          "median_return": -2.3,
+          "std": 39.97,
+          "sharpe": 0.16,
+          "sortino": 0.43,
+          "profit_factor": 1.72,
+          "mdd_pct": null,
+          "best": 750.28,
+          "worst": -97.1
+        }
+      }
+    },
+    "🌋 島狀反轉": {
+      "5d": {
+        "gross": {
+          "samples": 64142,
+          "win_rate": 53.2,
+          "avg_return": 0.68,
+          "median_return": 0.24,
+          "std": 5.87,
+          "sharpe": 0.12,
+          "sortino": 0.19,
+          "profit_factor": 1.5,
+          "mdd_pct": null,
+          "best": 60.38,
+          "worst": -95.82
+        },
+        "net": {
+          "samples": 64142,
+          "win_rate": 41.5,
+          "avg_return": -0.11,
+          "median_return": -0.55,
+          "std": 5.87,
+          "sharpe": -0.02,
+          "sortino": -0.03,
+          "profit_factor": 0.94,
+          "mdd_pct": null,
+          "best": 59.6,
+          "worst": -96.61
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 64142,
+          "win_rate": 52.7,
+          "avg_return": 1.02,
+          "median_return": 0.28,
+          "std": 8.04,
+          "sharpe": 0.13,
+          "sortino": 0.23,
+          "profit_factor": 1.55,
+          "mdd_pct": null,
+          "best": 120.49,
+          "worst": -96.04
+        },
+        "net": {
+          "samples": 64142,
+          "win_rate": 44.3,
+          "avg_return": 0.23,
+          "median_return": -0.5,
+          "std": 8.04,
+          "sharpe": 0.03,
+          "sortino": 0.05,
+          "profit_factor": 1.1,
+          "mdd_pct": null,
+          "best": 119.71,
+          "worst": -96.82
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 64142,
+          "win_rate": 52.2,
+          "avg_return": 1.42,
+          "median_return": 0.33,
+          "std": 11.54,
+          "sharpe": 0.12,
+          "sortino": 0.23,
+          "profit_factor": 1.52,
+          "mdd_pct": null,
+          "best": 158.06,
+          "worst": -96.56
+        },
+        "net": {
+          "samples": 64142,
+          "win_rate": 46.3,
+          "avg_return": 0.64,
+          "median_return": -0.46,
+          "std": 11.54,
+          "sharpe": 0.06,
+          "sortino": 0.1,
+          "profit_factor": 1.2,
+          "mdd_pct": null,
+          "best": 157.28,
+          "worst": -97.34
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 64142,
+          "win_rate": 51.5,
+          "avg_return": 4.8,
+          "median_return": 0.33,
+          "std": 25.29,
+          "sharpe": 0.19,
+          "sortino": 0.5,
+          "profit_factor": 2.04,
+          "mdd_pct": null,
+          "best": 526.54,
+          "worst": -96.06
+        },
+        "net": {
+          "samples": 64142,
+          "win_rate": 47.8,
+          "avg_return": 4.02,
+          "median_return": -0.46,
+          "std": 25.29,
+          "sharpe": 0.16,
+          "sortino": 0.41,
+          "profit_factor": 1.8,
+          "mdd_pct": null,
+          "best": 525.76,
+          "worst": -96.85
+        }
+      }
+    },
+    "🟢 法人連3日買": {
+      "5d": {
+        "gross": {
+          "samples": 109272,
+          "win_rate": 49.4,
+          "avg_return": 0.58,
+          "median_return": 0.0,
+          "std": 6.77,
+          "sharpe": 0.09,
+          "sortino": 0.15,
+          "profit_factor": 1.32,
+          "mdd_pct": null,
+          "best": 157.47,
+          "worst": -95.01
+        },
+        "net": {
+          "samples": 109272,
+          "win_rate": 40.5,
+          "avg_return": -0.21,
+          "median_return": -0.78,
+          "std": 6.77,
+          "sharpe": -0.03,
+          "sortino": -0.05,
+          "profit_factor": 0.91,
+          "mdd_pct": null,
+          "best": 156.69,
+          "worst": -95.8
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 109272,
+          "win_rate": 50.3,
+          "avg_return": 1.02,
+          "median_return": 0.1,
+          "std": 9.56,
+          "sharpe": 0.11,
+          "sortino": 0.2,
+          "profit_factor": 1.43,
+          "mdd_pct": null,
+          "best": 281.25,
+          "worst": -95.54
+        },
+        "net": {
+          "samples": 109272,
+          "win_rate": 44.0,
+          "avg_return": 0.24,
+          "median_return": -0.68,
+          "std": 9.56,
+          "sharpe": 0.02,
+          "sortino": 0.04,
+          "profit_factor": 1.08,
+          "mdd_pct": null,
+          "best": 280.46,
+          "worst": -96.33
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 109272,
+          "win_rate": 50.5,
+          "avg_return": 2.0,
+          "median_return": 0.16,
+          "std": 14.26,
+          "sharpe": 0.14,
+          "sortino": 0.3,
+          "profit_factor": 1.6,
+          "mdd_pct": null,
+          "best": 398.86,
+          "worst": -96.25
+        },
+        "net": {
+          "samples": 109272,
+          "win_rate": 46.2,
+          "avg_return": 1.22,
+          "median_return": -0.62,
+          "std": 14.26,
+          "sharpe": 0.09,
+          "sortino": 0.17,
+          "profit_factor": 1.33,
+          "mdd_pct": null,
+          "best": 398.07,
+          "worst": -97.04
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 109272,
+          "win_rate": 49.1,
+          "avg_return": 4.81,
+          "median_return": -0.19,
+          "std": 29.38,
+          "sharpe": 0.16,
+          "sortino": 0.44,
+          "profit_factor": 1.81,
+          "mdd_pct": null,
+          "best": 695.53,
+          "worst": -97.01
+        },
+        "net": {
+          "samples": 109272,
+          "win_rate": 46.7,
+          "avg_return": 4.03,
+          "median_return": -0.97,
+          "std": 29.38,
+          "sharpe": 0.14,
+          "sortino": 0.35,
+          "profit_factor": 1.63,
+          "mdd_pct": null,
+          "best": 694.75,
+          "worst": -97.79
+        }
+      }
+    },
+    "🔴 法人連3日賣": {
+      "5d": {
+        "gross": {
+          "samples": 105151,
+          "win_rate": 47.4,
+          "avg_return": 0.2,
+          "median_return": -0.03,
+          "std": 6.46,
+          "sharpe": 0.03,
+          "sortino": 0.05,
+          "profit_factor": 1.1,
+          "mdd_pct": null,
+          "best": 101.83,
+          "worst": -96.0
+        },
+        "net": {
+          "samples": 105151,
+          "win_rate": 38.5,
+          "avg_return": -0.59,
+          "median_return": -0.82,
+          "std": 6.46,
+          "sharpe": -0.09,
+          "sortino": -0.13,
+          "profit_factor": 0.75,
+          "mdd_pct": null,
+          "best": 101.05,
+          "worst": -96.79
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 105151,
+          "win_rate": 47.2,
+          "avg_return": 0.52,
+          "median_return": -0.2,
+          "std": 9.32,
+          "sharpe": 0.06,
+          "sortino": 0.1,
+          "profit_factor": 1.2,
+          "mdd_pct": null,
+          "best": 195.84,
+          "worst": -96.16
+        },
+        "net": {
+          "samples": 105151,
+          "win_rate": 40.9,
+          "avg_return": -0.27,
+          "median_return": -0.99,
+          "std": 9.32,
+          "sharpe": -0.03,
+          "sortino": -0.05,
+          "profit_factor": 0.91,
+          "mdd_pct": null,
+          "best": 195.06,
+          "worst": -96.95
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 105151,
+          "win_rate": 47.5,
+          "avg_return": 1.01,
+          "median_return": -0.32,
+          "std": 13.8,
+          "sharpe": 0.07,
+          "sortino": 0.14,
+          "profit_factor": 1.27,
+          "mdd_pct": null,
+          "best": 262.23,
+          "worst": -96.99
+        },
+        "net": {
+          "samples": 105151,
+          "win_rate": 43.3,
+          "avg_return": 0.22,
+          "median_return": -1.11,
+          "std": 13.8,
+          "sharpe": 0.02,
+          "sortino": 0.03,
+          "profit_factor": 1.05,
+          "mdd_pct": null,
+          "best": 261.44,
+          "worst": -97.77
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 105151,
+          "win_rate": 45.0,
+          "avg_return": 2.7,
+          "median_return": -1.32,
+          "std": 28.9,
+          "sharpe": 0.09,
+          "sortino": 0.23,
+          "profit_factor": 1.4,
+          "mdd_pct": null,
+          "best": 907.69,
+          "worst": -96.5
+        },
+        "net": {
+          "samples": 105151,
+          "win_rate": 42.7,
+          "avg_return": 1.92,
+          "median_return": -2.1,
+          "std": 28.9,
+          "sharpe": 0.07,
+          "sortino": 0.15,
+          "profit_factor": 1.27,
+          "mdd_pct": null,
+          "best": 906.91,
+          "worst": -97.28
+        }
+      }
+    },
+    "📈 多頭排列": {
+      "5d": {
+        "gross": {
+          "samples": 181943,
+          "win_rate": 48.0,
+          "avg_return": 0.7,
+          "median_return": -0.1,
+          "std": 8.71,
+          "sharpe": 0.08,
+          "sortino": 0.15,
+          "profit_factor": 1.3,
+          "mdd_pct": null,
+          "best": 333.02,
+          "worst": -96.0
+        },
+        "net": {
+          "samples": 181943,
+          "win_rate": 40.6,
+          "avg_return": -0.08,
+          "median_return": -0.89,
+          "std": 8.71,
+          "sharpe": -0.01,
+          "sortino": -0.02,
+          "profit_factor": 0.97,
+          "mdd_pct": null,
+          "best": 332.23,
+          "worst": -96.79
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 181943,
+          "win_rate": 48.9,
+          "avg_return": 1.47,
+          "median_return": 0.0,
+          "std": 12.76,
+          "sharpe": 0.11,
+          "sortino": 0.24,
+          "profit_factor": 1.47,
+          "mdd_pct": null,
+          "best": 617.39,
+          "worst": -96.44
+        },
+        "net": {
+          "samples": 181943,
+          "win_rate": 43.7,
+          "avg_return": 0.68,
+          "median_return": -0.78,
+          "std": 12.76,
+          "sharpe": 0.05,
+          "sortino": 0.1,
+          "profit_factor": 1.19,
+          "mdd_pct": null,
+          "best": 616.61,
+          "worst": -97.23
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 181943,
+          "win_rate": 48.9,
+          "avg_return": 2.76,
+          "median_return": -0.13,
+          "std": 19.21,
+          "sharpe": 0.14,
+          "sortino": 0.33,
+          "profit_factor": 1.63,
+          "mdd_pct": null,
+          "best": 840.17,
+          "worst": -96.99
+        },
+        "net": {
+          "samples": 181943,
+          "win_rate": 45.6,
+          "avg_return": 1.97,
+          "median_return": -0.92,
+          "std": 19.21,
+          "sharpe": 0.1,
+          "sortino": 0.23,
+          "profit_factor": 1.41,
+          "mdd_pct": null,
+          "best": 839.39,
+          "worst": -97.77
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 181943,
+          "win_rate": 49.4,
+          "avg_return": 7.07,
+          "median_return": -0.15,
+          "std": 37.76,
+          "sharpe": 0.19,
+          "sortino": 0.54,
+          "profit_factor": 2.0,
+          "mdd_pct": null,
+          "best": 814.81,
+          "worst": -97.83
+        },
+        "net": {
+          "samples": 181943,
+          "win_rate": 47.6,
+          "avg_return": 6.29,
+          "median_return": -0.93,
+          "std": 37.76,
+          "sharpe": 0.17,
+          "sortino": 0.47,
+          "profit_factor": 1.84,
+          "mdd_pct": null,
+          "best": 814.02,
+          "worst": -98.61
+        }
+      }
+    },
+    "🍀 朱家泓六六大順": {
+      "5d": {
+        "gross": {
+          "samples": 14821,
+          "win_rate": 47.7,
+          "avg_return": 1.37,
+          "median_return": -0.23,
+          "std": 11.5,
+          "sharpe": 0.12,
+          "sortino": 0.26,
+          "profit_factor": 1.48,
+          "mdd_pct": null,
+          "best": 298.67,
+          "worst": -94.5
+        },
+        "net": {
+          "samples": 14821,
+          "win_rate": 42.6,
+          "avg_return": 0.59,
+          "median_return": -1.01,
+          "std": 11.5,
+          "sharpe": 0.05,
+          "sortino": 0.1,
+          "profit_factor": 1.18,
+          "mdd_pct": null,
+          "best": 297.89,
+          "worst": -95.29
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 14821,
+          "win_rate": 49.7,
+          "avg_return": 2.4,
+          "median_return": 0.0,
+          "std": 15.14,
+          "sharpe": 0.16,
+          "sortino": 0.34,
+          "profit_factor": 1.66,
+          "mdd_pct": null,
+          "best": 169.63,
+          "worst": -95.54
+        },
+        "net": {
+          "samples": 14821,
+          "win_rate": 46.0,
+          "avg_return": 1.62,
+          "median_return": -0.78,
+          "std": 15.14,
+          "sharpe": 0.11,
+          "sortino": 0.22,
+          "profit_factor": 1.4,
+          "mdd_pct": null,
+          "best": 168.84,
+          "worst": -96.33
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 14821,
+          "win_rate": 50.5,
+          "avg_return": 4.3,
+          "median_return": 0.28,
+          "std": 22.13,
+          "sharpe": 0.19,
+          "sortino": 0.48,
+          "profit_factor": 1.89,
+          "mdd_pct": null,
+          "best": 312.24,
+          "worst": -96.25
+        },
+        "net": {
+          "samples": 14821,
+          "win_rate": 48.3,
+          "avg_return": 3.52,
+          "median_return": -0.5,
+          "std": 22.13,
+          "sharpe": 0.16,
+          "sortino": 0.37,
+          "profit_factor": 1.67,
+          "mdd_pct": null,
+          "best": 311.46,
+          "worst": -97.04
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 14821,
+          "win_rate": 51.5,
+          "avg_return": 9.42,
+          "median_return": 0.85,
+          "std": 42.12,
+          "sharpe": 0.22,
+          "sortino": 0.68,
+          "profit_factor": 2.24,
+          "mdd_pct": null,
+          "best": 602.66,
+          "worst": -97.01
+        },
+        "net": {
+          "samples": 14821,
+          "win_rate": 50.1,
+          "avg_return": 8.63,
+          "median_return": 0.07,
+          "std": 42.12,
+          "sharpe": 0.2,
+          "sortino": 0.6,
+          "profit_factor": 2.08,
+          "mdd_pct": null,
+          "best": 601.88,
+          "worst": -97.79
+        }
+      }
+    },
+    "🔥 朱家泓特別報價": {
+      "5d": {
+        "gross": {
+          "samples": 32476,
+          "win_rate": 46.7,
+          "avg_return": 1.0,
+          "median_return": -0.52,
+          "std": 11.34,
+          "sharpe": 0.09,
+          "sortino": 0.17,
+          "profit_factor": 1.3,
+          "mdd_pct": null,
+          "best": 298.67,
+          "worst": -96.0
+        },
+        "net": {
+          "samples": 32476,
+          "win_rate": 43.3,
+          "avg_return": 0.22,
+          "median_return": -1.31,
+          "std": 11.34,
+          "sharpe": 0.02,
+          "sortino": 0.03,
+          "profit_factor": 1.06,
+          "mdd_pct": null,
+          "best": 297.89,
+          "worst": -96.79
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 32476,
+          "win_rate": 49.1,
+          "avg_return": 2.23,
+          "median_return": -0.14,
+          "std": 15.29,
+          "sharpe": 0.15,
+          "sortino": 0.29,
+          "profit_factor": 1.54,
+          "mdd_pct": null,
+          "best": 242.38,
+          "worst": -96.13
+        },
+        "net": {
+          "samples": 32476,
+          "win_rate": 46.6,
+          "avg_return": 1.44,
+          "median_return": -0.93,
+          "std": 15.29,
+          "sharpe": 0.09,
+          "sortino": 0.18,
+          "profit_factor": 1.32,
+          "mdd_pct": null,
+          "best": 241.59,
+          "worst": -96.92
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 32476,
+          "win_rate": 49.5,
+          "avg_return": 4.22,
+          "median_return": 0.0,
+          "std": 23.55,
+          "sharpe": 0.18,
+          "sortino": 0.42,
+          "profit_factor": 1.76,
+          "mdd_pct": null,
+          "best": 840.17,
+          "worst": -96.99
+        },
+        "net": {
+          "samples": 32476,
+          "win_rate": 47.8,
+          "avg_return": 3.44,
+          "median_return": -0.78,
+          "std": 23.55,
+          "sharpe": 0.15,
+          "sortino": 0.33,
+          "profit_factor": 1.58,
+          "mdd_pct": null,
+          "best": 839.39,
+          "worst": -97.77
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 32476,
+          "win_rate": 46.4,
+          "avg_return": 8.2,
+          "median_return": -2.2,
+          "std": 44.43,
+          "sharpe": 0.18,
+          "sortino": 0.52,
+          "profit_factor": 1.87,
+          "mdd_pct": null,
+          "best": 695.53,
+          "worst": -96.5
+        },
+        "net": {
+          "samples": 32476,
+          "win_rate": 45.5,
+          "avg_return": 7.42,
+          "median_return": -2.99,
+          "std": 44.43,
+          "sharpe": 0.17,
+          "sortino": 0.45,
+          "profit_factor": 1.75,
+          "mdd_pct": null,
+          "best": 694.75,
+          "worst": -97.28
+        }
+      }
+    },
+    "🥣 朱家泓底部轉折": {
+      "5d": {
+        "gross": {
+          "samples": 642,
+          "win_rate": 43.3,
+          "avg_return": 0.86,
+          "median_return": -0.66,
+          "std": 8.03,
+          "sharpe": 0.11,
+          "sortino": 0.23,
+          "profit_factor": 1.4,
+          "mdd_pct": null,
+          "best": 84.8,
+          "worst": -23.31
+        },
+        "net": {
+          "samples": 642,
+          "win_rate": 37.7,
+          "avg_return": 0.08,
+          "median_return": -1.44,
+          "std": 8.03,
+          "sharpe": 0.01,
+          "sortino": 0.02,
+          "profit_factor": 1.03,
+          "mdd_pct": null,
+          "best": 84.02,
+          "worst": -24.09
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 642,
+          "win_rate": 47.5,
+          "avg_return": 1.82,
+          "median_return": -0.46,
+          "std": 12.53,
+          "sharpe": 0.15,
+          "sortino": 0.35,
+          "profit_factor": 1.64,
+          "mdd_pct": null,
+          "best": 161.14,
+          "worst": -32.54
+        },
+        "net": {
+          "samples": 642,
+          "win_rate": 44.1,
+          "avg_return": 1.04,
+          "median_return": -1.25,
+          "std": 12.53,
+          "sharpe": 0.08,
+          "sortino": 0.18,
+          "profit_factor": 1.32,
+          "mdd_pct": null,
+          "best": 160.35,
+          "worst": -33.32
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 642,
+          "win_rate": 46.0,
+          "avg_return": 2.82,
+          "median_return": -0.81,
+          "std": 17.19,
+          "sharpe": 0.16,
+          "sortino": 0.42,
+          "profit_factor": 1.73,
+          "mdd_pct": null,
+          "best": 159.41,
+          "worst": -31.55
+        },
+        "net": {
+          "samples": 642,
+          "win_rate": 43.9,
+          "avg_return": 2.04,
+          "median_return": -1.6,
+          "std": 17.19,
+          "sharpe": 0.12,
+          "sortino": 0.28,
+          "profit_factor": 1.48,
+          "mdd_pct": null,
+          "best": 158.63,
+          "worst": -32.33
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 642,
+          "win_rate": 43.6,
+          "avg_return": 3.87,
+          "median_return": -2.62,
+          "std": 33.77,
+          "sharpe": 0.11,
+          "sortino": 0.31,
+          "profit_factor": 1.51,
+          "mdd_pct": null,
+          "best": 430.83,
+          "worst": -57.17
+        },
+        "net": {
+          "samples": 642,
+          "win_rate": 42.4,
+          "avg_return": 3.09,
+          "median_return": -3.41,
+          "std": 33.77,
+          "sharpe": 0.09,
+          "sortino": 0.24,
+          "profit_factor": 1.39,
+          "mdd_pct": null,
+          "best": 430.04,
+          "worst": -57.96
+        }
+      }
+    },
+    "🚀 朱家泓5MA飆股": {
+      "5d": {
+        "gross": {
+          "samples": 9710,
+          "win_rate": 46.5,
+          "avg_return": 1.07,
+          "median_return": -0.83,
+          "std": 12.61,
+          "sharpe": 0.08,
+          "sortino": 0.15,
+          "profit_factor": 1.26,
+          "mdd_pct": null,
+          "best": 82.87,
+          "worst": -95.01
+        },
+        "net": {
+          "samples": 9710,
+          "win_rate": 44.0,
+          "avg_return": 0.29,
+          "median_return": -1.62,
+          "std": 12.61,
+          "sharpe": 0.02,
+          "sortino": 0.04,
+          "profit_factor": 1.06,
+          "mdd_pct": null,
+          "best": 82.09,
+          "worst": -95.8
+        }
+      },
+      "10d": {
+        "gross": {
+          "samples": 9710,
+          "win_rate": 47.7,
+          "avg_return": 2.44,
+          "median_return": -0.64,
+          "std": 17.61,
+          "sharpe": 0.14,
+          "sortino": 0.27,
+          "profit_factor": 1.48,
+          "mdd_pct": null,
+          "best": 159.78,
+          "worst": -96.13
+        },
+        "net": {
+          "samples": 9710,
+          "win_rate": 45.7,
+          "avg_return": 1.65,
+          "median_return": -1.42,
+          "std": 17.61,
+          "sharpe": 0.09,
+          "sortino": 0.17,
+          "profit_factor": 1.3,
+          "mdd_pct": null,
+          "best": 159.0,
+          "worst": -96.92
+        }
+      },
+      "20d": {
+        "gross": {
+          "samples": 9710,
+          "win_rate": 48.5,
+          "avg_return": 4.98,
+          "median_return": -0.55,
+          "std": 26.11,
+          "sharpe": 0.19,
+          "sortino": 0.42,
+          "profit_factor": 1.74,
+          "mdd_pct": null,
+          "best": 256.0,
+          "worst": -96.61
+        },
+        "net": {
+          "samples": 9710,
+          "win_rate": 47.2,
+          "avg_return": 4.2,
+          "median_return": -1.33,
+          "std": 26.11,
+          "sharpe": 0.16,
+          "sortino": 0.34,
+          "profit_factor": 1.59,
+          "mdd_pct": null,
+          "best": 255.21,
+          "worst": -97.39
+        }
+      },
+      "60d": {
+        "gross": {
+          "samples": 9710,
+          "win_rate": 43.6,
+          "avg_return": 8.24,
+          "median_return": -5.16,
+          "std": 50.31,
+          "sharpe": 0.16,
+          "sortino": 0.44,
+          "profit_factor": 1.71,
+          "mdd_pct": null,
+          "best": 668.49,
+          "worst": -97.0
+        },
+        "net": {
+          "samples": 9710,
+          "win_rate": 42.8,
+          "avg_return": 7.46,
+          "median_return": -5.95,
+          "std": 50.31,
+          "sharpe": 0.15,
+          "sortino": 0.39,
+          "profit_factor": 1.62,
+          "mdd_pct": null,
+          "best": 667.7,
+          "worst": -97.79
+        }
+      }
+    }
+  },
+  "by_signal_by_tier": {
+    "large": {
+      "🌅 KD黃金交叉": {
+        "5d": {
+          "net": {
+            "samples": 748,
+            "win_rate": 48.0,
+            "avg_return": 0.25,
+            "median_return": -0.18,
+            "std": 7.68,
+            "sharpe": 0.03,
+            "sortino": 0.05,
+            "profit_factor": 1.11,
+            "mdd_pct": null,
+            "best": 42.41,
+            "worst": -27.18
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 748,
+            "win_rate": 52.3,
+            "avg_return": 1.66,
+            "median_return": 0.26,
+            "std": 10.69,
+            "sharpe": 0.16,
+            "sortino": 0.31,
+            "profit_factor": 1.66,
+            "mdd_pct": null,
+            "best": 71.26,
+            "worst": -39.04
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 748,
+            "win_rate": 52.1,
+            "avg_return": 3.17,
+            "median_return": 0.37,
+            "std": 16.5,
+            "sharpe": 0.19,
+            "sortino": 0.39,
+            "profit_factor": 1.94,
+            "mdd_pct": null,
+            "best": 112.99,
+            "worst": -96.56
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 748,
+            "win_rate": 58.0,
+            "avg_return": 11.28,
+            "median_return": 2.75,
+            "std": 35.91,
+            "sharpe": 0.31,
+            "sortino": 0.85,
+            "profit_factor": 2.99,
+            "mdd_pct": null,
+            "best": 233.12,
+            "worst": -96.34
+          }
+        }
+      },
+      "🌇 KD死亡交叉": {
+        "5d": {
+          "net": {
+            "samples": 503,
+            "win_rate": 45.5,
+            "avg_return": 0.03,
+            "median_return": -0.42,
+            "std": 6.85,
+            "sharpe": 0.01,
+            "sortino": 0.01,
+            "profit_factor": 1.02,
+            "mdd_pct": null,
+            "best": 35.07,
+            "worst": -23.2
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 503,
+            "win_rate": 49.7,
+            "avg_return": 1.68,
+            "median_return": -0.11,
+            "std": 10.85,
+            "sharpe": 0.15,
+            "sortino": 0.27,
+            "profit_factor": 1.72,
+            "mdd_pct": null,
+            "best": 59.97,
+            "worst": -96.95
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 503,
+            "win_rate": 60.6,
+            "avg_return": 4.2,
+            "median_return": 1.97,
+            "std": 17.59,
+            "sharpe": 0.24,
+            "sortino": 0.41,
+            "profit_factor": 2.29,
+            "mdd_pct": null,
+            "best": 81.87,
+            "worst": -97.21
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 503,
+            "win_rate": 58.1,
+            "avg_return": 8.34,
+            "median_return": 3.45,
+            "std": 34.05,
+            "sharpe": 0.24,
+            "sortino": 0.46,
+            "profit_factor": 2.17,
+            "mdd_pct": null,
+            "best": 187.94,
+            "worst": -97.1
+          }
+        }
+      },
+      "🚀 爆量長紅": {
+        "5d": {
+          "net": {
+            "samples": 294,
+            "win_rate": 53.4,
+            "avg_return": 2.37,
+            "median_return": 0.44,
+            "std": 10.56,
+            "sharpe": 0.22,
+            "sortino": 0.48,
+            "profit_factor": 1.94,
+            "mdd_pct": null,
+            "best": 46.35,
+            "worst": -19.38
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 294,
+            "win_rate": 56.8,
+            "avg_return": 3.69,
+            "median_return": 1.63,
+            "std": 13.92,
+            "sharpe": 0.27,
+            "sortino": 0.54,
+            "profit_factor": 2.09,
+            "mdd_pct": null,
+            "best": 51.74,
+            "worst": -36.01
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 294,
+            "win_rate": 63.9,
+            "avg_return": 10.11,
+            "median_return": 4.6,
+            "std": 23.5,
+            "sharpe": 0.43,
+            "sortino": 1.24,
+            "profit_factor": 3.8,
+            "mdd_pct": null,
+            "best": 105.45,
+            "worst": -44.3
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 294,
+            "win_rate": 62.6,
+            "avg_return": 17.63,
+            "median_return": 9.48,
+            "std": 43.88,
+            "sharpe": 0.4,
+            "sortino": 1.13,
+            "profit_factor": 3.44,
+            "mdd_pct": null,
+            "best": 245.56,
+            "worst": -96.73
+          }
+        }
+      },
+      "🏔️ 創60日新高": {
+        "5d": {
+          "net": {
+            "samples": 672,
+            "win_rate": 48.8,
+            "avg_return": 0.46,
+            "median_return": -0.14,
+            "std": 7.75,
+            "sharpe": 0.06,
+            "sortino": 0.09,
+            "profit_factor": 1.19,
+            "mdd_pct": null,
+            "best": 35.1,
+            "worst": -26.21
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 672,
+            "win_rate": 57.3,
+            "avg_return": 2.86,
+            "median_return": 1.15,
+            "std": 12.06,
+            "sharpe": 0.24,
+            "sortino": 0.44,
+            "profit_factor": 2.11,
+            "mdd_pct": null,
+            "best": 54.95,
+            "worst": -96.92
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 672,
+            "win_rate": 65.5,
+            "avg_return": 6.6,
+            "median_return": 4.01,
+            "std": 18.77,
+            "sharpe": 0.35,
+            "sortino": 0.68,
+            "profit_factor": 3.0,
+            "mdd_pct": null,
+            "best": 88.35,
+            "worst": -97.39
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 672,
+            "win_rate": 69.3,
+            "avg_return": 11.07,
+            "median_return": 11.7,
+            "std": 37.21,
+            "sharpe": 0.3,
+            "sortino": 0.5,
+            "profit_factor": 2.47,
+            "mdd_pct": null,
+            "best": 184.99,
+            "worst": -97.28
+          }
+        }
+      },
+      "⛏️ 跌破前20日低": {
+        "5d": {
+          "net": {
+            "samples": 504,
+            "win_rate": 46.0,
+            "avg_return": 0.53,
+            "median_return": -0.38,
+            "std": 8.68,
+            "sharpe": 0.06,
+            "sortino": 0.1,
+            "profit_factor": 1.22,
+            "mdd_pct": null,
+            "best": 43.52,
+            "worst": -34.58
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 504,
+            "win_rate": 51.0,
+            "avg_return": 1.54,
+            "median_return": 0.15,
+            "std": 11.0,
+            "sharpe": 0.14,
+            "sortino": 0.3,
+            "profit_factor": 1.56,
+            "mdd_pct": null,
+            "best": 50.38,
+            "worst": -23.98
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 504,
+            "win_rate": 53.6,
+            "avg_return": 3.09,
+            "median_return": 0.71,
+            "std": 15.22,
+            "sharpe": 0.2,
+            "sortino": 0.49,
+            "profit_factor": 1.9,
+            "mdd_pct": null,
+            "best": 109.04,
+            "worst": -30.39
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 504,
+            "win_rate": 57.1,
+            "avg_return": 12.81,
+            "median_return": 2.42,
+            "std": 35.36,
+            "sharpe": 0.36,
+            "sortino": 1.44,
+            "profit_factor": 3.74,
+            "mdd_pct": null,
+            "best": 238.61,
+            "worst": -42.16
+          }
+        }
+      },
+      "📉 跌破季線60MA": {
+        "5d": {
+          "net": {
+            "samples": 113,
+            "win_rate": 46.9,
+            "avg_return": 0.67,
+            "median_return": -0.17,
+            "std": 5.87,
+            "sharpe": 0.11,
+            "sortino": 0.18,
+            "profit_factor": 1.45,
+            "mdd_pct": null,
+            "best": 23.69,
+            "worst": -24.77
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 113,
+            "win_rate": 50.4,
+            "avg_return": 1.2,
+            "median_return": 0.07,
+            "std": 7.78,
+            "sharpe": 0.15,
+            "sortino": 0.33,
+            "profit_factor": 1.65,
+            "mdd_pct": null,
+            "best": 46.05,
+            "worst": -16.72
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 113,
+            "win_rate": 51.3,
+            "avg_return": 2.36,
+            "median_return": 0.37,
+            "std": 11.25,
+            "sharpe": 0.21,
+            "sortino": 0.44,
+            "profit_factor": 1.94,
+            "mdd_pct": null,
+            "best": 45.57,
+            "worst": -23.02
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 113,
+            "win_rate": 44.2,
+            "avg_return": 4.1,
+            "median_return": -1.53,
+            "std": 34.41,
+            "sharpe": 0.12,
+            "sortino": 0.32,
+            "profit_factor": 1.57,
+            "mdd_pct": null,
+            "best": 255.57,
+            "worst": -41.89
+          }
+        }
+      },
+      "✨ 5MA黃金交叉": {
+        "5d": {
+          "net": {
+            "samples": 557,
+            "win_rate": 42.2,
+            "avg_return": 0.22,
+            "median_return": -0.6,
+            "std": 7.31,
+            "sharpe": 0.03,
+            "sortino": 0.05,
+            "profit_factor": 1.1,
+            "mdd_pct": null,
+            "best": 42.41,
+            "worst": -18.75
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 557,
+            "win_rate": 47.8,
+            "avg_return": 0.41,
+            "median_return": -0.46,
+            "std": 12.28,
+            "sharpe": 0.03,
+            "sortino": 0.05,
+            "profit_factor": 1.12,
+            "mdd_pct": null,
+            "best": 58.22,
+            "worst": -96.77
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 557,
+            "win_rate": 55.1,
+            "avg_return": 3.47,
+            "median_return": 1.05,
+            "std": 17.87,
+            "sharpe": 0.19,
+            "sortino": 0.37,
+            "profit_factor": 1.96,
+            "mdd_pct": null,
+            "best": 125.42,
+            "worst": -95.9
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 557,
+            "win_rate": 57.3,
+            "avg_return": 12.2,
+            "median_return": 2.61,
+            "std": 37.61,
+            "sharpe": 0.32,
+            "sortino": 0.85,
+            "profit_factor": 2.95,
+            "mdd_pct": null,
+            "best": 220.81,
+            "worst": -97.0
+          }
+        }
+      },
+      "🌡️ 乖離過大+12%": {
+        "5d": {
+          "net": {
+            "samples": 760,
+            "win_rate": 52.6,
+            "avg_return": 1.92,
+            "median_return": 0.83,
+            "std": 12.12,
+            "sharpe": 0.16,
+            "sortino": 0.28,
+            "profit_factor": 1.51,
+            "mdd_pct": null,
+            "best": 50.63,
+            "worst": -26.21
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 760,
+            "win_rate": 56.2,
+            "avg_return": 5.15,
+            "median_return": 2.96,
+            "std": 16.85,
+            "sharpe": 0.31,
+            "sortino": 0.63,
+            "profit_factor": 2.26,
+            "mdd_pct": null,
+            "best": 59.97,
+            "worst": -96.92
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 760,
+            "win_rate": 64.6,
+            "avg_return": 9.77,
+            "median_return": 5.88,
+            "std": 26.4,
+            "sharpe": 0.37,
+            "sortino": 0.73,
+            "profit_factor": 2.88,
+            "mdd_pct": null,
+            "best": 93.66,
+            "worst": -97.39
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 760,
+            "win_rate": 63.6,
+            "avg_return": 17.52,
+            "median_return": 12.09,
+            "std": 47.46,
+            "sharpe": 0.37,
+            "sortino": 0.75,
+            "profit_factor": 2.93,
+            "mdd_pct": null,
+            "best": 184.99,
+            "worst": -97.28
+          }
+        }
+      },
+      "😴 量縮窒息": {
+        "5d": {
+          "net": {
+            "samples": 1139,
+            "win_rate": 43.5,
+            "avg_return": 0.3,
+            "median_return": -0.6,
+            "std": 7.52,
+            "sharpe": 0.04,
+            "sortino": 0.07,
+            "profit_factor": 1.13,
+            "mdd_pct": null,
+            "best": 38.73,
+            "worst": -24.66
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 1139,
+            "win_rate": 50.0,
+            "avg_return": 1.44,
+            "median_return": -0.01,
+            "std": 10.62,
+            "sharpe": 0.14,
+            "sortino": 0.27,
+            "profit_factor": 1.54,
+            "mdd_pct": null,
+            "best": 53.22,
+            "worst": -33.11
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 1139,
+            "win_rate": 57.3,
+            "avg_return": 3.34,
+            "median_return": 1.56,
+            "std": 15.01,
+            "sharpe": 0.22,
+            "sortino": 0.45,
+            "profit_factor": 2.03,
+            "mdd_pct": null,
+            "best": 121.17,
+            "worst": -96.47
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 1139,
+            "win_rate": 60.1,
+            "avg_return": 12.06,
+            "median_return": 4.85,
+            "std": 31.77,
+            "sharpe": 0.38,
+            "sortino": 1.11,
+            "profit_factor": 3.41,
+            "mdd_pct": null,
+            "best": 259.21,
+            "worst": -96.01
+          }
+        }
+      },
+      "⚠️ 價漲量縮背離": {
+        "5d": {
+          "net": {
+            "samples": 1503,
+            "win_rate": 44.0,
+            "avg_return": -0.1,
+            "median_return": -0.49,
+            "std": 7.51,
+            "sharpe": -0.01,
+            "sortino": -0.02,
+            "profit_factor": 0.95,
+            "mdd_pct": null,
+            "best": 55.51,
+            "worst": -96.61
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 1503,
+            "win_rate": 48.8,
+            "avg_return": 0.72,
+            "median_return": -0.14,
+            "std": 10.56,
+            "sharpe": 0.07,
+            "sortino": 0.1,
+            "profit_factor": 1.27,
+            "mdd_pct": null,
+            "best": 53.22,
+            "worst": -96.82
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 1503,
+            "win_rate": 54.2,
+            "avg_return": 2.12,
+            "median_return": 0.76,
+            "std": 15.12,
+            "sharpe": 0.14,
+            "sortino": 0.22,
+            "profit_factor": 1.6,
+            "mdd_pct": null,
+            "best": 105.38,
+            "worst": -97.34
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 1503,
+            "win_rate": 58.3,
+            "avg_return": 9.15,
+            "median_return": 3.07,
+            "std": 31.81,
+            "sharpe": 0.29,
+            "sortino": 0.64,
+            "profit_factor": 2.59,
+            "mdd_pct": null,
+            "best": 248.13,
+            "worst": -97.03
+          }
+        }
+      },
+      "💀 大黑K摜壓": {
+        "5d": {
+          "net": {
+            "samples": 463,
+            "win_rate": 57.5,
+            "avg_return": 2.51,
+            "median_return": 1.43,
+            "std": 12.11,
+            "sharpe": 0.21,
+            "sortino": 0.35,
+            "profit_factor": 1.81,
+            "mdd_pct": null,
+            "best": 43.52,
+            "worst": -96.24
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 463,
+            "win_rate": 57.9,
+            "avg_return": 4.33,
+            "median_return": 2.21,
+            "std": 16.48,
+            "sharpe": 0.26,
+            "sortino": 0.47,
+            "profit_factor": 2.12,
+            "mdd_pct": null,
+            "best": 59.26,
+            "worst": -96.95
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 463,
+            "win_rate": 61.8,
+            "avg_return": 6.62,
+            "median_return": 5.41,
+            "std": 22.81,
+            "sharpe": 0.29,
+            "sortino": 0.53,
+            "profit_factor": 2.31,
+            "mdd_pct": null,
+            "best": 91.39,
+            "worst": -97.21
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 463,
+            "win_rate": 72.1,
+            "avg_return": 24.99,
+            "median_return": 16.94,
+            "std": 45.4,
+            "sharpe": 0.55,
+            "sortino": 1.69,
+            "profit_factor": 5.78,
+            "mdd_pct": null,
+            "best": 255.57,
+            "worst": -97.1
+          }
+        }
+      },
+      "🌋 島狀反轉": {
+        "5d": {
+          "net": {
+            "samples": 1823,
+            "win_rate": 48.1,
+            "avg_return": 0.2,
+            "median_return": -0.22,
+            "std": 9.34,
+            "sharpe": 0.02,
+            "sortino": 0.03,
+            "profit_factor": 1.09,
+            "mdd_pct": null,
+            "best": 43.52,
+            "worst": -96.61
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 1823,
+            "win_rate": 48.8,
+            "avg_return": 0.52,
+            "median_return": -0.18,
+            "std": 12.57,
+            "sharpe": 0.04,
+            "sortino": 0.05,
+            "profit_factor": 1.18,
+            "mdd_pct": null,
+            "best": 62.72,
+            "worst": -96.82
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 1823,
+            "win_rate": 51.1,
+            "avg_return": 0.45,
+            "median_return": 0.11,
+            "std": 16.16,
+            "sharpe": 0.03,
+            "sortino": 0.04,
+            "profit_factor": 1.11,
+            "mdd_pct": null,
+            "best": 105.1,
+            "worst": -97.34
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 1823,
+            "win_rate": 51.3,
+            "avg_return": 5.41,
+            "median_return": 0.41,
+            "std": 33.84,
+            "sharpe": 0.16,
+            "sortino": 0.31,
+            "profit_factor": 1.72,
+            "mdd_pct": null,
+            "best": 214.51,
+            "worst": -96.85
+          }
+        }
+      },
+      "🟢 法人連3日買": {
+        "5d": {
+          "net": {
+            "samples": 1600,
+            "win_rate": 44.0,
+            "avg_return": 0.14,
+            "median_return": -0.46,
+            "std": 6.3,
+            "sharpe": 0.02,
+            "sortino": 0.04,
+            "profit_factor": 1.07,
+            "mdd_pct": null,
+            "best": 43.16,
+            "worst": -24.07
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 1600,
+            "win_rate": 51.5,
+            "avg_return": 1.44,
+            "median_return": 0.15,
+            "std": 8.85,
+            "sharpe": 0.16,
+            "sortino": 0.34,
+            "profit_factor": 1.7,
+            "mdd_pct": null,
+            "best": 58.35,
+            "worst": -35.33
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 1600,
+            "win_rate": 58.1,
+            "avg_return": 4.63,
+            "median_return": 1.65,
+            "std": 15.09,
+            "sharpe": 0.31,
+            "sortino": 0.91,
+            "profit_factor": 2.99,
+            "mdd_pct": null,
+            "best": 110.6,
+            "worst": -32.19
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 1600,
+            "win_rate": 59.8,
+            "avg_return": 9.89,
+            "median_return": 3.81,
+            "std": 31.33,
+            "sharpe": 0.32,
+            "sortino": 0.74,
+            "profit_factor": 2.84,
+            "mdd_pct": null,
+            "best": 189.62,
+            "worst": -95.25
+          }
+        }
+      },
+      "🔴 法人連3日賣": {
+        "5d": {
+          "net": {
+            "samples": 2179,
+            "win_rate": 45.6,
+            "avg_return": -0.14,
+            "median_return": -0.4,
+            "std": 9.05,
+            "sharpe": -0.02,
+            "sortino": -0.02,
+            "profit_factor": 0.94,
+            "mdd_pct": null,
+            "best": 47.53,
+            "worst": -96.79
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 2179,
+            "win_rate": 48.3,
+            "avg_return": 0.65,
+            "median_return": -0.26,
+            "std": 12.28,
+            "sharpe": 0.05,
+            "sortino": 0.07,
+            "profit_factor": 1.22,
+            "mdd_pct": null,
+            "best": 74.31,
+            "worst": -96.95
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 2179,
+            "win_rate": 52.8,
+            "avg_return": 1.63,
+            "median_return": 0.54,
+            "std": 18.03,
+            "sharpe": 0.09,
+            "sortino": 0.13,
+            "profit_factor": 1.4,
+            "mdd_pct": null,
+            "best": 131.47,
+            "worst": -97.77
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 2179,
+            "win_rate": 53.2,
+            "avg_return": 6.81,
+            "median_return": 1.2,
+            "std": 34.34,
+            "sharpe": 0.2,
+            "sortino": 0.38,
+            "profit_factor": 1.94,
+            "mdd_pct": null,
+            "best": 191.74,
+            "worst": -97.28
+          }
+        }
+      },
+      "📈 多頭排列": {
+        "5d": {
+          "net": {
+            "samples": 3889,
+            "win_rate": 49.4,
+            "avg_return": 0.66,
+            "median_return": -0.06,
+            "std": 8.73,
+            "sharpe": 0.08,
+            "sortino": 0.12,
+            "profit_factor": 1.28,
+            "mdd_pct": null,
+            "best": 55.51,
+            "worst": -96.79
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 3889,
+            "win_rate": 54.0,
+            "avg_return": 2.04,
+            "median_return": 0.56,
+            "std": 12.21,
+            "sharpe": 0.17,
+            "sortino": 0.29,
+            "profit_factor": 1.72,
+            "mdd_pct": null,
+            "best": 62.72,
+            "worst": -96.95
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 3889,
+            "win_rate": 58.2,
+            "avg_return": 3.99,
+            "median_return": 1.94,
+            "std": 18.64,
+            "sharpe": 0.21,
+            "sortino": 0.38,
+            "profit_factor": 2.03,
+            "mdd_pct": null,
+            "best": 121.17,
+            "worst": -97.77
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 3889,
+            "win_rate": 64.2,
+            "avg_return": 12.11,
+            "median_return": 6.89,
+            "std": 35.7,
+            "sharpe": 0.34,
+            "sortino": 0.68,
+            "profit_factor": 2.85,
+            "mdd_pct": null,
+            "best": 184.99,
+            "worst": -97.28
+          }
+        }
+      },
+      "🍀 朱家泓六六大順": {
+        "5d": {
+          "net": {
+            "samples": 287,
+            "win_rate": 46.7,
+            "avg_return": 0.58,
+            "median_return": -0.19,
+            "std": 8.39,
+            "sharpe": 0.07,
+            "sortino": 0.11,
+            "profit_factor": 1.22,
+            "mdd_pct": null,
+            "best": 33.95,
+            "worst": -21.64
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 287,
+            "win_rate": 52.6,
+            "avg_return": 2.21,
+            "median_return": 0.47,
+            "std": 12.62,
+            "sharpe": 0.18,
+            "sortino": 0.33,
+            "profit_factor": 1.67,
+            "mdd_pct": null,
+            "best": 47.77,
+            "worst": -38.59
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 287,
+            "win_rate": 62.4,
+            "avg_return": 7.24,
+            "median_return": 2.89,
+            "std": 19.81,
+            "sharpe": 0.37,
+            "sortino": 1.03,
+            "profit_factor": 3.17,
+            "mdd_pct": null,
+            "best": 88.35,
+            "worst": -31.68
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 287,
+            "win_rate": 70.0,
+            "avg_return": 14.93,
+            "median_return": 9.85,
+            "std": 34.01,
+            "sharpe": 0.44,
+            "sortino": 0.99,
+            "profit_factor": 3.83,
+            "mdd_pct": null,
+            "best": 155.53,
+            "worst": -96.73
+          }
+        }
+      },
+      "🔥 朱家泓特別報價": {
+        "5d": {
+          "net": {
+            "samples": 873,
+            "win_rate": 51.3,
+            "avg_return": 1.31,
+            "median_return": 0.37,
+            "std": 11.83,
+            "sharpe": 0.11,
+            "sortino": 0.17,
+            "profit_factor": 1.38,
+            "mdd_pct": null,
+            "best": 50.63,
+            "worst": -96.79
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 873,
+            "win_rate": 55.9,
+            "avg_return": 3.29,
+            "median_return": 1.61,
+            "std": 16.39,
+            "sharpe": 0.2,
+            "sortino": 0.32,
+            "profit_factor": 1.8,
+            "mdd_pct": null,
+            "best": 58.22,
+            "worst": -96.92
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 873,
+            "win_rate": 62.3,
+            "avg_return": 8.18,
+            "median_return": 4.24,
+            "std": 25.41,
+            "sharpe": 0.32,
+            "sortino": 0.64,
+            "profit_factor": 2.69,
+            "mdd_pct": null,
+            "best": 125.42,
+            "worst": -97.77
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 873,
+            "win_rate": 63.6,
+            "avg_return": 18.9,
+            "median_return": 8.78,
+            "std": 46.01,
+            "sharpe": 0.41,
+            "sortino": 1.04,
+            "profit_factor": 3.56,
+            "mdd_pct": null,
+            "best": 245.56,
+            "worst": -97.28
+          }
+        }
+      },
+      "🥣 朱家泓底部轉折": {
+        "5d": {
+          "net": {
+            "samples": 1,
+            "win_rate": 0.0,
+            "avg_return": -2.06,
+            "median_return": -2.06,
+            "std": 0.0,
+            "sharpe": 0,
+            "sortino": -1.0,
+            "profit_factor": 0.0,
+            "mdd_pct": null,
+            "best": -2.06,
+            "worst": -2.06
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 1,
+            "win_rate": 100.0,
+            "avg_return": 6.56,
+            "median_return": 6.56,
+            "std": 0.0,
+            "sharpe": 0,
+            "sortino": 0,
+            "profit_factor": null,
+            "mdd_pct": null,
+            "best": 6.56,
+            "worst": 6.56
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 1,
+            "win_rate": 100.0,
+            "avg_return": 2.09,
+            "median_return": 2.09,
+            "std": 0.0,
+            "sharpe": 0,
+            "sortino": 0,
+            "profit_factor": null,
+            "mdd_pct": null,
+            "best": 2.09,
+            "worst": 2.09
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 1,
+            "win_rate": 100.0,
+            "avg_return": 106.24,
+            "median_return": 106.24,
+            "std": 0.0,
+            "sharpe": 0,
+            "sortino": 0,
+            "profit_factor": null,
+            "mdd_pct": null,
+            "best": 106.24,
+            "worst": 106.24
+          }
+        }
+      },
+      "🚀 朱家泓5MA飆股": {
+        "5d": {
+          "net": {
+            "samples": 227,
+            "win_rate": 47.1,
+            "avg_return": -0.23,
+            "median_return": -1.15,
+            "std": 11.27,
+            "sharpe": -0.02,
+            "sortino": -0.03,
+            "profit_factor": 0.95,
+            "mdd_pct": null,
+            "best": 35.1,
+            "worst": -26.21
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 227,
+            "win_rate": 52.0,
+            "avg_return": 2.88,
+            "median_return": 1.17,
+            "std": 19.75,
+            "sharpe": 0.15,
+            "sortino": 0.23,
+            "profit_factor": 1.49,
+            "mdd_pct": null,
+            "best": 54.95,
+            "worst": -96.92
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 227,
+            "win_rate": 63.4,
+            "avg_return": 10.2,
+            "median_return": 5.58,
+            "std": 28.83,
+            "sharpe": 0.35,
+            "sortino": 0.69,
+            "profit_factor": 2.65,
+            "mdd_pct": null,
+            "best": 86.78,
+            "worst": -97.39
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 227,
+            "win_rate": 66.5,
+            "avg_return": 23.53,
+            "median_return": 17.05,
+            "std": 47.77,
+            "sharpe": 0.49,
+            "sortino": 1.23,
+            "profit_factor": 4.24,
+            "mdd_pct": null,
+            "best": 184.99,
+            "worst": -97.28
+          }
+        }
+      }
+    },
+    "mid": {
+      "🌅 KD黃金交叉": {
+        "5d": {
+          "net": {
+            "samples": 5523,
+            "win_rate": 43.2,
+            "avg_return": -0.03,
+            "median_return": -0.58,
+            "std": 7.4,
+            "sharpe": -0.0,
+            "sortino": -0.01,
+            "profit_factor": 0.99,
+            "mdd_pct": null,
+            "best": 57.8,
+            "worst": -34.47
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 5523,
+            "win_rate": 46.9,
+            "avg_return": 0.91,
+            "median_return": -0.38,
+            "std": 10.26,
+            "sharpe": 0.09,
+            "sortino": 0.17,
+            "profit_factor": 1.33,
+            "mdd_pct": null,
+            "best": 118.48,
+            "worst": -44.15
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 5523,
+            "win_rate": 48.8,
+            "avg_return": 2.18,
+            "median_return": -0.19,
+            "std": 16.24,
+            "sharpe": 0.13,
+            "sortino": 0.29,
+            "profit_factor": 1.58,
+            "mdd_pct": null,
+            "best": 174.08,
+            "worst": -92.83
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 5523,
+            "win_rate": 52.7,
+            "avg_return": 9.02,
+            "median_return": 0.67,
+            "std": 37.31,
+            "sharpe": 0.24,
+            "sortino": 0.81,
+            "profit_factor": 2.59,
+            "mdd_pct": null,
+            "best": 525.76,
+            "worst": -94.68
+          }
+        }
+      },
+      "🌇 KD死亡交叉": {
+        "5d": {
+          "net": {
+            "samples": 2893,
+            "win_rate": 41.7,
+            "avg_return": -0.15,
+            "median_return": -0.78,
+            "std": 7.72,
+            "sharpe": -0.02,
+            "sortino": -0.03,
+            "profit_factor": 0.94,
+            "mdd_pct": null,
+            "best": 48.64,
+            "worst": -95.8
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 2893,
+            "win_rate": 46.4,
+            "avg_return": 0.83,
+            "median_return": -0.43,
+            "std": 11.21,
+            "sharpe": 0.07,
+            "sortino": 0.13,
+            "profit_factor": 1.28,
+            "mdd_pct": null,
+            "best": 120.41,
+            "worst": -95.65
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 2893,
+            "win_rate": 52.2,
+            "avg_return": 3.35,
+            "median_return": 0.41,
+            "std": 16.89,
+            "sharpe": 0.2,
+            "sortino": 0.47,
+            "profit_factor": 1.99,
+            "mdd_pct": null,
+            "best": 171.62,
+            "worst": -96.66
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 2893,
+            "win_rate": 53.1,
+            "avg_return": 9.68,
+            "median_return": 1.09,
+            "std": 38.31,
+            "sharpe": 0.25,
+            "sortino": 0.85,
+            "profit_factor": 2.68,
+            "mdd_pct": null,
+            "best": 652.16,
+            "worst": -97.23
+          }
+        }
+      },
+      "🚀 爆量長紅": {
+        "5d": {
+          "net": {
+            "samples": 2520,
+            "win_rate": 43.2,
+            "avg_return": 0.87,
+            "median_return": -1.09,
+            "std": 10.05,
+            "sharpe": 0.09,
+            "sortino": 0.17,
+            "profit_factor": 1.29,
+            "mdd_pct": null,
+            "best": 59.92,
+            "worst": -41.49
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 2520,
+            "win_rate": 49.2,
+            "avg_return": 2.51,
+            "median_return": -0.25,
+            "std": 14.38,
+            "sharpe": 0.17,
+            "sortino": 0.36,
+            "profit_factor": 1.71,
+            "mdd_pct": null,
+            "best": 106.06,
+            "worst": -93.79
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 2520,
+            "win_rate": 52.0,
+            "avg_return": 5.23,
+            "median_return": 0.6,
+            "std": 21.91,
+            "sharpe": 0.24,
+            "sortino": 0.57,
+            "profit_factor": 2.17,
+            "mdd_pct": null,
+            "best": 206.29,
+            "worst": -94.94
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 2520,
+            "win_rate": 54.6,
+            "avg_return": 17.57,
+            "median_return": 2.77,
+            "std": 55.01,
+            "sharpe": 0.32,
+            "sortino": 1.34,
+            "profit_factor": 3.56,
+            "mdd_pct": null,
+            "best": 611.08,
+            "worst": -95.47
+          }
+        }
+      },
+      "🏔️ 創60日新高": {
+        "5d": {
+          "net": {
+            "samples": 3595,
+            "win_rate": 47.8,
+            "avg_return": 0.88,
+            "median_return": -0.25,
+            "std": 10.07,
+            "sharpe": 0.09,
+            "sortino": 0.14,
+            "profit_factor": 1.33,
+            "mdd_pct": null,
+            "best": 60.08,
+            "worst": -95.8
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 3595,
+            "win_rate": 51.8,
+            "avg_return": 2.47,
+            "median_return": 0.33,
+            "std": 14.08,
+            "sharpe": 0.18,
+            "sortino": 0.33,
+            "profit_factor": 1.79,
+            "mdd_pct": null,
+            "best": 86.68,
+            "worst": -95.65
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 3595,
+            "win_rate": 58.4,
+            "avg_return": 6.32,
+            "median_return": 1.99,
+            "std": 22.32,
+            "sharpe": 0.28,
+            "sortino": 0.69,
+            "profit_factor": 2.64,
+            "mdd_pct": null,
+            "best": 144.22,
+            "worst": -96.66
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 3595,
+            "win_rate": 62.0,
+            "avg_return": 15.89,
+            "median_return": 5.63,
+            "std": 45.31,
+            "sharpe": 0.35,
+            "sortino": 1.28,
+            "profit_factor": 4.0,
+            "mdd_pct": null,
+            "best": 570.0,
+            "worst": -97.23
+          }
+        }
+      },
+      "⛏️ 跌破前20日低": {
+        "5d": {
+          "net": {
+            "samples": 3829,
+            "win_rate": 48.5,
+            "avg_return": 0.56,
+            "median_return": -0.16,
+            "std": 8.53,
+            "sharpe": 0.07,
+            "sortino": 0.1,
+            "profit_factor": 1.23,
+            "mdd_pct": null,
+            "best": 56.53,
+            "worst": -35.33
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 3829,
+            "win_rate": 48.2,
+            "avg_return": 0.9,
+            "median_return": -0.25,
+            "std": 10.64,
+            "sharpe": 0.09,
+            "sortino": 0.15,
+            "profit_factor": 1.31,
+            "mdd_pct": null,
+            "best": 95.04,
+            "worst": -48.34
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 3829,
+            "win_rate": 52.5,
+            "avg_return": 2.76,
+            "median_return": 0.51,
+            "std": 14.87,
+            "sharpe": 0.19,
+            "sortino": 0.43,
+            "profit_factor": 1.84,
+            "mdd_pct": null,
+            "best": 220.98,
+            "worst": -43.72
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 3829,
+            "win_rate": 56.3,
+            "avg_return": 9.44,
+            "median_return": 2.32,
+            "std": 33.33,
+            "sharpe": 0.28,
+            "sortino": 1.02,
+            "profit_factor": 3.01,
+            "mdd_pct": null,
+            "best": 456.83,
+            "worst": -81.79
+          }
+        }
+      },
+      "📉 跌破季線60MA": {
+        "5d": {
+          "net": {
+            "samples": 848,
+            "win_rate": 41.6,
+            "avg_return": -0.26,
+            "median_return": -0.6,
+            "std": 5.4,
+            "sharpe": -0.05,
+            "sortino": -0.07,
+            "profit_factor": 0.86,
+            "mdd_pct": null,
+            "best": 37.26,
+            "worst": -27.5
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 848,
+            "win_rate": 41.5,
+            "avg_return": 0.03,
+            "median_return": -0.78,
+            "std": 8.16,
+            "sharpe": 0.0,
+            "sortino": 0.01,
+            "profit_factor": 1.01,
+            "mdd_pct": null,
+            "best": 67.8,
+            "worst": -28.59
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 848,
+            "win_rate": 44.6,
+            "avg_return": 1.04,
+            "median_return": -0.78,
+            "std": 15.31,
+            "sharpe": 0.07,
+            "sortino": 0.16,
+            "profit_factor": 1.3,
+            "mdd_pct": null,
+            "best": 198.83,
+            "worst": -33.08
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 848,
+            "win_rate": 45.3,
+            "avg_return": 4.47,
+            "median_return": -1.23,
+            "std": 32.38,
+            "sharpe": 0.14,
+            "sortino": 0.39,
+            "profit_factor": 1.69,
+            "mdd_pct": null,
+            "best": 280.97,
+            "worst": -45.84
+          }
+        }
+      },
+      "✨ 5MA黃金交叉": {
+        "5d": {
+          "net": {
+            "samples": 4246,
+            "win_rate": 41.1,
+            "avg_return": 0.17,
+            "median_return": -0.78,
+            "std": 7.31,
+            "sharpe": 0.02,
+            "sortino": 0.04,
+            "profit_factor": 1.08,
+            "mdd_pct": null,
+            "best": 59.71,
+            "worst": -31.93
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 4246,
+            "win_rate": 46.3,
+            "avg_return": 1.02,
+            "median_return": -0.5,
+            "std": 10.93,
+            "sharpe": 0.09,
+            "sortino": 0.19,
+            "profit_factor": 1.37,
+            "mdd_pct": null,
+            "best": 110.33,
+            "worst": -39.17
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 4246,
+            "win_rate": 50.1,
+            "avg_return": 2.82,
+            "median_return": 0.01,
+            "std": 16.51,
+            "sharpe": 0.17,
+            "sortino": 0.41,
+            "profit_factor": 1.81,
+            "mdd_pct": null,
+            "best": 199.58,
+            "worst": -56.33
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 4246,
+            "win_rate": 53.0,
+            "avg_return": 9.44,
+            "median_return": 0.94,
+            "std": 38.39,
+            "sharpe": 0.25,
+            "sortino": 0.83,
+            "profit_factor": 2.63,
+            "mdd_pct": null,
+            "best": 490.66,
+            "worst": -86.5
+          }
+        }
+      },
+      "🌡️ 乖離過大+12%": {
+        "5d": {
+          "net": {
+            "samples": 4467,
+            "win_rate": 49.9,
+            "avg_return": 1.8,
+            "median_return": -0.03,
+            "std": 13.23,
+            "sharpe": 0.14,
+            "sortino": 0.24,
+            "profit_factor": 1.46,
+            "mdd_pct": null,
+            "best": 60.08,
+            "worst": -95.8
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 4467,
+            "win_rate": 54.1,
+            "avg_return": 4.65,
+            "median_return": 1.56,
+            "std": 18.89,
+            "sharpe": 0.25,
+            "sortino": 0.5,
+            "profit_factor": 2.04,
+            "mdd_pct": null,
+            "best": 110.33,
+            "worst": -95.65
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 4467,
+            "win_rate": 60.1,
+            "avg_return": 10.39,
+            "median_return": 5.02,
+            "std": 28.54,
+            "sharpe": 0.36,
+            "sortino": 0.91,
+            "profit_factor": 2.98,
+            "mdd_pct": null,
+            "best": 160.78,
+            "worst": -96.66
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 4467,
+            "win_rate": 56.3,
+            "avg_return": 19.9,
+            "median_return": 5.43,
+            "std": 56.99,
+            "sharpe": 0.35,
+            "sortino": 1.16,
+            "profit_factor": 3.22,
+            "mdd_pct": null,
+            "best": 548.31,
+            "worst": -97.23
+          }
+        }
+      },
+      "😴 量縮窒息": {
+        "5d": {
+          "net": {
+            "samples": 9428,
+            "win_rate": 42.9,
+            "avg_return": -0.02,
+            "median_return": -0.65,
+            "std": 7.42,
+            "sharpe": -0.0,
+            "sortino": -0.01,
+            "profit_factor": 0.99,
+            "mdd_pct": null,
+            "best": 60.08,
+            "worst": -95.05
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 9428,
+            "win_rate": 47.0,
+            "avg_return": 0.92,
+            "median_return": -0.36,
+            "std": 11.36,
+            "sharpe": 0.08,
+            "sortino": 0.15,
+            "profit_factor": 1.31,
+            "mdd_pct": null,
+            "best": 129.67,
+            "worst": -94.73
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 9428,
+            "win_rate": 51.3,
+            "avg_return": 2.86,
+            "median_return": 0.23,
+            "std": 17.03,
+            "sharpe": 0.17,
+            "sortino": 0.36,
+            "profit_factor": 1.74,
+            "mdd_pct": null,
+            "best": 162.87,
+            "worst": -96.01
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 9428,
+            "win_rate": 52.0,
+            "avg_return": 10.09,
+            "median_return": 0.76,
+            "std": 40.63,
+            "sharpe": 0.25,
+            "sortino": 0.85,
+            "profit_factor": 2.64,
+            "mdd_pct": null,
+            "best": 548.31,
+            "worst": -96.58
+          }
+        }
+      },
+      "⚠️ 價漲量縮背離": {
+        "5d": {
+          "net": {
+            "samples": 10243,
+            "win_rate": 43.1,
+            "avg_return": 0.02,
+            "median_return": -0.58,
+            "std": 7.18,
+            "sharpe": 0.0,
+            "sortino": 0.0,
+            "profit_factor": 1.01,
+            "mdd_pct": null,
+            "best": 60.08,
+            "worst": -95.05
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 10243,
+            "win_rate": 47.7,
+            "avg_return": 0.92,
+            "median_return": -0.27,
+            "std": 10.52,
+            "sharpe": 0.09,
+            "sortino": 0.16,
+            "profit_factor": 1.34,
+            "mdd_pct": null,
+            "best": 118.48,
+            "worst": -95.05
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 10243,
+            "win_rate": 51.2,
+            "avg_return": 2.66,
+            "median_return": 0.2,
+            "std": 16.42,
+            "sharpe": 0.16,
+            "sortino": 0.36,
+            "profit_factor": 1.74,
+            "mdd_pct": null,
+            "best": 160.68,
+            "worst": -96.01
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 10243,
+            "win_rate": 52.5,
+            "avg_return": 9.07,
+            "median_return": 0.91,
+            "std": 38.45,
+            "sharpe": 0.24,
+            "sortino": 0.78,
+            "profit_factor": 2.54,
+            "mdd_pct": null,
+            "best": 495.55,
+            "worst": -96.45
+          }
+        }
+      },
+      "💀 大黑K摜壓": {
+        "5d": {
+          "net": {
+            "samples": 3236,
+            "win_rate": 52.8,
+            "avg_return": 1.71,
+            "median_return": 0.59,
+            "std": 11.3,
+            "sharpe": 0.15,
+            "sortino": 0.28,
+            "profit_factor": 1.54,
+            "mdd_pct": null,
+            "best": 57.8,
+            "worst": -34.68
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 3236,
+            "win_rate": 53.0,
+            "avg_return": 3.39,
+            "median_return": 0.81,
+            "std": 16.03,
+            "sharpe": 0.21,
+            "sortino": 0.43,
+            "profit_factor": 1.86,
+            "mdd_pct": null,
+            "best": 106.3,
+            "worst": -94.42
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 3236,
+            "win_rate": 54.4,
+            "avg_return": 6.33,
+            "median_return": 1.71,
+            "std": 24.12,
+            "sharpe": 0.26,
+            "sortino": 0.64,
+            "profit_factor": 2.27,
+            "mdd_pct": null,
+            "best": 220.98,
+            "worst": -95.05
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 3236,
+            "win_rate": 57.4,
+            "avg_return": 18.38,
+            "median_return": 5.21,
+            "std": 52.87,
+            "sharpe": 0.35,
+            "sortino": 1.33,
+            "profit_factor": 3.57,
+            "mdd_pct": null,
+            "best": 652.16,
+            "worst": -95.9
+          }
+        }
+      },
+      "🌋 島狀反轉": {
+        "5d": {
+          "net": {
+            "samples": 7701,
+            "win_rate": 45.9,
+            "avg_return": 0.41,
+            "median_return": -0.33,
+            "std": 6.87,
+            "sharpe": 0.06,
+            "sortino": 0.1,
+            "profit_factor": 1.22,
+            "mdd_pct": null,
+            "best": 57.8,
+            "worst": -40.06
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 7701,
+            "win_rate": 48.0,
+            "avg_return": 0.94,
+            "median_return": -0.24,
+            "std": 9.57,
+            "sharpe": 0.1,
+            "sortino": 0.18,
+            "profit_factor": 1.38,
+            "mdd_pct": null,
+            "best": 95.04,
+            "worst": -51.77
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 7701,
+            "win_rate": 49.8,
+            "avg_return": 1.61,
+            "median_return": -0.03,
+            "std": 14.15,
+            "sharpe": 0.11,
+            "sortino": 0.23,
+            "profit_factor": 1.46,
+            "mdd_pct": null,
+            "best": 134.29,
+            "worst": -63.96
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 7701,
+            "win_rate": 51.4,
+            "avg_return": 8.49,
+            "median_return": 0.44,
+            "std": 37.78,
+            "sharpe": 0.22,
+            "sortino": 0.73,
+            "profit_factor": 2.46,
+            "mdd_pct": null,
+            "best": 525.76,
+            "worst": -82.85
+          }
+        }
+      },
+      "🟢 法人連3日買": {
+        "5d": {
+          "net": {
+            "samples": 12421,
+            "win_rate": 43.2,
+            "avg_return": 0.09,
+            "median_return": -0.52,
+            "std": 6.78,
+            "sharpe": 0.01,
+            "sortino": 0.02,
+            "profit_factor": 1.05,
+            "mdd_pct": null,
+            "best": 56.36,
+            "worst": -95.8
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 12421,
+            "win_rate": 48.1,
+            "avg_return": 1.0,
+            "median_return": -0.21,
+            "std": 9.95,
+            "sharpe": 0.1,
+            "sortino": 0.19,
+            "profit_factor": 1.41,
+            "mdd_pct": null,
+            "best": 95.24,
+            "worst": -95.65
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 12421,
+            "win_rate": 52.5,
+            "avg_return": 3.14,
+            "median_return": 0.47,
+            "std": 15.69,
+            "sharpe": 0.2,
+            "sortino": 0.48,
+            "profit_factor": 2.03,
+            "mdd_pct": null,
+            "best": 186.97,
+            "worst": -96.66
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 12421,
+            "win_rate": 54.9,
+            "avg_return": 9.5,
+            "median_return": 1.61,
+            "std": 35.02,
+            "sharpe": 0.27,
+            "sortino": 0.95,
+            "profit_factor": 2.97,
+            "mdd_pct": null,
+            "best": 490.83,
+            "worst": -97.23
+          }
+        }
+      },
+      "🔴 法人連3日賣": {
+        "5d": {
+          "net": {
+            "samples": 12583,
+            "win_rate": 41.6,
+            "avg_return": -0.23,
+            "median_return": -0.66,
+            "std": 6.61,
+            "sharpe": -0.04,
+            "sortino": -0.05,
+            "profit_factor": 0.89,
+            "mdd_pct": null,
+            "best": 56.53,
+            "worst": -39.07
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 12583,
+            "win_rate": 43.9,
+            "avg_return": 0.43,
+            "median_return": -0.64,
+            "std": 9.49,
+            "sharpe": 0.05,
+            "sortino": 0.08,
+            "profit_factor": 1.16,
+            "mdd_pct": null,
+            "best": 129.67,
+            "worst": -49.76
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 12583,
+            "win_rate": 47.9,
+            "avg_return": 1.43,
+            "median_return": -0.32,
+            "std": 14.27,
+            "sharpe": 0.1,
+            "sortino": 0.2,
+            "profit_factor": 1.4,
+            "mdd_pct": null,
+            "best": 200.86,
+            "worst": -92.11
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 12583,
+            "win_rate": 51.5,
+            "avg_return": 6.62,
+            "median_return": 0.42,
+            "std": 34.32,
+            "sharpe": 0.19,
+            "sortino": 0.6,
+            "profit_factor": 2.16,
+            "mdd_pct": null,
+            "best": 456.83,
+            "worst": -93.78
+          }
+        }
+      },
+      "📈 多頭排列": {
+        "5d": {
+          "net": {
+            "samples": 22894,
+            "win_rate": 44.6,
+            "avg_return": 0.47,
+            "median_return": -0.51,
+            "std": 8.51,
+            "sharpe": 0.06,
+            "sortino": 0.1,
+            "profit_factor": 1.19,
+            "mdd_pct": null,
+            "best": 59.92,
+            "worst": -95.8
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 22894,
+            "win_rate": 49.2,
+            "avg_return": 1.78,
+            "median_return": -0.1,
+            "std": 12.41,
+            "sharpe": 0.14,
+            "sortino": 0.29,
+            "profit_factor": 1.6,
+            "mdd_pct": null,
+            "best": 129.67,
+            "worst": -95.65
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 22894,
+            "win_rate": 53.2,
+            "avg_return": 4.35,
+            "median_return": 0.65,
+            "std": 19.32,
+            "sharpe": 0.23,
+            "sortino": 0.55,
+            "profit_factor": 2.15,
+            "mdd_pct": null,
+            "best": 206.29,
+            "worst": -96.66
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 22894,
+            "win_rate": 57.4,
+            "avg_return": 13.83,
+            "median_return": 3.13,
+            "std": 43.24,
+            "sharpe": 0.32,
+            "sortino": 1.19,
+            "profit_factor": 3.49,
+            "mdd_pct": null,
+            "best": 652.16,
+            "worst": -97.23
+          }
+        }
+      },
+      "🍀 朱家泓六六大順": {
+        "5d": {
+          "net": {
+            "samples": 1879,
+            "win_rate": 45.4,
+            "avg_return": 0.95,
+            "median_return": -0.45,
+            "std": 9.87,
+            "sharpe": 0.1,
+            "sortino": 0.18,
+            "profit_factor": 1.35,
+            "mdd_pct": null,
+            "best": 59.92,
+            "worst": -41.49
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 1879,
+            "win_rate": 51.1,
+            "avg_return": 2.64,
+            "median_return": 0.2,
+            "std": 14.33,
+            "sharpe": 0.18,
+            "sortino": 0.37,
+            "profit_factor": 1.8,
+            "mdd_pct": null,
+            "best": 80.42,
+            "worst": -93.79
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 1879,
+            "win_rate": 56.1,
+            "avg_return": 5.89,
+            "median_return": 1.67,
+            "std": 21.43,
+            "sharpe": 0.28,
+            "sortino": 0.69,
+            "profit_factor": 2.48,
+            "mdd_pct": null,
+            "best": 132.68,
+            "worst": -94.94
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 1879,
+            "win_rate": 61.6,
+            "avg_return": 17.98,
+            "median_return": 7.06,
+            "std": 46.86,
+            "sharpe": 0.38,
+            "sortino": 1.53,
+            "profit_factor": 4.35,
+            "mdd_pct": null,
+            "best": 490.66,
+            "worst": -95.47
+          }
+        }
+      },
+      "🔥 朱家泓特別報價": {
+        "5d": {
+          "net": {
+            "samples": 5913,
+            "win_rate": 47.5,
+            "avg_return": 1.0,
+            "median_return": -0.47,
+            "std": 10.83,
+            "sharpe": 0.09,
+            "sortino": 0.16,
+            "profit_factor": 1.3,
+            "mdd_pct": null,
+            "best": 59.92,
+            "worst": -41.49
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 5913,
+            "win_rate": 52.4,
+            "avg_return": 3.21,
+            "median_return": 0.63,
+            "std": 15.18,
+            "sharpe": 0.21,
+            "sortino": 0.45,
+            "profit_factor": 1.88,
+            "mdd_pct": null,
+            "best": 118.48,
+            "worst": -93.72
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 5913,
+            "win_rate": 56.6,
+            "avg_return": 7.3,
+            "median_return": 2.36,
+            "std": 24.15,
+            "sharpe": 0.3,
+            "sortino": 0.79,
+            "profit_factor": 2.61,
+            "mdd_pct": null,
+            "best": 206.29,
+            "worst": -94.24
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 5913,
+            "win_rate": 56.8,
+            "avg_return": 17.5,
+            "median_return": 4.29,
+            "std": 51.22,
+            "sharpe": 0.34,
+            "sortino": 1.22,
+            "profit_factor": 3.36,
+            "mdd_pct": null,
+            "best": 611.08,
+            "worst": -95.24
+          }
+        }
+      },
+      "🥣 朱家泓底部轉折": {
+        "5d": {
+          "net": {
+            "samples": 38,
+            "win_rate": 47.4,
+            "avg_return": 0.49,
+            "median_return": -0.45,
+            "std": 6.85,
+            "sharpe": 0.07,
+            "sortino": 0.13,
+            "profit_factor": 1.22,
+            "mdd_pct": null,
+            "best": 27.29,
+            "worst": -9.36
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 38,
+            "win_rate": 44.7,
+            "avg_return": -0.09,
+            "median_return": -0.78,
+            "std": 10.67,
+            "sharpe": -0.01,
+            "sortino": -0.01,
+            "profit_factor": 0.98,
+            "mdd_pct": null,
+            "best": 27.85,
+            "worst": -16.32
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 38,
+            "win_rate": 47.4,
+            "avg_return": -0.12,
+            "median_return": -2.26,
+            "std": 13.21,
+            "sharpe": -0.01,
+            "sortino": -0.01,
+            "profit_factor": 0.97,
+            "mdd_pct": null,
+            "best": 49.8,
+            "worst": -30.11
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 38,
+            "win_rate": 39.5,
+            "avg_return": 0.89,
+            "median_return": -5.61,
+            "std": 29.83,
+            "sharpe": 0.03,
+            "sortino": 0.05,
+            "profit_factor": 1.08,
+            "mdd_pct": null,
+            "best": 96.7,
+            "worst": -41.53
+          }
+        }
+      },
+      "🚀 朱家泓5MA飆股": {
+        "5d": {
+          "net": {
+            "samples": 1254,
+            "win_rate": 48.2,
+            "avg_return": 1.18,
+            "median_return": -0.41,
+            "std": 14.38,
+            "sharpe": 0.08,
+            "sortino": 0.13,
+            "profit_factor": 1.26,
+            "mdd_pct": null,
+            "best": 59.89,
+            "worst": -95.8
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 1254,
+            "win_rate": 51.9,
+            "avg_return": 4.26,
+            "median_return": 0.69,
+            "std": 20.87,
+            "sharpe": 0.2,
+            "sortino": 0.37,
+            "profit_factor": 1.81,
+            "mdd_pct": null,
+            "best": 106.49,
+            "worst": -95.65
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 1254,
+            "win_rate": 58.5,
+            "avg_return": 11.15,
+            "median_return": 5.34,
+            "std": 31.99,
+            "sharpe": 0.35,
+            "sortino": 0.83,
+            "profit_factor": 2.78,
+            "mdd_pct": null,
+            "best": 165.88,
+            "worst": -96.66
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 1254,
+            "win_rate": 56.3,
+            "avg_return": 20.85,
+            "median_return": 6.04,
+            "std": 58.28,
+            "sharpe": 0.36,
+            "sortino": 1.13,
+            "profit_factor": 3.14,
+            "mdd_pct": null,
+            "best": 490.83,
+            "worst": -97.23
+          }
+        }
+      }
+    },
+    "small": {
+      "🌅 KD黃金交叉": {
+        "5d": {
+          "net": {
+            "samples": 51823,
+            "win_rate": 39.5,
+            "avg_return": -0.42,
+            "median_return": -0.91,
+            "std": 7.28,
+            "sharpe": -0.06,
+            "sortino": -0.09,
+            "profit_factor": 0.83,
+            "mdd_pct": null,
+            "best": 260.55,
+            "worst": -57.69
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 51823,
+            "win_rate": 41.5,
+            "avg_return": 0.05,
+            "median_return": -1.04,
+            "std": 10.41,
+            "sharpe": 0.01,
+            "sortino": 0.01,
+            "profit_factor": 1.02,
+            "mdd_pct": null,
+            "best": 413.3,
+            "worst": -60.41
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 51823,
+            "win_rate": 42.4,
+            "avg_return": 0.49,
+            "median_return": -1.29,
+            "std": 15.11,
+            "sharpe": 0.03,
+            "sortino": 0.06,
+            "profit_factor": 1.11,
+            "mdd_pct": null,
+            "best": 400.26,
+            "worst": -71.89
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 51823,
+            "win_rate": 42.4,
+            "avg_return": 2.71,
+            "median_return": -2.29,
+            "std": 30.83,
+            "sharpe": 0.09,
+            "sortino": 0.22,
+            "profit_factor": 1.37,
+            "mdd_pct": null,
+            "best": 680.93,
+            "worst": -97.08
+          }
+        }
+      },
+      "🌇 KD死亡交叉": {
+        "5d": {
+          "net": {
+            "samples": 18751,
+            "win_rate": 38.1,
+            "avg_return": -0.56,
+            "median_return": -0.95,
+            "std": 7.31,
+            "sharpe": -0.08,
+            "sortino": -0.12,
+            "profit_factor": 0.79,
+            "mdd_pct": null,
+            "best": 115.43,
+            "worst": -55.62
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 18751,
+            "win_rate": 42.4,
+            "avg_return": 0.0,
+            "median_return": -0.81,
+            "std": 10.43,
+            "sharpe": 0.0,
+            "sortino": 0.0,
+            "profit_factor": 1.0,
+            "mdd_pct": null,
+            "best": 117.55,
+            "worst": -57.58
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 18751,
+            "win_rate": 45.6,
+            "avg_return": 1.27,
+            "median_return": -0.78,
+            "std": 15.98,
+            "sharpe": 0.08,
+            "sortino": 0.16,
+            "profit_factor": 1.3,
+            "mdd_pct": null,
+            "best": 255.21,
+            "worst": -95.83
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 18751,
+            "win_rate": 44.6,
+            "avg_return": 3.1,
+            "median_return": -1.84,
+            "std": 31.23,
+            "sharpe": 0.1,
+            "sortino": 0.24,
+            "profit_factor": 1.41,
+            "mdd_pct": null,
+            "best": 577.97,
+            "worst": -96.58
+          }
+        }
+      },
+      "🚀 爆量長紅": {
+        "5d": {
+          "net": {
+            "samples": 24947,
+            "win_rate": 39.1,
+            "avg_return": -0.03,
+            "median_return": -1.73,
+            "std": 10.75,
+            "sharpe": -0.0,
+            "sortino": -0.0,
+            "profit_factor": 0.99,
+            "mdd_pct": null,
+            "best": 297.89,
+            "worst": -95.29
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 24947,
+            "win_rate": 41.5,
+            "avg_return": 0.71,
+            "median_return": -1.83,
+            "std": 14.46,
+            "sharpe": 0.05,
+            "sortino": 0.1,
+            "profit_factor": 1.16,
+            "mdd_pct": null,
+            "best": 293.74,
+            "worst": -96.33
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 24947,
+            "win_rate": 42.7,
+            "avg_return": 2.08,
+            "median_return": -2.23,
+            "std": 21.39,
+            "sharpe": 0.1,
+            "sortino": 0.22,
+            "profit_factor": 1.37,
+            "mdd_pct": null,
+            "best": 398.07,
+            "worst": -97.04
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 24947,
+            "win_rate": 41.6,
+            "avg_return": 5.02,
+            "median_return": -4.47,
+            "std": 42.68,
+            "sharpe": 0.12,
+            "sortino": 0.33,
+            "profit_factor": 1.52,
+            "mdd_pct": null,
+            "best": 694.75,
+            "worst": -97.79
+          }
+        }
+      },
+      "🏔️ 創60日新高": {
+        "5d": {
+          "net": {
+            "samples": 20156,
+            "win_rate": 42.6,
+            "avg_return": 0.4,
+            "median_return": -0.78,
+            "std": 10.91,
+            "sharpe": 0.04,
+            "sortino": 0.07,
+            "profit_factor": 1.13,
+            "mdd_pct": null,
+            "best": 297.89,
+            "worst": -96.28
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 20156,
+            "win_rate": 46.3,
+            "avg_return": 1.28,
+            "median_return": -0.52,
+            "std": 14.24,
+            "sharpe": 0.09,
+            "sortino": 0.18,
+            "profit_factor": 1.34,
+            "mdd_pct": null,
+            "best": 238.73,
+            "worst": -97.23
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 20156,
+            "win_rate": 49.4,
+            "avg_return": 2.9,
+            "median_return": -0.11,
+            "std": 20.71,
+            "sharpe": 0.14,
+            "sortino": 0.31,
+            "profit_factor": 1.59,
+            "mdd_pct": null,
+            "best": 398.07,
+            "worst": -97.48
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 20156,
+            "win_rate": 51.1,
+            "avg_return": 6.4,
+            "median_return": 0.38,
+            "std": 38.17,
+            "sharpe": 0.17,
+            "sortino": 0.45,
+            "profit_factor": 1.84,
+            "mdd_pct": null,
+            "best": 601.88,
+            "worst": -98.61
+          }
+        }
+      },
+      "⛏️ 跌破前20日低": {
+        "5d": {
+          "net": {
+            "samples": 35131,
+            "win_rate": 46.2,
+            "avg_return": -0.08,
+            "median_return": -0.36,
+            "std": 8.07,
+            "sharpe": -0.01,
+            "sortino": -0.01,
+            "profit_factor": 0.97,
+            "mdd_pct": null,
+            "best": 156.69,
+            "worst": -41.47
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 35131,
+            "win_rate": 45.2,
+            "avg_return": 0.18,
+            "median_return": -0.59,
+            "std": 9.64,
+            "sharpe": 0.02,
+            "sortino": 0.03,
+            "profit_factor": 1.06,
+            "mdd_pct": null,
+            "best": 140.27,
+            "worst": -56.14
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 35131,
+            "win_rate": 48.4,
+            "avg_return": 1.25,
+            "median_return": -0.34,
+            "std": 13.28,
+            "sharpe": 0.09,
+            "sortino": 0.18,
+            "profit_factor": 1.34,
+            "mdd_pct": null,
+            "best": 267.79,
+            "worst": -71.48
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 35131,
+            "win_rate": 47.4,
+            "avg_return": 3.72,
+            "median_return": -0.78,
+            "std": 26.43,
+            "sharpe": 0.14,
+            "sortino": 0.34,
+            "profit_factor": 1.61,
+            "mdd_pct": null,
+            "best": 585.21,
+            "worst": -95.84
+          }
+        }
+      },
+      "📉 跌破季線60MA": {
+        "5d": {
+          "net": {
+            "samples": 7827,
+            "win_rate": 38.0,
+            "avg_return": -0.54,
+            "median_return": -0.89,
+            "std": 5.71,
+            "sharpe": -0.09,
+            "sortino": -0.14,
+            "profit_factor": 0.74,
+            "mdd_pct": null,
+            "best": 104.43,
+            "worst": -40.21
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 7827,
+            "win_rate": 38.7,
+            "avg_return": -0.28,
+            "median_return": -1.15,
+            "std": 9.41,
+            "sharpe": -0.03,
+            "sortino": -0.06,
+            "profit_factor": 0.9,
+            "mdd_pct": null,
+            "best": 342.22,
+            "worst": -45.6
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 7827,
+            "win_rate": 40.2,
+            "avg_return": -0.13,
+            "median_return": -1.49,
+            "std": 13.92,
+            "sharpe": -0.01,
+            "sortino": -0.02,
+            "profit_factor": 0.97,
+            "mdd_pct": null,
+            "best": 337.46,
+            "worst": -46.67
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 7827,
+            "win_rate": 37.0,
+            "avg_return": 0.89,
+            "median_return": -3.49,
+            "std": 28.72,
+            "sharpe": 0.03,
+            "sortino": 0.07,
+            "profit_factor": 1.11,
+            "mdd_pct": null,
+            "best": 505.69,
+            "worst": -62.4
+          }
+        }
+      },
+      "✨ 5MA黃金交叉": {
+        "5d": {
+          "net": {
+            "samples": 35505,
+            "win_rate": 37.2,
+            "avg_return": -0.29,
+            "median_return": -1.16,
+            "std": 7.46,
+            "sharpe": -0.04,
+            "sortino": -0.07,
+            "profit_factor": 0.88,
+            "mdd_pct": null,
+            "best": 159.17,
+            "worst": -39.78
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 35505,
+            "win_rate": 40.4,
+            "avg_return": 0.05,
+            "median_return": -1.23,
+            "std": 11.03,
+            "sharpe": 0.0,
+            "sortino": 0.01,
+            "profit_factor": 1.01,
+            "mdd_pct": null,
+            "best": 356.24,
+            "worst": -58.67
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 35505,
+            "win_rate": 42.4,
+            "avg_return": 0.85,
+            "median_return": -1.39,
+            "std": 16.34,
+            "sharpe": 0.05,
+            "sortino": 0.11,
+            "profit_factor": 1.19,
+            "mdd_pct": null,
+            "best": 412.84,
+            "worst": -61.56
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 35505,
+            "win_rate": 42.1,
+            "avg_return": 2.86,
+            "median_return": -2.64,
+            "std": 32.57,
+            "sharpe": 0.09,
+            "sortino": 0.22,
+            "profit_factor": 1.37,
+            "mdd_pct": null,
+            "best": 595.94,
+            "worst": -95.95
+          }
+        }
+      },
+      "🌡️ 乖離過大+12%": {
+        "5d": {
+          "net": {
+            "samples": 31732,
+            "win_rate": 44.3,
+            "avg_return": 0.63,
+            "median_return": -1.31,
+            "std": 13.12,
+            "sharpe": 0.05,
+            "sortino": 0.09,
+            "profit_factor": 1.15,
+            "mdd_pct": null,
+            "best": 297.89,
+            "worst": -96.28
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 31732,
+            "win_rate": 46.0,
+            "avg_return": 2.01,
+            "median_return": -1.24,
+            "std": 18.58,
+            "sharpe": 0.11,
+            "sortino": 0.22,
+            "profit_factor": 1.38,
+            "mdd_pct": null,
+            "best": 616.61,
+            "worst": -97.23
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 31732,
+            "win_rate": 46.2,
+            "avg_return": 4.22,
+            "median_return": -1.8,
+            "std": 27.38,
+            "sharpe": 0.15,
+            "sortino": 0.36,
+            "profit_factor": 1.61,
+            "mdd_pct": null,
+            "best": 475.3,
+            "worst": -97.48
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 31732,
+            "win_rate": 41.2,
+            "avg_return": 6.02,
+            "median_return": -6.61,
+            "std": 50.05,
+            "sharpe": 0.12,
+            "sortino": 0.31,
+            "profit_factor": 1.49,
+            "mdd_pct": null,
+            "best": 715.88,
+            "worst": -98.61
+          }
+        }
+      },
+      "😴 量縮窒息": {
+        "5d": {
+          "net": {
+            "samples": 102691,
+            "win_rate": 38.8,
+            "avg_return": -0.52,
+            "median_return": -0.99,
+            "std": 7.02,
+            "sharpe": -0.07,
+            "sortino": -0.11,
+            "profit_factor": 0.79,
+            "mdd_pct": null,
+            "best": 104.43,
+            "worst": -96.28
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 102691,
+            "win_rate": 41.6,
+            "avg_return": -0.12,
+            "median_return": -1.08,
+            "std": 10.53,
+            "sharpe": -0.01,
+            "sortino": -0.02,
+            "profit_factor": 0.96,
+            "mdd_pct": null,
+            "best": 413.3,
+            "worst": -97.23
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 102691,
+            "win_rate": 43.0,
+            "avg_return": 0.65,
+            "median_return": -1.29,
+            "std": 15.72,
+            "sharpe": 0.04,
+            "sortino": 0.08,
+            "profit_factor": 1.14,
+            "mdd_pct": null,
+            "best": 409.9,
+            "worst": -97.48
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 102691,
+            "win_rate": 42.0,
+            "avg_return": 2.46,
+            "median_return": -2.69,
+            "std": 31.99,
+            "sharpe": 0.08,
+            "sortino": 0.19,
+            "profit_factor": 1.31,
+            "mdd_pct": null,
+            "best": 813.58,
+            "worst": -98.61
+          }
+        }
+      },
+      "⚠️ 價漲量縮背離": {
+        "5d": {
+          "net": {
+            "samples": 93539,
+            "win_rate": 39.0,
+            "avg_return": -0.41,
+            "median_return": -0.93,
+            "std": 6.96,
+            "sharpe": -0.06,
+            "sortino": -0.09,
+            "profit_factor": 0.83,
+            "mdd_pct": null,
+            "best": 326.62,
+            "worst": -46.97
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 93539,
+            "win_rate": 42.3,
+            "avg_return": 0.09,
+            "median_return": -0.91,
+            "std": 10.37,
+            "sharpe": 0.01,
+            "sortino": 0.02,
+            "profit_factor": 1.03,
+            "mdd_pct": null,
+            "best": 413.3,
+            "worst": -58.89
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 93539,
+            "win_rate": 43.9,
+            "avg_return": 0.76,
+            "median_return": -1.09,
+            "std": 15.33,
+            "sharpe": 0.05,
+            "sortino": 0.1,
+            "profit_factor": 1.18,
+            "mdd_pct": null,
+            "best": 412.84,
+            "worst": -95.02
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 93539,
+            "win_rate": 43.0,
+            "avg_return": 2.9,
+            "median_return": -2.27,
+            "std": 31.35,
+            "sharpe": 0.09,
+            "sortino": 0.23,
+            "profit_factor": 1.4,
+            "mdd_pct": null,
+            "best": 818.76,
+            "worst": -97.23
+          }
+        }
+      },
+      "💀 大黑K摜壓": {
+        "5d": {
+          "net": {
+            "samples": 30098,
+            "win_rate": 46.5,
+            "avg_return": 0.31,
+            "median_return": -0.56,
+            "std": 9.91,
+            "sharpe": 0.03,
+            "sortino": 0.05,
+            "profit_factor": 1.09,
+            "mdd_pct": null,
+            "best": 236.66,
+            "worst": -45.61
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 30098,
+            "win_rate": 46.3,
+            "avg_return": 0.96,
+            "median_return": -0.78,
+            "std": 14.14,
+            "sharpe": 0.07,
+            "sortino": 0.13,
+            "profit_factor": 1.23,
+            "mdd_pct": null,
+            "best": 616.61,
+            "worst": -51.66
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 30098,
+            "win_rate": 45.8,
+            "avg_return": 1.92,
+            "median_return": -1.51,
+            "std": 19.95,
+            "sharpe": 0.1,
+            "sortino": 0.19,
+            "profit_factor": 1.33,
+            "mdd_pct": null,
+            "best": 475.3,
+            "worst": -95.5
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 30098,
+            "win_rate": 44.3,
+            "avg_return": 4.91,
+            "median_return": -3.16,
+            "std": 37.93,
+            "sharpe": 0.13,
+            "sortino": 0.32,
+            "profit_factor": 1.53,
+            "mdd_pct": null,
+            "best": 750.28,
+            "worst": -96.96
+          }
+        }
+      },
+      "🌋 島狀反轉": {
+        "5d": {
+          "net": {
+            "samples": 54618,
+            "win_rate": 40.6,
+            "avg_return": -0.19,
+            "median_return": -0.57,
+            "std": 5.56,
+            "sharpe": -0.03,
+            "sortino": -0.05,
+            "profit_factor": 0.89,
+            "mdd_pct": null,
+            "best": 59.6,
+            "worst": -41.4
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 54618,
+            "win_rate": 43.6,
+            "avg_return": 0.12,
+            "median_return": -0.55,
+            "std": 7.59,
+            "sharpe": 0.02,
+            "sortino": 0.03,
+            "profit_factor": 1.06,
+            "mdd_pct": null,
+            "best": 119.71,
+            "worst": -50.99
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 54618,
+            "win_rate": 45.6,
+            "avg_return": 0.51,
+            "median_return": -0.51,
+            "std": 10.92,
+            "sharpe": 0.05,
+            "sortino": 0.08,
+            "profit_factor": 1.17,
+            "mdd_pct": null,
+            "best": 157.28,
+            "worst": -64.71
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 54618,
+            "win_rate": 47.2,
+            "avg_return": 3.34,
+            "median_return": -0.55,
+            "std": 22.54,
+            "sharpe": 0.15,
+            "sortino": 0.36,
+            "profit_factor": 1.7,
+            "mdd_pct": null,
+            "best": 375.44,
+            "worst": -90.94
+          }
+        }
+      },
+      "🟢 法人連3日買": {
+        "5d": {
+          "net": {
+            "samples": 95251,
+            "win_rate": 40.0,
+            "avg_return": -0.25,
+            "median_return": -0.78,
+            "std": 6.78,
+            "sharpe": -0.04,
+            "sortino": -0.06,
+            "profit_factor": 0.89,
+            "mdd_pct": null,
+            "best": 156.69,
+            "worst": -95.29
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 95251,
+            "win_rate": 43.3,
+            "avg_return": 0.12,
+            "median_return": -0.78,
+            "std": 9.51,
+            "sharpe": 0.01,
+            "sortino": 0.02,
+            "profit_factor": 1.04,
+            "mdd_pct": null,
+            "best": 280.46,
+            "worst": -96.33
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 95251,
+            "win_rate": 45.1,
+            "avg_return": 0.91,
+            "median_return": -0.78,
+            "std": 14.02,
+            "sharpe": 0.06,
+            "sortino": 0.13,
+            "profit_factor": 1.24,
+            "mdd_pct": null,
+            "best": 398.07,
+            "worst": -97.04
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 95251,
+            "win_rate": 45.4,
+            "avg_return": 3.21,
+            "median_return": -1.32,
+            "std": 28.44,
+            "sharpe": 0.11,
+            "sortino": 0.28,
+            "profit_factor": 1.49,
+            "mdd_pct": null,
+            "best": 694.75,
+            "worst": -97.79
+          }
+        }
+      },
+      "🔴 法人連3日賣": {
+        "5d": {
+          "net": {
+            "samples": 90389,
+            "win_rate": 37.9,
+            "avg_return": -0.65,
+            "median_return": -0.92,
+            "std": 6.36,
+            "sharpe": -0.1,
+            "sortino": -0.15,
+            "profit_factor": 0.73,
+            "mdd_pct": null,
+            "best": 101.05,
+            "worst": -56.6
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 90389,
+            "win_rate": 40.3,
+            "avg_return": -0.39,
+            "median_return": -1.06,
+            "std": 9.21,
+            "sharpe": -0.04,
+            "sortino": -0.07,
+            "profit_factor": 0.87,
+            "mdd_pct": null,
+            "best": 195.06,
+            "worst": -60.07
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 90389,
+            "win_rate": 42.4,
+            "avg_return": 0.02,
+            "median_return": -1.23,
+            "std": 13.61,
+            "sharpe": 0.0,
+            "sortino": 0.0,
+            "profit_factor": 1.01,
+            "mdd_pct": null,
+            "best": 261.44,
+            "worst": -71.89
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 90389,
+            "win_rate": 41.2,
+            "avg_return": 1.14,
+            "median_return": -2.55,
+            "std": 27.84,
+            "sharpe": 0.04,
+            "sortino": 0.09,
+            "profit_factor": 1.16,
+            "mdd_pct": null,
+            "best": 906.91,
+            "worst": -94.58
+          }
+        }
+      },
+      "📈 多頭排列": {
+        "5d": {
+          "net": {
+            "samples": 155160,
+            "win_rate": 39.8,
+            "avg_return": -0.18,
+            "median_return": -0.97,
+            "std": 8.73,
+            "sharpe": -0.02,
+            "sortino": -0.04,
+            "profit_factor": 0.93,
+            "mdd_pct": null,
+            "best": 332.23,
+            "worst": -96.28
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 155160,
+            "win_rate": 42.7,
+            "avg_return": 0.49,
+            "median_return": -1.0,
+            "std": 12.81,
+            "sharpe": 0.04,
+            "sortino": 0.07,
+            "profit_factor": 1.13,
+            "mdd_pct": null,
+            "best": 616.61,
+            "worst": -97.23
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 155160,
+            "win_rate": 44.1,
+            "avg_return": 1.57,
+            "median_return": -1.21,
+            "std": 19.17,
+            "sharpe": 0.08,
+            "sortino": 0.18,
+            "profit_factor": 1.32,
+            "mdd_pct": null,
+            "best": 839.39,
+            "worst": -97.48
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 155160,
+            "win_rate": 45.7,
+            "avg_return": 5.03,
+            "median_return": -1.63,
+            "std": 36.79,
+            "sharpe": 0.14,
+            "sortino": 0.37,
+            "profit_factor": 1.64,
+            "mdd_pct": null,
+            "best": 814.02,
+            "worst": -98.61
+          }
+        }
+      },
+      "🍀 朱家泓六六大順": {
+        "5d": {
+          "net": {
+            "samples": 12655,
+            "win_rate": 42.0,
+            "avg_return": 0.53,
+            "median_return": -1.11,
+            "std": 11.78,
+            "sharpe": 0.05,
+            "sortino": 0.09,
+            "profit_factor": 1.16,
+            "mdd_pct": null,
+            "best": 297.89,
+            "worst": -95.29
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 12655,
+            "win_rate": 45.1,
+            "avg_return": 1.46,
+            "median_return": -0.94,
+            "std": 15.3,
+            "sharpe": 0.1,
+            "sortino": 0.19,
+            "profit_factor": 1.35,
+            "mdd_pct": null,
+            "best": 168.84,
+            "worst": -96.33
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 12655,
+            "win_rate": 46.8,
+            "avg_return": 3.08,
+            "median_return": -0.99,
+            "std": 22.25,
+            "sharpe": 0.14,
+            "sortino": 0.32,
+            "profit_factor": 1.56,
+            "mdd_pct": null,
+            "best": 311.46,
+            "worst": -97.04
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 12655,
+            "win_rate": 48.0,
+            "avg_return": 7.1,
+            "median_return": -1.04,
+            "std": 41.34,
+            "sharpe": 0.17,
+            "sortino": 0.49,
+            "profit_factor": 1.84,
+            "mdd_pct": null,
+            "best": 601.88,
+            "worst": -97.79
+          }
+        }
+      },
+      "🔥 朱家泓特別報價": {
+        "5d": {
+          "net": {
+            "samples": 25690,
+            "win_rate": 42.1,
+            "avg_return": 0.0,
+            "median_return": -1.57,
+            "std": 11.43,
+            "sharpe": 0.0,
+            "sortino": 0.0,
+            "profit_factor": 1.0,
+            "mdd_pct": null,
+            "best": 297.89,
+            "worst": -56.6
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 25690,
+            "win_rate": 44.9,
+            "avg_return": 0.97,
+            "median_return": -1.37,
+            "std": 15.24,
+            "sharpe": 0.06,
+            "sortino": 0.12,
+            "profit_factor": 1.2,
+            "mdd_pct": null,
+            "best": 241.59,
+            "worst": -60.07
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 25690,
+            "win_rate": 45.2,
+            "avg_return": 2.38,
+            "median_return": -1.83,
+            "std": 23.23,
+            "sharpe": 0.1,
+            "sortino": 0.22,
+            "profit_factor": 1.38,
+            "mdd_pct": null,
+            "best": 839.39,
+            "worst": -61.99
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 25690,
+            "win_rate": 42.3,
+            "avg_return": 4.7,
+            "median_return": -4.89,
+            "std": 42.25,
+            "sharpe": 0.11,
+            "sortino": 0.28,
+            "profit_factor": 1.45,
+            "mdd_pct": null,
+            "best": 694.75,
+            "worst": -90.09
+          }
+        }
+      },
+      "🥣 朱家泓底部轉折": {
+        "5d": {
+          "net": {
+            "samples": 603,
+            "win_rate": 37.1,
+            "avg_return": 0.06,
+            "median_return": -1.47,
+            "std": 8.11,
+            "sharpe": 0.01,
+            "sortino": 0.01,
+            "profit_factor": 1.02,
+            "mdd_pct": null,
+            "best": 84.02,
+            "worst": -24.09
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 603,
+            "win_rate": 43.9,
+            "avg_return": 1.1,
+            "median_return": -1.25,
+            "std": 12.64,
+            "sharpe": 0.09,
+            "sortino": 0.2,
+            "profit_factor": 1.34,
+            "mdd_pct": null,
+            "best": 160.35,
+            "worst": -33.32
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 603,
+            "win_rate": 43.6,
+            "avg_return": 2.18,
+            "median_return": -1.6,
+            "std": 17.41,
+            "sharpe": 0.12,
+            "sortino": 0.3,
+            "profit_factor": 1.51,
+            "mdd_pct": null,
+            "best": 158.63,
+            "worst": -32.33
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 603,
+            "win_rate": 42.5,
+            "avg_return": 3.05,
+            "median_return": -3.34,
+            "std": 33.77,
+            "sharpe": 0.09,
+            "sortino": 0.24,
+            "profit_factor": 1.39,
+            "mdd_pct": null,
+            "best": 430.04,
+            "worst": -57.96
+          }
+        }
+      },
+      "🚀 朱家泓5MA飆股": {
+        "5d": {
+          "net": {
+            "samples": 8229,
+            "win_rate": 43.3,
+            "avg_return": 0.16,
+            "median_return": -1.86,
+            "std": 12.35,
+            "sharpe": 0.01,
+            "sortino": 0.02,
+            "profit_factor": 1.04,
+            "mdd_pct": null,
+            "best": 82.09,
+            "worst": -95.29
+          }
+        },
+        "10d": {
+          "net": {
+            "samples": 8229,
+            "win_rate": 44.6,
+            "avg_return": 1.22,
+            "median_return": -1.73,
+            "std": 16.95,
+            "sharpe": 0.07,
+            "sortino": 0.13,
+            "profit_factor": 1.22,
+            "mdd_pct": null,
+            "best": 159.0,
+            "worst": -96.33
+          }
+        },
+        "20d": {
+          "net": {
+            "samples": 8229,
+            "win_rate": 45.0,
+            "avg_return": 2.97,
+            "median_return": -2.37,
+            "std": 24.81,
+            "sharpe": 0.12,
+            "sortino": 0.25,
+            "profit_factor": 1.41,
+            "mdd_pct": null,
+            "best": 255.21,
+            "worst": -97.04
+          }
+        },
+        "60d": {
+          "net": {
+            "samples": 8229,
+            "win_rate": 40.1,
+            "avg_return": 4.97,
+            "median_return": -7.83,
+            "std": 48.63,
+            "sharpe": 0.1,
+            "sortino": 0.26,
+            "profit_factor": 1.39,
+            "mdd_pct": null,
+            "best": 667.7,
+            "worst": -97.79
+          }
+        }
+      }
+    }
+  },
+  "tier_stocks": {
+    "large": 26,
+    "mid": 151,
+    "small": 2564
+  },
+  "falcon_strategy": {
+    "falcon60": {
+      "samples": 299494,
+      "win_rate": 44.8,
+      "avg_return": 0.09
+    },
+    "falcon75": {
+      "samples": 213790,
+      "win_rate": 45.3,
+      "avg_return": 0.03
+    },
+    "falcon45": {
+      "samples": 224558,
+      "win_rate": 42.2,
+      "avg_return": 0.02
+    }
+  },
+  "combos": [
+    {
+      "signals": [
+        "⚠️ 價漲量縮背離",
+        "💀 大黑K摜壓"
+      ],
+      "samples": 175,
+      "win_rate_10d": 62.9,
+      "avg_return": 7.87,
+      "sharpe": 0.44,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "✨ 5MA黃金交叉",
+        "🚀 朱家泓5MA飆股"
+      ],
+      "samples": 72,
+      "win_rate_10d": 52.8,
+      "avg_return": 7.71,
+      "sharpe": 0.32,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌅 KD黃金交叉",
+        "🌡️ 乖離過大+12%"
+      ],
+      "samples": 471,
+      "win_rate_10d": 51.8,
+      "avg_return": 6.95,
+      "sharpe": 0.24,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "📉 跌破季線60MA"
+      ],
+      "samples": 31,
+      "win_rate_10d": 61.3,
+      "avg_return": 5.75,
+      "sharpe": 0.44,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌅 KD黃金交叉",
+        "🏔️ 創60日新高"
+      ],
+      "samples": 227,
+      "win_rate_10d": 50.2,
+      "avg_return": 5.52,
+      "sharpe": 0.24,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌋 島狀反轉",
+        "💀 大黑K摜壓"
+      ],
+      "samples": 2475,
+      "win_rate_10d": 57.3,
+      "avg_return": 4.23,
+      "sharpe": 0.27,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "⚠️ 價漲量縮背離",
+        "🚀 朱家泓5MA飆股"
+      ],
+      "samples": 963,
+      "win_rate_10d": 51.7,
+      "avg_return": 4.26,
+      "sharpe": 0.21,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "📉 跌破季線60MA",
+        "🚀 朱家泓5MA飆股"
+      ],
+      "samples": 17,
+      "win_rate_10d": 47.1,
+      "avg_return": 4.57,
+      "sharpe": 0.38,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "😴 量縮窒息",
+        "🚀 朱家泓5MA飆股"
+      ],
+      "samples": 625,
+      "win_rate_10d": 50.2,
+      "avg_return": 3.76,
+      "sharpe": 0.17,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "⚠️ 價漲量縮背離",
+        "🌡️ 乖離過大+12%"
+      ],
+      "samples": 5730,
+      "win_rate_10d": 50.0,
+      "avg_return": 3.73,
+      "sharpe": 0.19,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "✨ 5MA黃金交叉",
+        "🌡️ 乖離過大+12%"
+      ],
+      "samples": 2209,
+      "win_rate_10d": 48.6,
+      "avg_return": 3.66,
+      "sharpe": 0.18,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "💀 大黑K摜壓",
+        "🟢 法人連3日買"
+      ],
+      "samples": 2099,
+      "win_rate_10d": 54.0,
+      "avg_return": 3.19,
+      "sharpe": 0.2,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌅 KD黃金交叉",
+        "🍀 朱家泓六六大順"
+      ],
+      "samples": 350,
+      "win_rate_10d": 45.4,
+      "avg_return": 3.73,
+      "sharpe": 0.22,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌅 KD黃金交叉",
+        "🥣 朱家泓底部轉折"
+      ],
+      "samples": 120,
+      "win_rate_10d": 47.5,
+      "avg_return": 3.44,
+      "sharpe": 0.19,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🏔️ 創60日新高",
+        "😴 量縮窒息"
+      ],
+      "samples": 1341,
+      "win_rate_10d": 51.6,
+      "avg_return": 3.1,
+      "sharpe": 0.18,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "😴 量縮窒息"
+      ],
+      "samples": 6328,
+      "win_rate_10d": 49.4,
+      "avg_return": 3.08,
+      "sharpe": 0.17,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌋 島狀反轉",
+        "🌡️ 乖離過大+12%"
+      ],
+      "samples": 476,
+      "win_rate_10d": 52.5,
+      "avg_return": 2.75,
+      "sharpe": 0.15,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🔥 朱家泓特別報價",
+        "😴 量縮窒息"
+      ],
+      "samples": 1170,
+      "win_rate_10d": 49.2,
+      "avg_return": 2.89,
+      "sharpe": 0.17,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "⚠️ 價漲量縮背離",
+        "🏔️ 創60日新高"
+      ],
+      "samples": 3078,
+      "win_rate_10d": 51.4,
+      "avg_return": 2.62,
+      "sharpe": 0.18,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "🏔️ 創60日新高"
+      ],
+      "samples": 11999,
+      "win_rate_10d": 48.4,
+      "avg_return": 2.76,
+      "sharpe": 0.15,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "🍀 朱家泓六六大順"
+      ],
+      "samples": 6884,
+      "win_rate_10d": 47.8,
+      "avg_return": 2.74,
+      "sharpe": 0.15,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "📈 多頭排列"
+      ],
+      "samples": 29496,
+      "win_rate_10d": 47.8,
+      "avg_return": 2.67,
+      "sharpe": 0.14,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "⛏️ 跌破前20日低",
+        "🟢 法人連3日買"
+      ],
+      "samples": 2933,
+      "win_rate_10d": 52.4,
+      "avg_return": 2.32,
+      "sharpe": 0.18,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "⛏️ 跌破前20日低",
+        "💀 大黑K摜壓"
+      ],
+      "samples": 6682,
+      "win_rate_10d": 53.4,
+      "avg_return": 2.19,
+      "sharpe": 0.17,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "⚠️ 價漲量縮背離",
+        "🔥 朱家泓特別報價"
+      ],
+      "samples": 3389,
+      "win_rate_10d": 49.5,
+      "avg_return": 2.35,
+      "sharpe": 0.14,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "🔥 朱家泓特別報價"
+      ],
+      "samples": 11970,
+      "win_rate_10d": 47.4,
+      "avg_return": 2.41,
+      "sharpe": 0.13,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "🟢 法人連3日買"
+      ],
+      "samples": 8357,
+      "win_rate_10d": 48.7,
+      "avg_return": 2.32,
+      "sharpe": 0.13,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🏔️ 創60日新高",
+        "🔥 朱家泓特別報價"
+      ],
+      "samples": 8742,
+      "win_rate_10d": 47.5,
+      "avg_return": 2.3,
+      "sharpe": 0.13,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🏔️ 創60日新高",
+        "🚀 朱家泓5MA飆股"
+      ],
+      "samples": 4423,
+      "win_rate_10d": 47.1,
+      "avg_return": 2.26,
+      "sharpe": 0.12,
+      "mdd_pct": null
+    },
+    {
+      "signals": [
+        "🌡️ 乖離過大+12%",
+        "🚀 爆量長紅"
+      ],
+      "samples": 7511,
+      "win_rate_10d": 45.8,
+      "avg_return": 2.29,
+      "sharpe": 0.12,
+      "mdd_pct": null
+    }
+  ],
+  "chu_swing_backtest": {
+    "stocks_with_signal": 1852,
+    "stocks_positive_ev": 718,
+    "positive_ev_ratio": 38.8,
+    "total_trades": 21074,
+    "avg_expectancy_pct": -0.25,
+    "avg_win_rate_pct": 22.0,
+    "exit_rule": "跌破5MA停利 / 破進場K低或-5%停損 / 獲利+7%鎖利、+20%加速停利"
+  },
+  "chu_swing_scaled_backtest": {
+    "stocks_with_signal": 1666,
+    "stocks_positive_ev": 772,
+    "positive_ev_ratio": 46.3,
+    "total_trades": 15219,
+    "avg_expectancy_pct": 0.23,
+    "avg_win_rate_pct": 25.8,
+    "exit_rule": "三均線分批:跌破5/10/20MA各賣1/3、急漲>20%跌破5MA全出"
+  },
+  "chu_swing_kline_backtest": {
+    "stocks_with_signal": 1839,
+    "stocks_positive_ev": 700,
+    "positive_ev_ratio": 38.1,
+    "total_trades": 20290,
+    "avg_expectancy_pct": -0.24,
+    "avg_win_rate_pct": 28.4,
+    "exit_rule": "第8-2章K線轉折:守前一日K低,跌破即出(飆股專用)"
+  },
+  "chu_swing_long_backtest": {
+    "stocks_with_signal": 1780,
+    "stocks_positive_ev": 750,
+    "positive_ev_ratio": 42.1,
+    "total_trades": 17373,
+    "avg_expectancy_pct": -0.01,
+    "avg_win_rate_pct": 25.0,
+    "exit_rule": "第8-4章長線:守月線20MA,獲利>20%改守5MA鎖利"
+  },
+  "chu_swing_trend_backtest": {
+    "stocks_with_signal": 1835,
+    "stocks_positive_ev": 671,
+    "positive_ev_ratio": 36.6,
+    "total_trades": 19505,
+    "avg_expectancy_pct": -0.14,
+    "avg_win_rate_pct": 25.1,
+    "exit_rule": "第6-15章飆股:守兩墊高低點上升切線,跌破即出(無切線退守5MA)"
+  },
+  "_note": "擴充版回測:15 訊號 × 4 時間段 × Sharpe/MDD/Profit Factor + 股池分群 + 戰術組合。淨報酬已扣手續費+證交稅+滑價。過去績效不代表未來。"
+}
