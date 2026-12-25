@@ -1,13 +1,85 @@
 {
-  "updated": "2026-12-25 16:38 UTC",
+  "updated": "2026-12-25 17:19 UTC",
   "items": [
+    {
+      "source": "Musk Tesla",
+      "title": "'Tesla FSD Is Mindblowing,' Says Elon Musk, Who Also Floated 200 MPGe for Cybercab. Tesla Has Jumped 8% in a Week - 24/7 Wall St.",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQZWFvWXV0YkJ2UjZsaEE1bndwVmhDTVVuNTlya0NtbFNoWGdQeEZ5aWx3T0FuYldjWUltdS1jMzVUNlM5ZlZaRF81U1VJb1ZKLV9WdG9TVF9VcG40cFdHUmhtdlZYNkdOaUcyRl82NkZPS19pdmdSQnlsSEhJZTRRdHNUSlFsbHNIemoxaGZNeFpiWUpuT2JpZklkU2E2YW9tcDhTejYtaDBIZHN0cUJ5NXpoSTFhM19MYjhaM2RnV1pmNVRZWndfeUpLekFrMDZaTXotZlBrOUJkVldvb2FLZ0JJUlVTdw?oc=5",
+      "published": "Fri, 25 Dec 2026 17:07:00 GMT",
+      "title_zh": "",
+      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 7 秒後恢復)",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "韓股記憶體",
+      "title": "SK Hynix Lines Up $10B For AI And Chips Push, Completes $15B Buyback Ahead Of Deadline - Stocktwits",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNODhmSGp1VGExcVA0a2Zna3AwYmFOT0huMmFuVzZvcEJNWUNiWHZOcmhqSHFsT0cyenBOdTFLV2VQU05oTTFaZ0JNeEUyLTNzUVRBeHMzVUNvSEZjWG1WMHc4MGpGMmw4RUVFWTZCVjhfMVJGc1FXcjZoVTdOLWhzQjJmdlBiSENRTGdmTzZEdDQzLUtTRmdiN09ZdlBzRTZPeFZyZkJjQS14U00?oc=5",
+      "published": "Fri, 25 Dec 2026 16:58:32 GMT",
+      "title_zh": "",
+      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 5 秒後恢復)",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "日股半導體",
+      "title": "Japan chip plan 'secured the predictability' firms need, PM says - The Next Web",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNjhEek5KUHJwS2F4eV9vRHh0cTAzb2MyNDJqc1ZUTFVHMWROV3hlSXF0S1FNM0VmOW1pcm51M29jcXpLSG9yQ1NueDhhZXlzOEttYWpNQnZya0lqRlZOcC1aZkN2aDBqb1RUZkZHZDJuSm1jLWZycl95dWs5SU5nRlJEQmw?oc=5",
+      "published": "Fri, 25 Dec 2026 16:55:19 GMT",
+      "title_zh": "",
+      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 2 秒後恢復)",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🏢 雲端巨頭",
+      "title": "Google will let schools opt out of AI features after $1 billion settlement - WBUR",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ScmdzWWpaTUh4cGh4eXR6U3B4eENsTk1WSXpvRUIta2JLM0xYVE5teUFNM29JeC1oWVkxU1htdTlNSWQxc2FhaTZPWE5CNWdZRmF3SGhxREFmMzk0VU9QNzdwOTdYaE54X2U4eWVHT05kaU05ZFFOTU1PYw?oc=5",
+      "published": "Fri, 25 Dec 2026 16:53:11 GMT",
+      "title_zh": "谷歌將允許學校選擇退出AI功能，因1億美元和解",
+      "impact": "Google允許學校退出AI功能，可能對AI相關股略微負面，",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "📊 巨頭財報",
+      "title": "$10,000 in AMD Became $22,460 in 2026. The Same in Nvidia Is $7,600 - The Globe and Mail",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWmgxQ1lJbGk5Zkgwdnk3WmxBemhwVkxubC0zaHRlWW5mM0s1VktGZGp3ekNCeXZhQjRzSjVXV0lYREZrVzhlN1M4N2g5Y1Z4YkpTUzlVbGNVb0lCZVI5Z0dBNTVrQVhBSWJTYk5VRW8tYkE0Zm1PUVZtX1BZRFJKMW9zX0NWcGI0alcyWkpKc2QtZVRjVy0zN0RvaUkyc09iZ2JPc0ZZRDJpX1Z2MDh4VGdTT1hSaDNTYzVvSVF6OFI1VlJjdWFhWTlxSV9YQlR4NTJKQkdzTFdZZ3NM?oc=5",
+      "published": "Fri, 25 Dec 2026 16:42:08 GMT",
+      "title_zh": "",
+      "impact": "AI 回的內容看不懂(JSONDecodeError)",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🧪 技術突破",
+      "title": "Turkish technology group Altinay Group to unveil humanoid robot in 2027 - A News",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSUdRVjVSbXRKSTJaWDdZWjdxcUQ3b05rQjNuRzZQSXhqSmwtbmV0ZWliZUdocGl6N05NQ3o4VzN4blJTS0dFamowLXQyV3lXWHJhTWs0YjdsbG0xdmZ4aUphVkdVakxqaWRjSTllNVhZYkJxa1NKYV9yZzNLYlZDT3p1VTMxOHU0VDNDdkU4Mjk2Q0NrRWEzbWdPbUI3eXlVR0RGMFdTZGYxUW9NUGRsdWQyWdIBuAFBVV95cUxNQmdnMlhCMU8yTmkzRUtlZk4wSUxzbDRyN3F4NTY1ZXo3SHE2SndaVldoTUR1R0d0WTdkbDBUSGI3MHZzYTdpRHJsSUlrRG5rVnN4ejVYLWNhaFdyUEJHb0lLcFExZUV3WFduem84ZVVkVl9QUl9PTjBJcmhVemRxVllrYXdhZDBrSkRGSE1pdXhtWHZxVDNRN0I4NUZ3UDhBTW1xM2xuSEJFVkJWNDhDVHE3OEFtNV9j?oc=5",
+      "published": "Fri, 25 Dec 2026 16:39:41 GMT",
+      "title_zh": "土耳其Altinay集團將於2027年推出人形機器人",
+      "impact": "土耳其Altinay集團將於2027年推出人形機器人，對台股",
+      "impact_level": "neutral"
+    },
+    {
+      "source": "🌍 地緣突發",
+      "title": "Finland Says Downed Object Was ‘Likely’ a Russian Cruise Missile - The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbkFVeTdibUc4WFkzVzFlckFOMVFMRm1DcEVTNUo1b0JZUUlBc1pubjRtM3hLLUpOZ0xkcUdUd0Roc1dGa252REsyR3Q1TmZTQ01RSkpBUXpjWGg1X1NyNmVyME5XYmFTUkFMQ0lNREhVMk5RZlRQRUpmMlp4YkxkaktwZ2RSZE5j?oc=5",
+      "published": "Fri, 25 Dec 2026 16:17:26 GMT",
+      "title_zh": "芬蘭表示擊落物體很可能是俄羅斯巡航導彈",
+      "impact": "俄羅斯與芬蘭的衝突升溫，可能提升市場風險偏好，對台股造成負面",
+      "impact_level": "bearish"
+    },
+    {
+      "source": "🌍 地緣突發",
+      "title": "Finland says object it shot down was likely to have been a Russian cruise missile - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOM283UGR1NFVMcXgzOFY5MTJJNDlWbnV6RkFDWngweDB0OXZfOUl1TlZzeURvTm5BUzczc2pYanJJVU5nM2ZrblJfWHBjTDFOTjZ5Ynk1dXNyVEtpVjRDTDV1b0hxWk1QY3JHbGVVU1R0QzBoaGpQeHh6M2lYS3Jfck5IdFZDVGhZQnZjNVJqSjVzR1EzN0hpSlRaaFZyaG1yU0VaaVViU0pkMlhpVFJhNktXVE9HdHlmTlNHVlJHdy1FcnNzQnFhNllJN21aeWM1Y3V0WQ?oc=5",
+      "published": "Fri, 25 Dec 2026 16:05:24 GMT",
+      "title_zh": "芬蘭表示擊落物體可能為俄羅斯巡航導彈",
+      "impact": "此事件提升地緣政治風險，對台股短期波動性略有影響，但未直接影",
+      "impact_level": "neutral"
+    },
     {
       "source": "🔥 停產事故",
       "title": "NYC Con Ed substation erupts in fire after explosion sends massive smoke billowing into sky - New York Post",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPWTMyZW9RX1JjenJGRWFjeEpkTzdrOGZETXFoVGljZkEycEEzY1Z3MUl2YmxrNzdmOF9fV3NuWjVWZ3JGMXhqdW9odjNUUjc4SGY2TXdJWExqZzdXTE1jR0JzYWJHWFhxM2hsY3hVWENaUElNVHRnT284cHlibm9VeHpnbms5RERsM2l5RXd6TGZWQm9xMEpUNURIUGRaaktzSnd2RmxmV2habU1tQzJrMWptOHJIRlpTaEdiakxKRlQwLVRxZWJ6d0lGTQ?oc=5",
       "published": "Fri, 25 Dec 2026 15:52:17 GMT",
-      "title_zh": "",
-      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 6 秒後恢復)",
+      "title_zh": "紐約Con Ed變電站爆炸起火，濃煙升空",
+      "impact": "此事件屬美國地方電力事故，對台股影響有限，主要與能源股無直接",
       "impact_level": "neutral"
     },
     {
@@ -15,80 +87,8 @@
       "title": "Russian Oligarchs Expect Two More Years of War in Ukraine After Closed-Door Meeting With Putin - UNITED24 Media",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX0h3T1lKeGc5R1dTbTAwSXBPTFF3S05JR2ttQl9SWlNHa0YydUhSenZLRDYwNzZxQmtETkRnNElkbTFvLTk4M2Y2NktFc0xDX1c5N0I0M3cxQWVkNkp3V2lRbkdqalFXaWZJS2RHcWtRNkFsbnY3enJQWC1ONE4waWRKc2dOaXlEQ0lkaGtTaS1PUHVRUUJlWURBZHd3bGh1d1liN1hQZzFQckh0WmRqeUhNM3huelBqd2tQTUxXN0pCdTlSVGpQZ1d6X3pPc2RBVUxfR01PcHo?oc=5",
       "published": "Fri, 25 Dec 2026 15:30:56 GMT",
-      "title_zh": "",
-      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 4 秒後恢復)",
-      "impact_level": "neutral"
-    },
-    {
-      "source": "🚫 出口管制",
-      "title": "I'm Staying Long Through The Chip Ban (SPX) - Seeking Alpha",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNS1c5Z2gzY0FVUGI1bnZpYVVVM3ZFcWlUejBqODROaE1WSFNJR1JlV2tZYXhHV0RrTk0tdjhCMGpWUDFaYUtZeHF0ZUhrZktWbS1VX1Bzc256NTVQX0J4YktqWjYwVFhtRExXVmxVVkUwTG9hZ3NPZlhxN1BUNFl3UlZoTQ?oc=5",
-      "published": "Fri, 25 Dec 2026 15:15:15 GMT",
-      "title_zh": "",
-      "impact": "AI 用量到上限(全部 1 把金鑰冷卻中,約 1 秒後恢復)",
-      "impact_level": "neutral"
-    },
-    {
-      "source": "🌍 地緣突發",
-      "title": "Finland says it likely shot down an armed Russian cruise missile - Al Jazeera",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcXdfZEEtWDRUR2JNZzlZZGdsSVdhWDd6azl4X2MxWlEyTXRySUtBLVlFM0NJaEFRTUtXQnZURmdEbnUwd3p3N1ZZZ09FWU9VODVFR3hERHFiRlJWYVZIVEZfbjh4VldTemR0MjVqOUhBYmJZQjVYd0xuX3FxaVhuTTMzcjFxWUhfbnlNc1hpbURSVnNXRG52blZvbTB3dkNULUdidHNYNlpId9IBrwFBVV95cUxNc04wcERMVzRyMk5VOVNtQmZORENxdTAtSkxyem5ycnFUaTVfdEwyMU5hT0NuVG1Jbk5BTG1ZMVVsV2JDNFNDLUIwV2NSVHNucGl6ME95WmxmU1lWZkFYLW1xWmJ5TG91MlEzS1l3eWtObWFhclNsR3dIeWhwOG1NQzhxTXY3ZTUtSjByUUVsQmdQMk1scDZrUEh5X0s5NU1YMXVDWWFPWHIxXzZXUkpB?oc=5",
-      "published": "Fri, 25 Dec 2026 15:11:15 GMT",
-      "title_zh": "芬蘭稱擊落俄巡航導彈",
-      "impact": "地緣政治緊張加劇，引發市場避險情緒，利空台股。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "🌍 油價航運",
-      "title": "Supermicro Is Shipping More AI Systems Than Ever. Could Its Stock Follow? - 24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaGwtc09PMDNoWWd5WDVoWmlTZExrZmFPbWI3NjFLYlc3NE9pakVSREdJckZreGV4Wk03YVFjeUloNHJvNWgtamJQU1pGSnc2b1FjNmhuZHp6Y09nMDNzMkVieTM1aGlna2NJUHhpUWRzblR1MG1GamFqZmYtc0VNeWRkNEVMM2xvZC1vbzZNNDVxcXNnbTlwaDRfZHdkR3pQRTlROWl2VXIyTXFMcWtJcnNRS2NGZw?oc=5",
-      "published": "Fri, 25 Dec 2026 15:03:00 GMT",
-      "title_zh": "超微AI出貨創新高，股價能否跟漲？",
-      "impact": "AI伺服器出貨量增加利好台系供應鏈，提振相關個股表現。",
-      "impact_level": "bullish"
-    },
-    {
-      "source": "🧪 技術突破",
-      "title": "China’s Robot Takeover: Absolutely Brilliant at Dancing, Still Looking for a Day Job - The Dark Side Of The Boom",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZWJocWJ4YXpHVFJyc2hWY2NZUC1wSkdwd3BEVmpwWktpZWJOTkc0VXhXcS1TUXNHT2NIM3pFbHcwRmQ4Y2ZzRi1wMUlJSjFuTDhxUzJGTVQ4dDJ2V2pLakE1U3lxWldhSkxNUUxBc1RTQ1VuaHMzM1pnTDRoMWtyNHVn?oc=5",
-      "published": "Fri, 25 Dec 2026 15:02:11 GMT",
-      "title_zh": "中國機器人熱潮：善舞難就業",
-      "impact": "凸顯中國機器人產業商業化落地緩慢，利空相關硬體供應鏈估值。",
-      "impact_level": "bearish"
-    },
-    {
-      "source": "🧪 技術突破",
-      "title": "China's Fuxi Robot: Lessons for Egypt and the Middle East in AI, Public Security and Crowd Management - Modern Diplomacy",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcmNfUmFsUnNQdzlQZVFlUXN2LUZyckozRldFRm1ITHBkMWQwVTFkS0tBRl9MWi1KUUpIT1Y2Q3BCVnRkMFgwR3R3TlNLVWk2ZW1Vc1d2b2pnZllEakVRUlE0MmJDRmZjS3g5Nm5SX18tNWtsdXN3X0FiVk02ZzBqVTZrcmtmMkpON1lCQUpyWC15N2dybXZwRnhvQ3RQcjlZcWdVWEdqY3Fzak05WU01c1RoVmFjcGFteml5LXZiR0ZsdklHaUtFRDYtMWJQU015NlpV?oc=5",
-      "published": "Fri, 25 Dec 2026 15:01:35 GMT",
-      "title_zh": "中國伏羲機器人：埃及與中東的AI與安防借鑑",
-      "impact": "此新聞聚焦於中東地區的安全應用，與台股的直接關聯性極低，對市",
-      "impact_level": "neutral"
-    },
-    {
-      "source": "Trump Market",
-      "title": "Christmas coal: Trump signs 100% tariff on anthracite imports, citing national security - Fox Business",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQejhBWDhnNkc0Y3FaQ3UwTVFoMXl6TGJjRHZ0MTVJMDB5MjBESHFndER5aW43TjY0cXZ1Y29HeDQ0Q2thbllFR0szb05ZTklFUy0tLUk1YkJIZVFFejI1WmZOS3NCckZ0RnFKQUw3SExldTY4ZzNPLV96ZEtySTNzaldqaEwwbUJDU3FSMFFYRDY0a2pCN3NvYjloNFFQWWQ3Skx6WFpWbmFDS3hPZFJmZ1JPTHJTTnZESU05aXZmSUvSAcYBQVVfeXFMTUtqT1VNcFQzbk94RWNWRC1fTEJCbEJZUmI2UE9MRHlneEcxb0lmUFZ0Zi1lWldha19INmEtQnNuRk5lVFRLM0k5WU5BUzFBZ0h3ZlpyaXVkUDNnNW53OUhkeGY4NTA2RVg0YXFjQ0NjUkJ4bkpBT2hUSWw3WFFZLWo0eUpSX3F2RVB5c1pTTW05THY2bVpVYlVaV2lhb0RTTlVfZW9EZTlwNVdjU2djb1o1S0hMU0hfWE5IVWhZMnlVSHRpOGl3?oc=5",
-      "published": "Fri, 25 Dec 2026 14:38:00 GMT",
-      "title_zh": "川普對無煙煤徵100%關稅",
-      "impact": "關稅保護本土能源產業，對台股影響極小。",
-      "impact_level": "neutral"
-    },
-    {
-      "source": "🏢 雲端巨頭",
-      "title": "Alphabet vs. Amazon: Which AI Giant Is the Better Buy for 2027? - Nasdaq",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcDFkdlNlWm96bHltSUUtUlFWLUMtcUNWNnlCblpzdnJlUnM3TlJUM0FoWnpmNHFxRGdQd1M0NTJhQ2dsWnJWaTlJTmVaQXViWF93ZFZYVmdMTEZHc05NYUxYaGhtOXNFUUh4eGtMNk1oQXVUQl9yRFV0cktxazI5YlB3OFY1M24y?oc=5",
-      "published": "Fri, 25 Dec 2026 14:26:00 GMT",
-      "title_zh": "Alphabet與Amazon：2027誰是更佳AI買點",
-      "impact": "科技巨頭AI競爭加劇，引發市場對相關供應鏈及個股估值重估。",
-      "impact_level": "neutral"
-    },
-    {
-      "source": "🌍 地緣突發",
-      "title": "Russian attacks kill two in Ukraine amid claims of Christmas truce violations - The Guardian",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQc2V4c2laZkp5R0c0d0ZCQktvR1ZsYUdWS1I3Sjd1MW1iWG9BNlpCUFJrc2pHWlJwNWppcVJ0VUtLMXdZVUUzVERTcEJnUnBsUjI2SEFRMDl4OWUzVHlGa3Rab3NkMnRXQ2tFeTZZdXY4SDZXX0ZHVTIyNDlpZ0hpS2dmRDZoeGdCWmM3M1NXeF9SWWFseHFiZ3FoUng?oc=5",
-      "published": "Fri, 25 Dec 2026 14:25:00 GMT",
-      "title_zh": "俄烏聖誕停火破裂 俄軍攻擊致2死",
-      "impact": "地緣政治風險升溫引發市場避險情緒，不利台股表現",
+      "title_zh": "俄羅斯寡頭預計俄烏戰爭再持續兩年",
+      "impact": "戰爭持續可能加劇地緣風險，對台股造成不確定性，投資者恐慌情緒",
       "impact_level": "bearish"
     }
   ],

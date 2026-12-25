@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 16:37 UTC",
+  "updated": "2026-12-25 17:19 UTC",
   "count": 15,
   "data": [
     {
@@ -12,7 +12,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "利空",
-      "ai_reason": "美升級AI晶片限制，衝擊半導體供應鏈",
+      "ai_reason": "美國加嚴AI晶片管制，影響台股半導體供應鏈",
       "important": true
     },
     {
@@ -28,20 +28,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利多",
-      "ai_reason": "獲利創高，營收目標看高",
-      "important": true
-    },
-    {
-      "source_name": "中央社財經",
-      "title": "戰爭推升燃料成本　能源進口國今年多付6800億美元",
-      "link": "https://www.cna.com.tw/news/aopl/202612250231.aspx",
-      "published_time": "Fri, 25 Dec 2026 20:47:54 +0800",
-      "matched_keywords": [
-        "戰爭"
-      ],
-      "cat": "🌍 地緣管制",
-      "ai_sentiment": "利空",
-      "ai_reason": "能源成本激增，加劇通膨與全球經濟衰退風險",
+      "ai_reason": "AI升級帶動獲利創高",
       "important": true
     },
     {
@@ -54,7 +41,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利空",
-      "ai_reason": "審計獨立性疑慮，影響輝達財報信任",
+      "ai_reason": "審計疑慮影響公司信譽",
       "important": true
     },
     {
@@ -66,8 +53,22 @@
         "出口管制"
       ],
       "cat": "🌍 地緣管制",
-      "ai_sentiment": "利多",
-      "ai_reason": "中國光刻機產能受限，有利台系設備商",
+      "ai_sentiment": "中立",
+      "ai_reason": "美出口管制影響中國設備，台股半導體供應鏈受影響",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "快評》  人均日用水創新高    政府一壓32年的水價該放手了",
+      "link": "https://tw.stock.yahoo.com/news/%E5%BF%AB%E8%A9%95-%E4%BA%BA%E5%9D%87%E6%97%A5%E7%94%A8%E6%B0%B4%E5%89%B5%E6%96%B0%E9%AB%98-%E6%94%BF%E5%BA%9C-%E5%A3%9332%E5%B9%B4%E7%9A%84%E6%B0%B4%E5%83%B9%E8%A9%B2%E6%94%BE%E6%89%8B%E4%BA%86-151725259.html",
+      "published_time": "Fri, 25 Dec 2026 15:17:25 +0800",
+      "matched_keywords": [
+        "油價",
+        "新高"
+      ],
+      "cat": "💱 匯率成本",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
       "important": true
     },
     {
@@ -80,7 +81,7 @@
       ],
       "cat": "📈 股價異動",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
       "important": true
     },
     {
@@ -93,7 +94,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
       "important": true
     },
     {
@@ -106,7 +107,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
       "important": true
     },
     {
@@ -119,7 +120,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
       "important": true
     },
     {
@@ -132,7 +133,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
       "important": true
     },
     {
@@ -145,7 +146,7 @@
       ],
       "cat": "📈 股價異動",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
       "important": true
     },
     {
@@ -161,7 +162,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
       "important": true
     },
     {
@@ -174,7 +175,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
       "important": true
     },
     {
@@ -187,7 +188,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 38 秒後恢復)",
       "important": true
     },
     {
@@ -200,7 +201,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 38 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 35 秒後恢復)",
       "important": true
     }
   ],
