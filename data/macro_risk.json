@@ -1,0 +1,1599 @@
+{
+  "updated": "2026-12-26 00:36 +0800",
+  "us10y_yield": 5.04,
+  "us10y_error": null,
+  "fi_spot_net": 253.0,
+  "fi_spot_mtd": -375.97,
+  "fi_spot_mtd_month": "202612",
+  "fi_spot_mtd_days": 0,
+  "fi_spot_mtd_src": "twse-month:monthDate",
+  "fi_spot_mtd_error": null,
+  "fi_spot_date": "20261224",
+  "fi_spot_error": null,
+  "fi_futures_net": -99484,
+  "fi_futures_error": null,
+  "fi_futures_src": "taifex",
+  "fi_futures_date": null,
+  "fi_complex_conclusion": "外資動向中性",
+  "fi_complex_error": null,
+  "us2y_yield": 4.85,
+  "us2y_error": null,
+  "usdtwd": 32.986,
+  "usdtwd_error": null,
+  "usdtwd_chg_pct": -0.2,
+  "usdtwd_chg_5d": -0.34,
+  "krw": 1342.14,
+  "krw_chg_pct": 0.44,
+  "krw_chg_5d": 0.25,
+  "krw_error": null,
+  "cny": 6.67,
+  "cny_chg_pct": -0.52,
+  "cny_chg_5d": -0.52,
+  "cny_error": null,
+  "copper": 5.455,
+  "copper_chg_pct": 0.81,
+  "copper_chg_5d": 0.8,
+  "copper_error": null,
+  "fear_greed": 54.3,
+  "fear_greed_label": "中性",
+  "fear_greed_error": null,
+  "retail_ls_pct": 35.7,
+  "retail_ls_error": null,
+  "taifex_backwardation": 266.0,
+  "taifex_backwardation_error": null,
+  "taifex_near": 38306.0,
+  "taifex_fut_date": "2026-12-24",
+  "taiex_close": 38040.02,
+  "taiex_date": "2026-12-24",
+  "m1b_pct": 89.0,
+  "m1b_label": "M1B年增 6.56% · 熱度 89% (過熱⚠️)",
+  "m1b_note": "由 FRED M1SL 年增率換算流動性熱度;FRED 失敗時為 null",
+  "gold_usd": 3646.7,
+  "gold_chg_pct": 0.78,
+  "gold_error": null,
+  "wti_oil": 80.93,
+  "wti_chg_pct": -0.44,
+  "wti_error": null,
+  "dxy": 106.06,
+  "dxy_chg_pct": -0.29,
+  "dxy_error": null,
+  "btc_usd": 49447.99,
+  "btc_chg_pct": 0.54,
+  "btc_error": null,
+  "vix": 14.82,
+  "vix_chg_pct": -5.48,
+  "vix_error": "VIX 恐慌指數:Cboe 斷路:HTTP 403 → 備援 yfinance",
+  "nikkei": 60245.04,
+  "nikkei_chg_pct": -0.61,
+  "nikkei_error": null,
+  "hsi": 22697.41,
+  "hsi_chg_pct": 0.46,
+  "hsi_error": null,
+  "kospi": 5246.43,
+  "kospi_chg_pct": 0.44,
+  "kospi_error": null,
+  "sp500": 7430.93,
+  "sp500_chg_pct": 0.71,
+  "sp500_error": "標普 500:Cboe 斷路中:HTTP 403 → 備援 yfinance",
+  "nasdaq": 25187.15,
+  "nasdaq_chg_pct": 0.63,
+  "nasdaq_error": null,
+  "dji": 50539.15,
+  "dji_chg_pct": 0.86,
+  "dji_error": "道瓊:Cboe 斷路中:HTTP 403 → 備援 yfinance",
+  "sox": 9743.25,
+  "sox_chg_pct": -0.9,
+  "sox_error": null,
+  "tsm": 348.11,
+  "tsm_chg_pct": -0.5,
+  "tsm_error": "台積電ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance",
+  "asx": 30.89,
+  "asx_chg_pct": -1.78,
+  "asx_error": "日月光ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance",
+  "umc": 12.52,
+  "umc_chg_pct": -2.49,
+  "umc_error": "聯電ADR:Cboe 斷路中:HTTP 403 → 備援 yfinance",
+  "es_fut": 7496.5,
+  "es_fut_chg_pct": null,
+  "es_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 7496.5 vs 日線末根 7494.25(2026-12-24),差 3.0 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
+  "ym_fut": 50888.0,
+  "ym_fut_chg_pct": null,
+  "ym_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 50888.0 vs 日線末根 50880.0(2026-12-24),差 1.6 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
+  "nq_fut": 28277.0,
+  "nq_fut_chg_pct": null,
+  "nq_fut_error": "盤中現價可信但拿不到「上一個結算」基準,刻意不給漲跌%(寧可不給方向也不給反的):盤中 28277.0 vs 日線末根 28272.5(2026-12-24),差 1.6 個基點 < 10 → 判定那根日線就是「還在跑的這一盤」",
+  "ust10y": 5.04,
+  "ust10y_chg_pct": 0.2,
+  "ust10y_error": null,
+  "business_signal": {
+    "light": "red",
+    "score": 41,
+    "month": "2026-08",
+    "source": "ndc-stale",
+    "stale": true,
+    "last_error": "Expecting value: line 1 column 1 (char 0) | 拿到的不是JSON(content-type=text/html; charset=UTF-8) | 開頭=<!DOCTYPE html> <html ng-app=\"NDCapp\" lang=\"zh_tw\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" con || 官方頁面沒撈到 /json/ 或 /api/ 路徑(可能是前端動態組出來的) || 開放資料 6099:http://www.ndc.gov.tw/Content_List.aspx?n=A9DCC80FC8CC7601 HTTP 403 ;ZIP https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNTc4MS82Mzky(不是 CSV / JSON,跳過) || FinMind TaiwanBusinessIndicator 也回空(token 4 把全試過)"
+  },
+  "sector_etfs": {
+    "server": {
+      "etf": "SMH",
+      "name": "美半導體",
+      "desc": "AI 伺服器(SMH + NVDA + SMCI 黃金比例,廣達/緯創/鴻海主旋律)",
+      "price": 448.65,
+      "chg_pct": 0.22,
+      "components": [
+        {
+          "ticker": "SMH",
+          "name": "美半導體",
+          "price": 448.65,
+          "chg": -0.67,
+          "weight": 0.4,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "NVDA",
+          "name": "輝達(晶片供貨體感)",
+          "price": 141.83,
+          "chg": 0.72,
+          "weight": 0.4,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "SMCI",
+          "name": "美超微(財報供應鏈指引)",
+          "price": 27.68,
+          "chg": 1.02,
+          "weight": 0.2,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": -0.67
+    },
+    "power": {
+      "etf": "GRID",
+      "name": "美智慧電網",
+      "desc": "重電基建對標 (GEV/POWL/ETN)",
+      "price": 161.47,
+      "chg_pct": 0.62,
+      "components": [
+        {
+          "ticker": "GRID",
+          "name": "美智慧電網",
+          "price": 161.47,
+          "chg": 0.62,
+          "weight": 1.0,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": 0.62
+    },
+    "packaging": {
+      "etf": "SOXX",
+      "name": "半導體 SOXX",
+      "desc": "先進封裝(SOXX + TSM + ASML 黃金比例,CoWoS 弘塑/辛耘/萬潤)",
+      "price": 141.76,
+      "chg_pct": -0.88,
+      "components": [
+        {
+          "ticker": "SOXX",
+          "name": "半導體 SOXX",
+          "price": 141.76,
+          "chg": -0.96,
+          "weight": 0.4,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "TSM",
+          "name": "台積電 ADR(資本支出)",
+          "price": 348.11,
+          "chg": -0.5,
+          "weight": 0.4,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "ASML",
+          "name": "艾司摩爾(設備拉貨)",
+          "price": 1344.54,
+          "chg": -1.5,
+          "weight": 0.2,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": -0.96
+    },
+    "cpo": {
+      "etf": "MRVL",
+      "name": "邁威爾(光通訊主導)",
+      "desc": "CPO 光通訊(MRVL + AVGO,V23.1 糾正:原 IGV 軟體 ETF 對錯方向)",
+      "price": 160.61,
+      "chg_pct": -1.36,
+      "components": [
+        {
+          "ticker": "MRVL",
+          "name": "邁威爾(光通訊主導)",
+          "price": 160.61,
+          "chg": -2.41,
+          "weight": 0.5,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "AVGO",
+          "name": "博通(光通訊主導)",
+          "price": 398.38,
+          "chg": -0.32,
+          "weight": 0.5,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": -2.41
+    },
+    "cooling": {
+      "etf": "XLI",
+      "name": "美工業",
+      "desc": "散熱液冷供應鏈對標 (VRT/TT)",
+      "price": 169.66,
+      "chg_pct": 0.65,
+      "components": [
+        {
+          "ticker": "XLI",
+          "name": "美工業",
+          "price": 169.66,
+          "chg": 0.65,
+          "weight": 1.0,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": 0.65
+    },
+    "robot": {
+      "etf": "BOTZ",
+      "name": "美機器人 BOTZ",
+      "desc": "機器人(BOTZ + TSLA Optimus 題材外溢,所羅門/台灣精銳)",
+      "price": 31.89,
+      "chg_pct": 0.84,
+      "components": [
+        {
+          "ticker": "BOTZ",
+          "name": "美機器人 BOTZ",
+          "price": 31.89,
+          "chg": 1.82,
+          "weight": 0.5,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "TSLA",
+          "name": "特斯拉(Optimus 人形機器人題材)",
+          "price": 393.52,
+          "chg": -0.13,
+          "weight": 0.5,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": 1.82
+    },
+    "finance": {
+      "etf": "XLF",
+      "name": "美金融",
+      "desc": "金融避風港對標 (JPM/BAC)",
+      "price": 56.1,
+      "chg_pct": 1.04,
+      "components": [
+        {
+          "ticker": "XLF",
+          "name": "美金融",
+          "price": 56.1,
+          "chg": 1.04,
+          "weight": 1.0,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": 1.04
+    },
+    "leo": {
+      "etf": "ITA",
+      "name": "美航太",
+      "desc": "低軌衛星 / 航太對標 (IRDM/RKLB)",
+      "price": 75.85,
+      "chg_pct": 0.72,
+      "components": [
+        {
+          "ticker": "ITA",
+          "name": "美航太",
+          "price": 75.85,
+          "chg": 0.72,
+          "weight": 1.0,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": 0.72
+    },
+    "dram": {
+      "etf": "MU",
+      "name": "美光",
+      "desc": "DRAM 記憶體(MU + 三星 + SK海力士;HBM 現貨報價待付費源)",
+      "price": 760.19,
+      "chg_pct": -0.06,
+      "components": [
+        {
+          "ticker": "MU",
+          "name": "美光",
+          "price": 760.19,
+          "chg": -1.41,
+          "weight": 0.4,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "005930.KS",
+          "name": "三星(HBM 霸主之一)",
+          "price": 183700.0,
+          "chg": 1.6,
+          "weight": 0.3,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "000660.KS",
+          "name": "SK海力士(HBM 龍頭)",
+          "price": 1178000.0,
+          "chg": 0.08,
+          "weight": 0.3,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": -1.41
+    },
+    "defense": {
+      "etf": "PPA",
+      "name": "美航太國防 ETF",
+      "desc": "軍工國防對標(PPA;台股 漢翔/雷虎/龍德造船)",
+      "price": 168.16,
+      "chg_pct": 0.53,
+      "components": [
+        {
+          "ticker": "PPA",
+          "name": "美航太國防 ETF",
+          "price": 168.16,
+          "chg": 0.53,
+          "weight": 1.0,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": 0.53
+    },
+    "wafer": {
+      "etf": "SOXX",
+      "name": "半導體 SOXX",
+      "desc": "矽晶圓(SOXX+TSM 近似 proxy,無純美股晶圓 ETF;台股 環球晶/中美晶/合晶)",
+      "price": 141.76,
+      "chg_pct": -0.78,
+      "components": [
+        {
+          "ticker": "SOXX",
+          "name": "半導體 SOXX",
+          "price": 141.76,
+          "chg": -0.96,
+          "weight": 0.6,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "TSM",
+          "name": "台積電 ADR(晶圓需求)",
+          "price": 348.11,
+          "chg": -0.5,
+          "weight": 0.4,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": -0.96
+    },
+    "pcb": {
+      "etf": "SOXX",
+      "name": "半導體 SOXX",
+      "desc": "PCB/載板(SOXX 近似 proxy,載板隨半導體資本支出;台股 欣興/南電/景碩)",
+      "price": 141.76,
+      "chg_pct": -0.96,
+      "components": [
+        {
+          "ticker": "SOXX",
+          "name": "半導體 SOXX",
+          "price": 141.76,
+          "chg": -0.96,
+          "weight": 1.0,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": -0.96
+    },
+    "asic": {
+      "etf": "AVGO",
+      "name": "博通(客製晶片)",
+      "desc": "ASIC 矽智財(AVGO+MRVL 客製晶片需求;台股 世芯/創意/晶心科)",
+      "price": 398.38,
+      "chg_pct": -1.16,
+      "components": [
+        {
+          "ticker": "AVGO",
+          "name": "博通(客製晶片)",
+          "price": 398.38,
+          "chg": -0.32,
+          "weight": 0.6,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        },
+        {
+          "ticker": "MRVL",
+          "name": "邁威爾(客製晶片)",
+          "price": 160.61,
+          "chg": -2.41,
+          "weight": 0.4,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": -0.32
+    },
+    "security": {
+      "etf": "CIBR",
+      "name": "美網路資安 ETF",
+      "desc": "資安(CIBR;台股 安碁資訊/零壹/精誠)",
+      "price": 119.2,
+      "chg_pct": 0.84,
+      "components": [
+        {
+          "ticker": "CIBR",
+          "name": "美網路資安 ETF",
+          "price": 119.2,
+          "chg": 0.84,
+          "weight": 1.0,
+          "ok": true,
+          "err": null,
+          "date": "2026-12-24"
+        }
+      ],
+      "primary_only_chg": 0.84
+    }
+  },
+  "upcoming_macro_events": [
+    {
+      "date": "2026-12-28",
+      "event": "📞 伸興(1558) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 華新科(2492) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 鈺寶-創(3150) 法說會 15:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 州巧(3543) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 豐祥-KY(5288) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 泰合(6467) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 北極星藥業-KY(6550) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 興能高(6558) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 惠特(6706) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 青新-創(6951) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 永擎(7711) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 大車隊(2640) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 聯發國際(2756) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 敘豐(3485) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 盈正(3628) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 杏國(4192) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 辣椒(4946) 法說會 15:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 士開(5324) 法說會 15:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 新華(5481) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 進能服(6692) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 亞泰金屬(6727) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-28",
+      "event": "📞 巨虹(8084) 法說會 16:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 弘裕(1474) 法說會 16:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 日勝化(1735) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 寶徠(1805) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 宇隆(2233) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 鴻華先進-創(2258) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 巨路(6192) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 華孚(6235) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 光麗-KY(6431) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 瀚荃(8103) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 加百裕(3323) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 寶碩(5210) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "📞 東聯互動(7738) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-30",
+      "event": "📞 嘉泥(1103) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-30",
+      "event": "📞 隴華(2424) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-30",
+      "event": "📞 詮欣(6205) 法說會 14:30"
+    },
+    {
+      "date": "2026-12-30",
+      "event": "📞 佳邦(6284) 法說會 14:00"
+    },
+    {
+      "date": "2026-12-31",
+      "event": "🇹🇼 央行理監事會 利率決議 (日期大約)",
+      "kind": "cbc",
+      "approx": true,
+      "severity": "high",
+      "fact": "這種日子:還沒測過。"
+    },
+    {
+      "date": "2026-12-31",
+      "event": "🗓️ 連休前最後一個交易日(接著休 3 天)",
+      "kind": "pre45",
+      "calc": true,
+      "severity": "low",
+      "fact": "這種日子:大盤方向沒有規律,也沒有比平常顛。"
+    },
+    {
+      "date": "2026-12-31",
+      "event": "📞 盛達(3027) 法說會 15:00"
+    },
+    {
+      "date": "2027-01-01",
+      "event": "🇺🇸 美國 ISM 製造業 PMI 公布 (日期大約)",
+      "kind": "ism",
+      "approx": true,
+      "severity": "mid"
+    },
+    {
+      "date": "2027-01-01",
+      "event": "🇺🇸 美國非農就業報告 NFP (日期大約)",
+      "kind": "nfp",
+      "approx": true,
+      "severity": "high",
+      "fact": "這種日子:大盤方向沒有規律,也沒有比平常顛。"
+    },
+    {
+      "date": "2027-01-01",
+      "event": "🗓️ 中華民國開國紀念日 (台股休市)",
+      "severity": "low"
+    },
+    {
+      "date": "2027-01-04",
+      "event": "🗓️ 連休 3 天後的第一個交易日",
+      "kind": "post45",
+      "calc": true,
+      "severity": "low",
+      "fact": "這種日子:大盤比平常顛 1.39 倍(一天漲跌超過 1.5% 的機率 35.5%,平常 19.0%);會漲還是會跌沒有規律。"
+    },
+    {
+      "date": "2027-01-05",
+      "event": "📊 1月份 月營收公布旺季 (5-10 日全市場陸續公布)",
+      "severity": "low"
+    },
+    {
+      "date": "2027-01-05",
+      "event": "📞 第一金(2892) 法說會 13:00"
+    },
+    {
+      "date": "2027-01-06",
+      "event": "📞 亞德客-KY(1590) 法說會 14:00"
+    },
+    {
+      "date": "2027-01-07",
+      "event": "📞 亞德客-KY(1590) 法說會 09:00"
+    },
+    {
+      "date": "2027-01-14",
+      "event": "📊 台積電ADR(TSM) 財報 — 看 台積電本尊 2330",
+      "severity": "high",
+      "us_earn": true,
+      "kind": "earn"
+    }
+  ],
+  "macro_events_ai": {
+    "updated": "2026-12-26 00:53",
+    "model": "qwen/qwen3.8-27b",
+    "summary": "這兩週市場情緒還算穩定（VIX 14.8、恐懼貪婪 54），但外資台指期未平倉接近 10 萬口空單，加上台幣近期貶值，顯示資金面有點緊繃。重點在於月底央行利率決議與開年首個交易日的美國就業數據，這兩個是決定短期資金流向的關鍵節點。",
+    "focus": [
+      {
+        "date": "2026-12-31",
+        "event": "央行理監事會利率決議",
+        "impact": "影響整體資金成本與金融、地產等利率敏感族群的估值邏輯。",
+        "action": "盯決議結果與央行聲明對未來貨幣政策的暗示，確認是否符合市場對利率路徑的既有認知。",
+        "level": "⚠️"
+      },
+      {
+        "date": "2027-01-01",
+        "event": "美國非農就業報告 (NFP)",
+        "impact": "影響全球風險偏好，進而牽動台股外資動向與匯率壓力。",
+        "action": "盯非農數據與前值、預期的差距，以及後續對美元與台幣匯率的即時反應。",
+        "level": "⚠️"
+      },
+      {
+        "date": "2027-01-14",
+        "event": "台積電 ADR 財報",
+        "impact": "直接影響台積電本尊 (2330) 及半導體供應鏈族群的股價表現。",
+        "action": "盯財報中的營收、EPS 以及對下季度或全年的展望指引是否優於或低於市場預期。",
+        "level": "⚠️"
+      },
+      {
+        "date": "2027-01-05",
+        "event": "1月份月營收公布旺季",
+        "impact": "影響個股基本面預期，特別是科技股與電子零組件族群。",
+        "action": "盯主要權重股與個股的月營收月增率，確認是否符合市場對景氣復甦的預期。",
+        "level": "✅"
+      }
+    ]
+  },
+  "fi_trust_net": -49.9,
+  "fi_dealer_net": 20.69,
+  "fi_total_net": 223.79,
+  "fi_three_date": "20261224",
+  "fi_three_error": null,
+  "usdtwd_date": "2026-12-25",
+  "krw_date": "2026-12-25",
+  "cny_date": "2026-12-25",
+  "copper_date": "2026-12-24",
+  "tw_vix": null,
+  "tw_vix_chg_5d": null,
+  "tw_vix_error": "免費源:TAIFEX:OpenAPI 全失敗 → TaiwanIndexOptionsVolatilityIndex:Expecting value: line 1 column 1 (char 0 | OptionsVolatilityIndex:Expect;(端點清單也抓不到,各網址實測:['/:200/734b', '/swagger/index.html:200/734b', '/swagger/v1/swagger.json:200/734b', '/v1/swagger/v1/swagger.json:200/734b', '/v1/swagger.json:200/734b', '/v1/:200/734b'])｜tok1/tok2/tok3/tok4 金鑰有效但帳號等級不足(免費層無此資料集)—— 需升級或改用付費金鑰,改程式無效 ｜ 原文:tok1/TaiwanOpti",
+  "gold_date": "2026-12-24",
+  "wti_date": "2026-12-24",
+  "dxy_date": "2026-12-24",
+  "btc_date": "2026-12-25",
+  "vix_date": "2026-12-24",
+  "nikkei_date": "2026-12-25",
+  "hsi_date": "2026-12-24",
+  "kospi_date": "2026-12-24",
+  "sp500_date": "2026-12-24",
+  "nasdaq_date": "2026-12-24",
+  "dji_date": "2026-12-24",
+  "sox_date": "2026-12-24",
+  "tsm_date": "2026-12-24",
+  "asx_date": "2026-12-24",
+  "umc_date": "2026-12-24",
+  "es_fut_date": "2026-12-24",
+  "ym_fut_date": "2026-12-24",
+  "nq_fut_date": "2026-12-24",
+  "ust10y_date": "2026-12-24",
+  "twii_pos": 14.6,
+  "twii_pos_detail": {
+    "price": 38040.02,
+    "pos_60d": 14.6,
+    "hi_60d": 49822.55,
+    "lo_60d": 36033.29,
+    "date": "2026-12-24",
+    "src": "本機 ^TWII.json"
+  },
+  "taifex_tx_now": {
+    "price": 38621.0,
+    "chg": 0.87,
+    "est": false,
+    "date": "2026-12-25",
+    "time": "00:10:51",
+    "src": "期交所行情網(盤後)",
+    "sess": "night",
+    "error": "來源回舊資料(2026-12-25),已保留較新的值"
+  },
+  "jpy": 161.8,
+  "jpy_chg_pct": -0.01,
+  "jpy_error": null,
+  "jpy_chg_3d": 0.07,
+  "gold_chg_3d": 0.3,
+  "wti_chg_3d": -1.23,
+  "blackswan": {
+    "jpy_surge": false,
+    "metal_oil_spike": false,
+    "kospi_dump": false,
+    "us_market_dump": false,
+    "nikkei_dump": false
+  },
+  "m1b_yoy": 6.56,
+  "fed_assets_chg_pct": 0.03,
+  "fi_ratio_alert": "⚠️ 期現比 29.9 — 期貨空單比現貨賣超重很多(可能是避險,只描述)",
+  "_from_cache_yesterday": [
+    "fi_spot_mtd_days",
+    "m1b_yoy",
+    "fed_assets_chg_pct",
+    "fi_ratio_alert",
+    "macro_events_ai"
+  ],
+  "twii_close": 38040.02,
+  "tw_closed": {
+    "src": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule",
+    "fetched": "2026-12-26 00:38",
+    "years": [
+      2027
+    ],
+    "days": [
+      "2027-01-01",
+      "2027-02-02",
+      "2027-02-03",
+      "2027-02-04",
+      "2027-02-05",
+      "2027-02-06",
+      "2027-02-07",
+      "2027-02-08",
+      "2027-02-09",
+      "2027-02-10",
+      "2027-02-28",
+      "2027-03-01",
+      "2027-04-04",
+      "2027-04-05",
+      "2027-04-06",
+      "2027-04-30",
+      "2027-05-01",
+      "2027-06-09",
+      "2027-09-15",
+      "2027-09-28",
+      "2027-10-10",
+      "2027-10-11",
+      "2027-10-25",
+      "2027-12-24",
+      "2027-12-25",
+      "2027-12-31"
+    ],
+    "names": {
+      "2027-01-01": "中華民國開國紀念日",
+      "2027-02-02": "市場無交易，僅辦理結算交割作業",
+      "2027-02-03": "市場無交易，僅辦理結算交割作業",
+      "2027-02-04": "農曆除夕及春節",
+      "2027-02-05": "農曆除夕及春節",
+      "2027-02-06": "農曆除夕及春節",
+      "2027-02-07": "農曆除夕及春節",
+      "2027-02-08": "農曆除夕及春節",
+      "2027-02-09": "農曆除夕及春節",
+      "2027-02-10": "農曆除夕及春節",
+      "2027-02-28": "和平紀念日",
+      "2027-03-01": "和平紀念日",
+      "2027-04-04": "兒童節及民族掃墓節",
+      "2027-04-05": "兒童節及民族掃墓節",
+      "2027-04-06": "兒童節及民族掃墓節",
+      "2027-04-30": "勞動節",
+      "2027-05-01": "勞動節",
+      "2027-06-09": "端午節",
+      "2027-09-15": "中秋節",
+      "2027-09-28": "孔子誕辰紀念日/ 教師節",
+      "2027-10-10": "國慶日",
+      "2027-10-11": "國慶日",
+      "2027-10-25": "臺灣光復暨金門古寧頭大捷紀念日",
+      "2027-12-24": "行憲紀念日",
+      "2027-12-25": "行憲紀念日",
+      "2027-12-31": "117年中華民國開國紀念日"
+    },
+    "fetched_by_year": {
+      "2027": "2026-12-26 00:38"
+    }
+  },
+  "premkt_recent": [
+    {
+      "d": "2026-12-21",
+      "at": "08:43",
+      "x": {
+        "dji_chg_pct": 1.23,
+        "nasdaq_chg_pct": 1.92,
+        "sp500_chg_pct": 1.46,
+        "sox_chg_pct": 0.14,
+        "tsm_chg_pct": -0.56,
+        "asx_chg_pct": -1.12,
+        "umc_chg_pct": -2.19,
+        "tsm_date": "2026-12-18",
+        "asx_date": "2026-12-18",
+        "umc_date": "2026-12-18",
+        "sp500_date": "2026-12-18",
+        "nasdaq_date": "2026-12-18",
+        "vix": 17.39,
+        "nq_fut_chg_pct": null,
+        "ust10y_chg_pct": -0.2,
+        "taifex_tx_now": {
+          "price": 39571.0,
+          "chg": 2.17,
+          "est": false,
+          "date": "2026-12-19",
+          "time": "04:59:59",
+          "src": "期交所行情網(盤後)",
+          "sess": "night",
+          "error": null
+        },
+        "fear_greed": 40.4,
+        "usdtwd_chg_pct": -0.07,
+        "usdtwd_chg_5d": 0.1,
+        "krw_chg_5d": 1.18,
+        "cny_chg_5d": 0.25,
+        "nikkei_chg_pct": 1.2,
+        "kospi_chg_pct": 0.74,
+        "hsi_chg_pct": 0.61,
+        "nikkei_date": "2026-12-18",
+        "kospi_date": "2026-12-21",
+        "hsi_date": "2026-12-18",
+        "taiex_date": "2026-12-18",
+        "fi_three_date": "20261218",
+        "dji_intraday": null,
+        "nasdaq_intraday": null,
+        "sp500_intraday": null,
+        "sox_intraday": null,
+        "tsm_intraday": null,
+        "asx_intraday": null,
+        "umc_intraday": null,
+        "vix_intraday": null
+      },
+      "out": {
+        "ver": "3d1bc976",
+        "app": "V83.0.8",
+        "s": 2.5,
+        "sPct": 63,
+        "raw": 62.5,
+        "call": "中性震盪",
+        "k": "mid",
+        "occ": [
+          18.9,
+          66.6,
+          14.6
+        ],
+        "n": 8,
+        "intra": [],
+        "stale": [],
+        "nt": 2.17,
+        "ntWhy": "",
+        "tsm": -0.56,
+        "usD": "2026-12-18",
+        "p": [
+          [
+            "🇺🇸 道瓊",
+            1
+          ],
+          [
+            "🇺🇸 那斯達克",
+            1
+          ],
+          [
+            "🇺🇸 S&P500",
+            1
+          ],
+          [
+            "🏭 台積電 ADR",
+            -2
+          ],
+          [
+            "😱 VIX",
+            1
+          ],
+          [
+            "🔌 日月光 ADR",
+            -0.5
+          ],
+          [
+            "🔌 聯電 ADR",
+            -0.5
+          ],
+          [
+            "🌙 台指期夜盤",
+            1.5
+          ]
+        ]
+      },
+      "radar": {
+        "ver": "da83806e",
+        "lvl": "formed",
+        "passN": 9,
+        "judged": 11,
+        "need": 9,
+        "lit": "11101111011",
+        "nm": "美股止穩|台幣止貶|韓股翻紅|外資期貨回補|油價不走極端|站回 5 日線|價差翻正|量能站回 1 兆|台股波動率退燒|機構停止倒貨|融資斷頭宣洩",
+        "swan": 0,
+        "rx": {
+          "vix": 17.39,
+          "sp": 1.46,
+          "twd5": 0.1,
+          "ks": 0.74,
+          "nk": 1.2,
+          "wti": -0.02,
+          "fi5": -1934,
+          "fifu": -104631,
+          "bwd": 320,
+          "amt": 1.06,
+          "twvix": null,
+          "rv": 81,
+          "dist": 1,
+          "mg5": -114.4,
+          "dl": 1.68,
+          "jpy3": -0.1,
+          "fg": 40.4
+        },
+        "twD": "2026-12-18",
+        "rhD": "2026-12-18"
+      }
+    },
+    {
+      "d": "2026-12-22",
+      "at": "08:03",
+      "x": {
+        "dji_chg_pct": 0.45,
+        "nasdaq_chg_pct": 0.52,
+        "sp500_chg_pct": 0.66,
+        "sox_chg_pct": -0.67,
+        "tsm_chg_pct": 0.84,
+        "asx_chg_pct": -1.4,
+        "umc_chg_pct": -0.9,
+        "tsm_date": "2026-12-21",
+        "asx_date": "2026-12-21",
+        "umc_date": "2026-12-21",
+        "sp500_date": "2026-12-21",
+        "nasdaq_date": "2026-12-21",
+        "vix": 17.0,
+        "nq_fut_chg_pct": null,
+        "ust10y_chg_pct": 0.8,
+        "taifex_tx_now": {
+          "price": 39880.0,
+          "chg": -0.03,
+          "est": false,
+          "date": "2026-12-22",
+          "time": "04:59:59",
+          "src": "期交所行情網(盤後)",
+          "sess": "night",
+          "error": null
+        },
+        "fear_greed": 40.1,
+        "usdtwd_chg_pct": -0.25,
+        "usdtwd_chg_5d": -0.09,
+        "krw_chg_5d": 0.78,
+        "cny_chg_5d": 0.41,
+        "nikkei_chg_pct": 1.58,
+        "kospi_chg_pct": 2.72,
+        "hsi_chg_pct": 0.95,
+        "nikkei_date": "2026-12-21",
+        "kospi_date": "2026-12-21",
+        "hsi_date": "2026-12-21",
+        "taiex_date": "2026-12-21",
+        "fi_three_date": "20261221",
+        "dji_intraday": null,
+        "nasdaq_intraday": null,
+        "sp500_intraday": null,
+        "sox_intraday": null,
+        "tsm_intraday": null,
+        "asx_intraday": null,
+        "umc_intraday": null,
+        "vix_intraday": null
+      },
+      "out": {
+        "ver": "3d1bc976",
+        "app": "V83.0.9",
+        "s": 4,
+        "sPct": 70,
+        "raw": 70,
+        "call": "開高偏多",
+        "k": "hi",
+        "occ": [
+          52.8,
+          43,
+          4.2
+        ],
+        "n": 9,
+        "intra": [],
+        "stale": [],
+        "nt": -0.03,
+        "ntWhy": "",
+        "tsm": 0.84,
+        "usD": "2026-12-21",
+        "p": [
+          [
+            "🇺🇸 道瓊",
+            1
+          ],
+          [
+            "🇺🇸 那斯達克",
+            1
+          ],
+          [
+            "🇺🇸 S&P500",
+            1
+          ],
+          [
+            "💾 費半",
+            -1.5
+          ],
+          [
+            "🏭 台積電 ADR",
+            2
+          ],
+          [
+            "😱 VIX",
+            1
+          ],
+          [
+            "🔌 日月光 ADR",
+            -0.5
+          ],
+          [
+            "🔌 聯電 ADR",
+            -0.5
+          ],
+          [
+            "💱 台幣(當日)",
+            0.5
+          ]
+        ]
+      },
+      "radar": {
+        "ver": "da83806e",
+        "lvl": "base",
+        "passN": 7,
+        "judged": 11,
+        "need": 9,
+        "lit": "11101110010",
+        "nm": "美股止穩|台幣止貶|韓股翻紅|外資期貨回補|油價不走極端|站回 5 日線|價差翻正|量能站回 1 兆|台股波動率退燒|機構停止倒貨|融資斷頭宣洩",
+        "swan": 0,
+        "rx": {
+          "vix": 17,
+          "sp": 0.66,
+          "twd5": -0.09,
+          "ks": 2.72,
+          "nk": 1.58,
+          "wti": 0.7,
+          "fi5": -15556,
+          "fifu": -107488,
+          "bwd": 352,
+          "amt": 0.75,
+          "twvix": null,
+          "rv": 81,
+          "dist": 1,
+          "mg5": 43.6,
+          "dl": 1.87,
+          "jpy3": -0.03,
+          "fg": 40.1
+        },
+        "twD": "2026-12-21",
+        "rhD": "2026-12-22"
+      }
+    },
+    {
+      "d": "2026-12-23",
+      "at": "08:03",
+      "x": {
+        "dji_chg_pct": -0.04,
+        "nasdaq_chg_pct": -1.08,
+        "sp500_chg_pct": -0.42,
+        "sox_chg_pct": -4.57,
+        "tsm_chg_pct": -3.06,
+        "asx_chg_pct": -4.58,
+        "umc_chg_pct": -3.77,
+        "tsm_date": "2026-12-22",
+        "asx_date": "2026-12-22",
+        "umc_date": "2026-12-22",
+        "sp500_date": "2026-12-22",
+        "nasdaq_date": "2026-12-22",
+        "vix": 17.35,
+        "nq_fut_chg_pct": null,
+        "ust10y_chg_pct": 0.0,
+        "taifex_tx_now": {
+          "price": 38592.0,
+          "chg": -0.86,
+          "est": false,
+          "date": "2026-12-23",
+          "time": "04:59:58",
+          "src": "期交所行情網(盤後)",
+          "sess": "night",
+          "error": null
+        },
+        "fear_greed": 44.1,
+        "usdtwd_chg_pct": -0.27,
+        "usdtwd_chg_5d": -0.12,
+        "krw_chg_5d": -0.22,
+        "cny_chg_5d": 0.41,
+        "nikkei_chg_pct": -0.69,
+        "kospi_chg_pct": -2.21,
+        "hsi_chg_pct": 0.07,
+        "nikkei_date": "2026-12-22",
+        "kospi_date": "2026-12-22",
+        "hsi_date": "2026-12-22",
+        "taiex_date": "2026-12-22",
+        "fi_three_date": "20261222",
+        "dji_intraday": null,
+        "nasdaq_intraday": null,
+        "sp500_intraday": null,
+        "sox_intraday": null,
+        "tsm_intraday": null,
+        "asx_intraday": null,
+        "umc_intraday": null,
+        "vix_intraday": null
+      },
+      "out": {
+        "ver": "3d1bc976",
+        "app": "V83.0.9",
+        "s": -6,
+        "sPct": 20,
+        "raw": 20,
+        "call": "開低偏空",
+        "k": "lo",
+        "occ": [
+          7.9,
+          36.2,
+          55.9
+        ],
+        "n": 9,
+        "intra": [],
+        "stale": [],
+        "nt": -0.86,
+        "ntWhy": "",
+        "tsm": -3.06,
+        "usD": "2026-12-22",
+        "p": [
+          [
+            "🇺🇸 那斯達克",
+            -1
+          ],
+          [
+            "🇺🇸 S&P500",
+            -1
+          ],
+          [
+            "💾 費半",
+            -1.5
+          ],
+          [
+            "🏭 台積電 ADR",
+            -2
+          ],
+          [
+            "😱 VIX",
+            1
+          ],
+          [
+            "🔌 日月光 ADR",
+            -0.5
+          ],
+          [
+            "🔌 聯電 ADR",
+            -0.5
+          ],
+          [
+            "🌙 台指期夜盤",
+            -1
+          ],
+          [
+            "💱 台幣(當日)",
+            0.5
+          ]
+        ]
+      },
+      "radar": {
+        "ver": "da83806e",
+        "lvl": "base",
+        "passN": 7,
+        "judged": 11,
+        "need": 9,
+        "lit": "11001110110",
+        "nm": "美股止穩|台幣止貶|韓股翻紅|外資期貨回補|油價不走極端|站回 5 日線|價差翻正|量能站回 1 兆|台股波動率退燒|機構停止倒貨|融資斷頭宣洩",
+        "swan": 0,
+        "rx": {
+          "vix": 17.35,
+          "sp": -0.42,
+          "twd5": -0.12,
+          "ks": -2.21,
+          "nk": -0.69,
+          "wti": 2.89,
+          "fi5": -14059,
+          "fifu": -105166,
+          "bwd": 285,
+          "amt": 0.73,
+          "twvix": null,
+          "rv": 66,
+          "dist": 1,
+          "mg5": 62.8,
+          "dl": 1.7,
+          "jpy3": 0.04,
+          "fg": 44.1
+        },
+        "twD": "2026-12-22",
+        "rhD": "2026-12-23"
+      }
+    },
+    {
+      "d": "2026-12-24",
+      "at": "08:03",
+      "x": {
+        "dji_chg_pct": 0.62,
+        "nasdaq_chg_pct": 0.05,
+        "sp500_chg_pct": 0.4,
+        "sox_chg_pct": -2.91,
+        "tsm_chg_pct": -2.29,
+        "asx_chg_pct": -4.67,
+        "umc_chg_pct": -3.17,
+        "tsm_date": "2026-12-23",
+        "asx_date": "2026-12-23",
+        "umc_date": "2026-12-23",
+        "sp500_date": "2026-12-23",
+        "nasdaq_date": "2026-12-23",
+        "vix": 15.68,
+        "nq_fut_chg_pct": null,
+        "ust10y_chg_pct": 0.2,
+        "taifex_tx_now": {
+          "price": 38162.0,
+          "chg": 2.14,
+          "est": false,
+          "date": "2026-12-24",
+          "time": "04:59:59",
+          "src": "期交所行情網(盤後)",
+          "sess": "night",
+          "error": null
+        },
+        "fear_greed": 48.7,
+        "usdtwd_chg_pct": -0.07,
+        "usdtwd_chg_5d": -0.04,
+        "krw_chg_5d": -1.21,
+        "cny_chg_5d": 0.07,
+        "nikkei_chg_pct": -1.34,
+        "kospi_chg_pct": -1.26,
+        "hsi_chg_pct": 1.7,
+        "nikkei_date": "2026-12-23",
+        "kospi_date": "2026-12-23",
+        "hsi_date": "2026-12-23",
+        "taiex_date": "2026-12-23",
+        "fi_three_date": "20261223",
+        "dji_intraday": null,
+        "nasdaq_intraday": null,
+        "sp500_intraday": null,
+        "sox_intraday": null,
+        "tsm_intraday": null,
+        "asx_intraday": null,
+        "umc_intraday": null,
+        "vix_intraday": null
+      },
+      "out": {
+        "ver": "3d1bc976",
+        "app": "V83.0.9",
+        "s": 0,
+        "sPct": 50,
+        "raw": 50,
+        "call": "中性震盪",
+        "k": "mid",
+        "occ": [
+          18.9,
+          66.6,
+          14.6
+        ],
+        "n": 8,
+        "intra": [],
+        "stale": [],
+        "nt": 2.14,
+        "ntWhy": "",
+        "tsm": -2.29,
+        "usD": "2026-12-23",
+        "p": [
+          [
+            "🇺🇸 道瓊",
+            1
+          ],
+          [
+            "🇺🇸 S&P500",
+            1
+          ],
+          [
+            "💾 費半",
+            -1.5
+          ],
+          [
+            "🏭 台積電 ADR",
+            -2
+          ],
+          [
+            "😱 VIX",
+            1
+          ],
+          [
+            "🔌 日月光 ADR",
+            -0.5
+          ],
+          [
+            "🔌 聯電 ADR",
+            -0.5
+          ],
+          [
+            "🌙 台指期夜盤",
+            1.5
+          ]
+        ]
+      },
+      "radar": {
+        "ver": "da83806e",
+        "lvl": "base",
+        "passN": 6,
+        "judged": 11,
+        "need": 9,
+        "lit": "11000010111",
+        "nm": "美股止穩|台幣止貶|韓股翻紅|外資期貨回補|油價不走極端|站回 5 日線|價差翻正|量能站回 1 兆|台股波動率退燒|機構停止倒貨|融資斷頭宣洩",
+        "swan": 0,
+        "rx": {
+          "vix": 15.68,
+          "sp": 0.4,
+          "twd5": -0.04,
+          "ks": -1.26,
+          "nk": -1.34,
+          "wti": -3.72,
+          "fi5": -5595,
+          "fifu": -98603,
+          "bwd": 120,
+          "amt": 0.73,
+          "twvix": null,
+          "rv": 63,
+          "dist": 2,
+          "mg5": -43,
+          "dl": 1.52,
+          "jpy3": 0.08,
+          "fg": 48.7
+        },
+        "twD": "2026-12-23",
+        "rhD": "2026-12-24"
+      }
+    },
+    {
+      "d": "2026-12-25",
+      "at": "08:02",
+      "x": {
+        "dji_chg_pct": 0.86,
+        "nasdaq_chg_pct": 0.63,
+        "sp500_chg_pct": 0.71,
+        "sox_chg_pct": -0.9,
+        "tsm_chg_pct": -0.5,
+        "asx_chg_pct": -1.78,
+        "umc_chg_pct": -2.49,
+        "tsm_date": "2026-12-24",
+        "asx_date": "2026-12-24",
+        "umc_date": "2026-12-24",
+        "sp500_date": "2026-12-24",
+        "nasdaq_date": "2026-12-24",
+        "vix": 14.82,
+        "nq_fut_chg_pct": null,
+        "ust10y_chg_pct": 0.2,
+        "taifex_tx_now": {
+          "price": 38394.0,
+          "chg": 0.28,
+          "est": false,
+          "date": "2026-12-25",
+          "time": "02:04:40",
+          "src": "期交所行情網(盤後)",
+          "sess": "night",
+          "error": "來源回舊資料(2026-12-25),已保留較新的值"
+        },
+        "fear_greed": 54.3,
+        "usdtwd_chg_pct": -0.07,
+        "usdtwd_chg_5d": -0.04,
+        "krw_chg_5d": -1.25,
+        "cny_chg_5d": -0.09,
+        "nikkei_chg_pct": 0.7,
+        "kospi_chg_pct": 0.44,
+        "hsi_chg_pct": 0.46,
+        "nikkei_date": "2026-12-24",
+        "kospi_date": "2026-12-24",
+        "hsi_date": "2026-12-24",
+        "taiex_date": "2026-12-24",
+        "fi_three_date": "20261224",
+        "dji_intraday": null,
+        "nasdaq_intraday": null,
+        "sp500_intraday": null,
+        "sox_intraday": null,
+        "tsm_intraday": null,
+        "asx_intraday": null,
+        "umc_intraday": null,
+        "vix_intraday": null
+      },
+      "out": {
+        "ver": "3d1bc976",
+        "app": "V83.1.0",
+        "s": -0.5,
+        "sPct": 48,
+        "raw": 47.5,
+        "call": "中性震盪",
+        "k": "mid",
+        "occ": [
+          18.9,
+          66.6,
+          14.6
+        ],
+        "n": 8,
+        "intra": [],
+        "stale": [],
+        "nt": null,
+        "ntWhy": "夜盤還沒收(凌晨 5 點收)",
+        "tsm": -0.5,
+        "usD": "2026-12-24",
+        "p": [
+          [
+            "🇺🇸 道瓊",
+            1
+          ],
+          [
+            "🇺🇸 那斯達克",
+            1
+          ],
+          [
+            "🇺🇸 S&P500",
+            1
+          ],
+          [
+            "💾 費半",
+            -1.5
+          ],
+          [
+            "🏭 台積電 ADR",
+            -2
+          ],
+          [
+            "😱 VIX",
+            1
+          ],
+          [
+            "🔌 日月光 ADR",
+            -0.5
+          ],
+          [
+            "🔌 聯電 ADR",
+            -0.5
+          ]
+        ]
+      },
+      "radar": {
+        "ver": "da83806e",
+        "lvl": "base",
+        "passN": 8,
+        "judged": 11,
+        "need": 9,
+        "lit": "11111010110",
+        "nm": "美股止穩|台幣止貶|韓股翻紅|外資期貨回補|油價不走極端|站回 5 日線|價差翻正|量能站回 1 兆|台股波動率退燒|機構停止倒貨|融資斷頭宣洩",
+        "swan": 0,
+        "rx": {
+          "vix": 14.82,
+          "sp": 0.71,
+          "twd5": -0.04,
+          "ks": 0.44,
+          "nk": 0.7,
+          "wti": -0.44,
+          "fi5": 3332,
+          "fifu": -99484,
+          "bwd": 266,
+          "amt": 0.59,
+          "twvix": null,
+          "rv": 61,
+          "dist": 2,
+          "mg5": -15.6,
+          "dl": 1.63,
+          "jpy3": 0.15,
+          "fg": 54.3
+        },
+        "twD": "2026-12-24",
+        "rhD": "2026-12-25"
+      }
+    }
+  ]
+}
