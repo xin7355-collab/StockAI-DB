@@ -38,6 +38,8 @@ const R = await page.evaluate(() => {
     const mk = n => { const a = []; let p = 100; for (let i = 0; i < n; i++) { p *= 1 + Math.sin(i / 7) * 0.01 + 0.0006; const d = new Date(Date.UTC(2024, 0, 1) + i * 86400000).toISOString().slice(0, 10); a.push({ date: d, open: p, high: p * 1.01, low: p * 0.99, close: p, volume: 1000 }); } return a; };
     const data = mk(400);
     app._scrData = null;
+    // ⏳ 大盤年線位置給合成的(⛔ 別靠頁面自己抓 —— 還沒抓到時 _probFeatures 回 null、整支紅,2026-12-27 實際踩到)
+    app._twiiKlineCache = { rows: mk(300), at: Date.now() };
     const T = app._PROB_TABLE, f = app._probFeatures(data);
     const i1 = T.hz.indexOf(1);
     o.b1 = T.base[i1].slice(1, 4);
