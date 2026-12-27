@@ -127,6 +127,7 @@ const R = await pg.evaluate(() => {
     // ③④ 決定性對照:改基準率 → 畫面要跟著變
     const bk = JSON.parse(JSON.stringify(T.base));
     const k20 = T.hz.indexOf(20), k1 = T.hz.indexOf(1);
+    out.row20 = T.cells[out.f.cell] && T.cells[out.f.cell][k20]; out.sch = T.schema;
     T.base[k20][1] = 88.8; T.base[k20][11] = 77.7; T.base[k1][2] = 22.2;
     out.full2 = app._probBox('2330', { mode: 'full', data });
     out.line2 = app._probBox('2330', { mode: 'line', data });
@@ -178,6 +179,12 @@ ok('⑪c 🚨 「明天」那段要講:漲跌對半 / 幾成是平 / 只描述�
 ok('⑪d ⛔ 「明天」那一段不可給買賣指令', !/(建議|可以買|進場|加碼|放空)/.test(
     R.full.slice(R.full.indexOf('你問的「明天」'), R.full.indexOf('你問的「明天」') + 700)), '');
 ok('⑪e ⭐ 一行版的「明天」基準也不可寫死(改基準 → 跟著變)', /22\.2/.test(R.line2), R.line2.slice(0, 200));
+// ═══ ⑫ 📏 V83.1.1 範圍那一欄:字要跟表裡存的百分位對得上(以前寫「最差 10% ~ 最好 10%」,表裡存的其實是 P25 / P75)═══
+const sg = v => (v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2));
+ok('⑫ 表的第 4 / 6 欄是 P25 / P75(欄位改了,畫面的字要一起改)', R.sch[4] === 'P25' && R.sch[6] === 'P75', R.sch);
+ok('⑫b ⛔ P25 / P75 不可寫成「最差 10% / 最好 10%」', !/最差\s*10\s*%|最好\s*10\s*%/.test(R.full), (R.full.match(/.{0,20}最[差好].{0,30}/) || [''])[0]);
+ok('⑫c 完整版印「一半落在」+ 表裡 20 天那一列的第 4 / 6 欄', !!R.row20 && R.full.includes(`一半落在 ${sg(R.row20[4])}% ~ ${sg(R.row20[6])}%`), R.row20);
+ok('⑫d ⛔ 中位數不可寫成「中途最多賠 / 賺」', !/中途最多[賠賺]/.test(R.full) && /途中常見低點/.test(R.full) && /途中常見高點/.test(R.full), '');
 ok('⑩ 無 pageerror', errs.length === 0, errs.slice(0, 2));
 
 await b.close();

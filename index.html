@@ -18,7 +18,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- 📛 V54.2 程式名改「散戶救星」(使用者要求);iOS 推播「from …」來源顯 document.title,4 字仍可接受 -->
-    <!-- STRATEGY TERMINAL V83.1.0 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
+    <!-- STRATEGY TERMINAL V83.1.1 — 版本歷史見 CHANGELOG.md 與 App 內 _CHANGELOG;⛔ 鐵則:此行只留當前版本號,勿再累加歷史(曾累到單行 93.5KB) -->
     <title>散戶救星</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
@@ -1210,7 +1210,7 @@
         <!-- V19.5 — 高度從 max-h-[90vh] 改 [85vh],加 sticky header + X 關閉鈕(原本太高且無關閉鈕難關) -->
         <div class="modal-content max-w-[24rem] md:max-w-lg max-h-[85vh] p-0 flex flex-col" onclick="event.stopPropagation()" style="max-height: min(85vh, 700px);">
             <div class="sticky top-0 bg-[#0d1117] z-10 flex items-center justify-between px-4 py-3 border-b border-[#30363d] rounded-t-lg">
-                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.1.0</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
+                <h3 class="text-white font-black text-base flex items-center gap-2">⚙️ 設定中心 <span title="你現在用的版本(更新紀錄已搬到產業作戰室)" class="text-[11px] font-mono font-bold text-cyan-400 tracking-wider px-1.5 py-0.5 rounded border border-cyan-500/30 bg-cyan-500/5 leading-none flex-shrink-0">V83.1.1</span> <span id="envBadge" onclick="app._verTap()" title="你現在用的是哪種版本?點看說明" class="hidden"></span></h3>
                 <button onclick="document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').style.display='none';" class="text-gray-400 hover:text-white text-2xl leading-none flex items-center justify-center" style="min-width:40px; min-height:40px;" title="關閉">✕</button>
             </div>
             <div class="flex-1 overflow-y-auto px-4 pt-3 pb-4">
@@ -9448,10 +9448,14 @@ ${this._pgBlock(list, '財經新聞')}
     // 🆕 V68.0.0 — 版本更新提醒系統(使用者要求:每版跳一次告知更新內容,之後設定裡可回看)
     //   版本規則:V 大.中.小(如 V68.0.0)。小改=末位+1;末位滿9進位中位;大改=個位+1。
     //   ⚠️ 新增版本時:①更新置頂 badge + 此 _APP_VERSION ②在 _CHANGELOG 最前面補一筆簡述。
-    _APP_VERSION: 'V83.1.0',
+    _APP_VERSION: 'V83.1.1',
     /** 🔬 V78.3.4 實驗室模式(?lab=1,產業作戰室「🔬 個股實測」內嵌用)—— 全 App 唯一判斷點 */
     _labMode() { try { return document.documentElement.classList.contains('lab'); } catch (_) { return false; } },
     _CHANGELOG: [
+        { v: 'V83.1.1', d: [
+            '⚠️ 修正:個股「歷史機率」表有一欄寫錯了 —— 原本寫「最差 10% ~ 最好 10%」,其實是中間一半的情況;比較壞的時候會跌得比那個範圍更深。現在改寫「一半落在」',
+            '📝 同一張表的「中途最多賠 / 賺」改成「途中常見低點 / 高點」:那是排在正中間那一次,有一半的時候會更深',
+        ], dt: '2026-12-27' },
         { v: 'V83.1.0', d: [
             '📱 修正:手機上大盤頁有一段太長的說明,會讓畫面左右亂滑;字調大時有幾個數字被擠到看不見',
             '📱 修正:點輸入框或下拉選單時,畫面不會再自己放大',
@@ -9749,11 +9753,6 @@ ${this._pgBlock(list, '財經新聞')}
         { v: 'V82.1.0', d: [
             '📚 產業作戰室:補上一條研究 ——「漲停隔天能不能空」(照常聽到的條件:換手率高、前面漲過一段、位階高),結論寫進研究總表(散戶 App 的用法不變)'
         ], dt: '2026-11-10' },
-        { v: 'V82.0.9', d: [
-            '🐛 大盤 › 行情:盤中「大盤 vs 你手上那檔」以前會拿上一個交易日的加權漲跌去比今天的個股(11/09 早上寫成「今天指數被權值股拖累」,其實正好相反);現在只拿今天的比,今天的還沒拿到就先不比',
-            '📈 行情頁的加權、櫃買方塊:盤中會跟著動,下面一行灰字寫這是「盤中幾點」還是「哪一天的收盤」',
-            '🧯 決策台「你的風控」:「全部碰到停損會賠多少」只算有停損線的持股;沒有停損線的(大跌撿便宜那一批、ETF 等)另外寫一行,照它們自己的規則賣',
-        ], dt: '2026-11-09' },
     ],
     _verTuple(v) { const m = String(v || '').replace(/^[Vv]/, '').split('.').map(x => parseInt(x, 10) || 0); return [m[0] || 0, m[1] || 0, m[2] || 0]; },
     _verCmp(a, b) { const A = this._verTuple(a), B = this._verTuple(b); for (let i = 0; i < 3; i++) { if (A[i] !== B[i]) return A[i] - B[i]; } return 0; },
@@ -21917,11 +21916,11 @@ TWSE(證交所)監視標的之一,當股價/量能/籌碼異常時公告為「�
                 <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[9px] text-gray-500 mt-1 font-mono">
                     <span>n=${r[0].toLocaleString()}</span>
                     <span>中位 ${sgn(r[5])}%</span>
-                    <span>最差 10%~最好 10%:${sgn(r[4])}% ~ ${sgn(r[6])}%</span>
+                    <span>一半落在 ${sgn(r[4])}% ~ ${sgn(r[6])}%</span>
                     <span>平均 ${sgn(r[7])}%</span>
                     <span>獲利因子 ${r[8]}</span>
-                    <span>中途最多賠 ${sgn(r[9])}%</span>
-                    <span>中途最多賺 ${sgn(r[10])}%</span>
+                    <span>途中常見低點 ${sgn(r[9])}%</span>
+                    <span>途中常見高點 ${sgn(r[10])}%</span>
                     <span class="text-amber-300/80">🆚 贏大盤 ${fmt1(r[11])}%(全市場 ${fmt1(b[11])}%)・超額 ${sgn(r[12])}%</span>
                 </div>
             </div>`;
@@ -21966,6 +21965,7 @@ TWSE(證交所)監視標的之一,當股價/量能/籌碼異常時公告為「�
             ${topWarn}
             <div class="text-[9px] text-gray-500 leading-snug mt-1.5">
                 ・<b>「平」= 扣掉來回成本 ${T.flat}% 之後等於沒賺沒賠</b> —— 所以「漲」的意思是<b>真的有賺</b>,⛔ 不是「收紅」。<br>
+                ・<b>「一半落在」</b>:歷史上有一半次數的結果在這個範圍裡,另一半比它更好或更差(<b>更差的可能跌得更深</b>);「常見低點 / 高點」是排在正中間那一次,有一半的時候更深(更高)。<br>
                 ⛔ <b>這是歷史頻率,不是預測</b>;⛔ 它<b>不含出場規則</b> —— 真的做要照「🚪 出場防守價」那一條走。
             </div>
         </div>`;
