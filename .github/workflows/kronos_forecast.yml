@@ -1,0 +1,89 @@
+# 🤖 Kronos 台股預測(研究用,手動跑;⛔ 不進 App、不下單、不寫任何分支)
+#   回答:App 每天推薦過的名單(pick_history),用 Kronos 預測當濾網有沒有比亂擋好、它的區間準不準。
+#   上游 shiyu-coder/Kronos(MIT License,Copyright (c) 2025 ShiYu)程式釘在 67b630e;權重版本用 inputs(第一次試跑印出 sha,正式跑要釘住)。
+#   產出 = artifact(每一組的分位數與路徑),回測在本機跑。
+name: 🤖 Kronos 預測(研究)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'pilot = 8 組量時間;full = 全部(分 16 片)'
+        type: choice
+        options: [pilot, full]
+        default: pilot
+      model_rev:
+        description: 'Kronos-small 權重版本(正式跑填 pilot 印出的 sha)'
+        default: main
+      tok_rev:
+        description: 'Tokenizer 版本(同上)'
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kronos-forecast
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+    steps:
+      - id: s
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 -c 'import json,os; n=16 if os.environ["MODE"]=="full" else 1; print("shards="+json.dumps([f"{i}/{n}" for i in range(n)]))' >> "$GITHUB_OUTPUT"
+
+  forecast:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 取 K 線與名單(data 分支,只讀)
+        run: |
+          git fetch -q --depth 1 origin data
+          mkdir -p /tmp/kd && git archive FETCH_HEAD data | tar -x -C /tmp/kd
+          python3 - <<'EOF'
+          import json
+          d = json.load(open('/tmp/kd/data/pick_history.json'))
+          pairs = sorted({(str(p['s']), x['d']) for x in d['days'] for p in x.get('pb', []) if not p.get('bear')})
+          json.dump(pairs, open('/tmp/pairs.json', 'w'))
+          print('名單', len(pairs), '組', d['days'][0]['d'], '~', d['days'][-1]['d'])
+          EOF
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 裝套件(版本寫死)
+        run: |
+          pip install -q torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy==2.2.6 pandas==2.2.2 einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 tqdm==4.67.1
+      - name: 取上游程式(釘在固定版本)
+        run: |
+          git init -q /tmp/kronos && cd /tmp/kronos
+          git fetch -q --depth 1 https://github.com/shiyu-coder/Kronos 67b630e67f6a18c9e9be918d9b4337c960db1e9a
+          git checkout -q FETCH_HEAD
+      - name: 預測
+        env:
+          MODE: ${{ inputs.mode }}
+          MODEL_REV: ${{ inputs.model_rev }}
+          TOK_REV: ${{ inputs.tok_rev }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          LIMIT=0; [ "$MODE" = "pilot" ] && LIMIT=8
+          python3 scripts/kronos_forecast.py --pairs /tmp/pairs.json --data /tmp/kd/data --div /tmp/kd/data/dividends_hist.json \
+            --kronos /tmp/kronos --model-rev "$MODEL_REV" --tok-rev "$TOK_REV" --shard "$SHARD" --limit "$LIMIT" --out /tmp/out.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kronos-${{ strategy.job-index }}
+          path: /tmp/out.json
+          retention-days: 30
