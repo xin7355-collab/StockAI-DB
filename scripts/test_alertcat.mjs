@@ -92,7 +92,8 @@ const h = await pg.evaluate(() => {
   app.settings.alertOff = { entry: true };
   app._fireAlert('📐 費波納契回撤買點', '微星(2377) 回撤到 0.618', '2377');
   const hist = app._getNotifHistory().filter(x => String(x.title).includes('費波納契'));
-  const banner = document.querySelectorAll('div[data-alert-toast]').length;
+  // ⏰ 只數「這一則」:連假前後 / 大盤示警那些橫幅會自己跳出來(2026-12-27 實際踩到:📅 日子提醒讓這條紅了)
+  const banner = [...document.querySelectorAll('div[data-alert-toast]')].filter(e => e.innerText.includes('費波納契')).length;
   app.settings.alertOff = {};
   return { n: hist.length, banner };
 });
