@@ -18,6 +18,9 @@ on:
       tok_rev:
         description: 'Tokenizer 版本(同上)'
         default: main
+      until:
+        description: '只算名單日到這天(YYYY-MM-DD;空白 = 全部)。評分要 20 天走完'
+        default: ''
 
 permissions:
   contents: read
@@ -45,20 +48,25 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
+      max-parallel: 8   # ⛔ 留位子給每天的採礦排程(免費帳號同時 20 個工作)
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
       - name: 取 K 線與名單(data 分支,只讀)
+        env:
+          UNTIL: ${{ inputs.until }}
         run: |
           git fetch -q --depth 1 origin data
           mkdir -p /tmp/kd && git archive FETCH_HEAD data | tar -x -C /tmp/kd
           python3 - <<'EOF'
           import json
           d = json.load(open('/tmp/kd/data/pick_history.json'))
-          pairs = sorted({(str(p['s']), x['d']) for x in d['days'] for p in x.get('pb', []) if not p.get('bear')})
+          import os
+          until = os.environ.get('UNTIL') or '9999-12-31'
+          pairs = sorted({(str(p['s']), x['d']) for x in d['days'] if x['d'] <= until for p in x.get('pb', []) if not p.get('bear')})
           json.dump(pairs, open('/tmp/pairs.json', 'w'))
-          print('名單', len(pairs), '組', d['days'][0]['d'], '~', d['days'][-1]['d'])
+          print('名單', len(pairs), '組', d['days'][0]['d'], '~', d['days'][-1]['d'], '只算到', until)
           EOF
       - uses: actions/setup-python@v5
         with:
