@@ -1,0 +1,46 @@
+# 🤖 Kronos 結果收件(研究用,手動跑)
+#   為什麼要有這支:artifact 放在 *.blob.core.windows.net,雲端開發環境的網路規則連不到
+#   → 讓 GitHub 這邊自己下載,推到一條只放結果的研究分支(research/kronos-<run 編號>),再用 git 抓。
+#   ⛔ 只推研究分支(orphan,不含程式),不碰 main / data / gh-pages,不進 App。
+name: 🤖 Kronos 結果收件(研究)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: '要收的「Kronos 預測」run 編號'
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: kronos-*
+          path: /tmp/ko
+      - name: 推到研究分支
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "run_id 必須是數字"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "research/kronos-$RUN_ID"
+          git rm -rfq --cached .
+          mkdir -p kronos_out
+          i=0
+          while IFS= read -r f; do cp "$f" "kronos_out/part-$i.json"; i=$((i+1)); done < <(find /tmp/ko -name '*.json' | sort -V)
+          [ "$i" -gt 0 ] || { echo "一份結果都沒有"; exit 1; }
+          echo "收到 $i 份"
+          git add kronos_out
+          git commit -qm "Kronos 預測結果(run $RUN_ID,$i 份)"
+          git push -q origin "research/kronos-$RUN_ID"
