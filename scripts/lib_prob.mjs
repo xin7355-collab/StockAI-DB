@@ -127,3 +127,29 @@ export const rowOf = T => {
         ex.length ? +(ex.filter(x => x > 0).length / ex.length * 100).toFixed(1) : null,
         ex.length ? +mean(ex).toFixed(2) : null];
 };
+
+// ═══ 📏 V83.1.2 落點區間:照這一檔自己的波動(EXP-20261227-02 方法 A;`scripts/prob_cover_probe.mjs`)═══
+//   ⛔ 不用上面那 72 格:那一版整體八成裝到 79%,但很會跳的股票只裝到 67%、牛皮股 90%(EXP-20261227-01)。
+export const AMP_CUTS = [1.4, 2.0, 2.8, 4.0];   // 20 日平均振幅(%)分 5 檔 —— 事先登記寫死,⛔ 不看結果調
+/** 20 日平均振幅(%)—— 跟 featuresAt 裡的 amp 同一個定義(絕對值,⛔ 不是跟自己比的百分位) */
+export const amp20 = (R, i) => { let s = 0; for (let q = i - 19; q <= i; q++) s += (R[q].h - R[q].l) / R[q].c; return s / 20 * 100; };
+export const ampBin = (a, cuts = AMP_CUTS) => cuts.reduce((n, c) => n + (a >= c ? 1 : 0), 0);
+/** T = App 的 `_RANGE_TABLE`;回抱 h 天的 [P10, P25, P50, P75, P90](%)或 null。App 的 `_rangeQ` 是它的抄本(test_range 逐項比對) */
+export function rangeQ(T, R, h) {
+    const i = R.length - 1;
+    if (!T || i < 19) return null;
+    for (let q = i - 19; q <= i; q++) if (!(R[q].h > 0 && R[q].l > 0 && R[q].c > 0)) return null;
+    const a = amp20(R, i), k = T.hz.indexOf(h);
+    if (!(a > 0.05) || k < 0) return null;
+    return T.q[k][ampBin(a, T.cuts)] || null;
+}
+
+/** 大盤 regime:加權收盤 < 自己的 200 日均線 = 1(跟 prob_probe 裡那段同一個算法) */
+export function mktRegimeMap(rows) {
+    const cs = rows.map(r => +r.close), M = new Map();
+    for (let i = 200; i < rows.length; i++) {
+        let s = 0; for (let q = i - 199; q <= i; q++) s += cs[q];
+        M.set(String(rows[i].date).replace(/\//g, '-').slice(0, 10), cs[i] < s / 200 ? 1 : 0);
+    }
+    return M;
+}
