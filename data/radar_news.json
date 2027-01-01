@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 18:19 UTC",
+  "updated": "2027-01-01 19:16 UTC",
   "count": 15,
   "data": [
     {
@@ -12,7 +12,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "利空",
-      "ai_reason": "北美汽車供應鏈受創，衝擊相關零組件",
+      "ai_reason": "北美汽車供應鏈受阻，影響相關零組件出口",
       "important": true
     },
     {
@@ -25,8 +25,23 @@
         "HBM"
       ],
       "cat": "🌍 地緣管制",
+      "ai_sentiment": "利空",
+      "ai_reason": "中國晶片瓶頸影響台灣供應鏈",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "量子資安新商機浮現！「這大廠」今年EPS衝破17元　目標價上看320元",
+      "link": "https://tw.news.yahoo.com/%E9%87%8F%E5%AD%90%E8%B3%87%E5%AE%89%E6%96%B0%E5%95%86%E6%A9%9F%E6%B5%AE%E7%8F%BE-%E9%80%99%E5%A4%A7%E5%BB%A0-%E4%BB%8A%E5%B9%B4eps%E8%A1%9D%E7%A0%B417%E5%85%83-%E7%9B%AE%E6%A8%99%E5%83%B9%E4%B8%8A%E7%9C%8B320%E5%85%83-182700990.html",
+      "published_time": "Fri, 01 Jan 2027 18:27:00 +0800",
+      "matched_keywords": [
+        "量子",
+        "低軌衛星",
+        "EPS"
+      ],
+      "cat": "🧪 技術突破",
       "ai_sentiment": "利多",
-      "ai_reason": "中國晶片瓶頸，台灣供應鏈受益",
+      "ai_reason": "EPS大幅增長，目標價大幅上調",
       "important": true
     },
     {
@@ -39,7 +54,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "利多",
-      "ai_reason": "AI浪潮推動資本支出增長",
+      "ai_reason": "AI投資擴大資本支出，利好相關產業",
       "important": true
     },
     {
@@ -55,7 +70,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "利多",
-      "ai_reason": "歐美電信拉貨回溫，營收大增",
+      "ai_reason": "歐美電信拉貨回溫，營收大增78.47%",
       "important": true
     },
     {
@@ -68,7 +83,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "利多",
-      "ai_reason": "新基因配對可提升免疫療法效果",
+      "ai_reason": "突破免疫療法提升醫藥業績",
       "important": true
     },
     {
@@ -80,8 +95,8 @@
         "庫存"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "利空",
-      "ai_reason": "庫存報廢量大，股價跌至十年低點",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
       "important": true
     },
     {
@@ -94,7 +109,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
       "important": true
     },
     {
@@ -108,7 +123,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
       "important": true
     },
     {
@@ -121,7 +136,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
       "important": true
     },
     {
@@ -134,7 +149,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
       "important": true
     },
     {
@@ -147,7 +162,7 @@
       ],
       "cat": "📈 股價異動",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
       "important": true
     },
     {
@@ -160,7 +175,7 @@
       ],
       "cat": "🛡️ 資安法律",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
       "important": true
     },
     {
@@ -173,7 +188,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
       "important": true
     },
     {
@@ -185,20 +200,6 @@
         "新高"
       ],
       "cat": "📈 股價異動",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
-      "important": true
-    },
-    {
-      "source_name": "科技新報",
-      "title": "量子訊號改在中途放大，澳洲團隊突破直接傳輸極限",
-      "link": "https://technews.tw/2027/01/01/a-simple-trick-could-overcome-one-of-the-biggest-barriers-to-the-quantum-internet/",
-      "published_time": "Fri, 01 Jan 2027 03:30:04 +0000",
-      "matched_keywords": [
-        "量子",
-        "突破"
-      ],
-      "cat": "🧪 技術突破",
       "ai_sentiment": "中立",
       "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
       "important": true
