@@ -1,0 +1,209 @@
+{
+  "updated": "2027-01-01 17:43 UTC",
+  "count": 15,
+  "data": [
+    {
+      "source_name": "自由財經",
+      "title": "貿易戰升溫！美升高加國汽車關稅至35％  豐田與本田衝擊最大",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5689994",
+      "published_time": "Fri, 01 Jan 2027 22:04:32 +0800",
+      "matched_keywords": [
+        "關稅"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利空",
+      "ai_reason": "北美車鏈關稅升溫，衝擊相關供應鏈",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "中國晶片自主之路卡關   2大致命瓶頸短期無解",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5689926",
+      "published_time": "Fri, 01 Jan 2027 18:46:05 +0800",
+      "matched_keywords": [
+        "出口管制",
+        "HBM"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "利多",
+      "ai_reason": "中國晶片卡關，台廠供應鏈地位強化",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "非紅供應鏈效應發酵、歐美電信轉單助攻！「網通大廠」去年11月營收大增78.47%　法人看好今年續拚雙位數成長",
+      "link": "https://tw.stock.yahoo.com/news/%E9%9D%9E%E7%B4%85%E4%BE%9B%E6%87%89%E9%8F%88%E6%95%88%E6%87%89%E7%99%BC%E9%85%B5-%E6%AD%90%E7%BE%8E%E9%9B%BB%E4%BF%A1%E8%BD%89%E5%96%AE%E5%8A%A9%E6%94%BB-%E7%B6%B2%E9%80%9A%E5%A4%A7%E5%BB%A0-%E5%8E%BB%E5%B9%B411%E6%9C%88%E7%87%9F%E6%94%B6%E5%A4%A7%E5%A2%9E78-47-151000459.html",
+      "published_time": "Fri, 01 Jan 2027 15:10:00 +0800",
+      "matched_keywords": [
+        "轉單",
+        "拉貨",
+        "營收",
+        "展望"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "利多",
+      "ai_reason": "營收大增78%，法人看好續成長",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "開雲集團首揭庫存報廢規模　15.7萬件精品送回收估值近26億",
+      "link": "https://tw.news.yahoo.com/%E9%96%8B%E9%9B%B2%E9%9B%86%E5%9C%98%E9%A6%96%E6%8F%AD%E5%BA%AB%E5%AD%98%E5%A0%B1%E5%BB%A2%E8%A6%8F%E6%A8%A1-15-7%E8%90%AC%E4%BB%B6%E7%B2%BE%E5%93%81%E9%80%81%E5%9B%9E%E6%94%B6%E4%BC%B0%E5%80%BC%E8%BF%9126%E5%84%84-134600372.html",
+      "published_time": "Fri, 01 Jan 2027 13:46:00 +0800",
+      "matched_keywords": [
+        "庫存"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "台積電傳調漲先進製程價格，手機晶片廠壓力恐加劇",
+      "link": "https://finance.technews.tw/2027/01/01/tsmc-raising-advanced-process-prices-mobile-chip-pressure/",
+      "published_time": "Fri, 01 Jan 2027 05:25:48 +0000",
+      "matched_keywords": [
+        "調漲"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "光模組升級1.6T　石英元件5強出列",
+      "link": "https://tw.news.yahoo.com/%E5%85%89%E6%A8%A1%E7%B5%84%E5%8D%87%E7%B4%9A1-6t-%E7%9F%B3%E8%8B%B1%E5%85%83%E4%BB%B65%E5%BC%B7%E5%87%BA%E5%88%97-130500765.html",
+      "published_time": "Fri, 01 Jan 2027 13:05:00 +0800",
+      "matched_keywords": [
+        "毛利率",
+        "新高"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "中央社財經",
+      "title": "台積電傳調漲先進製程價格　手機晶片廠壓力恐加劇",
+      "link": "https://www.cna.com.tw/news/afe/202701010115.aspx",
+      "published_time": "Fri, 01 Jan 2027 12:51:24 +0800",
+      "matched_keywords": [
+        "調漲"
+      ],
+      "cat": "⚡ 供需價格",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "00919新寵也被砍！「電子通路大廠」11月營收年增87%　外資12月狠甩13.6萬張、聯電也遭提款14萬張",
+      "link": "https://tw.stock.yahoo.com/news/00919%E6%96%B0%E5%AF%B5%E4%B9%9F%E8%A2%AB%E7%A0%8D-%E9%9B%BB%E5%AD%90%E9%80%9A%E8%B7%AF%E5%A4%A7%E5%BB%A0-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E87-%E5%A4%96%E8%B3%8712%E6%9C%88%E7%8B%A0%E7%94%A913-6%E8%90%AC%E5%BC%B5-123000750.html",
+      "published_time": "Fri, 01 Jan 2027 12:30:00 +0800",
+      "matched_keywords": [
+        "營收"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "擁鈊象、長榮航、長榮！00944連7配0.109元新高「年化配息率衝7%」　最後買進日快筆記",
+      "link": "https://tw.stock.yahoo.com/news/%E6%93%81%E9%88%8A%E8%B1%A1-%E9%95%B7%E6%A6%AE%E8%88%AA-%E9%95%B7%E6%A6%AE-00944%E9%80%A37%E9%85%8D0-109%E5%85%83%E6%96%B0%E9%AB%98-121000905.html",
+      "published_time": "Fri, 01 Jan 2027 12:10:00 +0800",
+      "matched_keywords": [
+        "新高"
+      ],
+      "cat": "📈 股價異動",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "蘋果用戶注意！研究人員揭：駭客正利用最近發現的iOS漏洞",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5689502",
+      "published_time": "Fri, 01 Jan 2027 12:06:27 +0800",
+      "matched_keywords": [
+        "駭客"
+      ],
+      "cat": "🛡️ 資安法律",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "自由財經",
+      "title": "不是AI晶片 ! 2026年美股贏家、輸家大洗牌 「這產業」狂漲40％",
+      "link": "https://ec.ltn.com.tw/article/breakingnews/5689681",
+      "published_time": "Fri, 01 Jan 2027 12:05:32 +0800",
+      "matched_keywords": [
+        "戰爭"
+      ],
+      "cat": "🌍 地緣管制",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "總統府元旦大開放 入府參觀逾1.5萬人 創歷年新高",
+      "link": "https://tw.stock.yahoo.com/news/%E7%B8%BD%E7%B5%B1%E5%BA%9C%E5%85%83%E6%97%A6%E5%A4%A7%E9%96%8B%E6%94%BE-%E5%85%A5%E5%BA%9C%E5%8F%83%E8%A7%80%E9%80%BE1-5%E8%90%AC%E4%BA%BA-%E5%89%B5%E6%AD%B7%E5%B9%B4%E6%96%B0%E9%AB%98-120102312.html",
+      "published_time": "Fri, 01 Jan 2027 12:01:02 +0800",
+      "matched_keywords": [
+        "新高"
+      ],
+      "cat": "📈 股價異動",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "量子訊號改在中途放大，澳洲團隊突破直接傳輸極限",
+      "link": "https://technews.tw/2027/01/01/a-simple-trick-could-overcome-one-of-the-biggest-barriers-to-the-quantum-internet/",
+      "published_time": "Fri, 01 Jan 2027 03:30:04 +0000",
+      "matched_keywords": [
+        "量子",
+        "突破"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 38 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "個資外洩頻傳，金管會：聯徵擬增註記民眾可要求金融機構加強查核",
+      "link": "https://infosecu.technews.tw/2027/01/01/frequent-data-leaks-fsc-jcic-flagging-financial-verification/",
+      "published_time": "Fri, 01 Jan 2027 03:05:47 +0000",
+      "matched_keywords": [
+        "資安事件",
+        "個資外洩"
+      ],
+      "cat": "🛡️ 資安法律",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 35 秒後恢復)",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "法國身分證處理網站遭駭下線，駭客稱竊餘億筆資料",
+      "link": "https://infosecu.technews.tw/2027/01/01/french-id-website-hacked-data-breach-100-million/",
+      "published_time": "Fri, 01 Jan 2027 02:45:57 +0000",
+      "matched_keywords": [
+        "駭客"
+      ],
+      "cat": "🛡️ 資安法律",
+      "ai_sentiment": "中立",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 33 秒後恢復)",
+      "important": true
+    }
+  ],
+  "guard_skipped": 0
+}
