@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 17:43 UTC",
+  "updated": "2027-01-01 18:19 UTC",
   "count": 15,
   "data": [
     {
@@ -12,7 +12,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "利空",
-      "ai_reason": "北美車鏈關稅升溫，衝擊相關供應鏈",
+      "ai_reason": "北美汽車供應鏈受創，衝擊相關零組件",
       "important": true
     },
     {
@@ -26,7 +26,20 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "利多",
-      "ai_reason": "中國晶片卡關，台廠供應鏈地位強化",
+      "ai_reason": "中國晶片瓶頸，台灣供應鏈受益",
+      "important": true
+    },
+    {
+      "source_name": "Yahoo 即時財經",
+      "title": "別只押少數科技巨頭！它採不配息再投入　用3原則布局全球",
+      "link": "https://tw.news.yahoo.com/%E5%88%A5%E5%8F%AA%E6%8A%BC%E5%B0%91%E6%95%B8%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD-%E5%AE%83%E6%8E%A1%E4%B8%8D%E9%85%8D%E6%81%AF%E5%86%8D%E6%8A%95%E5%85%A5-%E7%94%A83%E5%8E%9F%E5%89%87%E5%B8%83%E5%B1%80%E5%85%A8%E7%90%83-173000683.html",
+      "published_time": "Fri, 01 Jan 2027 17:30:00 +0800",
+      "matched_keywords": [
+        "資本支出"
+      ],
+      "cat": "📊 財務事件",
+      "ai_sentiment": "利多",
+      "ai_reason": "AI浪潮推動資本支出增長",
       "important": true
     },
     {
@@ -42,7 +55,20 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "利多",
-      "ai_reason": "營收大增78%，法人看好續成長",
+      "ai_reason": "歐美電信拉貨回溫，營收大增",
+      "important": true
+    },
+    {
+      "source_name": "科技新報",
+      "title": "癌症免疫療法新突破，科學家揪出隱藏基因配對可望雙重打擊腫瘤",
+      "link": "https://technews.tw/2027/01/01/cancer-immunotherapy-breakthrough/",
+      "published_time": "Fri, 01 Jan 2027 06:30:50 +0000",
+      "matched_keywords": [
+        "突破"
+      ],
+      "cat": "🧪 技術突破",
+      "ai_sentiment": "利多",
+      "ai_reason": "新基因配對可提升免疫療法效果",
       "important": true
     },
     {
@@ -54,8 +80,8 @@
         "庫存"
       ],
       "cat": "⚡ 供需價格",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
+      "ai_sentiment": "利空",
+      "ai_reason": "庫存報廢量大，股價跌至十年低點",
       "important": true
     },
     {
@@ -68,7 +94,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 60 秒後恢復)",
       "important": true
     },
     {
@@ -82,7 +108,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 58 秒後恢復)",
       "important": true
     },
     {
@@ -95,7 +121,7 @@
       ],
       "cat": "⚡ 供需價格",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 55 秒後恢復)",
       "important": true
     },
     {
@@ -108,7 +134,7 @@
       ],
       "cat": "📊 財務事件",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 53 秒後恢復)",
       "important": true
     },
     {
@@ -121,7 +147,7 @@
       ],
       "cat": "📈 股價異動",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 50 秒後恢復)",
       "important": true
     },
     {
@@ -134,7 +160,7 @@
       ],
       "cat": "🛡️ 資安法律",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 48 秒後恢復)",
       "important": true
     },
     {
@@ -147,7 +173,7 @@
       ],
       "cat": "🌍 地緣管制",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 45 秒後恢復)",
       "important": true
     },
     {
@@ -160,7 +186,7 @@
       ],
       "cat": "📈 股價異動",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 43 秒後恢復)",
       "important": true
     },
     {
@@ -174,34 +200,7 @@
       ],
       "cat": "🧪 技術突破",
       "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 38 秒後恢復)",
-      "important": true
-    },
-    {
-      "source_name": "科技新報",
-      "title": "個資外洩頻傳，金管會：聯徵擬增註記民眾可要求金融機構加強查核",
-      "link": "https://infosecu.technews.tw/2027/01/01/frequent-data-leaks-fsc-jcic-flagging-financial-verification/",
-      "published_time": "Fri, 01 Jan 2027 03:05:47 +0000",
-      "matched_keywords": [
-        "資安事件",
-        "個資外洩"
-      ],
-      "cat": "🛡️ 資安法律",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 35 秒後恢復)",
-      "important": true
-    },
-    {
-      "source_name": "科技新報",
-      "title": "法國身分證處理網站遭駭下線，駭客稱竊餘億筆資料",
-      "link": "https://infosecu.technews.tw/2027/01/01/french-id-website-hacked-data-breach-100-million/",
-      "published_time": "Fri, 01 Jan 2027 02:45:57 +0000",
-      "matched_keywords": [
-        "駭客"
-      ],
-      "cat": "🛡️ 資安法律",
-      "ai_sentiment": "中立",
-      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 33 秒後恢復)",
+      "ai_reason": "AI 用量到上限(全部 1 把金鑰冷卻中,約 40 秒後恢復)",
       "important": true
     }
   ],
