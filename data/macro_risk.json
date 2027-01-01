@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 01:41 +0800",
+  "updated": "2027-01-02 02:17 +0800",
   "us10y_yield": 5.06,
   "us10y_error": "財政部抓不到(HTTP 404)→ 改用 FRED DGS10(備援;H.15 通常晚一天,看日期)",
   "fi_spot_net": -214.71,
@@ -12,7 +12,7 @@
   "fi_spot_error": null,
   "fi_futures_net": -102910,
   "fi_futures_error": null,
-  "fi_futures_src": "本機 futures_cache.json",
+  "fi_futures_src": "gh-pages futures_cache.json",
   "fi_futures_date": "2026-12-31",
   "fi_complex_conclusion": "外資期現同步偏空：期貨偏空、現貨也賣超",
   "fi_complex_error": null,
@@ -57,8 +57,8 @@
   "dxy": 107.44,
   "dxy_chg_pct": 0.41,
   "dxy_error": null,
-  "btc_usd": 49218.38,
-  "btc_chg_pct": -0.2,
+  "btc_usd": 49002.25,
+  "btc_chg_pct": -0.64,
   "btc_error": null,
   "vix": 17.69,
   "vix_chg_pct": 5.17,
@@ -579,37 +579,30 @@
     }
   ],
   "macro_events_ai": {
-    "updated": "2027-01-02 01:43",
+    "updated": "2027-01-02 02:18",
     "model": "qwen/qwen3.8-27b",
-    "summary": "這兩週市場情緒偏中性（恐懼貪婪41），外資台指期空單未平倉量很大，顯示大盤承壓。重點在於1月中下旬的財報季開跑，以及美國通膨數據對利率路徑的暗示。目前沒有極端恐慌，但需留意財報與數據是否符合預期，避免被單一事件帶節奏。",
+    "summary": "這兩週市場情緒偏中性（恐懼貪婪41），外資台指期未平倉負值顯示空頭部位仍重，但VIX 17.7顯示恐慌未擴散。重點在於1/11美國CPI是否引發全球通膨擔憂，以及1/14台積電財報能否支撐權重股信心。目前沒有極端風險，但需留意數據公布當日的波動。",
     "focus": [
       {
-        "date": "2027-01-05",
-        "event": "1月份月營收公布旺季",
-        "impact": "全市場陸續公布，是檢驗各產業景氣循環與個股基本面是否接續成長的關鍵窗口，影響個股資金流向。",
-        "action": "盯個股月營收年增率與月增率是否優於市場預期，特別是權重股與熱門題材股。",
-        "level": "✅"
-      },
-      {
         "date": "2027-01-11",
-        "event": "美國 CPI 消費者物價指數",
-        "impact": "影響聯準會降息預期，進而影響全球資金流向與台股估值，對高估值成長股影響較大。",
-        "action": "盯 CPI 年增率與核心 CPI 是否低於或高於市場預期，以及聯準會官員後續對利率的言論。",
+        "event": "美國CPI公布",
+        "impact": "影響全球利率預期，進而影響台股資金流向，但歷史數據顯示當天大盤方向無規律且波動未異常放大。",
+        "action": "盯CPI年增率數字與市場反應，確認是否出現超預期通膨數據引發的連鎖反應。",
         "level": "⚠️"
-      },
-      {
-        "date": "2027-01-12",
-        "event": "美國 PPI 生產者物價指數",
-        "impact": "反映上游成本壓力，輔助判斷通膨趨勢，對製造業與原物料相關族群有間接影響。",
-        "action": "盯 PPI 年增率變化，確認通膨壓力是否持續存在。",
-        "level": "✅"
       },
       {
         "date": "2027-01-14",
-        "event": "台積電 ADR 財報",
-        "impact": "台積電是台股權重核心，其財報表現直接牽動加權指數與半導體族群情緒，影響外資對台股的整體看法。",
-        "action": "盯台積電營收、毛利率、EPS 是否優於預期，以及對下季度或全年展望的指引。",
+        "event": "台積電ADR財報",
+        "impact": "台積電為台股權重核心，其財報直接影響加權指數表現及半導體族群信心。",
+        "action": "盯台積電財報中的營收、毛利率及下季指引，確認是否符合市場預期。",
         "level": "⚠️"
+      },
+      {
+        "date": "2027-01-05",
+        "event": "1月營收公布旺季",
+        "impact": "全市場陸續公布營收，可能引發個股波動，但對大盤整體影響較分散。",
+        "action": "留意個股營收是否出現異常大幅變動，確認是否有特定族群出現集體利空或利多。",
+        "level": "✅"
       }
     ]
   },
@@ -624,7 +617,7 @@
   "copper_date": "2026-12-31",
   "tw_vix": null,
   "tw_vix_chg_5d": null,
-  "tw_vix_error": "免費源:TAIFEX:OpenAPI 全失敗 → TaiwanIndexOptionsVolatilityIndex:HTTP403 | OptionsVolatilityIndex:HTTP403 | TaiwanIndexOptionVolatilityIn;(端點清單也抓不到,各網址實測:['/:403/4546b', '/swagger/index.html:403/4546b', '/swagger/v1/swagger.json:403/4546b', '/v1/swagger/v1/swagger.json:403/4546b', '/v1/swagger.json:403/4546b', '/v1/:403/4546b'])｜tok1/tok2/tok3/tok4 金鑰有效但帳號等級不足(免費層無此資料集)—— 需升級或改用付費金鑰,改程式無效 ｜ 原文:tok1/Taiw",
+  "tw_vix_error": "免費源:TAIFEX:OpenAPI 全失敗 → TaiwanIndexOptionsVolatilityIndex:HTTP403 | OptionsVolatilityIndex:HTTP403 | TaiwanIndexOptionVolatilityIn;(端點清單也抓不到,各網址實測:['/:403/4548b', '/swagger/index.html:403/4548b', '/swagger/v1/swagger.json:403/4548b', '/v1/swagger/v1/swagger.json:403/4548b', '/v1/swagger.json:403/4548b', '/v1/:403/4548b'])｜tok1/tok2/tok3/tok4 金鑰有效但帳號等級不足(免費層無此資料集)—— 需升級或改用付費金鑰,改程式無效 ｜ 原文:tok1/Taiw",
   "gold_date": "2026-12-31",
   "wti_date": "2026-12-31",
   "dxy_date": "2026-12-31",
@@ -651,7 +644,7 @@
     "hi_60d": 49822.55,
     "lo_60d": 36033.29,
     "date": "2026-12-31",
-    "src": "本機 ^TWII.json"
+    "src": "線上 data 分支 raw(本機沒有 ^TWII.json)"
   },
   "taifex_tx_now": {
     "price": null,
@@ -686,7 +679,7 @@
   "twii_close": 38835.27,
   "tw_closed": {
     "src": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule",
-    "fetched": "2027-01-02 01:42",
+    "fetched": "2027-01-02 02:18",
     "years": [
       2027
     ],
@@ -747,7 +740,7 @@
       "2027-12-31": "117年中華民國開國紀念日"
     },
     "fetched_by_year": {
-      "2027": "2027-01-02 01:42"
+      "2027": "2027-01-02 02:18"
     }
   },
   "premkt_recent": [
